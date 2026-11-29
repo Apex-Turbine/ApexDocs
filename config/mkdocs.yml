@@ -174,18 +174,21 @@ nav:
           - DX+/DX+OfflineAnalysis/processors-and-outputs.md
           - DX+/DX+OfflineAnalysis/record-selection-and-disambiguation.md
           - DX+/DX+OfflineAnalysis/offline-query-cli.md
-      - DX+RemoteViewer:
-          - DX+/DX+RemoteViewer/README.md
-          - DX+/DX+RemoteViewer/connecting-and-streams.md
-          - DX+/DX+RemoteViewer/viewer-workspace.md
-          - DX+/DX+RemoteViewer/daq-control-and-limits.md
-          - DX+/DX+RemoteViewer/live-plots.md
-      - DX+DataViewer:
-          - DX+/DX+DataViewer/README.md
-          - DX+/DX+DataViewer/loading-and-playback.md
-          - DX+/DX+DataViewer/ribbon-and-options.md
-          - DX+/DX+DataViewer/time-based-plots.md
-          - DX+/DX+DataViewer/frequency-based-plots.md
+      - DX+Viewer:
+          - DX+/DX+Viewer/README.md
+          - General:
+              - DX+/DX+Viewer/General/README.md
+              - DX+/DX+Viewer/General/workspace-and-ribbons.md
+              - DX+/DX+Viewer/General/building-plots.md
+              - DX+/DX+Viewer/General/time-based-plots.md
+              - DX+/DX+Viewer/General/frequency-based-plots.md
+              - DX+/DX+Viewer/General/daq-control-and-limits.md
+          - DX+RemoteViewer:
+              - DX+/DX+Viewer/DX+RemoteViewer/README.md
+              - DX+/DX+Viewer/DX+RemoteViewer/connecting-and-streams.md
+          - DX+DataViewer:
+              - DX+/DX+Viewer/DX+DataViewer/README.md
+              - DX+/DX+Viewer/DX+DataViewer/loading-and-playback.md
       - Tools - DB Manager: DX+/Tools/DB Manager/README.md
       - Services - DXNet Bridge (OPCUA): DX+/Services/DXNet Bridge (OPCUA)/README.md
       - Services - DXNet Bridge (PLC): DX+/Services/DXNet Bridge (PLC)/README.md
