@@ -173,7 +173,6 @@ nav:
           - DX+/DX+OfflineAnalysis/designer-and-stream-select.md
           - DX+/DX+OfflineAnalysis/processors-and-outputs.md
           - DX+/DX+OfflineAnalysis/record-selection-and-disambiguation.md
-          - DX+/DX+OfflineAnalysis/offline-query-cli.md
       - DX+Viewer:
           - DX+/DX+Viewer/README.md
           - General:
