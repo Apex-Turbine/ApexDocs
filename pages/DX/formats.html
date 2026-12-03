@@ -1,0 +1,3958 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+        <link rel="prev" href="view.html">
+      
+      
+        <link rel="next" href="../GageMap/quick-start.html">
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Data Formats - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#data-formats" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Data Formats
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Custom%20Development/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="formats.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#apex-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APEX Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datx-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DATX Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pacific-instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pacific Instruments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#national-instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        National Instruments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matlab-binary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MATLAB Binary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#universal-file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Universal File Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sony-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sony Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teac-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TEAC Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cdf-data-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CDF Data Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atfx-data-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ATFX Data Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apex-raw-csv-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APEX RAW CSV Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simple-csv-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simple CSV Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apex-csv-export-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APEX CSV Export Formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dewesoft-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dewesoft Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dewetron-dmd-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEWETRON DMD Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hierarchical-data-format-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hierarchical Data Format 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/Phoenix%20API/Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#apex-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APEX Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datx-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DATX Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pacific-instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pacific Instruments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#national-instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        National Instruments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matlab-binary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MATLAB Binary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#universal-file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Universal File Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sony-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sony Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teac-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TEAC Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cdf-data-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CDF Data Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atfx-data-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ATFX Data Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apex-raw-csv-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APEX RAW CSV Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simple-csv-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simple CSV Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apex-csv-export-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APEX CSV Export Formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dewesoft-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dewesoft Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dewetron-dmd-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DEWETRON DMD Format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hierarchical-data-format-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hierarchical Data Format 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="data-formats">Data Formats<a class="headerlink" href="#data-formats" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p><strong>End-User Format License Notice:</strong> All APEX-provided file formats, database schemas, and data structures are licensed strictly for internal end-user use with authorized APEX software and workflows. Commercial exploitation, third-party distribution, or creation of competing commercial tools or translators without explicit formal written authorization from APEX is prohibited. See the full <strong><a href="../Release%20Policies/software-license-agreement.html">Software License Agreement</a></strong>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Extension</th>
+<th>Read</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#apex-data-acquisition">APEX Data Acquisition</a></td>
+<td>*.pkx, *.rwx</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#datx-data-acquisition">DATX Data Acquisition</a></td>
+<td><em>.datx_index,</em>.datx_*</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#pacific-instruments">Pacific Instruments</a></td>
+<td>*.raw</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#national-instruments">National Instruments</a></td>
+<td>*.tdms, *.tdm</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#matlab-binary">MATLAB Binary</a></td>
+<td>*.mat</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#universal-file-format">Universal File Format</a></td>
+<td>*.uff, *.unv, *.bin</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#sony-data-acquisition">Sony Data Acquisition</a></td>
+<td>*.BIN</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#teac-data-acquisition">TEAC Data Acquisition</a></td>
+<td>*.DAT</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#atfx-data-format">ATFX Data Format</a></td>
+<td>*.atfx</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#cdf-data-format">CDF Data Format</a></td>
+<td>*.cdf</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#apex-raw-csv-format">APEX RAW CSV Format</a></td>
+<td>*.csv</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#simple-csv-format">Simple CSV Format</a></td>
+<td>*.csv</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#dewesoft-data-acquisition">Dewesoft Format</a></td>
+<td>*.d7d, *.dxd</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#dewetron-dmd-format">DEWETRON Format</a></td>
+<td>*.dmd</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#hierarchical-data-format-5">HDF5 Format</a></td>
+<td>*.h5</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>APEX CSV Export Formats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+</tr>
+<tr>
+<td>Time w/ Parameters</td>
+</tr>
+<tr>
+<td>Parameters</td>
+</tr>
+<tr>
+<td>Spectrum CSV</td>
+</tr>
+<tr>
+<td>Spectrum Envelope</td>
+</tr>
+<tr>
+<td>Spectrum Average</td>
+</tr>
+<tr>
+<td>Extended Envelope</td>
+</tr>
+<tr>
+<td>Peaks</td>
+</tr>
+<tr>
+<td>Order Peaks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="apex-data-acquisition">APEX Data Acquisition<a class="headerlink" href="#apex-data-acquisition" title="Permanent link">&para;</a></h2>
+<p>**Peak Domain (<em>.pkx, <em>.pks)</em></em></p>
+<p>Time domain data may or may not be available. If time domain data is available it is on a decimated basis. PKX files support channel dependent sample rates.</p>
+<p>**Time Domain (<em>.rwx, <em>.raw)</em></em></p>
+<p>RWX files support channel dependent sample rates</p>
+<h2 id="datx-data-acquisition">DATX Data Acquisition<a class="headerlink" href="#datx-data-acquisition" title="Permanent link">&para;</a></h2>
+<p>*<em>CATS (<em>.cats_index, <em>.c</em>) Time Domain</em></em></p>
+<p>All associated individual channel files are supported directly through the index file. Individual channel files are also supported by selecting the channel file(s) desired.</p>
+<p>*<em>DATX (<em>.datx_index, <em>.datx_</em>) Time Domain</em></em></p>
+<p>All associated A/D brick files are supported directly through the index file. Individual A/D brick files are also supported by selecting the A/D brick file(s) desired.</p>
+<p>Channels in CATS/DATX files are assigned the following processing options by default:</p>
+<blockquote>
+<ol>
+<li>Channels that have a valid tach ratio are interpreted as a rotational velocity and are processed as parameters.</li>
+<li>All signals are AC coupled.</li>
+<li>Signals are processed with a Base Block Rate of 2048.</li>
+<li>Signals are processed with the Blackman-Harris FFT window.</li>
+</ol>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All information from a datx file is extracted from the binary datx files not the datx_index</p>
+</div>
+<table>
+  <tbody>
+    <tr>
+      <td colspan="3">DATX Keyword Mappings to APEX Datapoint Information</td>
+    </tr>
+    <tr>
+      <td>DATX Keyword(s)</td>
+      <td>DATX Example</td>
+      <td>APEX Setting</td>
+    </tr>
+    <tr>
+      <td>channel_#</td>
+      <td>channel_#=1</td>
+      <td>Channel #</td>
+    </tr>
+    <tr>
+      <td>channel_label</td>
+      <td>channel_label=N1</td>
+      <td>Signal or Parameter Name</td>
+    </tr>
+    <tr>
+      <td>display_units</td>
+      <td>display_units=RPM</td>
+      <td>Units</td>
+    </tr>
+    <tr>
+      <td>display_scale_type</td>
+      <td>display_scale_type=Peak-Peak</td>
+      <td>FFT Scaling</td>
+    </tr>
+    <tr>
+      <td>cal_coeff_1</td>
+      <td>cal_coeff_1=0</td>
+      <td>EUB (offset)</td>
+    </tr>
+    <tr>
+      <td>cal_coeff_2</td>
+      <td>cal_coeff_2=7.8242</td>
+      <td>EUA (scalar)</td>
+    </tr>
+    <tr>
+      <td>sample_rate</td>
+      <td>sample_rate=65536</td>
+      <td>Channel sample rate</td>
+    </tr>
+    <tr>
+      <td>test_date_time</td>
+      <td>test_date_time=20-Nov-2015 19:37:49.382</td>
+      <td>Start Time</td>
+    </tr>
+    <tr>
+      <td>test_description</td>
+      <td>test_description=sample_tes</td>
+      <td>Data Point Info, "dplnfo"</td>
+    </tr>
+    <tr>
+      <td>test_id</td>
+      <td>test_id=1423</td>
+      <td>Data Point Number (if numeric), "dpNumber"</td>
+    </tr>
+    <tr>
+      <td>test_number</td>
+      <td>test_number=1423</td>
+      <td>Data Point Number (if numeric)</td>
+    </tr>
+    <tr>
+      <td>test_operator</td>
+      <td>test_operator=t1166_r02</td>
+      <td>Operator Name</td>
+    </tr>
+    <tr>
+      <td>test_location</td>
+      <td>test_location=VILLAROCHE</td>
+      <td>Test Site</td>
+    </tr>
+    <tr>
+      <td>YYYYMMDD HHMMSS+engine_type</td>
+      <td>20141125-171904A</td>
+      <td>Test ID, "testld"</td>
+    </tr>
+    <tr>
+      <td>specimen_model</td>
+      <td>X848</td>
+      <td>Test Article Model, "model"</td>
+    </tr>
+    <tr>
+      <td>specimen_name specimen_build</td>
+      <td>SILVERCREST-1A</td>
+      <td>Serial Number</td>
+    </tr>
+    <tr>
+      <td>config_description</td>
+      <td>APEX 64-CHANNEL SYSTEM</td>
+      <td>Test Info, "testInfo"</td>
+    </tr>
+    <tr>
+      <td>part_no/id</td>
+      <td>ABC-123</td>
+      <td>Test Article, "testArticle"</td>
+    </tr>
+    <tr>
+      <td>specimen_buile</td>
+      <td>01</td>
+      <td>Build, "build"</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="pacific-instruments">Pacific Instruments<a class="headerlink" href="#pacific-instruments" title="Permanent link">&para;</a></h2>
+<p>*<em>RAW (<em>.RAW) Time Domain</em></em></p>
+<h2 id="national-instruments">National Instruments<a class="headerlink" href="#national-instruments" title="Permanent link">&para;</a></h2>
+<p>The NI TDMS File Format</p>
+<p>**TDM (<em>.tdms, <em>.tdm) Time Domain</em></em></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>DX does not support multi sample rate tdms files and the 'wf_increment' property is required for processing</p>
+</div>
+<h2 id="matlab-binary">MATLAB Binary<a class="headerlink" href="#matlab-binary" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A installation of the MATLAB runtime is required to use MATLAB files. Visit <a href="https://www.mathworks.com/products/compiler/mcr.html">https://www.mathworks.com/products/compiler/mcr.html</a> to download. R2015b 9.0 64bit is the recommended version and has been tested on Windows and Linux. Other versions may or may not work.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Multiple sample rates are supported however they must be power of two multiple of each other.</p>
+</div>
+<p>*<em>MAT (<em>.mat) Time Domain</em></em></p>
+<p>Binary MATLAB files are supported, however, the format defined below is required. MAT signal files are not required to have all channels sampled at the same rate.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For MATLAB files to be supported you must provide the MATLAB dlls, DX will look for the dlls in the default locations and if they are available load them.</p>
+</div>
+<p>Each channel must be defined within a structure with the name "Signal". The size of the structure is equal to the number of channels., i.e., Signal(1), Signal(2), ..., Signal(n) where n is the number of signals. The SampleRate and Data fields are required, all other fields are optional.</p>
+<p>The fields defined below are imported, however, additional fields are permitted to be defined in the Signal structure.</p>
+<p>.SampleRate (required)</p>
+<blockquote>
+<ul>
+<li>Property:  Sample rate</li>
+<li>Format:  Integer</li>
+<li>Default:  N/A</li>
+<li>Notes:  none</li>
+</ul>
+</blockquote>
+<p>.Data  (required)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Data vector</li>
+<li>Format:  Double, int16, int32</li>
+<li>Default:  N/A</li>
+<li>Notes:  EUA &amp; EUB (if applicable) are applied to convert to engineering units</li>
+</ul>
+</blockquote>
+<p>.BlockSize (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Set the base block size</li>
+<li>Format:  Integer</li>
+<li>Default:  1024</li>
+<li>Notes:  Must be a power of 2 and only read from first signal in file, field is ignored for all subsequent signals.</li>
+</ul>
+</blockquote>
+<p>.Name (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Channel name</li>
+<li>Format:  Character</li>
+<li>Default:  ChannnelXXX where XXX represents a 3 digit integer automatically sequenced</li>
+<li>Notes:   none</li>
+</ul>
+</blockquote>
+<p>.Type (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Channel type: AC or DC</li>
+<li>Format:  Character.</li>
+<li>Default:  DC</li>
+<li>Notes:  none</li>
+</ul>
+</blockquote>
+<p>.EUA (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Coefficient for converting the channel from voltage to engineering units</li>
+<li>Format:  Double</li>
+<li>Default:  1.0</li>
+<li>Notes:  none</li>
+</ul>
+</blockquote>
+<p>.EUB (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Channel offset for converting from voltage to engineering units.</li>
+<li>Format:  Float</li>
+<li>Default:  0.0</li>
+<li>Notes:  Only applicable for channels of type "DC"</li>
+</ul>
+</blockquote>
+<p>.Range (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Response range of the channel in engineering units</li>
+<li>Format:  Double</li>
+<li>Default:  Set individually for each channel</li>
+<li>Notes:  none</li>
+</ul>
+</blockquote>
+<p>.Threshold (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Threshold for peak extraction in engineering units</li>
+<li>Format:  Double</li>
+<li>Default:  0.0</li>
+<li>Notes:  none</li>
+</ul>
+</blockquote>
+<p>.FFTwindow (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  FFT window</li>
+<li>Format:  Character</li>
+<li>Default:  BlackmanHarris</li>
+<li>Notes:  Rectangular, FlatTop, Hanning, Hamming, Rectangular, BlackmanHarris are valid entries and are not case sensitive</li>
+</ul>
+</blockquote>
+<p>.FFTscaling (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Scaling for reporting of peak values</li>
+<li>Format:  Character</li>
+<li>Default:  Pk2Pk</li>
+<li>Notes:  Pk2Pk, Pk and RMS are valid entries and are not case sensitive</li>
+</ul>
+</blockquote>
+<p>.Label  (optional)</p>
+<blockquote>
+<ul>
+<li>Purpose:  Label for plotting</li>
+<li>Format:  Character</li>
+<li>Default:  Volts</li>
+<li>Notes:  This is typically the units, i.e., volts, psi, ksi, gs, etc.</li>
+</ul>
+</blockquote>
+<p>The following MATLAB code generates a valid structure for import within DX:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Signal(1).BlockSize = 2048;
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Signal(1).SampleRate = 8192;
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Signal(2).SampleRate = 8192;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Signal(3).SampleRate = 8192;
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>%
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Signal(1).Name = &#39;Channel000&#39;;
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Signal(2).Name = &#39;Signal 2&#39;;
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Signal(3).Name = &#39;Signal 3&#39;;
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>%
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Signal(1).Type = &#39;DC&#39;;
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Signal(2).Type = &#39;AC&#39;;
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>Signal(3).Type = &#39;DC&#39;;
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>%
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Signal(1).EUA = 1.0;
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>Signal(2).EUA = 10.0;
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>Signal(3).EUA = 100.0;
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>%
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>Signal(1).EUB = 6;
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>Signal(2).EUB = 0;
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>Signal(3).EUB = 0;
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>%
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>Signal(1).Range = 10;
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>Signal(2).Range = 12;
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>Signal(3).Range = 7;
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>%
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>Signal(1).Threshold = 0;
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>Signal(2).Threshold = 0;
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>Signal(3).Threshold = 0;
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>%
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>Signal(1).FFTwindow = &#39;BlackmanHarris&#39;;
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>Signal(2).FFTwindow = &#39;FlatTop&#39;;
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>Signal(3).FFTwindow = &#39;Rectangular&#39;;
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>%
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>Signal(1).FFTscaling = &#39;Pk2Pk&#39;;
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>Signal(2).FFTscaling = &#39;Pk&#39;;
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>Signal(3).FFTscaling = &#39;RMS&#39;;
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>%
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>Signal(1).Label = &#39;Volts&#39;;
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>Signal(2).Label = &#39;MicroStrain&#39;;
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>Signal(3).Label = &#39;MPa&#39;;
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>%
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>Signal(1).Data = data(:,1);
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>Signal(2).Data = data(:,2);
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>Signal(3).Data = data(:,3);
+</code></pre></div>
+<h2 id="universal-file-format">Universal File Format<a class="headerlink" href="#universal-file-format" title="Permanent link">&para;</a></h2>
+<p>**UFF (*.uff, <em>.unv, <em>.bin)</em></em></p>
+<p>Only files of type 58 and 58b.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>DX does not support multi sample rate UFF files, or files with complex numbers.</p>
+</div>
+<h2 id="sony-data-acquisition">Sony Data Acquisition<a class="headerlink" href="#sony-data-acquisition" title="Permanent link">&para;</a></h2>
+<p>*<em>Binary (<em>.BIN) Time Domain</em></em></p>
+<h2 id="teac-data-acquisition">TEAC Data Acquisition<a class="headerlink" href="#teac-data-acquisition" title="Permanent link">&para;</a></h2>
+<p>*<em>Binary (<em>.DAT) Time Domain</em></em></p>
+<h2 id="cdf-data-format">CDF Data Format<a class="headerlink" href="#cdf-data-format" title="Permanent link">&para;</a></h2>
+<p>*<em>Binary (<em>.cdf) Common Data Format</em></em></p>
+<h2 id="atfx-data-format">ATFX Data Format<a class="headerlink" href="#atfx-data-format" title="Permanent link">&para;</a></h2>
+<p>*<em>ASAM Transport Format in XML (<em>.atfx)</em></em></p>
+<h2 id="apex-raw-csv-format">APEX RAW CSV Format<a class="headerlink" href="#apex-raw-csv-format" title="Permanent link">&para;</a></h2>
+<p>*<em>APEX Raw CSV Format (<em>.csv)</em></em></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The example csv and those exported by DX contain the columns IRIG, Time and Block. These are created as a convenience for the exported CSV. Upon re-import these columns are not used in any way to determine the time stamp or time delta between samples. The initial time is set by the Test Date field and the subsequent samples are calculated based on the Sample Frequency and number of samples.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Additional text (comments or related) can be appended to a keyword line so long as the Data Type is not a List (csv), Option List excluded.</p>
+</div>
+<p>The Raw CSV format defines the file meta data at the begining of the file using keyword value pairs. This section (the header) is indicated by the '#' character. It is expected that there exists a contiguous set of lines that begin with the '#' character. After the last '#' it is expected that the comma seperated values to start. The keyword value pairs are not read in a specific order and can occur in any order in the header. Any lines starting with the '#' character that do not match a keyword as specified will be ignored.</p>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Data Type</th>
+<th>Example</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>Float</td>
+<td>1.0</td>
+<td>Must be 1.0</td>
+</tr>
+<tr>
+<td>Test ID</td>
+<td>String</td>
+<td>T10001</td>
+<td></td>
+</tr>
+<tr>
+<td>Test Date</td>
+<td>Custom</td>
+<td>02-Feb-2014 15:15:15.125</td>
+<td>sscanf(string, "%2d-%3c-%4d %2d:%2d:%lf", &amp;day, mon, &amp;year, &amp;hour, &amp;mins, &amp;secs);</td>
+</tr>
+<tr>
+<td>Datapoint</td>
+<td>Integer</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>Datapoint Info</td>
+<td>String</td>
+<td>My test point</td>
+<td></td>
+</tr>
+<tr>
+<td>Article Model</td>
+<td>String</td>
+<td>XF10191</td>
+<td></td>
+</tr>
+<tr>
+<td>Serial Number</td>
+<td>String</td>
+<td>0010571A</td>
+<td></td>
+</tr>
+<tr>
+<td>Stand</td>
+<td>String</td>
+<td>TS011</td>
+<td></td>
+</tr>
+<tr>
+<td>Operator</td>
+<td>String</td>
+<td>Joe</td>
+<td></td>
+</tr>
+<tr>
+<td>Sample Frequency</td>
+<td>Float</td>
+<td>10240</td>
+<td>This determines absolute time of sample when combined with Test Date (See Note)</td>
+</tr>
+<tr>
+<td>Block Size</td>
+<td>Integer</td>
+<td>1024</td>
+<td>Must be a power of 2 and only read from first signal in file, field is ignored for all subsequent signals.</td>
+</tr>
+<tr>
+<td>Data Start Column</td>
+<td>Integer</td>
+<td>4</td>
+<td>Count starts at 1 not 0</td>
+</tr>
+<tr>
+<td>Num Blocks</td>
+<td>Integer</td>
+<td>899</td>
+<td>Determines how many samples are read when combined with Block Size</td>
+</tr>
+<tr>
+<td>Parameter Count</td>
+<td>Integer</td>
+<td>2</td>
+<td>Number of parameters defined, these must begin a the Data Start Column</td>
+</tr>
+<tr>
+<td>Parameter Names</td>
+<td>String List</td>
+<td>P0001,P0002</td>
+<td>List must match Parameter count length</td>
+</tr>
+<tr>
+<td>Parameter Units</td>
+<td>String List</td>
+<td>PSI,PSI</td>
+<td>List must match Parameter count length</td>
+</tr>
+<tr>
+<td>Parameter Range</td>
+<td>Int List</td>
+<td>0-100,0-1000</td>
+<td>List must match Parameter count length, sscanf(string, "%d-%d", &amp;min, &amp;max)</td>
+</tr>
+<tr>
+<td>Channel Count</td>
+<td>Integer</td>
+<td>2</td>
+<td>Number of channels (signals) defined, these must begin after the parameters.</td>
+</tr>
+<tr>
+<td>Channel Names</td>
+<td>String List</td>
+<td>CH0,CH1</td>
+<td>List must match Channel count length</td>
+</tr>
+<tr>
+<td>Channel Units</td>
+<td>String List</td>
+<td>g,g</td>
+<td>List must match Channel count length</td>
+</tr>
+<tr>
+<td>Channel EUA</td>
+<td>Float List</td>
+<td>1.0,1.0</td>
+<td>List must match Channel count length</td>
+</tr>
+<tr>
+<td>Channel EUB</td>
+<td>Float List</td>
+<td>0.0,0.0</td>
+<td>List must match Channel count length</td>
+</tr>
+<tr>
+<td>Channel Mode</td>
+<td>String Option List</td>
+<td>Counts, Counts</td>
+<td>Must be either "Volts" or "Counts"</td>
+</tr>
+<tr>
+<td>Channel Scaling</td>
+<td>String Option List</td>
+<td>Single Peak,Single Peak</td>
+<td>Must be either "Single Peak" or "P2P" or "RMS"</td>
+</tr>
+<tr>
+<td>Channel Range</td>
+<td>Float List</td>
+<td>10,10</td>
+<td>List must match Channel count length, range will be set to +- value specified</td>
+</tr>
+<tr>
+<td>Channel Type</td>
+<td>String Option List</td>
+<td>DC,DC</td>
+<td>List must match Channel count length, must be "AC" or "DC"</td>
+</tr>
+<tr>
+<td>Channel Window</td>
+<td>String Option List</td>
+<td>flattop, flattop</td>
+<td>List must match Channel count length, must be "flattop" or "rectangular" or "gaussian" or "hamming" or "blackman harris"</td>
+</tr>
+</tbody>
+</table>
+<p>** EXAMPLE **</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a># APEX CSV Format
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>#   Version, 1.0
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a># Datapoint info:
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>#   Test ID,&quot;Test Data&quot;
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>#   Test Date,&quot;02-Feb-2014 15:15:15.125&quot;
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>#   Datapoint,&quot;000001A&quot;
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>#   Datapoint Info,&quot;Ambient P2&quot;
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>#   Article Model,&quot;&quot;
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>#   Serial Number,&quot;&quot;
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>#   Stand,&quot;&quot;
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>#   Operator,&quot;joeuser&quot;
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a># File Info
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>#   Sample Frequency,20480.00
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>#   Block Size,2048
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>#   Num Blocks,1200
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>#   Data Column Start,4 // CSV column where the first parameter or channel data begins
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a># Parameter info:
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>#   Parameter Count,2
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>#   Parameter Names,&quot;N&quot;,&quot;P2A&quot;
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>#   Parameter Units,RPM,PSI
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>#   Parameter Range,0-15000,10-20
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a># Channel info:
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>#   Channel Count,8
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>#   Channel Names,&quot;SG01A&quot;,&quot;SG01B&quot;,&quot;SG05C&quot;,&quot;SG05D&quot;,&quot;SG10A&quot;,&quot;SG10B&quot;,&quot;SG15C&quot;,&quot;SG15D&quot;
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>#   Channel Units,KSI,KSI,KSI,KSI,KSI,KSI,KSI,KSI
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>#   Channel EU Mode,Counts,Counts,Counts,Counts,Counts,Counts,Counts,Counts // Options Counts or Volts
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>#   Channel Type,DC,DC,DC,DC,DC,DC,DC,DC // AC
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>#   Channel EUA,1,1,1,1,1,1,1,1
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>#   Channel EUB,0,0,0,0,0,0,0,0
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>#   Channel Window,BlackmanHarris,BlackmanHarris,BlackmanHarris,BlackmanHarris,BlackmanHarris,BlackmanHarris,BlackmanHarris,BlackmanHarris // Rectangular, FlatTop, Hanning, Hamming, Rectangular, BlackmanHarris
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>#   Channel Range,200,200,200,200,200,200,200,200
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>#   Channel Scaling,Single Peak,Single Peak,Single Peak,Single Peak,Single Peak,Single Peak,Single Peak,Single Peak // Options &#39;Single Peak&#39;, &#39;P2P&#39;, &#39;RMS&#39;
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>#IRIG, Time, Block,N (RPM),P2A (PSI),SG01A (KSI),SG01B (KSI),SG05C (KSI),SG05D (KSI),SG10A (KSI),SG10B (KSI),SG15C (KSI),SG15D (KSI)
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>2014:059:15:12:36.000000, 0.000000, 0, 1513.300537,15.000000,-2.294922,-0.903320,-1.098633,-2.087402,-2.227783,-0.915527,-1.177979,-2.099609,
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>2014:059:15:12:36.000048, 0.000049, 0, 1513.300537,15.000000,-2.075195,-0.738525,-0.891113,-1.647949,-2.008057,-0.744629,-0.952148,-1.647949,
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>2014:059:15:12:36.000097, 0.000098, 0, 1513.300537,15.000000,-1.770020,-0.500488,-0.585938,-1.013184,-1.702881,-0.506592,-0.622559,-0.988770,
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>...
+</code></pre></div>
+<h2 id="simple-csv-format">Simple CSV Format<a class="headerlink" href="#simple-csv-format" title="Permanent link">&para;</a></h2>
+<p>*<em>Simple CSV Format (<em>.csv)</em></em></p>
+<p>A simplified CSV reader, first line is the header which the first column must be "Time" followed by channel names.</p>
+<p>Example</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Time,Chan1,Chan2,Chan3
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>0.0,0,0.112842,0.174073
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>0.15,0.0212,0.090273,0.108795
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>0.30,0.0212,0.067705,0.043518
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>0.45,-0.042401,0.157979,0.065277
+</code></pre></div>
+<h2 id="apex-csv-export-formats">APEX CSV Export Formats<a class="headerlink" href="#apex-csv-export-formats" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Time CSV - outputs signal data in CSV format at each time sample.</li>
+<li>Time w/ Parameters CSV file - outputs signal and parameter data in CSV format. Parameters are processed block-by-block, therefore all parameters are constant over a block.</li>
+<li>Spectrum CSV - Outputs the spectrum for all magnitudes above the threshold for each block. Spectra are are at the lines of resolution and not parabolically interpolated.</li>
+<li>Spectrum Envelope CSV - Single spectra for the entire data point. Spectra are are at the lines of resolution and not parabolically interpolated.</li>
+<li>Spectrum Average CSV</li>
+<li>Extended Envelope CSV - Same as Spectrum Envelope with the additional information:  Time at which peak occurs, Time domain Pk-to-Pk value for the block at which the peak occurs, Time domain Mxi (Max Instantaneous, if available) peak value for the block at which the peak occurs, Time domain RMS peak value for the block at which the peak occurs.</li>
+<li>Parameters CSV - Parameters only</li>
+<li>Peaks CSV - Parabolically interpolated peaks.</li>
+</ol>
+<h2 id="dewesoft-data-acquisition">Dewesoft Data Acquisition<a class="headerlink" href="#dewesoft-data-acquisition" title="Permanent link">&para;</a></h2>
+<p>*<em>d7d (<em>.d7d) Time Domain</em></em>
+*<em>dxd (<em>.dxd) Time Domain</em></em></p>
+<h2 id="dewetron-dmd-format">DEWETRON DMD Format<a class="headerlink" href="#dewetron-dmd-format" title="Permanent link">&para;</a></h2>
+<p>*<em>dmd (<em>.dmd) Time Domain</em></em></p>
+<p>DEWETRON OXYGEN DMD data format</p>
+<table>
+<thead>
+<tr>
+<th>Data Types</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMDReader_SAMPLETYPE_DOUBLE</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>DMDReader_SAMPLETYPE_REDUCED</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DMDReader_SAMPLETYPE_SINT32</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DMDReader_SAMPLETYPE_DOUBLE_VECTOR</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DMDReader_SAMPLETYPE_COMPLEX_VECTOR</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Windows Only</p>
+</div>
+<h2 id="hierarchical-data-format-5">Hierarchical Data Format 5<a class="headerlink" href="#hierarchical-data-format-5" title="Permanent link">&para;</a></h2>
+<p>*<em>HDF5 (<em>.h5) Time Domain</em></em></p>
+<p>File Metadata:</p>
+<p>["multi" indicates auto conversion of H5T_INTEGER", H5T_FLOAT or H5T_STRING]</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>HDF5 Type</th>
+<th>Usage in APEX Setup</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DELTA_SEC</td>
+<td>H5T_INTEGER</td>
+<td>Sets sample rate</td>
+<td></td>
+</tr>
+<tr>
+<td>ACQUISITION_DATE</td>
+<td>H5T_INTEGER</td>
+<td>Sets year month day</td>
+<td>%4d%2d%2d, &amp;year, &amp;month, &amp;day</td>
+</tr>
+<tr>
+<td>ACQUISITION_TIME</td>
+<td>H5T_INTEGER</td>
+<td>Sets hour minute second</td>
+<td>%2d%2d%2d, &amp;hour, &amp;minute, &amp;second</td>
+</tr>
+<tr>
+<td>TEST_ARTICLE</td>
+<td>multi</td>
+<td>Sets File Data Point "Engine"</td>
+<td></td>
+</tr>
+<tr>
+<td>TEST_ARTICLE_SN</td>
+<td>multi</td>
+<td>Sets File Data Point "Engine Info"</td>
+<td></td>
+</tr>
+<tr>
+<td>TEST_CELL</td>
+<td>multi</td>
+<td>Sets File Data Point "Test Cell"</td>
+<td></td>
+</tr>
+<tr>
+<td>TEST_CENTER</td>
+<td>multi</td>
+<td>Sets File Data Point "Test Facility"</td>
+<td></td>
+</tr>
+<tr>
+<td>TEST_NUM</td>
+<td>multi</td>
+<td>Sets File Data Point "DP Number"</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Channel Metadata:</p>
+<table>
+<thead>
+<tr>
+<th>UNITS</th>
+<th>H5T_STRING</th>
+<th>Sets Unit Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAX</td>
+<td>H5T_STRING</td>
+<td>Sets Max Range</td>
+</tr>
+<tr>
+<td>MIN</td>
+<td>H5T_STRING</td>
+<td>Sets Min Range</td>
+</tr>
+</tbody>
+</table>
+<p>Channel Data Types:</p>
+<table>
+<thead>
+<tr>
+<th>HDF5 Type</th>
+<th>Byte order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H5T_FLOAT</td>
+<td>H5T_ORDER_LE</td>
+</tr>
+<tr>
+<td>H5T_FLOAT</td>
+<td>H5T_ORDER_BE</td>
+</tr>
+<tr>
+<td>H5T_INTEGER</td>
+<td>H5T_ORDER_LE</td>
+</tr>
+<tr>
+<td>H5T_INTEGER</td>
+<td>H5T_ORDER_BE</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

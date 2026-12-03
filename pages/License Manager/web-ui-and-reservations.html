@@ -1,0 +1,3293 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+        <link rel="prev" href="cli-reference.html">
+      
+      
+        <link rel="next" href="../Release%20Policies/index.html">
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Web UI & Reservations - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#web-admin-ui-configuration-reservation-system" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Web UI & Reservations
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DX/quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Custom%20Development/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX/licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX/view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX/formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/Phoenix%20API/Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="web-ui-and-reservations.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-accessing-securing-the-web-admin-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Accessing &amp; Securing the Web Admin UI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Accessing &amp; Securing the Web Admin UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opening-the-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening the Web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loopback-security-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback Security Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tab-by-tab-interface-walkthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tab-by-Tab Interface Walkthrough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Tab-by-Tab Interface Walkthrough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview-tab-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview Tab (#overview)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage-tab-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage Tab (#usage)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clients-tab-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clients Tab (#clients)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reserve-tab-borrow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reserve Tab (#borrow)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-tab-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Tab (#config)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#records-tab-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records Tab (#records)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log-tab-logs-audit-tab-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log Tab (#logs) &amp; Audit Tab (#audit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-loopback-http-management-api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Loopback HTTP Management API Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-offline-reservation-system-reserve-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Offline Reservation System (Reserve Tab)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Offline Reservation System (Reserve Tab)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-reserving-licenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step: Reserving Licenses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-failover-persistence-returning-reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime Failover, Persistence &amp; Returning Reservations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-accessing-securing-the-web-admin-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Accessing &amp; Securing the Web Admin UI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Accessing &amp; Securing the Web Admin UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opening-the-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening the Web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loopback-security-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback Security Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tab-by-tab-interface-walkthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tab-by-Tab Interface Walkthrough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Tab-by-Tab Interface Walkthrough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview-tab-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview Tab (#overview)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage-tab-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage Tab (#usage)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clients-tab-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clients Tab (#clients)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reserve-tab-borrow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reserve Tab (#borrow)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-tab-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Tab (#config)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#records-tab-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records Tab (#records)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log-tab-logs-audit-tab-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log Tab (#logs) &amp; Audit Tab (#audit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-loopback-http-management-api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Loopback HTTP Management API Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-offline-reservation-system-reserve-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Offline Reservation System (Reserve Tab)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Offline Reservation System (Reserve Tab)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-reserving-licenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step: Reserving Licenses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-failover-persistence-returning-reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime Failover, Persistence &amp; Returning Reservations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="web-admin-ui-configuration-reservation-system">Web Admin UI, Configuration &amp; Reservation System<a class="headerlink" href="#web-admin-ui-configuration-reservation-system" title="Permanent link">&para;</a></h1>
+<p>Both <strong>APEX LM Daemon</strong> and <strong>APEX LM Server Daemon</strong> host an embedded, loopback-only <strong>Web Administration UI</strong> for zero-install browser management, configuration, live seat monitoring, offline license reservations, log inspection, and compliance auditing.</p>
+<hr />
+<h2 id="1-accessing-securing-the-web-admin-ui">1. Accessing &amp; Securing the Web Admin UI<a class="headerlink" href="#1-accessing-securing-the-web-admin-ui" title="Permanent link">&para;</a></h2>
+<h3 id="opening-the-web-ui">Opening the Web UI<a class="headerlink" href="#opening-the-web-ui" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Workstation Daemon (Default <code>http://127.0.0.1:27887/</code>)</strong>:</li>
+<li>Right-click <strong>ApexLM Tray</strong> -&gt; <strong>Open Configuration</strong> (or run <code>ApexLM_Tray.exe --open-browser</code>),</li>
+<li>Click <strong>Configure</strong> on the Splash/About dialog of an <strong>APEX</strong> application (<code>DS</code>, <code>DR</code>, <code>DX+</code>, etc.), or</li>
+<li>Navigate directly in a browser on the local host to <code>http://127.0.0.1:27887/</code> <em>(aliases <code>/index.html</code> and <code>/api/v1/ui</code> are also served)</em>.</li>
+<li><strong>Central License Server Daemon (Default <code>http://127.0.0.1:27888/</code>)</strong>:</li>
+<li>Open <code>http://127.0.0.1:27888/</code> locally on the license server host.</li>
+<li><strong>Remote Administration via SSH Tunnel</strong>: Because remote HTTP access is intentionally blocked, administrators managing a headless Linux/Windows license server remotely can forward loopback port <code>27888</code> over SSH:
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">27888</span>:127.0.0.1:27888<span class="w"> </span>admin@license-server.corp.local
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Then open http://127.0.0.1:27888/ in your local browser</span>
+</code></pre></div></li>
+</ul>
+<h3 id="loopback-security-model">Loopback Security Model<a class="headerlink" href="#loopback-security-model" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Loopback Binding Only</strong>: The HTTP server strictly binds <code>127.0.0.1</code> (<code>APEXLM_MANAGEMENT_PORT</code> / <code>APEXLM_SERVER_MANAGEMENT_PORT</code>). Any off-box direct HTTP attempt is refused at the socket layer.</li>
+<li><strong>Anti-Rebinding &amp; Framing Protection</strong>: Requests with a non-loopback <code>Host</code> header (<code>127.0.0.1</code>, <code>localhost</code>, <code>::1</code>, <code>[::1]</code>) or cross-origin <code>Origin</code> header are rejected with <strong>HTTP <code>403</code></strong>. No CORS headers are emitted and <code>X-Frame-Options: DENY</code> / <code>frame-ancestors 'none'</code> prevent clickjacking.</li>
+<li><strong>No Separate Login Cookie</strong>: Reachability on loopback authorizes workstation administration (no bearer token, session cookie, or password prompt).</li>
+<li><strong>Action Allow-List</strong>: Over HTTP, administrators can inspect state, update configuration, install licenses, and manage reservations, while application checkout/checkin operations remain exclusively on the authenticated CurveZMQ licensing channel (<code>27884</code> / <code>27885</code>). The UI auto-refreshes every <strong>30 seconds</strong>, when clicking <strong>Refresh</strong>, or upon window focus.</li>
+</ul>
+<hr />
+<h2 id="2-tab-by-tab-interface-walkthrough">2. Tab-by-Tab Interface Walkthrough<a class="headerlink" href="#2-tab-by-tab-interface-walkthrough" title="Permanent link">&para;</a></h2>
+<p>The Web Admin UI organizes all diagnostics and controls into <strong>8 tabs</strong>:</p>
+<h3 id="overview-tab-overview"><code>Overview</code> Tab (<code>#overview</code>)<a class="headerlink" href="#overview-tab-overview" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Header Status Pill &amp; Summary Banner</strong>:</li>
+<li>Shows operating state (<code>LOCAL</code>, <code>PASSTHROUGH</code> green when server reachable, <code>PASSTHROUGH (Offline Reservation)</code> amber warning when server is offline with active local reservations, <code>PASSTHROUGH (Offline)</code> red when server is unreachable with no active reservations, or <code>SERVER</code>).</li>
+<li><strong>Service Card</strong>: Running status, active <code>server_mode</code>, ZeroMQ <code>licensing_port</code> (<code>27884</code>/<code>27885</code>), <code>bind_address</code>, <code>license_loaded</code>, <code>signature_verified</code>, <code>expiry</code>, and <code>passthru_online</code> state.</li>
+<li><strong>License Card</strong>: Loaded licensee <code>username</code>, <code>company</code>, <code>license_date</code>, <code>expiration_date</code> (<code>Perpetual</code> if null), and <code>license_id</code>.</li>
+<li><strong>Host Card &amp; License Requests</strong>: Displays the machine <strong><code>Host ID</code></strong> MAC address and service <code>build_date</code>. Click <strong>Download license request</strong> (<code>GET /api/v1/license-request</code>) to export <code>license-request.json</code> containing the host's hardware fingerprint for submitting a node-locked or server license request to <strong>APEX</strong>.</li>
+</ul>
+<h3 id="usage-tab-usage"><code>Usage</code> Tab (<code>#usage</code>)<a class="headerlink" href="#usage-tab-usage" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Reserved / Borrowed Entitlements Card</strong> <em>(shown automatically whenever offline reservations exist)</em>: Table listing <code>Application</code>, <code>Feature</code>, <code>Borrowed</code> ceiling, <code>In Use</code>, and remaining <code>Available</code> offline seats.</li>
+<li><strong>Feature usage Card</strong>: Live sorted table across every licensed application and hardware pool displaying <code>Application</code>, <code>Feature</code> <em>(including <code>Hardware: &lt;vendor&gt;</code> entries)</em>, <code>Total</code> (<code>Unlimited</code> when <code>-1</code>), <code>In Use</code>, and <code>Available</code> counts.</li>
+</ul>
+<h3 id="clients-tab-clients"><code>Clients</code> Tab (<code>#clients</code>)<a class="headerlink" href="#clients-tab-clients" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Lists every currently connected local application or downstream workstation proxy daemon (<code>PASSTHROUGH</code> peer), displaying registered <code>app_name</code>, version, <code>instance_id</code>, connection ID, source IP, and heartbeat timestamps.</li>
+</ul>
+<h3 id="reserve-tab-borrow"><code>Reserve</code> Tab (<code>#borrow</code>)<a class="headerlink" href="#reserve-tab-borrow" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Interactive <strong>Offline License Reservation</strong> workspace for workstations in <strong><code>PASSTHROUGH</code></strong> mode <em>(covered in detail in <a href="#4-offline-reservation-system-reserve-tab">Section 4</a> below)</em>.</li>
+</ul>
+<h3 id="configuration-tab-config"><code>Configuration</code> Tab (<code>#config</code>)<a class="headerlink" href="#configuration-tab-config" title="Permanent link">&para;</a></h3>
+<p>Form fields are dynamically generated from <code>GET /api/v1/config/schema</code> so only settings honored by the running daemon mode appear:</p>
+<ul>
+<li><strong>Settings Card</strong> <em>(only modified values are saved via <code>PUT /api/v1/config</code>; <strong>Revert</strong> discards unsaved edits)</em>:</li>
+<li><em>Workstation Daemon (<code>ApexLM_Service</code>)</em>:<ul>
+<li><strong><code>SERVER_MODE</code></strong> <em>(Service mode)</em>: <strong><code>Local</code></strong> <em>(local file)</em> or <strong><code>Passthrough</code></strong> <em>(forwards checkouts to central server and enables reservations)</em>.</li>
+<li><strong><code>PT_HOST</code></strong> <em>(License server host)</em> &amp; <strong><code>PT_PORT</code></strong> <em>(License server port, default <code>27885</code>)</em> <em>(shown when <code>Passthrough</code> is selected)</em>.</li>
+<li><strong><code>PROXY_IP</code></strong> <em>(Proxy address)</em> &amp; <strong><code>PROXY_PORT</code></strong> <em>(Proxy port)</em> <em>(optional outbound proxy, shown when <code>Passthrough</code> is selected)</em>.</li>
+</ul>
+</li>
+<li><em>Floating Server Daemon (<code>ApexLM_Server_Service</code>)</em>:<ul>
+<li><strong><code>PROXY_IP</code></strong>, <strong><code>PROXY_PORT</code></strong>, and <strong><code>USER_PORT</code></strong> <em>(Use a user-specified port; bind port itself is configured via <code>APEXLM_SERVER_PORT</code>, default <code>27885</code>)</em>.</li>
+</ul>
+</li>
+<li><strong>Other settings Card</strong>: Read-only environment and discovery settings managed by the daemon.</li>
+<li><strong>Control Card</strong>: Click <strong>Restart service</strong> (<code>POST /api/v1/service/restart</code>) to schedule a clean in-place restart after modifying <strong><code>SERVER_MODE</code></strong>, <strong><code>PT_HOST</code></strong>, or <strong><code>PT_PORT</code></strong>.</li>
+<li><strong>Install license Card</strong>: Click <strong>Browse license file...</strong> (supporting <code>.json</code>, <code>.lic</code>, <code>.txt</code>), drag and drop a signed license file into the text box, or paste license JSON directly, then click <strong>Install</strong>.</li>
+</ul>
+<h3 id="records-tab-records"><code>Records</code> Tab (<code>#records</code>)<a class="headerlink" href="#records-tab-records" title="Permanent link">&para;</a></h3>
+<p>Full entitlement breakdown grouped by licensed application:
+- <strong><code>Application</code> &amp; <code>Max Allowed Version</code> (<code>YYYY.MM</code>)</strong> pill.
+- <strong>Features &amp; Allowed Counts</strong>: Feature name, description, allowed count (<code>Unlimited</code> if <code>-1</code>), and policy (<code>Standard</code> vs. <code>Accrual</code>).
+- <strong>Token Pools</strong>: Pool name, total token balance pill, and governed features table showing per-feature <strong>Token Cost</strong> and <strong>Policy</strong>.
+- <strong>Hardware Items</strong>: Hardware vendor, license type (<code>hardware-id</code> vs. counted pool), max/used/available counts, and list of permitted <strong>Allowed Hardware IDs (Serials)</strong>.
+- <strong>Included Features</strong>: Green status badges for bundled zero-cost included features.</p>
+<h3 id="log-tab-logs-audit-tab-audit"><code>Log</code> Tab (<code>#logs</code>) &amp; <code>Audit</code> Tab (<code>#audit</code>)<a class="headerlink" href="#log-tab-logs-audit-tab-audit" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Service log Card</strong>: Toggle <strong>Follow</strong> to stream live daemon logs during refreshes, or <strong>Load</strong>, <strong>Download</strong> (<code>apexlm-log.txt</code>), and <strong>Clear</strong> logs (<code>DELETE /api/v1/logs</code>).</li>
+<li><strong>Crash Diagnostic Dump (<code>apexlm.crash.dmp</code>) Card</strong>: <strong>Load Crash Dump</strong>, <strong>Download</strong> (<code>apexlm.crash.dmp</code>), or <strong>Clear</strong> crash diagnostics captured after unexpected termination.</li>
+<li><strong>Audit Tab</strong>: Chronological compliance audit table (<code>audit_log</code>, up to <code>100</code> most recent mutating API calls, license installs, checkouts, and reservation events).</li>
+</ul>
+<hr />
+<h2 id="3-loopback-http-management-api-reference">3. Loopback HTTP Management API Reference<a class="headerlink" href="#3-loopback-http-management-api-reference" title="Permanent link">&para;</a></h2>
+<p>Automation tooling on the local machine can also query or script management actions directly against the daemon's <code>http://127.0.0.1:27887/api/v1</code> (workstation) or <code>http://127.0.0.1:27888/api/v1</code> (server) endpoints:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Method &amp; Path</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /</code>, <code>/index.html</code>, <code>/api/v1/ui</code></td>
+<td style="text-align: left;">UI</td>
+<td style="text-align: left;">Serves the embedded Web Admin UI HTML page.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/v1/health</code></td>
+<td style="text-align: left;">Health</td>
+<td style="text-align: left;">Liveness &amp; API version check.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/v1/status</code>, <code>/license</code>, <code>/usage</code>, <code>/connections</code>, <code>/records</code>, <code>/hostid</code>, <code>/buildinfo</code>, <code>/license-request</code></td>
+<td style="text-align: left;">Read</td>
+<td style="text-align: left;">Runtime status, license document summary, seat usage, connected clients, full records, host ID, build date, and downloadable request payload.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/v1/config</code>, <code>/config/schema</code></td>
+<td style="text-align: left;">Config</td>
+<td style="text-align: left;">Read configuration and form schema.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PUT /api/v1/config</code></td>
+<td style="text-align: left;">Write</td>
+<td style="text-align: left;">Persist changed configuration fields (<code>SERVER_MODE</code>, <code>PT_HOST</code>, <code>PT_PORT</code>, etc.).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /api/v1/license</code></td>
+<td style="text-align: left;">Write</td>
+<td style="text-align: left;">Validate &amp; hot-install Format v2 license text.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/v1/borrows</code>, <code>/borrows/available</code></td>
+<td style="text-align: left;">Reserve</td>
+<td style="text-align: left;">List active workstation grants/reservations and query reservable server features/hardware.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /api/v1/borrows</code>, <code>/borrows/return</code></td>
+<td style="text-align: left;">Reserve</td>
+<td style="text-align: left;">Create a new 1–30 day offline reservation (<code>{features, expires}</code>) or return an active reservation early (<code>{borrow_id}</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /api/v1/service/restart</code></td>
+<td style="text-align: left;">Control</td>
+<td style="text-align: left;">Schedule an in-place daemon restart.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/v1/logs</code>, <code>/crash-dump</code>, <code>/audit?limit=N</code> &amp; <code>DELETE /logs</code>, <code>/crash-dump</code></td>
+<td style="text-align: left;">Diagnostics</td>
+<td style="text-align: left;">Read/clear logs, crash dumps, and compliance audit entries.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-offline-reservation-system-reserve-tab">4. Offline Reservation System (<code>Reserve</code> Tab)<a class="headerlink" href="#4-offline-reservation-system-reserve-tab" title="Permanent link">&para;</a></h2>
+<p>The reservation system allows engineers to check out a temporary, cryptographically authenticated allotment of floating features, shared token pools, and hardware serials onto a field workstation or test-cell laptop for up to <strong>30 days</strong> (<code>MAX_BORROW_DAYS = 30</code>).</p>
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    participant Admin as "Web Admin UI (:27887)"
+    participant Local as "Local APEX LM Daemon (:27884)&lt;br/&gt;(PASSTHROUGH Mode)"
+    participant Server as "Central APEX LM Server Daemon (:27885)&lt;br/&gt;(SERVER Mode)"
+    participant App as "APEX Application"
+
+    Admin-&gt;&gt;Local: "Select features/hardware + Return date (&lt;= 30 days)"
+    Local-&gt;&gt;Server: "Request signed reservation grant over CurveZMQ"
+    Server-&gt;&gt;Server: "Deduct seats from floating pool (borrow_leases)"
+    Server--&gt;&gt;Local: "Issue cryptographically bound grant"
+    Local-&gt;&gt;Local: "Persist durable grant in apexlm.db (borrow_grants)"
+    Admin--&gt;&gt;Admin: "Display in Reserved licenses table"
+
+    Note over Local,Server: "Workstation disconnects from LAN / VPN"
+    App-&gt;&gt;Local: "Checkout feature / hardware (127.0.0.1:27884)"
+    Local-&gt;&gt;Local: "Auto-failover to PASSTHROUGH (Offline Reservation)"
+    Local--&gt;&gt;App: "Granted immediately from local durable grant"
+
+    Note over Local,Server: "Workstation reconnects or Return by date arrives"
+    Admin-&gt;&gt;Local: "Click Return (or automatic expiry on server &amp; client)"
+    Local-&gt;&gt;Server: "Release borrow_leases back into shared floating pool"</code></pre>
+<h3 id="step-by-step-reserving-licenses">Step-by-Step: Reserving Licenses<a class="headerlink" href="#step-by-step-reserving-licenses" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Verify Prerequisites</strong>: Your local <strong>APEX LM Daemon</strong> must be in <strong><code>PASSTHROUGH</code></strong> mode and online with your central <strong>APEX LM Server Daemon</strong> <em>(the server daemon itself lends licenses and cannot borrow)</em>.</li>
+<li>Open <strong><code>http://127.0.0.1:27887/#borrow</code></strong> (the <strong>Reserve</strong> tab).</li>
+<li><strong>Select Features &amp; Token Counts</strong>:</li>
+<li>Check each needed application feature under <strong>Features</strong> and enter the seat <strong>Count</strong>.</li>
+<li><strong>Token Pool Behavior</strong>: When you reserve tokens or token-backed capabilities from a pool (such as <code>ANALYSIS</code>), the server copies the token pool definition and all governed feature multipliers (<code>cost</code> and <code>accrual</code>) into your local cryptographically bound reservation grant, allowing token-backed analytics apps (<code>APEX DX</code>, <code>DX+</code>, <code>GageMap</code>) to check out features identically offline.</li>
+<li><strong>Select Hardware Vendors</strong>:</li>
+<li>Under <strong>Hardware</strong>, check the required vendor entries.</li>
+<li><code>hardware-id</code> entries reserve <strong><code>All</code></strong> permitted serials for that vendor (<code>Serials</code> column); counted hardware pools let you reserve a specific hardware seat <strong>Count</strong>.</li>
+<li><strong>Choose Return Date &amp; Submit</strong>:</li>
+<li>Set <strong>Return by</strong> (defaults to <code>7</code> days from today; maximum enforced by server policy is <strong>30 days</strong>).</li>
+<li>Click <strong>Reserve selected</strong>.</li>
+</ol>
+<h3 id="runtime-failover-persistence-returning-reservations">Runtime Failover, Persistence &amp; Returning Reservations<a class="headerlink" href="#runtime-failover-persistence-returning-reservations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Zero Client Code Changes</strong>: <strong>APEX</strong> applications continue connecting normally to <code>127.0.0.1:27884</code>. While online, checkouts proxy through to the server as usual; as soon as the central server becomes unreachable, the local daemon automatically switches into <strong><code>PASSTHROUGH (Offline Reservation)</code></strong> mode, shows an amber status banner in the Web UI, and serves checkouts immediately from <code>borrow_grants</code> in SQLite without waiting for network timeouts.</li>
+<li><strong>Survives Reboots</strong>: Unlike transient live checkouts, active reservations are stored in <code>borrow_grants</code> (workstation) and <code>borrow_leases</code> (server) and survive OS restarts on both hosts.</li>
+<li><strong>Preventing Stranded Server Seats</strong>: While a reservation is active, the central server deducts those seats from its floating pool (<code>Available</code> drops accordingly) so other users cannot over-subscribe them.</li>
+<li><strong>Returning Early vs. Auto-Expiration</strong>:</li>
+<li><strong>Early Return</strong>: Reconnect to the corporate network/VPN, open <strong>Reserve</strong>, and click <strong>Return</strong> next to the active entry in <strong>Reserved licenses</strong> <em>(prompts for confirmation)</em> to release seats back into the central pool immediately.</li>
+<li><strong>Automatic Expiry</strong>: Both the local grant and the server's <code>borrow_lease</code> automatically expire at the end of the <strong>Return by</strong> date — even if a field laptop is never reconnected or is decommissioned — preventing permanently stranded seats.</li>
+</ul>
+<p>See also: <a href="index.html">Overview &amp; Format v2 Architecture</a> · <a href="setup-and-server.html">Workstation &amp; Server Setup</a> · <a href="cli-reference.html">CLI Tools Reference</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

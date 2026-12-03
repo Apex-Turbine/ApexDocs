@@ -1,0 +1,3165 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="PhoenixOPCUA.html">
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>PhoenixFoundry (DB Manager) - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phoenixfoundry-dx-db-manager-user-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PhoenixFoundry (DB Manager)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DX/quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../DX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="PhoenixFoundry.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. System Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. System Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-supported-adapters-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Supported Adapters &amp; Formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-step-by-step-operator-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Step-by-Step Operator Guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Step-by-Step Operator Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-launching-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Launching the Application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-connecting-to-switching-between-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Connecting to &amp; Switching Between Databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-inspecting-metadata-plotting-waveforms-managing-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Inspecting Metadata, Plotting Waveforms &amp; Managing Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-exporting-to-columnar-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Exporting to Columnar CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-exporting-importing-binary-files-datx-rwx-dxdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Exporting &amp; Importing Binary Files (.datx, .rwx, .dxdb)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-database-maintenance-merging-database-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Database Maintenance &amp; Merging (Database Tools)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. System Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. System Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-supported-adapters-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Supported Adapters &amp; Formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-step-by-step-operator-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Step-by-Step Operator Guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Step-by-Step Operator Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-launching-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Launching the Application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-connecting-to-switching-between-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Connecting to &amp; Switching Between Databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-inspecting-metadata-plotting-waveforms-managing-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Inspecting Metadata, Plotting Waveforms &amp; Managing Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-exporting-to-columnar-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Exporting to Columnar CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-exporting-importing-binary-files-datx-rwx-dxdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Exporting &amp; Importing Binary Files (.datx, .rwx, .dxdb)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-database-maintenance-merging-database-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Database Maintenance &amp; Merging (Database Tools)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="phoenixfoundry-dx-db-manager-user-guide">PhoenixFoundry — DX+ DB Manager User Guide<a class="headerlink" href="#phoenixfoundry-dx-db-manager-user-guide" title="Permanent link">&para;</a></h1>
+<p><code>DX+ DB Manager</code> (<code>PhoenixFoundry</code>, executable <code>dx+dbmanager.exe</code>) is the enterprise desktop application for inspecting, visualizing, maintaining, and converting high-rate industrial telemetry databases (<code>.dxdb</code>, SQLite, PostgreSQL) and file recordings (<code>.rwx</code>, <code>.datx</code>) across the Phoenix Ecosystem.</p>
+<hr />
+<h2 id="1-system-overview">1. System Overview<a class="headerlink" href="#1-system-overview" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    subgraph Adapters["Database &amp; File Adapters"]
+        DB["Database Adapters&lt;br/&gt;(DXDB SQLite &amp; PostgreSQL)"]
+        FILES["File Adapters&lt;br/&gt;(.rwx &amp; .datx Containers)"]
+    end
+
+    FACADE["DX+ DB Manager (PhoenixFoundry)&lt;br/&gt;PhoenixFacade Core"]
+
+    subgraph Modules["Visualization, Export &amp; Maintenance"]
+        PLOT["PyQtGraph Decimator &amp; ROI&lt;br/&gt;• 32,768 envelope bins (10M+ pts)&lt;br/&gt;• Interactive event markers &amp; ROI&lt;br/&gt;• UTC &amp; IRIG tooltips"]
+        EXPORT["Multi-Format Exporter &amp; Maintenance&lt;br/&gt;• Strict columnar CSV (timestamp_irig)&lt;br/&gt;• Partitioned .datx / .rwx &amp; DB cloning&lt;br/&gt;• Downsampled stats, merge, Vacuum &amp; SQL"]
+    end
+
+    DB &lt;--&gt; FACADE
+    FILES &lt;--&gt; FACADE
+    FACADE --&gt; PLOT
+    FACADE --&gt; EXPORT</code></pre>
+<h3 id="core-capabilities">Core Capabilities<a class="headerlink" href="#core-capabilities" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Inspection &amp; Multi-Database Session Management</strong>:</li>
+<li>Connect simultaneously to multiple <code>.dxdb</code> (SQLite) and enterprise PostgreSQL databases and switch between active connections using the top ribbon dropdown.</li>
+<li>Auto-discover physical datasources, signal channels, inter-sample intervals (<code>delta</code>), and engineering units (<code>psi</code>, <code>degC</code>, <code>V</code>, <code>g</code>, <code>RPM</code>, etc.).</li>
+<li>Inspect hierarchical partition tables (<code>APEX_DATA</code>, <code>DS_DATA</code>) and discrete event markers (<code>APEX_DATAPOINT</code>, <code>DS_EVENT</code>) with human-readable UTC and IRIG date-time formatting.</li>
+<li><strong>High-Performance Waveform Visualization &amp; Event Tagging</strong>:</li>
+<li>Two-pass memory-bounded min/max envelope decimation capable of rendering 10,000,000+ data points smoothly at 60 FPS in <code>pyqtgraph</code>.</li>
+<li>Interactive Region of Interest (ROI) selection with nanosecond precision for targeted exports and <strong>Create Event from ROI</strong>.</li>
+<li>Full Event creation, editing, and deletion with typed JSON key/value metadata table editing and automatic synchronization of <code>eventNumber</code>, <code>startTime</code>, <code>endTime</code>, and event <code>flags</code>.</li>
+<li><strong>Strict Columnar CSV Export Engine</strong>:</li>
+<li><strong>Unified Columnar Format</strong>: Single primary time column (<code>timestamp_irig</code> by default, <code>timestamp_utc</code>, or <code>timestamp_ns</code>) followed by <code>"Source.Stream"</code> channel columns.</li>
+<li><strong>Full Rate Multi-Rate Synchronization</strong>: When exporting channels with different sample rates, the highest-rate channel (smallest positive <code>delta</code>) drives the timeline. Slower channels maintain time synchronicity via sample-and-hold carry-forward across intervals and mid-stream gaps, outputting <code>0</code> prior to a delayed channel's first sample.</li>
+<li><strong>Downsampled Statistics</strong>: Bins telemetry across fixed time intervals with statistical reductions (<code>Average</code>, <code>Min</code>, <code>Max</code>, <code>Peak-to-Peak</code>, <code>RMS</code>), guaranteeing strictly unique, monotonically increasing row timestamps across database chunks.</li>
+<li><strong>Binary Container Export, Database Cloning &amp; File Import</strong>:</li>
+<li>Export records, events, or time windows to <code>.datx</code> and <code>.rwx</code> containers (<code>Single File</code>, <code>Channels</code> / Split by Stream, <code>Sample Rate</code>, or Split by Source/Time) or to new/existing <code>.dxdb</code> databases (<code>Single</code>, <code>Per Source</code>, <code>Per Stream</code> partitions).</li>
+<li>Import <code>.rwx</code> and <code>.datx</code> recordings into an active database or synthesize a brand-new database and auto-connect it in-session.</li>
+<li><strong>Database Engineering &amp; Maintenance Suite</strong>:</li>
+<li><code>Vacuum</code> and <code>Optimize</code> database storage.</li>
+<li>Apply timezone or custom second/millisecond/microsecond time offsets to a whole record, a specific datasource, or an individual stream.</li>
+<li>Synchronize record <code>create_time</code> / <code>complete_time</code> boundaries to raw sample extrema.</li>
+<li>Reduce recording data strictly to active event ranges to reclaim disk space.</li>
+<li>Consolidate and merge overlapping records within a single database or across multiple physical database archives.</li>
+<li>Execute ad-hoc diagnostic queries in the built-in <strong>Query</strong> SQL console.</li>
+</ol>
+<hr />
+<h2 id="2-supported-adapters-formats">2. Supported Adapters &amp; Formats<a class="headerlink" href="#2-supported-adapters-formats" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Adapter Display Name</th>
+<th style="text-align: left;">Native Identifier</th>
+<th style="text-align: left;">Extensions / Transport</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DXDB / SQLite Reader</strong></td>
+<td style="text-align: left;"><code>DXDBReader</code></td>
+<td style="text-align: left;"><code>.dxdb</code>, <code>.db</code>, <code>.sqlite</code></td>
+<td style="text-align: left;">Reads SQLite-backed Phoenix recordings (including multi-part partitioned <code>.dxdb</code> archives).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DXDB / SQLite Writer</strong></td>
+<td style="text-align: left;"><code>DXDBWriter</code></td>
+<td style="text-align: left;"><code>.dxdb</code>, <code>.db</code>, <code>.sqlite</code></td>
+<td style="text-align: left;">Creates or writes SQLite-backed Phoenix databases (<code>Single</code>, <code>Per Source</code>, <code>Per Stream</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PostgreSQL Database Reader</strong></td>
+<td style="text-align: left;"><code>PostgreSQL Database Reader</code></td>
+<td style="text-align: left;">Network / URI</td>
+<td style="text-align: left;">Reads from enterprise PostgreSQL telemetry stores.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PostgreSQL Database Writer</strong></td>
+<td style="text-align: left;"><code>PsqlDBWriter</code></td>
+<td style="text-align: left;">Network / URI</td>
+<td style="text-align: left;">Writes records into enterprise PostgreSQL telemetry stores.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RWX File Reader</strong></td>
+<td style="text-align: left;"><code>RwxReader</code></td>
+<td style="text-align: left;"><code>.rwx</code></td>
+<td style="text-align: left;">Reads high-throughput RWX binary time-series containers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RWX File Writer</strong></td>
+<td style="text-align: left;"><code>RWXWriter</code></td>
+<td style="text-align: left;"><code>.rwx</code></td>
+<td style="text-align: left;">Exports records into single or multi-part RWX files.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DATX File Reader</strong></td>
+<td style="text-align: left;"><code>DatxReader</code></td>
+<td style="text-align: left;"><code>.datx</code>, <code>.datx_index</code></td>
+<td style="text-align: left;">Reads industrial DATX binary containers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DATX File Writer</strong></td>
+<td style="text-align: left;"><code>DatxWriter</code></td>
+<td style="text-align: left;"><code>.datx</code></td>
+<td style="text-align: left;">Exports records into single or multi-part DATX files.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-step-by-step-operator-guide">3. Step-by-Step Operator Guide<a class="headerlink" href="#3-step-by-step-operator-guide" title="Permanent link">&para;</a></h2>
+<h3 id="31-launching-the-application">3.1 Launching the Application<a class="headerlink" href="#31-launching-the-application" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c"># Frozen executable</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">dx</span><span class="p">+</span><span class="n">dbmanager</span><span class="p">.</span><span class="n">exe</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c"># From Python source</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">py</span> <span class="p">-</span><span class="n">3</span> <span class="n">apps</span><span class="p">/</span><span class="n">PhoenixFoundry</span><span class="p">/</span><span class="n">src</span><span class="p">/</span><span class="n">main</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+Upon startup, <code>DX+ DB Manager</code> checks out the <code>FOUNDRY-APP</code> license feature via <code>PhoenixLic</code> (see <strong><a href="../../../License%20Manager/index.html">APEX License Manager</a></strong>; legacy FLEXlm is discontinued <strong>October 2027</strong>), displays the splash screen, and opens the main ribbon workspace. Database and binary formats (<code>.dxdb</code>, <code>.rwx</code>, <code>.datx</code>) are governed by the <strong><a href="../../../Release%20Policies/software-license-agreement.html">Software License Agreement</a></strong>.</p>
+<h3 id="32-connecting-to-switching-between-databases">3.2 Connecting to &amp; Switching Between Databases<a class="headerlink" href="#32-connecting-to-switching-between-databases" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Click <strong>Connect DB</strong> on the top ribbon.</li>
+<li>In the <strong>Connect to Database</strong> dialog:</li>
+<li>Choose the <strong>Database Adapter</strong> (<code>DXDB / SQLite Reader</code> or <code>PostgreSQL Database Reader</code>).</li>
+<li>For file-backed databases, click <strong>Browse...</strong> to select a <code>.dxdb</code> file.</li>
+<li>For network DBMS adapters, fill in the dynamically generated connection parameters (<code>host</code>, <code>port</code>, <code>user</code>, <code>password</code>, <code>database</code>).</li>
+<li>Click <strong>Connect</strong>.</li>
+<li>The connection is added to the <strong>Active DB</strong> selector on the ribbon, and the left sidebar tree populates with all discovered <strong>Records</strong> (<code>Record 1</code>, <code>Record 2</code>, ...) and their child <strong>Events</strong> (<code>Event 1</code>, ...).</li>
+<li>To switch between multiple open databases, select another connection from the ribbon dropdown. Click <strong>Close DB</strong> to disconnect the active database.</li>
+</ol>
+<h3 id="33-inspecting-metadata-plotting-waveforms-managing-events">3.3 Inspecting Metadata, Plotting Waveforms &amp; Managing Events<a class="headerlink" href="#33-inspecting-metadata-plotting-waveforms-managing-events" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Overview View</strong>:</li>
+<li>Select any <strong>Record</strong> or <strong>Event</strong> in the left sidebar.</li>
+<li>The <strong>Overview</strong> panel displays formatted UTC and IRIG start/end timestamps, duration, datasource/stream counts, partition tables, and metadata.</li>
+<li>Click <strong>View Graph Schema</strong> to inspect the raw and tree-structured <code>graph_json</code> and <code>tables_json</code> descriptors.</li>
+<li><strong>Plot View &amp; Interactive ROI</strong>:</li>
+<li>Switch to the <strong>Plot</strong> view on the ribbon.</li>
+<li>Choose a <strong>Source</strong> and <strong>Stream</strong> from the dropdown selectors and click <strong>Plot Stream</strong>.</li>
+<li><strong>Pan / Zoom</strong>: Left-click and drag to pan; right-click and drag or use the mouse wheel to zoom.</li>
+<li><strong>Region of Interest (ROI)</strong>: Drag the shaded ROI boundary handles on the plot (or edit the start/end time fields) to isolate a subsecond time window.</li>
+<li><strong>Event Markers</strong>: Toggle <strong>Show Events</strong> to overlay vertical event boundaries (<code>E1&gt;</code>, <code>&lt;E1</code>).</li>
+<li><strong>Creating, Editing &amp; Deleting Events</strong>:</li>
+<li><strong>Create Event from ROI</strong>: Adjust the plot ROI to the desired window and click <strong>Create Event from ROI</strong>. Enter an <strong>Event Number</strong>, comma-separated <strong>Event Flags</strong> (e.g. <code>burn,maxq</code>), and custom key/value metadata rows, then click <strong>OK</strong>.</li>
+<li><strong>Edit Event</strong>: Select an event in the sidebar and click <strong>Edit Event</strong> to modify its event number, start/end timestamps, flags, or typed JSON metadata attributes.</li>
+<li><strong>Delete Event</strong>: Select an event and click <strong>Delete Event</strong> (confirms before removal).</li>
+</ol>
+<h3 id="34-exporting-to-columnar-csv">3.4 Exporting to Columnar CSV<a class="headerlink" href="#34-exporting-to-columnar-csv" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Click <strong>Export CSV</strong> on the ribbon.</li>
+<li>Select the <strong>Target Record</strong>, channels to include, and <strong>Range Mode</strong>:</li>
+<li><strong>Full Record</strong>: Exports the complete record duration.</li>
+<li><strong>Event Range</strong>: Clips strictly to the selected event's exact nanosecond start/end bounds.</li>
+<li><strong>Time Range (ROI)</strong>: Clips strictly to the active plot ROI selection.</li>
+<li><strong>Custom Time Range</strong>: Specify custom UTC start and end timestamps.</li>
+<li>Choose the <strong>Time Format</strong>:</li>
+<li><strong>IRIG</strong> <em>(Default)</em>: <code>YYYY:DDD:HH:MM:SS.fffffffff</code> (header: <code>timestamp_irig</code>).</li>
+<li><strong>IRIG (Day of Year)</strong>: <code>DDD:HH:MM:SS.fffffffff</code> (header: <code>timestamp_irig</code>).</li>
+<li><strong>ISO 8601 (UTC)</strong>: <code>YYYY-MM-DD HH:MM:SS.fffffffff</code> (header: <code>timestamp_utc</code>).</li>
+<li><strong>Unix Epoch (ns)</strong>: Raw integer nanoseconds (header: <code>timestamp_ns</code>).</li>
+<li>Choose the <strong>Export Mode</strong>:</li>
+<li><strong>Full Rate</strong>: Highest-rate channel drives the timeline; slower channels use sample-and-hold carry-forward (and <code>0</code> before first sample).</li>
+<li><strong>Downsampled</strong>: Enter a bin <strong>Duration (s)</strong> (e.g. <code>0.1</code> for 100 ms) and choose a statistic (<code>Average</code>, <code>Min</code>, <code>Max</code>, <code>Peak-to-Peak</code>, <code>RMS</code>).</li>
+<li>Pick an output <code>.csv</code> file path and click <strong>Export</strong>.</li>
+</ol>
+<h3 id="35-exporting-importing-binary-files-datx-rwx-dxdb">3.5 Exporting &amp; Importing Binary Files (<code>.datx</code>, <code>.rwx</code>, <code>.dxdb</code>)<a class="headerlink" href="#35-exporting-importing-binary-files-datx-rwx-dxdb" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Export File (<code>.datx</code> / <code>.rwx</code>)</strong>: Click <strong>Export File</strong>, select <code>DATX File Writer</code> or <code>RWX File Writer</code>, choose the range and layout mode (<code>Single File</code>, <code>Channels</code> / per-stream, or <code>Sample Rate</code> / per-source), and click <strong>Export</strong>.Part filenames automatically use <code>GraphJson</code> logical names.</li>
+<li><strong>Export DXDB</strong>: Click <strong>Export DXDB</strong>, select the destination database writer adapter, target <code>.dxdb</code> path, and SQLite partition mode (<code>Single</code>, <code>Per Source</code>, <code>Per Stream</code>), and click <strong>Export</strong>.</li>
+<li><strong>Import File</strong>: Click <strong>Import File</strong>, select <code>RWX File Reader</code> or <code>DATX File Reader</code>, choose the source <code>.rwx</code>/<code>.datx</code> file, and choose whether to import into the <strong>Current Active DB</strong> or create a <strong>New Database</strong> (which is automatically connected and loaded into the session upon completion).</li>
+</ul>
+<h3 id="36-database-maintenance-merging-database-tools">3.6 Database Maintenance &amp; Merging (<code>Database Tools</code>)<a class="headerlink" href="#36-database-maintenance-merging-database-tools" title="Permanent link">&para;</a></h3>
+<p>Click <strong>Database Tools</strong> on the ribbon to open the engineering maintenance dialog:
+- <strong>Vacuum / Optimize</strong>: Defragment database pages and refresh query planner statistics.
+- <strong>Time Offset</strong>: Shift timestamps by a <strong>Timezone Offset</strong> or <strong>Custom Offset</strong> (seconds, milliseconds, microseconds) scoped to the entire record, a specific source, or a specific stream.
+- <strong>Sync Record Bounds</strong>: Update <code>create_time</code> and <code>complete_time</code> in <code>DS_INDEX</code> to match exact minimum/maximum sample timestamps in the data tables.
+- <strong>Reduce Data to Event Ranges</strong>: Permanently delete raw data samples outside defined event windows (requires confirmation).
+- <strong>Delete Record + Related Data</strong>: Cascade delete a record, its events, and its data partitions (requires confirmation).
+- <strong>Merge Records</strong>:
+  - <strong>Same-Database Merge</strong>: Consolidate all records overlapping a specified start/end time window into a single record.
+  - <strong>Cross-Database Merge</strong>: Select multiple source databases, choose a destination writer and URI, and synthesize a consolidated master database.
+- <strong>SQL Query Console</strong>: Switch to the <strong>Query</strong> view on the main ribbon to execute custom SQL queries and inspect tabular results.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

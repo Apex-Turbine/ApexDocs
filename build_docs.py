@@ -2,15 +2,17 @@
 """
 APEX Documentation Builder (build_docs.py)
 
-Compiles the unified Azure Static Web App documentation portal (`dist/site`)
-and individual main-folder deliverables (`DS`, `DX`, `GageMap`, `DX+`,
-`Custom Development`, `License Manager`, `Release Policies`) into standalone
-HTML bundles (`dist/html/`) and formatted PDF manuals (`dist/pdf/`).
+Builds downloadable PDF manuals (`pdf/*.pdf`), generates APEX favicons
+(`favicon.ico` and `config/assets/images/favicon.png`), and compiles the unified
+GitHub Pages web portal at the repository root (`index.html`, `404.html`,
+`pages/`, `assets/`, `search/`).
 
 Examples:
-    py -3.13 build_docs.py --target site --format html --strict
-    py -3.13 build_docs.py --target all --format both
-    py -3.13 build_docs.py --target DS --target DX --format pdf
+    py -3.13 build_docs.py                  # Full build: favicons + PDFs + strict HTML
+    py -3.13 build_docs.py --skip-pdf       # Rebuild HTML site reusing existing pdf/*.pdf
+    py -3.13 build_docs.py --pdf-only       # Rebuild only pdf/*.pdf
+    py -3.13 build_docs.py --pdf-only --target DX
+    py -3.13 build_docs.py --standalone-html --target DS --output dist
 """
 
 from __future__ import annotations
@@ -20,21 +22,23 @@ import base64
 import datetime as dt
 import html
 import os
-import posixpath
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import markdown
 import yaml
 
 
 ROOT_DIR = Path(__file__).resolve().parent
+CONFIG_ASSETS_DIR = ROOT_DIR / "config" / "assets"
+SITE_BASE_URL = "https://docs.apexturbine.com"
 
 
 @dataclass(frozen=True)
@@ -98,11 +102,65 @@ TARGETS: Dict[str, TargetSpec] = {
     ),
 }
 
-SITE_BASE_URL = "https://apexdocs.apexturbine.com"
+TARGET_FOLDER_NAMES = {spec.folder for spec in TARGETS.values()}
 
+SKIP_COPY_DIRS = {
+    ".git",
+    "build",
+    "dist",
+    "site",
+    "pages",
+    "pdf",
+    "search",
+    "assets",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "legacy-redirect-swa",
+    "config",
+    "deployment",
+}
+
+SKIP_ROOT_FILES = {
+    "CMakeLists.txt",
+    "requirements.txt",
+    "build_docs.py",
+    "build.ps1",
+    "build.sh",
+    "CNAME",
+    ".nojekyll",
+    "favicon.ico",
+    "index.html",
+    "404.html",
+    "sitemap.xml",
+    "sitemap.xml.gz",
+}
+
+SKIP_EXTS = {".dpd", ".xlsx", ".rst", ".dox", ".odt"}
+
+ALERT_MAP = {
+    "NOTE": "note",
+    "TIP": "tip",
+    "IMPORTANT": "info",
+    "WARNING": "warning",
+    "CAUTION": "danger",
+}
+
+ALERT_LABELS = {
+    "NOTE": "Note",
+    "TIP": "Tip",
+    "IMPORTANT": "Important",
+    "WARNING": "Warning",
+    "CAUTION": "Caution",
+}
+
+
+# ---------------------------------------------------------------------------
+# Link mapping & Markdown pre-processing helpers
+# ---------------------------------------------------------------------------
 
 def _resolved_path_to_site_url(resolved: Path, frag: str = "") -> str | None:
-    """Map a resolved file or directory inside ROOT_DIR to its published ApexDocs HTML URL."""
+    """Map a resolved file or directory inside ROOT_DIR to its published GitHub Pages URL."""
     try:
         rel_path = resolved.resolve().relative_to(ROOT_DIR.resolve())
     except ValueError:
@@ -113,25 +171,31 @@ def _resolved_path_to_site_url(resolved: Path, frag: str = "") -> str | None:
             return None
         rel_path = readme.relative_to(ROOT_DIR)
     posix_rel = rel_path.as_posix()
-    if posix_rel.lower().endswith("/readme.md"):
-        html_rel = posix_rel[: -len("README.md")] + "index.html"
-    elif posix_rel.lower() == "readme.md":
+    low = posix_rel.lower()
+
+    if low == "readme.md":
         html_rel = "index.html"
-    elif rel_path.suffix.lower() == ".md":
-        html_rel = posix_rel[:-3] + ".html"
-    else:
+    elif low.startswith("pdf/"):
         html_rel = posix_rel
+    elif low == "doc_index.md" or (rel_path.parts and rel_path.parts[0] in TARGET_FOLDER_NAMES):
+        if low.endswith("/readme.md"):
+            html_rel = "pages/" + posix_rel[: -len("README.md")] + "index.html"
+        elif rel_path.suffix.lower() == ".md":
+            html_rel = "pages/" + posix_rel[:-3] + ".html"
+        else:
+            html_rel = "pages/" + posix_rel
+    else:
+        return None
+
     quoted = "/".join(urllib.parse.quote(part) for part in html_rel.split("/") if part)
     return f"{SITE_BASE_URL}/{quoted}{frag}"
 
 
-def _rewrite_cross_folder_md_links(md_text: str, src_md: Path, folder_root: Path) -> str:
-    """Rewrite Markdown links pointing outside a standalone target folder to the published portal URL."""
-    folder_resolved = folder_root.resolve()
-    root_resolved = ROOT_DIR.resolve()
+def _transform_markdown_links_outside_code(md_text: str, transform_fn) -> str:
+    """Apply transform_fn(label, href, rest) to Markdown links outside code fences and inline code."""
     link_re = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)]+)\)")
 
-    def _replace_line_outside_inline_code(segment: str) -> str:
+    def _replace_segment(segment: str) -> str:
         code_spans = [(cm.start(), cm.end()) for cm in re.finditer(r"`+[^`]*`+", segment)]
 
         def _repl(m: re.Match) -> str:
@@ -149,32 +213,12 @@ def _rewrite_cross_folder_md_links(md_text: str, src_md: Path, folder_root: Path
                 rest = f" {parts[1]}" if len(parts) > 1 else ""
             if not href or href.startswith(("http://", "https://", "mailto:", "#", "data:")):
                 return m.group(0)
-            frag = ""
-            raw_path = href
-            if "#" in href:
-                raw_path, f = href.split("#", 1)
-                frag = f"#{f}"
-            path_part = urllib.parse.unquote(raw_path.strip())
-            resolved = (src_md.parent / path_part).resolve()
-            if not resolved.exists():
-                return m.group(0)
-            try:
-                resolved.relative_to(folder_resolved)
-                return m.group(0)
-            except ValueError:
-                pass
-            try:
-                resolved.relative_to(root_resolved)
-            except ValueError:
-                return m.group(0)
-            site_url = _resolved_path_to_site_url(resolved, frag)
-            if not site_url:
-                return m.group(0)
-            return f"[{label}]({site_url}{rest})"
+            updated = transform_fn(label, href, rest)
+            return updated if updated is not None else m.group(0)
 
         return link_re.sub(_repl, segment)
 
-    out_lines: list[str] = []
+    out_lines: List[str] = []
     in_fence = False
     fence_char = ""
     fence_len = 0
@@ -197,30 +241,117 @@ def _rewrite_cross_folder_md_links(md_text: str, src_md: Path, folder_root: Path
             out_lines.append(line)
             continue
 
-        out_lines.append(_replace_line_outside_inline_code(line))
+        out_lines.append(_replace_segment(line))
 
     return "".join(out_lines)
 
-ALERT_MAP = {
-    "NOTE": "note",
-    "TIP": "tip",
-    "IMPORTANT": "info",
-    "WARNING": "warning",
-    "CAUTION": "danger",
-}
 
-ALERT_LABELS = {
-    "NOTE": "Note",
-    "TIP": "Tip",
-    "IMPORTANT": "Important",
-    "WARNING": "Warning",
-    "CAUTION": "Caution",
-}
+def _rewrite_cross_folder_md_links(md_text: str, src_md: Path, folder_root: Path) -> str:
+    """Rewrite Markdown links pointing outside a standalone target folder to the published portal URL."""
+    folder_resolved = folder_root.resolve()
+    root_resolved = ROOT_DIR.resolve()
+
+    def _transform(label: str, href: str, rest: str) -> Optional[str]:
+        frag = ""
+        raw_path = href
+        if "#" in href:
+            raw_path, f = href.split("#", 1)
+            frag = f"#{f}"
+        path_part = urllib.parse.unquote(raw_path.strip())
+        resolved = (src_md.parent / path_part).resolve()
+        if not resolved.exists():
+            return None
+        try:
+            resolved.relative_to(folder_resolved)
+            return None
+        except ValueError:
+            pass
+        try:
+            resolved.relative_to(root_resolved)
+        except ValueError:
+            return None
+        site_url = _resolved_path_to_site_url(resolved, frag)
+        if not site_url:
+            return None
+        return f"[{label}]({site_url}{rest})"
+
+    return _transform_markdown_links_outside_code(md_text, _transform)
 
 
-# ---------------------------------------------------------------------------
-# Markdown pre-processing helpers
-# ---------------------------------------------------------------------------
+def _strip_maintainer_blocks(md_text: str) -> str:
+    """Remove maintainer-only HTML comment blocks from root README when building public web pages."""
+    return re.sub(
+        r"\n*<!--\s*maintainer-only-start\s*-->.*?<!--\s*maintainer-only-end\s*-->\s*",
+        "\n",
+        md_text,
+        flags=re.S | re.I,
+    )
+
+
+def _rewrite_root_readme_links_for_pages(md_text: str) -> str:
+    """Prefix links to DOC_INDEX.md and product suites in root README with `pages/`."""
+
+    def _transform(label: str, href: str, rest: str) -> Optional[str]:
+        if href.startswith(("pages/", "pdf/", "assets/", "/")):
+            return None
+        raw_path = href.split("#", 1)[0]
+        unquoted = urllib.parse.unquote(raw_path.strip()).lstrip("./")
+        first_seg = unquoted.split("/", 1)[0]
+        if unquoted in {"DOC_INDEX.md", "PDF_MANUALS.md"} or first_seg in TARGET_FOLDER_NAMES:
+            cleaned = href[2:] if href.startswith("./") else href
+            return f"[{label}](pages/{cleaned}{rest})"
+        return None
+
+    return _transform_markdown_links_outside_code(md_text, _transform)
+
+
+def _rewrite_pages_root_backlinks(md_text: str, src_md: Path, pages_root: Path) -> str:
+    """If any page under pages/ links directly to ROOT_DIR/README.md or DOC_INDEX.md, keep it valid inside pages/."""
+    rel_dir = src_md.parent.relative_to(ROOT_DIR)
+    depth_in_pages = 1 + len(rel_dir.parts)  # +1 for `pages/`
+
+    def _transform(label: str, href: str, rest: str) -> Optional[str]:
+        frag = ""
+        raw_path = href
+        if "#" in href:
+            raw_path, f = href.split("#", 1)
+            frag = f"#{f}"
+        path_part = urllib.parse.unquote(raw_path.strip())
+        if not path_part:
+            return None
+        resolved = (src_md.parent / path_part).resolve()
+        if resolved == (ROOT_DIR / "README.md").resolve():
+            prefix = "../" * depth_in_pages
+            return f"[{label}]({prefix}index.md{frag}{rest})"
+        if resolved == (ROOT_DIR / "DOC_INDEX.md").resolve():
+            prefix = "../" * (depth_in_pages - 1)
+            return f"[{label}]({prefix}DOC_INDEX.md{frag}{rest})"
+        return None
+
+    return _transform_markdown_links_outside_code(md_text, _transform)
+
+
+def _inject_pdf_download_banner(md_text: str, spec: TargetSpec) -> str:
+    """Insert a prominent MkDocs Material tip banner linking to the suite's downloadable PDF."""
+    rel_parts = len(Path(spec.folder).parts)
+    rel_to_pdf = "../" * (rel_parts + 1) + f"pdf/{spec.slug}.pdf"
+    rel_to_all = "../" * rel_parts + "PDF_MANUALS.md"
+    banner = (
+        f"> [!TIP] Downloadable PDF Manual\n"
+        f"> Prefer an offline printable manual? **[Download {spec.title} ({spec.slug}.pdf)]({rel_to_pdf})** "
+        f"— or browse all manuals on the **[PDF Manuals]({rel_to_all})** page.\n"
+    )
+    lines = md_text.splitlines(keepends=True)
+    for idx, line in enumerate(lines):
+        if line.lstrip().startswith("# "):
+            insert_at = idx + 1
+            while insert_at < len(lines) and lines[insert_at].strip() == "":
+                insert_at += 1
+            before = "".join(lines[: idx + 1])
+            after = "".join(lines[insert_at:])
+            return f"{before}\n{banner}\n{after}"
+    return f"{banner}\n{md_text}"
+
 
 def convert_github_alerts_for_mkdocs(md_text: str) -> str:
     """Convert GitHub `> [!NOTE]` callouts into MkDocs Material `!!! note` blocks."""
@@ -322,36 +453,21 @@ def extract_title(md_path: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Staging for MkDocs HTML compilation
+# Staging & MkDocs HTML compilation
 # ---------------------------------------------------------------------------
 
-SKIP_COPY_DIRS = {
-    ".git",
-    "build",
-    "dist",
-    "site",
-    ".venv",
-    "venv",
-    "__pycache__",
-    "legacy-redirect-swa",
-    "config",
-    "deployment",
-}
-
-SKIP_EXTS = {".dpd", ".xlsx", ".rst", ".dox", ".odt"}
+def _copy_config_assets(dst_docs_dir: Path) -> None:
+    if CONFIG_ASSETS_DIR.exists():
+        shutil.copytree(CONFIG_ASSETS_DIR, dst_docs_dir / "assets", dirs_exist_ok=True)
 
 
-def stage_tree(src_dirs: Sequence[Path], dst_docs_dir: Path, strip_prefix: Optional[Path] = None):
+def stage_tree(src_dirs: Sequence[Path], dst_docs_dir: Path, strip_prefix: Optional[Path] = None) -> None:
     if dst_docs_dir.exists():
         shutil.rmtree(dst_docs_dir)
     dst_docs_dir.mkdir(parents=True, exist_ok=True)
+    _copy_config_assets(dst_docs_dir)
 
-    # Always copy shared stylesheets/js assets into staged docs root
-    assets_src = ROOT_DIR / "assets"
-    if assets_src.exists():
-        shutil.copytree(assets_src, dst_docs_dir / "assets", dirs_exist_ok=True)
-
-    def copy_item(src: Path, rel: Path):
+    def copy_item(src: Path, rel: Path) -> None:
         dst = dst_docs_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         if src.suffix.lower() == ".md":
@@ -371,7 +487,7 @@ def stage_tree(src_dirs: Sequence[Path], dst_docs_dir: Path, strip_prefix: Optio
             root_p = Path(root)
             dirs[:] = [d for d in sorted(dirs) if d not in SKIP_COPY_DIRS and not d.startswith(".")]
             for fn in sorted(files):
-                if fn.startswith(("~$", ".")) or fn in {"CMakeLists.txt", "azure-pipelines.yml", "staticwebapp.config.json", "requirements.txt", "build_docs.py", "build.ps1", "build.sh"}:
+                if fn.startswith(("~$", ".")) or fn in SKIP_ROOT_FILES:
                     continue
                 fp = root_p / fn
                 if fp.suffix.lower() in SKIP_EXTS:
@@ -382,14 +498,72 @@ def stage_tree(src_dirs: Sequence[Path], dst_docs_dir: Path, strip_prefix: Optio
                 copy_item(fp, rel)
 
 
+def _transform_nav_for_pages(nav_items: List) -> List:
+    new_nav: List = []
+    for entry in nav_items:
+        if isinstance(entry, dict):
+            new_entry = {}
+            for k, v in entry.items():
+                if isinstance(v, str):
+                    if v == "README.md":
+                        new_entry[k] = "index.md"
+                    elif v == "DOC_INDEX.md":
+                        new_entry[k] = "pages/DOC_INDEX.md"
+                    else:
+                        new_entry[k] = f"pages/{v}"
+                elif isinstance(v, list):
+                    new_entry[k] = _transform_nav_for_pages(v)
+                else:
+                    new_entry[k] = v
+            new_nav.append(new_entry)
+            if entry.get("Index") == "DOC_INDEX.md":
+                new_nav.append({"PDF Manuals": "pages/PDF_MANUALS.md"})
+        elif isinstance(entry, str):
+            if entry == "README.md":
+                new_nav.append("index.md")
+            elif entry == "DOC_INDEX.md":
+                new_nav.append("pages/DOC_INDEX.md")
+                new_nav.append({"PDF Manuals": "pages/PDF_MANUALS.md"})
+            else:
+                new_nav.append(f"pages/{entry}")
+    return new_nav
+
+
+def _build_pdf_manuals_markdown(pdf_dir: Path) -> str:
+    rows: List[str] = []
+    for spec in TARGETS.values():
+        pdf_file = pdf_dir / f"{spec.slug}.pdf"
+        if pdf_file.exists() and pdf_file.stat().st_size > 0:
+            size_mb = f"{pdf_file.stat().st_size / (1024 * 1024):.1f} MB"
+        else:
+            size_mb = "Not built"
+        folder_url = urllib.parse.quote(spec.folder) + "/README.md"
+        rows.append(
+            f"| **[{spec.title}]({folder_url})** | {spec.subtitle} | {size_mb} | "
+            f"**[Download `{spec.slug}.pdf`](../pdf/{spec.slug}.pdf)** |"
+        )
+
+    table_body = "\n".join(rows)
+    return (
+        "# Downloadable PDF Manuals\n\n"
+        "Every **APEX** product suite is compiled into a self-contained, printable PDF manual with a cover page, "
+        "clickable Table of Contents, embedded diagrams, and page numbers for offline engineering use.\n\n"
+        "| Product Suite | Coverage | Size | Download |\n"
+        "| :--- | :--- | :--- | :--- |\n"
+        f"{table_body}\n\n"
+        "---\n\n"
+        "See also the **[Overview](../index.md)** and full **[Index](DOC_INDEX.md)**.\n"
+    )
+
+
 def make_mkdocs_config(
     cfg_path: Path,
     docs_dir: Path,
     site_dir: Path,
     site_name: str,
     nav: Optional[List] = None,
-    use_directory_urls: bool = True,
-):
+    use_directory_urls: bool = False,
+) -> None:
     base_cfg = yaml.unsafe_load((ROOT_DIR / "config" / "mkdocs.yml").read_text(encoding="utf-8"))
     base_cfg["site_name"] = site_name
     base_cfg["docs_dir"] = str(docs_dir.resolve())
@@ -397,7 +571,6 @@ def make_mkdocs_config(
     base_cfg["use_directory_urls"] = use_directory_urls
     base_cfg.pop("exclude_docs", None)
     if not use_directory_urls:
-        # Offline bundles must not emit canonical remote site_url tags
         base_cfg.pop("site_url", None)
     if nav is not None:
         base_cfg["nav"] = nav
@@ -416,7 +589,31 @@ def run_mkdocs_build(cfg_path: Path, strict: bool) -> None:
         raise RuntimeError(f"MkDocs build failed ({proc.returncode}) for config {cfg_path}")
 
 
-def ensure_offline_index(out_dir: Path):
+def patch_html_favicons(site_dir: Path) -> int:
+    """Ensure every generated HTML page advertises the SVG favicon and root ICO fallback."""
+    icon_re = re.compile(
+        r'<link\s+rel="icon"\s+href="([^"]*)assets/images/apex-favicon\.svg"\s*/?>',
+        re.IGNORECASE,
+    )
+    updated = 0
+    for html_file in site_dir.rglob("*.html"):
+        text = html_file.read_text(encoding="utf-8")
+
+        def _repl(m: re.Match) -> str:
+            prefix = m.group(1)
+            return (
+                f'<link rel="icon" type="image/svg+xml" href="{prefix}assets/images/apex-favicon.svg">\n'
+                f'      <link rel="alternate icon" href="{prefix}favicon.ico">'
+            )
+
+        new_text, count = icon_re.subn(_repl, text)
+        if count:
+            html_file.write_text(new_text, encoding="utf-8")
+            updated += 1
+    return updated
+
+
+def ensure_offline_index(out_dir: Path) -> None:
     """When use_directory_urls=False, MkDocs emits README.html; add index.html redirect if absent."""
     idx = out_dir / "index.html"
     readme_html = out_dir / "README.html"
@@ -430,39 +627,100 @@ def ensure_offline_index(out_dir: Path):
         )
 
 
-def build_unified_site(output_dir: Path, strict: bool) -> Path:
-    print("\n=== Building unified static site -> dist/site ===")
-    stage_root = ROOT_DIR / "build" / ".staging" / "site"
+def build_github_pages_site(pdf_dir: Path, strict: bool = True) -> None:
+    """Compile the unified portal into GitHub Pages root files (`index.html`, `pages/`, `assets/`, `search/`)."""
+    print("\n=== Building GitHub Pages site -> repository root ===")
+    stage_root = ROOT_DIR / "build" / ".staging" / "ghpages"
     docs_dir = stage_root / "docs"
-    site_dir = output_dir / "site"
+    out_dir = stage_root / "out"
+    if stage_root.exists():
+        shutil.rmtree(stage_root)
+    docs_dir.mkdir(parents=True, exist_ok=True)
 
-    top_sources = [
-        ROOT_DIR / "README.md",
-        ROOT_DIR / "DOC_INDEX.md",
-        ROOT_DIR / "DS",
-        ROOT_DIR / "DX",
-        ROOT_DIR / "GageMap",
-        ROOT_DIR / "DX+",
-        ROOT_DIR / "Custom Development",
-        ROOT_DIR / "License Manager",
-        ROOT_DIR / "Release Policies",
-    ]
-    stage_tree(top_sources, docs_dir, strip_prefix=ROOT_DIR)
+    # 1. Shared theme assets (with generated APEX favicon.png)
+    _copy_config_assets(docs_dir)
 
+    # 2. Placeholder PDFs in staging so `mkdocs build --strict` validates every PDF download link
+    staged_pdf_dir = docs_dir / "pdf"
+    staged_pdf_dir.mkdir(parents=True, exist_ok=True)
+    for spec in TARGETS.values():
+        (staged_pdf_dir / f"{spec.slug}.pdf").write_bytes(b"")
+
+    # 3. Root landing page (`README.md` -> `docs/index.md` -> `index.html`)
+    root_readme = ROOT_DIR / "README.md"
+    root_raw = root_readme.read_text(encoding="utf-8", errors="replace")
+    root_clean = _strip_maintainer_blocks(root_raw)
+    root_clean = _rewrite_root_readme_links_for_pages(root_clean)
+    (docs_dir / "index.md").write_text(convert_github_alerts_for_mkdocs(root_clean), encoding="utf-8")
+
+    # 4. Pages directory (`DOC_INDEX.md`, `PDF_MANUALS.md`, and all 7 product folders)
+    pages_dir = docs_dir / "pages"
+    pages_dir.mkdir(parents=True, exist_ok=True)
+
+    doc_index_raw = (ROOT_DIR / "DOC_INDEX.md").read_text(encoding="utf-8", errors="replace")
+    (pages_dir / "DOC_INDEX.md").write_text(convert_github_alerts_for_mkdocs(doc_index_raw), encoding="utf-8")
+    (pages_dir / "PDF_MANUALS.md").write_text(_build_pdf_manuals_markdown(pdf_dir), encoding="utf-8")
+
+    for spec in TARGETS.values():
+        src_folder = ROOT_DIR / spec.folder
+        if not src_folder.exists():
+            raise FileNotFoundError(f"Source folder does not exist: {src_folder}")
+        folder_readme = (src_folder / "README.md").resolve()
+        for root, dirs, files in os.walk(src_folder):
+            root_p = Path(root)
+            dirs[:] = [d for d in sorted(dirs) if d not in SKIP_COPY_DIRS and not d.startswith(".")]
+            for fn in sorted(files):
+                if fn.startswith(("~$", ".")) or fn in SKIP_ROOT_FILES:
+                    continue
+                fp = root_p / fn
+                if fp.suffix.lower() in SKIP_EXTS:
+                    continue
+                rel = fp.relative_to(ROOT_DIR)
+                dst = pages_dir / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if fp.suffix.lower() == ".md":
+                    raw = fp.read_text(encoding="utf-8", errors="replace")
+                    if fp.resolve() == folder_readme:
+                        raw = _inject_pdf_download_banner(raw, spec)
+                    raw = _rewrite_pages_root_backlinks(raw, fp, pages_dir)
+                    dst.write_text(convert_github_alerts_for_mkdocs(raw), encoding="utf-8")
+                else:
+                    shutil.copy2(fp, dst)
+
+    # 5. Generate staged MkDocs config and compile
     base_cfg = yaml.unsafe_load((ROOT_DIR / "config" / "mkdocs.yml").read_text(encoding="utf-8"))
-    nav = base_cfg.get("nav")
+    nav = _transform_nav_for_pages(base_cfg.get("nav", []))
     cfg_path = stage_root / "mkdocs.yml"
-    make_mkdocs_config(cfg_path, docs_dir, site_dir, "APEX Documentation", nav=nav, use_directory_urls=False)
+    make_mkdocs_config(cfg_path, docs_dir, out_dir, "APEX Documentation", nav=nav, use_directory_urls=False)
     run_mkdocs_build(cfg_path, strict=strict)
-    swa_cfg = ROOT_DIR / "staticwebapp.config.json"
-    if swa_cfg.exists():
-        shutil.copy2(swa_cfg, site_dir / "staticwebapp.config.json")
-    print(f"  [OK] Built static site at {site_dir}")
-    return site_dir
+
+    # 6. Post-process favicons across all generated HTML pages
+    patched = patch_html_favicons(out_dir)
+    print(f"  [OK] Updated favicon links across {patched} HTML files")
+
+    # 7. Publish generated web assets to repository root (preserving `CNAME` and real `pdf/*.pdf`)
+    for folder_name in ("pages", "assets", "search"):
+        src_sub = out_dir / folder_name
+        dst_sub = ROOT_DIR / folder_name
+        if dst_sub.exists():
+            shutil.rmtree(dst_sub)
+        if src_sub.exists():
+            shutil.copytree(src_sub, dst_sub)
+
+    for root_file in ("index.html", "404.html", "sitemap.xml", "sitemap.xml.gz"):
+        src_f = out_dir / root_file
+        if src_f.exists():
+            shutil.copy2(src_f, ROOT_DIR / root_file)
+
+    nojekyll = ROOT_DIR / ".nojekyll"
+    if not nojekyll.exists():
+        nojekyll.write_bytes(b"")
+
+    print(f"  [OK] Published GitHub Pages root at {ROOT_DIR}")
 
 
 def build_folder_html(spec: TargetSpec, output_dir: Path, strict: bool) -> Path:
-    print(f"\n=== Building standalone HTML for {spec.key} -> dist/html/{spec.slug} ===")
+    print(f"\n=== Building standalone HTML for {spec.key} -> {output_dir / 'html' / spec.slug} ===")
     src_folder = ROOT_DIR / spec.folder
     if not src_folder.exists():
         raise FileNotFoundError(f"Source folder does not exist: {src_folder}")
@@ -476,41 +734,113 @@ def build_folder_html(spec: TargetSpec, output_dir: Path, strict: bool) -> Path:
     make_mkdocs_config(cfg_path, docs_dir, html_dir, spec.title, nav=None, use_directory_urls=False)
     run_mkdocs_build(cfg_path, strict=strict)
     ensure_offline_index(html_dir)
+    patch_html_favicons(html_dir)
     print(f"  [OK] Built standalone HTML at {html_dir}")
     return html_dir
 
 
 # ---------------------------------------------------------------------------
-# PDF compilation via Playwright Chromium / Microsoft Edge
+# Headless Browser Utilities: Favicons & PDF compilation
 # ---------------------------------------------------------------------------
 
-LINK_PRIORITY_HINTS = [
-    "README.md",
-    "overview",
-    "introduction",
-    "installation",
-    "licensing",
-    "interface",
-    "setup",
-    "plots",
-    "general",
-    "devices",
-    "processors",
-    "outputs",
-]
+def svg_data_uri(svg_path: Path) -> str:
+    if not svg_path.exists():
+        return ""
+    encoded = base64.b64encode(svg_path.read_bytes()).decode("ascii")
+    return f"data:image/svg+xml;base64,{encoded}"
+
+
+def launch_browser_for_pdf(playwright_obj):
+    edge_win = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
+    edge_win64 = Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe")
+    try:
+        return playwright_obj.chromium.launch(headless=True)
+    except Exception:
+        for exe in (edge_win, edge_win64):
+            if exe.exists():
+                return playwright_obj.chromium.launch(executable_path=str(exe), headless=True)
+        return playwright_obj.chromium.launch(channel="msedge", headless=True)
+
+
+def _pack_ico(png_entries: Sequence[Tuple[int, bytes]]) -> bytes:
+    """Pack PNG images into a standard multi-resolution ICO binary."""
+    count = len(png_entries)
+    header = struct.pack("<HHH", 0, 1, count)
+    offset = 6 + 16 * count
+    dir_records: List[bytes] = []
+    payloads: List[bytes] = []
+    for size, png_bytes in png_entries:
+        dim = 0 if size >= 256 else size
+        dir_records.append(struct.pack("<BBBBHHII", dim, dim, 0, 0, 1, 32, len(png_bytes), offset))
+        payloads.append(png_bytes)
+        offset += len(png_bytes)
+    return header + b"".join(dir_records) + b"".join(payloads)
+
+
+def build_favicons(browser=None) -> None:
+    """Render `apex-favicon.svg` to multi-size `favicon.ico` and `config/assets/images/favicon.png`."""
+    svg_path = CONFIG_ASSETS_DIR / "images" / "apex-favicon.svg"
+    if not svg_path.exists():
+        raise FileNotFoundError(f"Missing favicon SVG: {svg_path}")
+
+    svg_uri = svg_data_uri(svg_path)
+    html_doc = (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
+        "html,body{margin:0;padding:0;background:transparent;overflow:hidden;}"
+        "#icon{display:block;width:64px;height:64px;}"
+        "</style></head><body>"
+        f'<img id="icon" src="{svg_uri}" alt="APEX">'
+        "</body></html>"
+    )
+
+    def _render_with_browser(br) -> None:
+        context = br.new_context(viewport={"width": 256, "height": 256}, device_scale_factor=1)
+        try:
+            page = context.new_page()
+            page.set_content(html_doc, wait_until="load")
+            rendered: Dict[int, bytes] = {}
+            icon = page.locator("#icon")
+            for sz in (16, 32, 48, 64):
+                page.evaluate(
+                    f"const el = document.getElementById('icon'); el.style.width='{sz}px'; el.style.height='{sz}px';"
+                )
+                rendered[sz] = icon.screenshot(type="png", omit_background=True)
+        finally:
+            context.close()
+
+        png_dst = CONFIG_ASSETS_DIR / "images" / "favicon.png"
+        png_dst.write_bytes(rendered[64])
+        ico_dst = ROOT_DIR / "favicon.ico"
+        ico_bytes = _pack_ico([(16, rendered[16]), (32, rendered[32]), (48, rendered[48])])
+        ico_dst.write_bytes(ico_bytes)
+        print(f"  [OK] Generated favicons: {ico_dst.name} ({len(ico_bytes):,} bytes) & {png_dst.name}")
+
+    print("\n=== Generating APEX Favicons ===")
+    if browser is not None:
+        _render_with_browser(browser)
+        return
+
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        br = launch_browser_for_pdf(p)
+        try:
+            _render_with_browser(br)
+        finally:
+            br.close()
 
 
 def discover_ordered_markdown(folder: Path) -> List[Path]:
     """Order README.md first, then follow README link order, then remaining files naturally."""
     all_mds = sorted(
-        (p.resolve() for p in folder.rglob("*.md") if not any(part in SKIP_COPY_DIRS for part in p.parts)),
+        (p.resolve() for p in folder.rglob("*.md") if not any(part in SKIP_COPY_DIRS for part in p.relative_to(folder).parts)),
         key=lambda p: (len(p.relative_to(folder).parts), str(p).lower()),
     )
     all_set = set(all_mds)
     ordered: List[Path] = []
     visited: set[Path] = set()
 
-    def walk_links(md_path: Path):
+    def walk_links(md_path: Path) -> None:
         if md_path in visited or md_path not in all_set:
             return
         visited.add(md_path)
@@ -555,7 +885,7 @@ def rewrite_links_and_images_for_pdf(
             return m.group(0)
         resolved = (md_path.parent / raw).resolve()
         if resolved.exists():
-            return f'{pre}{resolved.as_uri()}{post}'
+            return f"{pre}{resolved.as_uri()}{post}"
         return m.group(0)
 
     def repl_href(m: re.Match) -> str:
@@ -572,22 +902,15 @@ def rewrite_links_and_images_for_pdf(
         if resolved.is_dir():
             resolved = (resolved / "README.md").resolve()
         if resolved in doc_id_map:
-            return f'{pre}#{doc_id_map[resolved]}{post}'
+            return f"{pre}#{doc_id_map[resolved]}{post}"
         site_url = _resolved_path_to_site_url(resolved, frag)
         if site_url:
-            return f'{pre}{site_url}{post}'
+            return f"{pre}{site_url}{post}"
         return m.group(0)
 
     html_body = re.sub(r'(<img\b[^>]*\bsrc=")([^"]+)(")', repl_img, html_body, flags=re.I)
     html_body = re.sub(r'(<a\b[^>]*\bhref=")([^"]+)(")', repl_href, html_body, flags=re.I)
     return html_body
-
-
-def svg_data_uri(svg_path: Path) -> str:
-    if not svg_path.exists():
-        return ""
-    encoded = base64.b64encode(svg_path.read_bytes()).decode("ascii")
-    return f"data:image/svg+xml;base64,{encoded}"
 
 
 def promote_mermaid_blocks_for_pdf(html_body: str) -> str:
@@ -641,13 +964,13 @@ def assemble_book_html(spec: TargetSpec, src_folder: Path, work_dir: Path) -> Pa
         sections_html.append(
             f'<section id="{anchor_id}" class="doc-section" style="{page_break}">'
             f'<div class="doc-breadcrumb">{html.escape(spec.key)} / {html.escape(rel_posix)}</div>'
-            f'{rendered}'
-            f'</section>'
+            f"{rendered}"
+            f"</section>"
         )
 
     today = dt.date.today().isoformat()
-    mermaid_js_uri = (ROOT_DIR / "assets" / "javascripts" / "mermaid.min.js").resolve().as_uri()
-    logo_dark_uri = svg_data_uri(ROOT_DIR / "assets" / "images" / "apex-logo-dark.svg")
+    mermaid_js_uri = (CONFIG_ASSETS_DIR / "javascripts" / "mermaid.min.js").resolve().as_uri()
+    logo_dark_uri = svg_data_uri(CONFIG_ASSETS_DIR / "images" / "apex-logo-dark.svg")
     logo_img_html = f'<img class="cover-logo" src="{logo_dark_uri}" alt="APEX">' if logo_dark_uri else ""
 
     book_html = f"""<!DOCTYPE html>
@@ -937,34 +1260,22 @@ window.__mermaidErrors = [];
     return html_file
 
 
-def launch_browser_for_pdf(playwright_obj):
-    edge_win = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-    edge_win64 = Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe")
-    try:
-        return playwright_obj.chromium.launch(headless=True)
-    except Exception:
-        for exe in (edge_win, edge_win64):
-            if exe.exists():
-                return playwright_obj.chromium.launch(executable_path=str(exe), headless=True)
-        return playwright_obj.chromium.launch(channel="msedge", headless=True)
-
-
-def build_pdfs(specs: Sequence[TargetSpec], output_dir: Path) -> List[Path]:
-    from playwright.sync_api import sync_playwright
-
-    pdf_dir = output_dir / "pdf"
+def build_pdfs(specs: Sequence[TargetSpec], pdf_dir: Path, browser=None) -> List[Path]:
     pdf_dir.mkdir(parents=True, exist_ok=True)
     work_dir = ROOT_DIR / "build" / ".staging" / "pdf-html"
     produced: List[Path] = []
-    logo_light_uri = svg_data_uri(ROOT_DIR / "assets" / "images" / "apex-logo-light.svg")
-    hdr_logo = f'<img src="{logo_light_uri}" style="height:14px;width:auto;vertical-align:middle;margin-right:8px;" />' if logo_light_uri else ""
+    logo_light_uri = svg_data_uri(CONFIG_ASSETS_DIR / "images" / "apex-logo-light.svg")
+    hdr_logo = (
+        f'<img src="{logo_light_uri}" style="height:14px;width:auto;vertical-align:middle;margin-right:8px;" />'
+        if logo_light_uri
+        else ""
+    )
 
-    with sync_playwright() as p:
-        browser = launch_browser_for_pdf(p)
+    def _compile_with_browser(br) -> None:
+        page = br.new_page()
         try:
-            page = browser.new_page()
             for spec in specs:
-                print(f"\n=== Compiling PDF for {spec.key} -> dist/pdf/{spec.slug}.pdf ===")
+                print(f"\n=== Compiling PDF for {spec.key} -> pdf/{spec.slug}.pdf ===")
                 src_folder = ROOT_DIR / spec.folder
                 book_html = assemble_book_html(spec, src_folder, work_dir)
                 out_pdf = pdf_dir / f"{spec.slug}.pdf"
@@ -987,14 +1298,27 @@ def build_pdfs(specs: Sequence[TargetSpec], output_dir: Path) -> List[Path]:
                     footer_template=(
                         '<div style="font-size:7.5pt;color:#64748b;width:100%;padding:0 0.7in;'
                         'display:flex;justify-content:space-between;">'
-                        '<span>apexdocs.apexturbine.com</span>'
+                        '<span>docs.apexturbine.com</span>'
                         '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>'
                     ),
                 )
                 print(f"  [OK] Built PDF {out_pdf} ({out_pdf.stat().st_size:,} bytes)")
                 produced.append(out_pdf)
         finally:
-            browser.close()
+            page.close()
+
+    if browser is not None:
+        _compile_with_browser(browser)
+        return produced
+
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        br = launch_browser_for_pdf(p)
+        try:
+            _compile_with_browser(br)
+        finally:
+            br.close()
     return produced
 
 
@@ -1002,14 +1326,13 @@ def build_pdfs(specs: Sequence[TargetSpec], output_dir: Path) -> List[Path]:
 # CLI Entrypoint
 # ---------------------------------------------------------------------------
 
-def resolve_targets(raw_targets: Sequence[str]) -> Tuple[bool, List[TargetSpec]]:
+def resolve_targets(raw_targets: Sequence[str]) -> List[TargetSpec]:
     tokens: List[str] = []
     for item in raw_targets:
         tokens.extend(t.strip() for t in item.split(",") if t.strip())
     if not tokens:
-        tokens = ["all"]
+        return list(TARGETS.values())
 
-    build_site = False
     specs: List[TargetSpec] = []
     lookup = {k.lower(): v for k, v in TARGETS.items()}
     lookup["dx-plus"] = TARGETS["DX+"]
@@ -1019,71 +1342,102 @@ def resolve_targets(raw_targets: Sequence[str]) -> Tuple[bool, List[TargetSpec]]
 
     for tok in tokens:
         tl = tok.lower()
-        if tl == "site":
-            build_site = True
-        elif tl == "all":
+        if tl == "all":
             specs = list(TARGETS.values())
         elif tl in lookup:
             spec = lookup[tl]
             if spec not in specs:
                 specs.append(spec)
         else:
-            valid = ", ".join(["site", "all"] + list(TARGETS.keys()))
+            valid = ", ".join(["all"] + list(TARGETS.keys()))
             raise SystemExit(f"Unknown --target '{tok}'. Valid options: {valid}")
-    return build_site, specs
+    return specs
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Compile APEX documentation to HTML and PDF.")
+    parser = argparse.ArgumentParser(description="Build APEX PDF manuals and GitHub Pages HTML site.")
     parser.add_argument(
         "--target",
         action="append",
         default=[],
-        help="Target to build: site, all, DS, DX, GageMap, DX+, Custom Development, License Manager, Release Policies (repeatable or comma-separated).",
+        help="Target suite(s) for --pdf-only or --standalone-html: all, DS, DX, GageMap, DX+, Custom Development, License Manager, Release Policies.",
     )
     parser.add_argument(
-        "--format",
-        choices=["html", "pdf", "both"],
-        default="both",
-        help="Output format for folder targets (default: both). Unified 'site' always builds HTML.",
+        "--skip-pdf",
+        action="store_true",
+        help="Skip PDF compilation and rebuild the GitHub Pages HTML site using existing pdf/*.pdf files.",
+    )
+    parser.add_argument(
+        "--pdf-only",
+        action="store_true",
+        help="Compile only PDF manuals into pdf/ without rebuilding the GitHub Pages HTML site.",
+    )
+    parser.add_argument(
+        "--standalone-html",
+        action="store_true",
+        help="Also export offline per-folder HTML bundles into --output (default: dist/html/).",
     )
     parser.add_argument(
         "--output",
         default="dist",
-        help="Output root directory relative to repo root or absolute path (default: dist).",
+        help="Output root for --standalone-html bundles (default: dist).",
     )
     parser.add_argument(
-        "--strict",
+        "--no-strict",
         action="store_true",
-        help="Enable MkDocs --strict mode to fail on warnings or unresolved links.",
+        help="Disable MkDocs --strict link validation (strict validation is enabled by default).",
     )
     parser.add_argument(
         "--clean",
         action="store_true",
-        help="Remove build/staging and target output directories before building.",
+        help="Remove build/ staging directory before and after building.",
     )
     args = parser.parse_args()
 
-    output_dir = Path(args.output)
-    if not output_dir.is_absolute():
-        output_dir = (ROOT_DIR / output_dir).resolve()
+    if args.skip_pdf and args.pdf_only:
+        raise SystemExit("Cannot combine --skip-pdf and --pdf-only.")
+
+    strict = not args.no_strict
+    pdf_dir = ROOT_DIR / "pdf"
+    specs = resolve_targets(args.target)
 
     if args.clean:
-        for p in (ROOT_DIR / "build", output_dir):
-            if p.exists():
-                shutil.rmtree(p)
+        build_dir = ROOT_DIR / "build"
+        if build_dir.exists():
+            shutil.rmtree(build_dir)
 
-    build_site, specs = resolve_targets(args.target)
+    if args.pdf_only:
+        build_pdfs(specs, pdf_dir)
+    else:
+        from playwright.sync_api import sync_playwright
 
-    if build_site:
-        build_unified_site(output_dir, strict=args.strict)
+        with sync_playwright() as p:
+            browser = launch_browser_for_pdf(p)
+            try:
+                build_favicons(browser=browser)
+                if not args.skip_pdf:
+                    if len(specs) == len(TARGETS) and pdf_dir.exists():
+                        valid_names = {f"{s.slug}.pdf" for s in specs}
+                        for existing in pdf_dir.glob("*.pdf"):
+                            if existing.name not in valid_names:
+                                existing.unlink()
+                    build_pdfs(specs, pdf_dir, browser=browser)
+            finally:
+                browser.close()
 
-    if specs:
-        if args.format in ("html", "both"):
-            for spec in specs:
-                build_folder_html(spec, output_dir, strict=args.strict)
-        if args.format in ("pdf", "both"):
-            build_pdfs(specs, output_dir)
+        build_github_pages_site(pdf_dir=pdf_dir, strict=strict)
+
+    if args.standalone_html:
+        output_dir = Path(args.output)
+        if not output_dir.is_absolute():
+            output_dir = (ROOT_DIR / output_dir).resolve()
+        for spec in specs:
+            build_folder_html(spec, output_dir, strict=strict)
+
+    if args.clean:
+        build_dir = ROOT_DIR / "build"
+        if build_dir.exists():
+            shutil.rmtree(build_dir)
 
     print("\nBuild complete.")
     return 0

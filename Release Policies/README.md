@@ -9,7 +9,7 @@ This section defines **APEX Testing Technologies, Inc.** (**APEX**) software dis
 - **Exclusive Official Sources**: All **APEX** installers, portable archives, hardware drivers, firmware utilities, runtime packages, developer SDKs (`DS-API`, `Phoenix API`), and license manager packages (`ApexLM`) are distributed **exclusively through official APEX channels** and downloadable from official **APEX** websites:
   - Main Website: **[https://apexturbine.com/](https://apexturbine.com/)**
   - Authenticated Customer & Maintenance Portal: **[https://users.apexturbine.com/](https://users.apexturbine.com/)**
-  - Official Documentation Portal: **`https://apexdocs.apexturbine.com/`**
+  - Official Documentation Portal: **`https://docs.apexturbine.com/`**
 - **Prohibition of Unofficial Redistribution**: Third-party download mirrors, unverified file-sharing portals, and unauthorized redistribution of APEX software installers, shared libraries, or license manager binaries are strictly prohibited and not covered by APEX warranty or support.
 - **Package Authenticity & Integrity**: Official APEX Windows installers and binaries are digitally signed; APEX Format Version 2 license documents are cryptographically verified via Ed25519 signatures.
 

@@ -1,0 +1,5191 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+        <link rel="prev" href="licensing.html">
+      
+      
+        <link rel="next" href="view.html">
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Designer - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dx-designer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Designer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Custom%20Development/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="design.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotbar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hotbar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Designs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-designs-from-files-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building Designs from Files / Limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building Designs from Files / Limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-from-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design from File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#designing-from-data-and-limits-simultaneously" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designing from Data and Limits Simultaneously
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#move-tool-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Move Tool (A)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-tool-s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link Tool (S)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-selected-del" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delete selected (Del)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clear-all-ctrldel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clear All (Ctrl+Del)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#processing-and-validating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processing and Validating
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Processing and Validating">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprocess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sensor-health-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensor Health Sheet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elements-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elements Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Elements Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#element-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Element Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signals-and-signals-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals and Signals* Elements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signals and Signals* Elements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signals_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals*
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signal-math" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signal Math
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signal Math">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#math-evaluator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Math Evaluator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters-and-parameters-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters and Parameters* Elements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameters and Parameters* Elements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter*
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-math" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter Math
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameter Math">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#math-evaluator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Math Evaluator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#average-average-ratio-and-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Average, Average Ratio, and Sum
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group Element
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split Element
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Split Element">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auto-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto Split
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fft-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFT Element
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FFT Element">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fft-overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFT Overlap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-digital-signal-processor-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Digital Signal Processor Element
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Digital Signal Processor Element">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples-of-processed-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples of Processed Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/Phoenix%20API/Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotbar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hotbar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Designs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-designs-from-files-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building Designs from Files / Limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building Designs from Files / Limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-from-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design from File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#designing-from-data-and-limits-simultaneously" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designing from Data and Limits Simultaneously
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#move-tool-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Move Tool (A)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-tool-s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link Tool (S)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-selected-del" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delete selected (Del)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clear-all-ctrldel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clear All (Ctrl+Del)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#processing-and-validating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processing and Validating
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Processing and Validating">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprocess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sensor-health-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensor Health Sheet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elements-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elements Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Elements Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#element-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Element Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signals-and-signals-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals and Signals* Elements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signals and Signals* Elements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signals_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals*
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signal-math" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signal Math
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signal Math">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#math-evaluator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Math Evaluator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters-and-parameters-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters and Parameters* Elements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameters and Parameters* Elements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter*
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-math" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter Math
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameter Math">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#math-evaluator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Math Evaluator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#average-average-ratio-and-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Average, Average Ratio, and Sum
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group Element
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split Element
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Split Element">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auto-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto Split
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fft-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFT Element
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FFT Element">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fft-overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFT Overlap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-digital-signal-processor-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced Digital Signal Processor Element
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced Digital Signal Processor Element">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples-of-processed-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples of Processed Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dx-designer">DX Designer<a class="headerlink" href="#dx-designer" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>The first thing that opens when APEX DX is launched is the <strong>Designer Workspace.</strong> This workspace is where analysis is performed. Design elements are dragged and dropped onto the canvas and linked together to create process chains that are then sent to the viewer where plots and reports are created.</p>
+<p><img alt="designer_blank" src="sam3/designer_blank.png" /></p>
+<h2 id="hotbar">Hotbar<a class="headerlink" href="#hotbar" title="Permanent link">&para;</a></h2>
+<p>Located in the top left of the ribbon is the <strong>DX Hotbar</strong>, which includes:</p>
+<ul>
+<li>New Design</li>
+<li>Load Design</li>
+<li>Save Design</li>
+<li>Undo Last Step</li>
+<li>Redo Last Undone Step</li>
+<li>File Menu</li>
+<li>Design Tools</li>
+<li>Quick Designs</li>
+</ul>
+<p><img alt="designer_hotbar" src="sam3/designer_hotbar.png" /></p>
+<h3 id="file-menu">File Menu<a class="headerlink" href="#file-menu" title="Permanent link">&para;</a></h3>
+<p>Inside of the file menu, a number of standard options and settings are available, in addition to a few features.</p>
+<p><img alt="designer_filemenu" src="sam/designer_filemenu.png" /></p>
+<ul>
+<li>In addition to the smaller quick access buttons on top of the toolbar; new file, save file, and open file are available in the file menu. "Save As" is also available here to save changes made to a design to another file name.</li>
+<li>"About" contains information like license, version, and computer pertinent information.</li>
+<li>"Token Manager" is used to add or remove features from DX. See the <a href="licensing.html">licensing section</a> for more information on Tokens.</li>
+<li>"Licensing" is also available under the file menu. Licensing allows the user to select either a node locked license or type in a host server name. This is where the computer "Host ID" for creating node-locked licenses is found.</li>
+<li>The <a href="parametermerge.html">"Parameter Merge"</a> function takes a dynamic data file and merges it with a low-speed parameter file to be processed at the same time.</li>
+<li><a href="prefs.html">Preferences</a> contain useful settings and DX cosmetic changes, along with export Environment, Plugin, Export, and other settings.</li>
+<li><em>Looks like you already found the help documentation!</em></li>
+<li>Support contains email support as well as a portal to our User Site <a href="https://www.apexturbine.com/users">https://www.apexturbine.com/users</a>, bug reports, feature requests and questions can be submitted. The user site is the best way to keep in contact with APEX.</li>
+<li>Close design and quit program are located on the bottom of the file menu.</li>
+<li>On the right side of the menu, a list of all recent designs is displayed for quick access when returning to an analysis project.</li>
+</ul>
+<h2 id="quick-designs">Quick Designs<a class="headerlink" href="#quick-designs" title="Permanent link">&para;</a></h2>
+<p>In the <strong>Quick Designs</strong> tab, APEX has created a range of easy-to-use pre-made designs ready to be dragged and dropped on the canvas for immediate data processing. These designs will usually use all signals present within a data file and process them in a short template design that can be tweaked later. Multiple quick designs can be dragged and dropped onto the canvas at the same time for quick comparative analysis (RM elements cannot be processed at the same time as a regular FFT element). Most of the APEX pre-made designs should work with most files, but running a <a href="#validate">validation check</a> before processing may save time before processing a large file that doesn't match the design.</p>
+<p><img alt="designer_quickdesigns" src="sam/designer_quickdesigns.png" /></p>
+<p>Quick designs can also be user generated! To create a quick design using an analysis chain, select the design on the canvas using the <a href="#move-tool-a">move tool</a>, and "Right Click &rarr; Create Quick Design." Once saved, the personalized quick design will appear next to the default ones in the quick designs tab.</p>
+<h2 id="building-designs-from-files-limits">Building Designs from Files / Limits<a class="headerlink" href="#building-designs-from-files-limits" title="Permanent link">&para;</a></h2>
+<p>One powerful feature of APEX DX is its ability to create a simple process chain based only on a data file or an APEX limits file. <strong>"Design from File," "Assign Limits," "Clear Limits," and "Build from Limits"</strong> buttons are available under the "Utilities" Section of the designer ribbon.</p>
+<p><img alt="designer_utilities" src="sam3/designer_utilities.png" /></p>
+<h3 id="design-from-file">Design from File<a class="headerlink" href="#design-from-file" title="Permanent link">&para;</a></h3>
+<p>To create a design from a dynamic data file, click the <strong>"Design from File"</strong> button, navigate to the data file, and select the file. Using the settings found in the data, DX will create a simple design (containing our <a href="#pke-advanced-digital-signal-processor-element">Advanced Digital Signal Processer</a>) to view the data. From there, the design may be edited or simply processed to view the analyzed peak data. If a design from a file has been created, DX will automatically navigate to that file location in the "Process" file browser.</p>
+<p><img alt="DesignFromFileDesign" src="sam3/DesignFromFileDesign.png" /></p>
+<p>If multiple unit types are present in the data file, DX will automatically split them into individual <a href="#signals-elements">signals elements</a> for correct and consistent unit integration. In the example below, the data file used contains 5 signals that have ips units, 3 that are g, 4 that are mils and 3 that are ksi.</p>
+<p><img alt="designer_designfromfile2" src="sam/designer_designfromfile2.png" /></p>
+<p>These same designs can be created and processed with the data in one move by simply navigating to the file in a file explorer and dragging the file directly onto the canvas.</p>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<p>In addition to building designs from files, designs may also be built from <a href="limits.html">APEX limits files.</a> Limits files are created with our limits utility and integrate directly with all of our APEX software products. If the limits file contains multiple parts, DX will parse out the signals into multiple <a href="#signals-elements">signals elements</a> for each part depending on its settings. The example below shows a design built from limits that has 12 separate parts denoted by the limits file. All of the parts from the specific component (in this case IGV) are grouped together and then put into further into a "limits" group for clarity. From this, an analysis chain can be connected from the limits group to send to the viewer for analysis.</p>
+<p><img alt="designer_fromlimits" src="sam/designer_fromlimits.PNG" /></p>
+<p>Limits can also be assigned directly to any design without having to build from limits.  When limits are assigned to a file, they will appear in the bottom left hand of the DX designer. Read more about limits and how they influence plots in the viewer in the <a href="view.html#limits">Data Viewer Section.</a></p>
+<h3 id="designing-from-data-and-limits-simultaneously">Designing from Data and Limits Simultaneously<a class="headerlink" href="#designing-from-data-and-limits-simultaneously" title="Permanent link">&para;</a></h3>
+<p>To create a design that is both built from both a data file and limits file, put both the data file and limits file in the same folder and drag them onto the canvas simultaneously. This will create a design that separates the engine parts from the limits file and attaches a simple viewing process based on the rest of the dynamic data.</p>
+<p><img alt="designer_limitsdata" src="sam/designer_limitsdata.PNG" /></p>
+<h2 id="design-tools">Design Tools<a class="headerlink" href="#design-tools" title="Permanent link">&para;</a></h2>
+<p>As elements are added to a design, they are connected together, moved around, or removed using the <strong>Designer Tools</strong> located in the top left side of the ribbon.</p>
+<p><img alt="designer_tools" src="sam3/designer_tools.png" /></p>
+<h3 id="move-tool-a">Move Tool (A)<a class="headerlink" href="#move-tool-a" title="Permanent link">&para;</a></h3>
+<p>Once an element has been placed within a design, it can be moved around within the design with the <strong>Move Tool.</strong> The move tool can also be used to select and move multiple signals at a time by clicking and dragging on the canvas.</p>
+<h3 id="link-tool-s">Link Tool (S)<a class="headerlink" href="#link-tool-s" title="Permanent link">&para;</a></h3>
+<p>As a design is created, elements must be linked together using the <strong>Link Tool.</strong> Click and drag from one element to another while using the link tool to connect them together. DX will disallow illogical connections to ensure that process chains are valid when processed. See the <a href="connect.html">Connections Guide</a> for a list of what elements can connect to each other.</p>
+<h3 id="delete-selected-del">Delete selected (Del)<a class="headerlink" href="#delete-selected-del" title="Permanent link">&para;</a></h3>
+<p>This will remove the selected element(s) from the designer.</p>
+<h3 id="clear-all-ctrldel">Clear All (Ctrl+Del)<a class="headerlink" href="#clear-all-ctrldel" title="Permanent link">&para;</a></h3>
+<p>This will remove all elements from the design canvas. This action cannot be undone.</p>
+<h2 id="processing-and-validating">Processing and Validating<a class="headerlink" href="#processing-and-validating" title="Permanent link">&para;</a></h2>
+<p><img alt="designer_actions" src="sam3/designer_actions.png" /></p>
+<p>Once a design has been created, clicking the <strong>Process</strong> button will send the process chain to the <a href="view.html">Viewer.</a> For a design to be processed, it must have a valid signal chain that leads to a viewer element or an export element. In the below example, signals are defined with the signals element, parameters are defined with the parameters element, they are both sent through the FFT and into the Advanced Digital Signal processor (parameter data will not be processed by FFT or Adv. DSP) and finally output to the viewer with the viewer element.</p>
+<p><img alt="designer_process" src="sam3/designer_process.png" /></p>
+<h3 id="process">Process<a class="headerlink" href="#process" title="Permanent link">&para;</a></h3>
+<p>Selecting "Process" will open a dialogue box where dynamic data files can be selected to process using the design created on the designer canvas. Multiple files may be selected for processing at one time and compared and overlaid in the viewer. Each time a file is processed a validation check is run to ensure that the design is valid with the selected data file(s). If validation fails, a report will be shown. Otherwise, the file will process. Once processing is complete, DX will automatically navigate to the data viewer.</p>
+<h3 id="reprocess">Reprocess<a class="headerlink" href="#reprocess" title="Permanent link">&para;</a></h3>
+<p>Clicking <strong>Reprocess</strong> will process the last file or files processed. The plots in the viewer will be refreshed with new data every time a file is reprocessed.</p>
+<h3 id="validate">Validate<a class="headerlink" href="#validate" title="Permanent link">&para;</a></h3>
+<p>Clicking <strong>Validate</strong> will run a validation on the design against a selected file. If validation passes, a validation report showing information about the data file and the design will be created.</p>
+<h2 id="sensor-health-sheet">Sensor Health Sheet<a class="headerlink" href="#sensor-health-sheet" title="Permanent link">&para;</a></h2>
+<p>The <strong>Sensor Health Sheet</strong> noise option utilizes an imported file (comma-separated ascii) comprised of a sensor / data point matrix to specify the sensor noise state.</p>
+<p>The file format for the Sensor Health Sheet is:</p>
+<ul>
+<li>The first character in the first row must be a comma, ",".</li>
+<li>The remaining entries in the first row contain the concatenation of DP# and DP Flags for which the sensor health condition applies to. The resulting concatenation should be unique for all files for which the health sheet applies to. If it is not unique or appropriately descriptive, use the File Information task to make the appropriate changes.</li>
+<li>The first column contains the names of each of the channels for which the health condition applies to. Any channels not entered are considered "healthy" or valid for the file.</li>
+<li>The remaining rows and columns either contain a 0 or 1, specifying the health status for each sensor listed. A 1 indicates the sensor is "healthy" and valid (non-noise) and a 0 indicates the sensor is invalid and 100% noise.</li>
+</ul>
+<p>Example Sensor Health file:</p>
+<p>Table:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>1A</td>
+<td>2A</td>
+<td>3A</td>
+<td>4A</td>
+<td>4D</td>
+</tr>
+<tr>
+<td>SG01A</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SG01B</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SG01C</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SG05A</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SG05B</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SG05D</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>CSV:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>,1A,2A,3A,4A,4D
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>SG01A,1,1,1,1,1
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>SG01B,0,1,1,0,0
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>SG01C,1,1,1,1,1
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>SG05A,1,1,1,0,0
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>SG05B,0,1,0,1,1
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>SG05D,0,1,1,0,0
+</code></pre></div>
+<p>Any sensors not in the Sensor Health Sheet but in the file are considered valid, which is the default sensor state.</p>
+<h2 id="elements-overview">Elements Overview<a class="headerlink" href="#elements-overview" title="Permanent link">&para;</a></h2>
+<p><img alt="designer_elementsclose" src="sam3/designer_elementsclose.png" /></p>
+<p>The main engine for running analysis in APEX DX are called <strong>Elements.</strong> Elements are linked together to create process chains that analyze data. There are 12 powerful and multi-functional Processing elements, 3 specialized Rotating Machinery Elements, 3 Automatic Response Detection elements, and 5 Export elements. Using these elements, data can be analyzed and filtered quickly and clearly. All designs created with these elements can be saved and used repeatedly. Elements are dragged and dropped onto the canvas from the top left area of the designer.</p>
+<p><img alt="designer_elements" src="sam3/designer_elements.png" /></p>
+<p>All element connections are shown in the <a href="connect.html">Connections Guide</a> section of this help document.</p>
+<h3 id="element-settings">Element Settings<a class="headerlink" href="#element-settings" title="Permanent link">&para;</a></h3>
+<p>Each element has a number of unique settings to adjust their function to streamline the analysis process. All element settings will be covered in this help document. By default, the element settings dialogue will open whenever an element is created. This can be turned off with a checkbox at the bottom of the element settings dialogue. A more condensed version of the settings for the selected element is also available in the "Settings" section of the ribbon.</p>
+<p><img alt="designer_fftsettings1" src="sam/designer_fftsettings1.PNG" /></p>
+<p><img alt="designer_settingsribbon" src="sam3/designer_settingsribbon.png" /></p>
+<p>Many elements contain "badges" that also show 1 or 2 settings for the element at a glance. For instance, the FFT element looks like this when it is first placed in a design:</p>
+<p><img alt="Elements_FFT_No_Change" src="images/design/Elements_FFT_No_Change.png" /></p>
+<p>After the element has been created and the settings have been changed, the element badges are attached to the element to reflect those settings. Badges can be turned off in the settings menu.</p>
+<p><img alt="Elements_FFT_Dialog" src="images/design/Elements_FFT_Dialog.png" /></p>
+<p><img alt="Elements_FFT_Badges" src="images/design/Elements_FFT_Badges.png" /></p>
+<p>Some additional settings are available at a glance through tooltips when the cursor is hovered over the element.</p>
+<h3 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h3>
+<p>If specific notes must be added to an element, a notes dialogue is available in the right click menu. When a note is attached to an element, an icon in the bottom left corner will appear that indicates that the element has a note attached to it. To see the note, either mouse over the icon to see the note in a tooltip or right click&rarr;"Notes" to read and edit the note.</p>
+<p><img alt="designer_notes1" src="sam/designer_notes1.png" /></p>
+<p><img alt="designer_notes2" src="sam/designer_notes2.png" /></p>
+<p><img alt="designer_notes3" src="sam/designer_notes3.png" /></p>
+<h2 id="signals-and-signals-elements"><img alt="signal_icon" src="images/icon2/designer_signal.png" /> <img alt="signal_star" src="images/icon2/designer_signalstar.png" /> Signals and Signals* Elements<a class="headerlink" href="#signals-and-signals-elements" title="Permanent link">&para;</a></h2>
+<p>The <strong>Signals Element</strong> is the beginning of most process chains. This is where the set of channels to process are defined. Only the channels that match the names of the channels in the dynamic data file and in the signals element will be processed. If a channel is found in a file that is not found in a signals element, it is ignored during processing and will not appear in the <a href="view.html#the-signal-tree">viewer signal tree.</a> Removing and adding signals from the signals element allows for a more focused workflow and faster processing.</p>
+<h3 id="signals"><img alt="signal_icon" src="images/icon2/designer_signal.png" /> Signals<a class="headerlink" href="#signals" title="Permanent link">&para;</a></h3>
+<p>The signals element settings dialogue has three tabs. The first is the signals tab. This is where signals are selected to be processed in a design. The "Add" button will bring up another dialogue box where new signals can be added to the list by name. "Remove" will remove the selected signal from consideration when processing. Double clicking on a signal name within the box allows the signal to be renamed. Clicking the "Load" button opens a dialog where signals can be loaded from a file.</p>
+<p><img alt="designer_signalsdialogue1NEW" src="sam/designer_signalsdialogue1NEW.png" /></p>
+<p>The second tab is the time domain settings. Here the signal type, coefficient, and EU Scalar can be changed depending on the unit type. As mentioned above, when loading a design from a file, signals units are automatically broken out into individual units. Channel units are also visible when loading from a file within the signals element. If units within a signals element are consistent and integratable or differentiable, the options to single and double integrate, or differentiate become available in the "Type" dropdown. From there, the "Coefficient" can be changed, and the units are automatically integrated or differentiated by the correct values. All integration or differentiation changes apply to the signal units throughout DX and are reflected in plotting and reporting.</p>
+<ul>
+<li>Type - Select the signal Type or use File Default. Available options (depending on the signal type) include:</li>
+</ul>
+<blockquote>
+<ul>
+<li>Unused - Channel is disabled and not available for further processing options or downstream tasks.</li>
+<li>DC - DC coupled, permits both AC (alternating) and DC (steady-state) signals through.</li>
+<li>AC - AC coupled, permits only the alternating portion of the signal through. DC portion is zero.</li>
+<li>AC 1xInt - Removes the DC portion of the signal and then performs time domain integration, i.e., conversion of g's to velocity.</li>
+<li>AC 2xInt - Removes the DC portion of the signal and then performs time domain integration twice, i.e., conversion of g's to displacement.</li>
+<li>
+<ul>
+<li><strong>AC Diff - Removes the DC portion and performs time domain differentiation.</strong>: - Other - Set custom unit conversion factor</li>
+</ul>
+</li>
+<li>Coefficient -  If a channel's type is changed to either AC 1xInt, AC 2xInt, or AC Diff the integration/differentiation coefficient will be supplied to account for the change in units. For example, changing from AC (g’s) to AC 1xInt (velocity, inches/second) or AC 2xInt (inches) the integration coefficient would be ~386.4. To change from g’s to mm/second or mm, the integration coefficient would be ~9810. This coefficient is applied prior to conversion to engineering units. The Coefficient drop down box lists available conversions. The coefficient value (EU Scalar) is automatically selected based on the coefficient conversion unless the "Other" coefficient is selected. Changes within a domain are supported (inches to millimeters, for example).</li>
+<li>EU Scalar - An EU Scalar value greater than zero can be specified and will be applied to both EU A and EU B values</li>
+<li>Units - Can not be changed. This box shows original units loaded with the file or converted units after integration or differentiation.</li>
+</ul>
+</blockquote>
+<p><img alt="designer_signalsdialogue2NEW" src="sam/designer_signalsdialogue2NEW.png" /></p>
+<p>To use the "Other" Coefficient, first enter the EU scalar value into the "EU Scalar" box, followed by the target units "/" the destination units. After entering the correct values, enter a period (.) to finish the operation. This will disable and auto-fill the EU Scalar, EU Offset and Units sections to reflect changes made. All units that have been changed in this way will appear with an asterisk following the unit to indicate that it is a user-specified conversion. Custom coefficients are available as both AC and DC signal types.</p>
+<p>Example:
+- 7.0 ksi/mm.</p>
+<p>The last tab is the plugins tab. Here, a built in "fftoverall" statistic that adds oaRMS, oaPK, oaAVG, MaxPeakAmp and MaxPeakFreq to the signal statistics can be selected. Statistics can also be added to signals through DX plugins or DLLs. Statistics can be plotted in the viewer by selecting the drop down next to the signal and dragging a given statistic to the canvas. Additionally, any statistic can be plotted when creating a <a href="view.html#history-plots">history plot</a> of a signal in the viewer.</p>
+<p>FFT Overall:</p>
+<ol>
+<li>Calculate RMS level by summing the related frequency component corresponding to specified frequency band</li>
+</ol>
+<blockquote>
+<p><img alt="fftoa1" src="images/design/fftoa1.png" /></p>
+<p>Where lo and hi is the frequency band and xi is the particular spectrum point in that band.
+2. Apply root square</p>
+<p><img alt="fftoa2" src="images/design/fftoa2.png" />
+3. Multiply by rms/peak/average factor</p>
+<p><img alt="fftoa3" src="images/design/fftoa3.png" /></p>
+<p>Where rms factor is 1, peak factor is 1.414, and average factor is 0.9003</p>
+</blockquote>
+<p><img alt="designer_signalsdialogue3" src="sam/designer_signalsdialogue3.png" /></p>
+<p><img alt="viewer_signalstats" src="sam/viewer_signalstats.png" /></p>
+<p>Also in the plugins tab, the thermocouple (TC) plugin provides voltage to temperature conversions using the standard NIST tables. The plugin supports the following TC types: B, E, J, K, N, R, S, T. The plugin performs the junction compensation using the user input junction temperature. Temperature units can be specified in either Kelvin, Celsius or Fahrenheit.</p>
+<h3 id="signals_1"><img alt="signal_star" src="images/icon2/designer_signalstar.png" /> Signals*<a class="headerlink" href="#signals_1" title="Permanent link">&para;</a></h3>
+<p>The Signals* Element defines a Wildcard or <a href="regexp.html">Regular Expression</a> pattern to match a set of channels to be included for processing. Only the channel names in the file that match the specified pattern will be used. In the example below, "SG0*" is entered in the pattern section, meaning all signals that being with "SG0" will be considered. The test string is used to ensure that a signal matching the criteria specified will appear in the analysis. In the example below, SG08 would be included for analysis.</p>
+<p><img alt="designer_signalsstardialogue1" src="sam/designer_signalsstardialogue1.png" /></p>
+<p>Integration is not available for the Signals* element, as consistent units cannot be guaranteed. The Statistics Tab is the same as above.</p>
+<h2 id="signal-math"><img alt="SignalMath" src="images/icon2/signalmath.png" /> Signal Math<a class="headerlink" href="#signal-math" title="Permanent link">&para;</a></h2>
+<p>The <strong>Signal Math</strong> element is used to create new virtual signals that perform various calculations to existing signals.</p>
+<h3 id="math-evaluator">Math Evaluator<a class="headerlink" href="#math-evaluator" title="Permanent link">&para;</a></h3>
+<p>The Math Evaluator supports addition (+), subtraction/negation (-), multiplication (*), division (/), and exponentiation (^) with the normal operator precedence (the one exception being that exponentiation is evaluated left-to-right).</p>
+<p>The following math functions are also supported: "abs", "sqr", "sqrt", "sin", "cos", "tan", "asin", "acos", "atan", "exp", "log", "exp10", "log10", "ceil", "floor", "round", "trunc", "fract", "min(A, B)", "max(A, B)"</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Signal names in the formula that contain any supported operators or spaces must be wrapped in curly braces "{ }".</p>
+</div>
+<p><img alt="signalmath" src="images/icon2/signalmath.png" /></p>
+<h2 id="parameters-and-parameters-elements"><img alt="Parameters" src="images/icon2/designer_param.png" /> <img alt="Parameters_star" src="images/icon2/designer_paramstar.png" /> Parameters and Parameters* Elements<a class="headerlink" href="#parameters-and-parameters-elements" title="Permanent link">&para;</a></h2>
+<p>Similarly to the <a href="#signals-elements">Signals and Signals* elements,</a> the Parameters and Parameter* elements specify low speed parameters to be considered in analysis. If a parameter name does not appear in the file or element name, it will be ignored during processing. Parameters are used by other elements like the Split Element and Automatic Response Detection Elements and must be listed in either a Parameters or Parameters* element to be available to them.</p>
+<h3 id="parameters"><img alt="Parameters" src="images/icon2/designer_param.png" /> Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h3>
+<p>Parameters can be entered into the element in the same way as the signals element receives signals. Click the "Add" button and specify a parameter name to add a parameter, the "Remove" button to remove a parameter from processing and click the "Load" button to extract parameters from a data file.</p>
+<p><img alt="designer_paramdialogue1" src="sam/designer_paramdialogue1.png" /></p>
+<p>The second tab of the parameter element includes the settings; Min / Max Value, Type, Tach Ratio, Trigger Threshold, Trigger Edge, Minimum P2P Level, Average Time, and Units.</p>
+<p><img alt="designer_paramdialogue2" src="sam/designer_paramdialogue2.png" /></p>
+<p>In addition, the Parameters Element also allows certain channels to be used as parameters (if appropriate). If a channel name is entered instead of a parameter the channel type must be changed, along with any other settings that are appropriate.</p>
+<p><img alt="designer_paramdialogue3" src="sam/designer_paramdialogue3.png" /></p>
+<h3 id="parameter"><img alt="Parameters_star" src="images/icon2/designer_paramstar.png" /> Parameter*<a class="headerlink" href="#parameter" title="Permanent link">&para;</a></h3>
+<p>The Parameter* Element works the same way the <a href="#signal_star-signals">Signals*</a> element does. Only the parameter names in the file that match the specified pattern will be used. In the example below, "N*" is entered in the pattern section, meaning all signals that being with N will be considered. The test string is used to ensure that a signal matching the criteria specified will appear in the analysis. In the example below, N1 would be included for analysis.</p>
+<p><img alt="designer_paramstardialogue1" src="sam/designer_paramstardialogue1.png" /></p>
+<p>See the section on regular expressions <a href="regexp.html">here.</a></p>
+<p>Unlike the Parameters element, only <em>parameters</em> defined in the file will match the pattern - this element cannot be used to convert a set of channels to parameters.</p>
+<h2 id="parameter-math"><img alt="ParameterMath" src="images/icon2/designer_parammath.png" /> Parameter Math<a class="headerlink" href="#parameter-math" title="Permanent link">&para;</a></h2>
+<p>The <strong>Parameter Math</strong> element is used to create new virtual parameters that perform various calculations to existing parameters. This module implements standard math expressions for 1/block parameter values.</p>
+<p>The custom parameter calculations performed by this module are executed in increasing parameter index order, after all measured parameters have been decoded from their assigned channels' raw input data, and all non-parameter channel statistics have been computed. Therefore, computed parameters should be ordered such that all of their dependencies precede them in the parameter list.</p>
+<h3 id="math-evaluator_1">Math Evaluator<a class="headerlink" href="#math-evaluator_1" title="Permanent link">&para;</a></h3>
+<p>The Math Evaluator supports addition (+), subtraction/negation (-), multiplication (*), division (/), and exponentiation (^) with the normal operator precedence (the one exception being that exponentiation is evaluated left-to-right).</p>
+<p>The following math functions are also supported: "abs", "sqr", "sqrt", "sin", "cos", "tan", "asin", "acos", "atan", "exp", "log", "exp10", "log10", "ceil", "floor", "round", "trunc", "fract", "min(A, B)", "max(A, B)"</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Parameter names in the formula that contain any supported operators or spaces must be wrapped in curly braces "{ }".</p>
+</div>
+<p><img alt="designer_parammath" src="images/icon2/designer_parammath.png" /></p>
+<h3 id="average-average-ratio-and-sum">Average, Average Ratio, and Sum<a class="headerlink" href="#average-average-ratio-and-sum" title="Permanent link">&para;</a></h3>
+<p>Average, Average Ratio and Sum types are also included to support legacy Parameter Math designs.</p>
+<ul>
+<li><strong>Average Module:</strong>: - Input1 [Input2 [ Input3 ... ]]</li>
+</ul>
+<p>Calculates the average value of all given inputs and assign it as the value of the output.</p>
+<ul>
+<li><strong>Average Ratio Module:</strong>: - averageratio Input1 [Input2 [ Input3 ... ]]]</li>
+</ul>
+<p>Calculates the average of all but the last inputs, divide this with the last input, and then assign the result as the value of the output.</p>
+<ul>
+<li><strong>Sum module:</strong>: - Input1 Weight1 [ Input2 Weight2 [ Input3 Weight3 ... ]]</li>
+<li>Offset Input1 Weight1 [ Input2 Weight2 [ Input3 Weight3 ... ]]</li>
+</ul>
+<p>The first will calculate the weighted sum of the given parameters multiplied with their respective weights. The second form is similar but adds a constant term.</p>
+<ul>
+<li><strong>Input values can be either:</strong>: - 1/block parameters identified by their names. (i.e. N1, P25, etc..)</li>
+<li>1/block channel statistics values identified by the channel name and the statistics field name, joined by '::'. (i.e. SG23::P2P, etc..)</li>
+<li>Numerical constants (i.e. 12.34, etc..)</li>
+</ul>
+<h2 id="group-element"><img alt="Group" src="images/icon2/designer_group.png" /> Group Element<a class="headerlink" href="#group-element" title="Permanent link">&para;</a></h2>
+<p>The <strong>Group Element</strong> is an organizational element that will separate signals elements in the viewer tree to add clarity to more complicated analysis chains. When signals are put into groups, DX will organize them by group under the viewer name in the viewer tree. The group element is especially useful for splitting up signals elements by units or some other setting to help stay organized within the viewer.</p>
+<p><img alt="designer_groupelements" src="sam/designer_groupelements.png" /></p>
+<p><img alt="viewer_groupelements" src="sam/viewer_groupelements.png" /></p>
+<h2 id="split-element"><img alt="AutoSplit" src="images/icon2/designer_filesplit.png" /> Split Element<a class="headerlink" href="#split-element" title="Permanent link">&para;</a></h2>
+<p>The <strong>Split Element</strong> is used to split a data file into 2 or more virtual files within the DX viewer tree based on a parameter. Because the file split is based on a parameter, and everything in the file is split along the specified block or time ranges, including signals. So, once a file has been split, subsets of all data in the file can be viewed. There are 2 different ways to split files within the split element; the <strong>Auto Split</strong> - which will split the data file based on the parameter element connected to the split element, and the <strong>Manual Split</strong> - which can split the file along any user-defined time range.</p>
+<h3 id="auto-split">Auto Split<a class="headerlink" href="#auto-split" title="Permanent link">&para;</a></h3>
+<p>The <strong>Auto Split</strong> will automatically split data depending on a number of user-defined settings and the parameter connected to the element. In the below example, a sample data file has been processed that has a steady accel / decel curve from 0-10800 RPM over 240 seconds.</p>
+<p><img alt="viewer_autosplit1" src="sam/viewer_autosplit1.png" /></p>
+<p>To split the file along the accel / decel, we have created the following design:</p>
+<p><img alt="designer_autosplitdesign2" src="sam/designer_autosplitdesign2.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li>The Parameter Element including the Speed (N) Accel / Decel must be connected to the auto split element</li>
+<li>Split element is connected to FFT</li>
+<li>FFT is connected to Advanced DSP</li>
+<li>Advanced DSP is connected to Viewer</li>
+</ul>
+</div>
+<p>The Auto Split Element is set up as follows:</p>
+<p><img alt="designer_autosplit1" src="sam/designer_autosplit1.png" /></p>
+<p>We have entered "N" as the parameter to split by. In addition to this entry, a parameters element that includes "N" must be attached to the split element.</p>
+<ul>
+<li><strong>Time settings</strong>: - Min Accel / Decel Time: 20 seconds. This is the minimum time threshold for our Accel/ Decel range.  We won't have any splits that start before 20 seconds, so we can leave this setting.</li>
+<li>Steady-State Time: 30 seconds. This sets the minimum time required with no large change in the parameter to be considered steady-state. Because there are no sections of our Accel/Decel without large change for longer than 30 seconds, there will be no "Steady" splits in our data.</li>
+<li>Min Split Time: 30 seconds. This sets the minimum length of the input file. Because our file is longer than 30 seconds, it will be split. If our file were shorter than the entered 30 seconds, it would be marked "X" - Not split.</li>
+<li><strong>Transient Settings</strong>: - Transient Threshold (% of max): 10%. This sets the minimum change (as percent of largest data value) required to trigger an accel/decel. This number would need to be higher if the data had many large jumps and drops. Because our data is a stead accel/decel 10% is more than enough to trigger the accel/decel.</li>
+<li>Transient Threshold (Magnitude): Unchecked. This sets the minimum change in data value required to trigger an accel/decel. If both "% max" and "Magnitude" are checked, DX will use the smaller value to trigger the accel/decel.</li>
+<li><strong>Noise Settings</strong>: - Exclude spikes from processing: Unchecked.  Activating this will allow the split element to ignore spikes and drops in the data to better determine Accel/Decel ranges.  When enabled, the split element will compare data with a spline curve to determine erroneous samples. Because there are no spikes or drops in data in our file, we can leave this unchecked.</li>
+<li>Splinefit Curve Order: This is the Degree of polynomials used for the spline (default = 3)</li>
+<li>Max Splinefit Error: This sets the max error permitted between data and spline fit of data. Points that exceed this value will be removed from processing.</li>
+<li>Max Data Error: This sets the max error permitted of invalid samples relative to total samples. If percent of invalid samples exceeds this value, file is marked as Not-Split (‘X’).</li>
+</ul>
+<p>Once this design and split has been run, the 2 files will appear in the viewer as follows:</p>
+<p><img alt="designer_autosplittree" src="sam/designer_autosplittree.png" /></p>
+<p>Once the trace for N has been plotted, the 2 halves of the file appear as follows:</p>
+<p><img alt="viewer_autosplit2" src="sam/viewer_autosplit2.png" /></p>
+<p>All signals and parameters are split along this time range.</p>
+<h3 id="manual-split">Manual Split<a class="headerlink" href="#manual-split" title="Permanent link">&para;</a></h3>
+<p>The <strong>Manual Split</strong> allows the user to enter specific splits and ranges based on time. In the below example, we will split the same file that was used in the auto split example into 5 separate splits to demonstrate the use of different DP flags and custom split naming.</p>
+<p>We will split the file along the following points:</p>
+<p><img alt="viewer_manualsplitmarkers" src="sam/viewer_manualsplitmarkers.png" /></p>
+<ul>
+<li>0-50 seconds (DP Flag A1)</li>
+<li>50-114 seconds (DP Flag A2)</li>
+<li>114-124 seconds (DP Flag Steady)</li>
+<li>124-200 seconds (DP Flag D1)</li>
+<li>200-240 seconds (DP Flag D2)</li>
+</ul>
+<p>Using the same design as the auto split example, we will switch the split element over to the Manual Split mode. Unlike the auto split setting, the manual split does not need a parameter specified in order to work. However, it must still be connected from a parameter element.</p>
+<p><img alt="designer_manualsplit1" src="sam/designer_manualsplit1.png" /></p>
+<p>To add a split range, click the +Add button. Once a split has been added, specify the Name, DP flag and range of the split. Do this as many times as is needed. Each split may be named, and custom DP flags may be chosen.</p>
+<p><img alt="designer_manualsplit2" src="sam/designer_manualsplit2.png" /></p>
+<p>Once processed, the data will appear in the viewer tree categorized by block number and split name. The DP flag will also appear next to the split name.</p>
+<p><img alt="viewer_manualsplittree" src="sam/viewer_manualsplittree.png" /></p>
+<p>Data from the split can then be overlaid in the viewer and plotted against signals.</p>
+<p><img alt="viewer_manualsplitoverlay1" src="sam/viewer_manualsplitoverlay1.png" /></p>
+<p>All split data maintains IRIG or other timestamps, so enabling absolute time on a plot with all splits overlaid will show the original trace.</p>
+<p><img alt="viewer_manualsplitoverlay2" src="sam/viewer_manualsplitoverlay2.png" /></p>
+<h2 id="fft-element"><img alt="FFT_2" src="images/icon2/designer_fft.png" /> FFT Element<a class="headerlink" href="#fft-element" title="Permanent link">&para;</a></h2>
+<p>The <strong>FFT Element</strong> performs a specified Fast Fourier Transform algorithm on frequency domain data. The FFT element contains several different windows and types to use to better understand the data.</p>
+<p><img alt="designer_fftsettings1" src="sam/designer_fftsettings1.PNG" /></p>
+<p>The FFT Element dialog (shown above) contains the following settings:
+- Scaling - This option is used to set the FFT scaling upon transformation to the frequency domain. Settings available are: Single Peak (Pk), Peak to Peak (P2P) and Root Mean Square (RMS).
+- FFT Size - This specifies the data block size upon which FFT processing is performed. Supported values are powers of two between 128 and 131072
+- FFT Overlap - See below.
+- Window - Sets the windowing used on the time domain value prior to performing the FFT. This is used to reduce the spectral leakage between the lines of resolution. The available window types are:</p>
+<blockquote>
+<ul>
+<li>File Default</li>
+<li>Rectangular (no window)</li>
+<li>Blackman Harris (4 term)</li>
+<li>Hamming</li>
+<li>Hanning</li>
+<li>Gaussian</li>
+<li>Flat Top</li>
+</ul>
+</blockquote>
+<h3 id="fft-overlap">FFT Overlap<a class="headerlink" href="#fft-overlap" title="Permanent link">&para;</a></h3>
+<p>FFT overlap is the ratio of FFT size to block size. When the FFT size is greater than the base block size, multiple blocks are chained together to perform a higher resolution FFT. This increases overall signal FFT resolution and reduces averaging.</p>
+<p>The FFT uses center windowing, where the FFT window is centered about the block being reported. This means it uses half the overlap size from previous block(s) and half from next block(s). This center windowing approach provides better representation of the data at the reported block time.</p>
+<p>The graphic below demonstrates how overlap works on 1X, 2X, and 4X overlap.</p>
+<p><img alt="designer_FFTGraphic1" src="sam/designer_FFTGraphic1.PNG" /></p>
+<p><img alt="designer_FFTGraphic2" src="sam/designer_FFTGraphic2.PNG" /></p>
+<p><img alt="designer_FFTGraphic3" src="sam/designer_FFTGraphic3.PNG" /></p>
+<h2 id="advanced-digital-signal-processor-element"><img alt="PKE" src="images/icon2/designer_DSP.png" /> Advanced Digital Signal Processor Element<a class="headerlink" href="#advanced-digital-signal-processor-element" title="Permanent link">&para;</a></h2>
+<p>One of the main processing features of DX, the <strong>Advanced Digital Signal Processor</strong> (or <strong>Adv. DSP</strong>) uses APEX proprietary methods to parabolically interpolate engine data and extract the peaks from the FFT data. The Adv. DSP is included in all designs created from files. This processing yields clearer and more accurate data.</p>
+<p><img alt="designer_AdvDSP" src="sam/designer_AdvDSP.png" /></p>
+<ul>
+<li><strong>The Advanced Digital Signal Processor Element dialogue (shown above) contains the following settings:</strong>: - Maximum Peaks - The maximum number of peaks saved on a per-block basis.</li>
+<li>Peak Threshold - Minimum value for peak extraction (i.e. no peaks will be extracted below this level). Values greater than 0 may result in fewer peaks than requested.</li>
+<li>Frequency Range - Peaks will only be collected for frequencies that fall within the provided range.</li>
+</ul>
+<h3 id="examples-of-processed-data">Examples of Processed Data<a class="headerlink" href="#examples-of-processed-data" title="Permanent link">&para;</a></h3>
+<p>Below are some examples of how the Advanced Digital Signal Processing Element collects and displays peak data.</p>
+<ul>
+<li><strong>Example 1 - Magnitude+Envelope Plots</strong>: - In this example, we have zoomed in on a small section of a Magnitude+Envelope plot with each datapoint marked with a dot.</li>
+<li>On the top plot is the processed data, on the bottom plot is the straight FFT data.</li>
+<li>Note the extra points drawn between the spectral lines on the processed plot. These points are where a peak occurred between the spectral lines.</li>
+</ul>
+<p><img alt="viewer_AdvDSPvsFFT_magenv" src="sam/viewer_AdvDSPvsFFT_magenv.png" /></p>
+<ul>
+<li>Below is a gif of the file to demonstrate this more clearly.</li>
+</ul>
+<h1 id="image-samdesigner_peaksdemogif">.. image:: sam/designer_peaksdemo.gif<a class="headerlink" href="#image-samdesigner_peaksdemogif" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Example 2 - Campbell Plots</strong>: - In this example we have compared FFT data with Advanced Digital Signal Processed data on two Campbell plots. On the right is the FFT data, on the left is the peak data.</li>
+<li>Campbell plots display only peak data when processing has been applied to the file, so this yields much more accurate - but less - data on the plot.</li>
+</ul>
+<p><img alt="viewer_AdvDSPvsFFT_campbell" src="sam/viewer_AdvDSPvsFFT_campbell.png" /></p>
+<ul>
+<li><strong>Example 3 - Z-mod Plots</strong>: - On the left is a Z-mod plot of the FFT data for a signal, on the right is the processed data of the same plot.</li>
+<li>As with Campbell plots, Z-mod plots will show only the peak data on processed files, so spectral lines will be eliminated from the plots, revealing much cleaner data.</li>
+</ul>
+<p><img alt="viewer_AdvDSPvsFFT_zmod" src="sam/viewer_AdvDSPvsFFT_zmod.png" /></p>
+<h2 id="filter-elements"><img alt="Filter_Digital" src="images/icon2/designer_digitalnoise.png" /> <img alt="Filter_Peak" src="images/icon2/designer_peaknoise.png" /> Filter Elements<a class="headerlink" href="#filter-elements" title="Permanent link">&para;</a></h2>
+<p>DX provides a number of different digital and noise filters to help eliminate noise and unneeded data, while leaving data that is important available and easy to view. DX filters are plugin based, so whenever a filter is used, the element will process using a specific file within the DX bin directory.</p>
+<h3 id="file-default-filter-settings">"File Default" Filter Settings<a class="headerlink" href="#file-default-filter-settings" title="Permanent link">&para;</a></h3>
+<p>DX supports two types of filters: <strong>Digital Filters</strong> which operate on time domain data, and <strong>Peak Filters</strong> which operate on peaks (data process by the <a href="#pke-advanced-digital-signal-processor-element">Advanced Digital Signal Processor</a>). Filtered peaks are flagged as noise. Both types accept "File Default" as the Plugin/Filter name which will keep all digital and/or peak filters already specified in the file's setup.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only filters included in a design are processed - when using a file format that supports filter specification (like APEX RWX files) they will be ignored if a Digital and/or a Peak filter with "File Default" as the Plugin/Filter name is not included.</p>
+</div>
+<p><img alt="designer_FileDefaultSpikeFilter" src="sam/designer_FileDefaultSpikeFilter.png" /></p>
+<p><em>A design with 3 output paths, 1 with the spike filter setup in the file, 1 with the signal without filtering, and 1 with "file default" selected on the digital filter</em></p>
+<p><img alt="viewer_FileDefaultSpikeFilterCompare" src="sam/viewer_FileDefaultSpikeFilterCompare.png" /></p>
+<ul>
+<li>Those 3 signals as DC History plots. On the top plot is the signal chain without filtering, the middle plot is the Spike Filter chain with a setup that matches the file, and the bottom plot is the "file default" digital filter chain.</li>
+</ul>
+<p>When "Design from File" is used on a file that contains a filtered signal, the filter will appear in the design.</p>
+<h3 id="digital-filters"><img alt="Filter_Digital" src="images/icon2/designer_digitalnoise.png" /> Digital Filters<a class="headerlink" href="#digital-filters" title="Permanent link">&para;</a></h3>
+<p>The <strong>Digital Filter</strong> element applies specialized filtering plugins to specific signals for a selected set of files. The digital filter element includes the following filters:</p>
+<ul>
+<li><a href="#task_digital_filtering_spike">Spike Filter (spikefilter)</a></li>
+<li><a href="#task_digital_filtering_fir">Finite Impulse Response (firfilter)</a></li>
+<li><a href="#task_digital_filtering_iir">High Pass Infinite Impulse Response (Butterworth) (iirfilter)</a></li>
+<li><a href="#task_halfpower">Half Power Noise Filter (halfpower)</a></li>
+<li><a href="#task_windowstats">Windowed Stats Plugin (windowstats)</a></li>
+<li><a href="#task_thermocouple">Thermocouple Plugin (thermocouple)</a></li>
+</ul>
+<p><img alt="designer_DigitalFilterDialogue1" src="sam/designer_DigitalFilterDialogue1.png" /></p>
+<p><img alt="designer_DigitalFilterDialogue2" src="sam/designer_DigitalFilterDialogue2.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Digital filtering can only be applied to unprocessed files. APEX PKX (Peak) files will not be affected by the filter.</p>
+</div>
+<p>A detailed description of each filter plugin is available in the description section of the element dialogue. Expand the element by grabbing the corners for easier reading. Every plugin requires a different set of arguments.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Filter elements may be chained together in any order desired. Because filters are applied in series, they can stack and affect each other.</p>
+</div>
+<p>The FIR &amp; IIR filters that are included with the DX distribution are located in <DX Installation Folder>/bin/filters. The FIR filters begin with FIR and the IIR filters begin with IIR. Custom filters may be designed and used as long as the filter file is provided in this location. The filter files are text files and should be viewed to understand the format required. An example of generating a high-performance FIR filter is provided in the FIR filter section below.</p>
+<h4 id="spike-filter">Spike Filter<a class="headerlink" href="#spike-filter" title="Permanent link">&para;</a></h4>
+<p>The <strong>Spike Filter</strong> identifies periodic random high amplitude events and, depending upon user defined options, either flags spectral peaks within the block as noise or replaces the spike with an estimated amplitude. The spike filter operates on time domain data using a block-by-block basis. The spike filter uses the block size found in the FFT settings, and the result applies to all peaks within the block after FFT processing. Because the spike filter requires time domain data as input, it will not function on processed (spectral domain) data.</p>
+<p>The filter has the following inputs:</p>
+<p>CFL MAXN MAXW CSAT</p>
+<p><em>Where:</em></p>
+<blockquote>
+<ul>
+<li>CFL: Crest Factor Limit, samples above this limit are considered noise. The
+  crest factor is the ratio of a sample's deviation from the data block's mean
+  value versus the data block's RMS average. [Default = 4]</li>
+<li>MAXN: Maximum number of noise spikes the filter will remove from a data
+  block. [Default = 4]</li>
+<li>MAXW: Maximum permitted width of a noise spike the filter will remove from a
+  data block. [Default = 6]</li>
+<li>CSAT: When non-zero then re-check the data for saturation if it was flagged
+  as saturated, and if this filter removed any spikes. [Default = 0]</li>
+</ul>
+</blockquote>
+<p>If the input data block contains more spikes or wider spike(s) than the
+specified limits, the data is not modified at all. If the count and width(s) of
+the detected spikes are within the specified limits then all found spikes are
+removed via linear interpolation using samples on the sides of each spike.</p>
+<p>This filter adds the number of spikes as a 1/block statistics value to the
+channel's stats.</p>
+<p>The filter operates as follows:</p>
+<blockquote>
+<ol>
+<li>Segregate the time domain data into blocks of equal size as defined by the FFT.</li>
+<li>If possible, pad block beginning, and add 2*MAXW samples to the block end to accommodate spikes at either the beginning or end of a block.</li>
+<li>
+<p>Compute block mean value:</p>
+</li>
+<li>
+<p>Compute block RMS value:</p>
+</li>
+<li>
+<p>Compute upper and lower limits:</p>
+</li>
+<li>
+<p>Identify any samples that exceed either upper or lower limit.</p>
+</li>
+<li>If any samples exceed limits:</li>
+</ol>
+<blockquote>
+<ol>
+<li>Categorize samples into spikes. Consecutive samples equals a single spike.</li>
+<li>Count the number of spikes. If the number of spikes exceeds MAXN then flag the entire block of data as noise.</li>
+<li>If the number of samples in any  individual spike exceeds MAXW then flag the entire block of data as noise.</li>
+<li>If either MAXN or MAXW are exceeded, proceed to next block. #2 above.</li>
+<li>Replace spike with linearly interpolated value and do NOT flag the block as noisy.</li>
+<li>Repeat from #2 above for next block.</li>
+</ol>
+</blockquote>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Spikes are linearly interpolated over the range of the spike width (in samples) +- spike width.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Spike filter comes in two parts - a digital filter and a peak filter. As the spike filter is applied to blocked time domain data, any blocks identified as noise and used during spectral processing result in the spectral blocks also being flagged as noise if the noisespikes plugin is implemented. The time domain block size and the spectral domain block size may be different if an overlap is used to obtain the requested resolution and bandwidth. This means that a <strong>Digital</strong> filter to flag candidates and a <strong>Peak</strong> filter must be used to change the flagged candidates to noise.</p>
+</div>
+<h4 id="fir-filter">FIR Filter<a class="headerlink" href="#fir-filter" title="Permanent link">&para;</a></h4>
+<h3 id="fir-filter-plugin">FIR Filter Plugin<a class="headerlink" href="#fir-filter-plugin" title="Permanent link">&para;</a></h3>
+<p>This plugin implements an FIR (Finite Impulse Response) digital filter. These
+filters execute at the <em>raw plugin</em> stage of the data processing. This module
+is activated by entering a line with one of the following two forms in the
+processing configuration:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>*Type Proto Order Fmin [Fmax [Ripple [Atten]]]*
+</code></pre></div>
+<p><img alt="dialog_digital_filter_FIR" src="sam3/dialog_digital_filter_FIR.png" /></p>
+<p><em>Where:</em></p>
+<blockquote>
+<ul>
+<li>Type: L, H, N, B.</li>
+</ul>
+<blockquote>
+<ul>
+<li>L = Low pass</li>
+<li>H = High pass</li>
+<li>N = Notch</li>
+<li>B = Band pass</li>
+<li>
+<p>Proto: PM, HN, HM, NU, BL, BH, BN, GA.</p>
+</li>
+<li>
+<p>PM = Parks-McClellan optimal filter design (recommended).</p>
+</li>
+<li>HN = DFT generated filter with Hanning Window.</li>
+<li>HM = DFT generated filter with Hamming Window.</li>
+<li>NU = DFT generated filter with Nuttall Window.</li>
+<li>BL = DFT generated filter with Blackman Window.</li>
+<li>BH = DFT generated filter with Blackman-Harris Window.</li>
+<li>BN = DFT generated filter with Blackman-Nuttall Window.</li>
+<li>GA = DFT generated filter with Gaussian Window.</li>
+<li>Order: Filter order (number of 'taps').</li>
+<li>Fmin: Filter frequency (Low end value for notch and band pass).</li>
+<li>Fmax: High end frequency value for notch and band pass.</li>
+<li>Tune: Tuning parameter for 'PM' filters.</li>
+<li>File: Filter coefficient file to use. See below.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>Synthesized Filters</strong></p>
+<p>All frequency specifications are for the cutoff frequency (or 3dB point)
+of the filter. The built-in synthesizer will accept the 1..99% range of the
+channel's Nyquist rate for the filter frequencies. The accepted order range is
+5...253 for the FFT-based filters and 9..127 for the Parks-McClellan filter.</p>
+<p>The optional tuning parameter for the Parks-McClellan filter has a
+practical range of 0.5..2.0. It can be used to adjust the width of the filter's
+transition band. In general, a narrower transition band will mean more
+ripples and vice-versa. The default transition band size is determined based on
+the filter's order, and results in approximately 0.1dB pass-band ripple.</p>
+<p><strong>Filters Created from Data Files</strong></p>
+<p>This module supports loading FIR filter coefficients from a custom APEX defined
+CSV file format. Several such files have been included with this distribution,
+consult any of them for the supported syntax.</p>
+<blockquote>
+<ul>
+<li>Filter types L and H require only one additional argument: The filter file name.</li>
+<li>Filter types N and B require two filter file name arguments: These are used to
+  define the lower and upper frequencies of the resulting notch or band filter.</li>
+</ul>
+</blockquote>
+<p>All included filter files are defined as low pass filters with inversion and
+concatenation taking place within the plugin as necessary for H, N and B filter
+types. All files contain zero phase filters meaning that there will be no phase
+shift as a function of frequency when using them.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Pass Band (%SR)</th>
+<th>Stop Band (%SR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIR-LP-000175.csv</td>
+<td>0.175</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>FIR-LP-000175L.csv</td>
+<td>0.175</td>
+<td>1.925</td>
+</tr>
+<tr>
+<td>FIR-LP-00035.csv</td>
+<td>0.35</td>
+<td>3.85</td>
+</tr>
+<tr>
+<td>FIR-LP-00035L.csv</td>
+<td>0.35</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>FIR-LP-000525.csv</td>
+<td>0.525</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>FIR-LP-000525L.csv</td>
+<td>0.525</td>
+<td>2.33</td>
+</tr>
+<tr>
+<td>FIR-LP-0007L.csv</td>
+<td>0.7</td>
+<td>2.375</td>
+</tr>
+<tr>
+<td>FIR-LP-000875.csv</td>
+<td>0.875</td>
+<td>4.675</td>
+</tr>
+<tr>
+<td>FIR-LP-000875L.csv</td>
+<td>0.875</td>
+<td>2.75</td>
+</tr>
+<tr>
+<td>FIR-LP-00105.csv</td>
+<td>1.05</td>
+<td>4.75</td>
+</tr>
+<tr>
+<td>FIR-LP-00105L.csv</td>
+<td>1.05</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>FIR-LP-001225.csv</td>
+<td>1.225</td>
+<td>4.78</td>
+</tr>
+<tr>
+<td>FIR-LP-001225L.csv</td>
+<td>1.225</td>
+<td>3.1125</td>
+</tr>
+<tr>
+<td>FIR-LP-0014.csv</td>
+<td>1.4</td>
+<td>4.85</td>
+</tr>
+<tr>
+<td>FIR-LP-0014L.csv</td>
+<td>1.4</td>
+<td>3.1875</td>
+</tr>
+<tr>
+<td>FIR-LP-001575.csv</td>
+<td>1.575</td>
+<td>4.95</td>
+</tr>
+<tr>
+<td>FIR-LP-001575L.csv</td>
+<td>1.575</td>
+<td>3.275</td>
+</tr>
+<tr>
+<td>FIR-LP-00175.csv</td>
+<td>1.75</td>
+<td>5.475</td>
+</tr>
+<tr>
+<td>FIR-LP-00175L.csv</td>
+<td>1.75</td>
+<td>3.615</td>
+</tr>
+<tr>
+<td>FIR-LP-025.csv</td>
+<td>2.5</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>FIR-LP-050.csv</td>
+<td>5.0</td>
+<td>12.5</td>
+</tr>
+<tr>
+<td>FIR-LP-075.csv</td>
+<td>7.5</td>
+<td>15.0</td>
+</tr>
+<tr>
+<td>FIR-LP-100.csv</td>
+<td>10.0</td>
+<td>17.5</td>
+</tr>
+<tr>
+<td>FIR-LP-125.csv</td>
+<td>12.5</td>
+<td>20.0</td>
+</tr>
+<tr>
+<td>FIR-LP-150.csv</td>
+<td>15.0</td>
+<td>22.5</td>
+</tr>
+<tr>
+<td>FIR-LP-175.csv</td>
+<td>17.5</td>
+<td>25.0</td>
+</tr>
+<tr>
+<td>FIR-LP-200.csv</td>
+<td>20.0</td>
+<td>27.5</td>
+</tr>
+<tr>
+<td>FIR-LP-225.csv</td>
+<td>22.5</td>
+<td>30.0</td>
+</tr>
+<tr>
+<td>FIR-LP-250.csv</td>
+<td>25.0</td>
+<td>32.5</td>
+</tr>
+<tr>
+<td>FIR-LP-275.csv</td>
+<td>27.5</td>
+<td>35.0</td>
+</tr>
+<tr>
+<td>FIR-LP-300.csv</td>
+<td>30.0</td>
+<td>37.5</td>
+</tr>
+<tr>
+<td>FIR-LP-325.csv</td>
+<td>32.5</td>
+<td>40.0</td>
+</tr>
+<tr>
+<td>FIR-LP-350.csv</td>
+<td>35.0</td>
+<td>42.5</td>
+</tr>
+<tr>
+<td>FIR-LP-375.csv</td>
+<td>37.5</td>
+<td>45.0</td>
+</tr>
+</tbody>
+</table>
+<p>The FIR filters included with DX are installed under the 'Filters' sub-directory of the installation folder. The pass band and stop band are listed as a percentage of the sample
+rate for the channel. Keep in mind that the pass and stop band values will swap
+whenever the filter is transformed for a high pass application. The files in this folder can be used as examples for developing additional filters. The maximum number of FIR filter coefficients is 127.</p>
+<p>As an example, we will create a high performance FIR filter using MATLAB. The filter requirements are to have a passband frequency of 3% of the sample rate and a stopband frequency of 10% of the sample rate. The MATLAB code to generate an equiripple FIR filter is as follows:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">% Begin</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">N</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">110</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c">% Filter Order &lt;br&gt;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">Fpass</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.06</span><span class="p">;</span><span class="w"> </span><span class="n">Passband</span><span class="w"> </span><span class="s">Frequency</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">Fstop</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.2</span><span class="p">;</span><span class="w"> </span><span class="n">Stopband</span><span class="w"> </span><span class="s">Frequency</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c">% generate the filter coefficients</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">firpm</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="w"> </span><span class="n">Fpass</span><span class="w"> </span><span class="n">Fstop</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">]);</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c">% compute the frequency response</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">[</span><span class="n">h</span><span class="p">,</span><span class="n">w</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">freqz</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">8192</span><span class="p">);</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="c">% compute the passband ripple</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">[</span><span class="o">~</span><span class="p">,</span><span class="n">imin</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">Fpass</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="o">/</span><span class="nb">pi</span><span class="p">));</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">passbandRipple</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">h</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">imin</span><span class="p">)))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="c">% compute stopband attenuation</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="p">[</span><span class="o">~</span><span class="p">,</span><span class="n">imin</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">Fstop</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="o">/</span><span class="nb">pi</span><span class="p">));</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">stopbandAttenuation</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">h</span><span class="p">(</span><span class="n">imin</span><span class="p">:</span><span class="k">end</span><span class="p">)));</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="c">% End</span>
+</code></pre></div>
+<p>We now have all the information necessary to generate the filter file. Next, format the information as required by the filter file, i.e.,</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>filter,FIR-LP-030,
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>type,LOW,
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>stopband,0.030,
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>passband,0.100,
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>ripple,0.00000033,
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>attenuation,0.00000036,
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>comment,MATLAB generated FIR filter,
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>gain,1.000,
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>coeff,-55,6.79798942468e-07,
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>coeff,-54,2.30474200819e-06,
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>coeff,-53,5.12801312455e-06,
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>coeff,-52,9.56181571133e-06,
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>coeff,-51,1.48535048763e-05,
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>coeff,-50,1.98108246925e-05,
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>coeff,-49,2.17706902965e-05,
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>.
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>.
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>.
+</code></pre></div>
+<p>The filters are used dynamically meaning that the filter folder can be updated while DX is open. Any task that requires the data to be processed will then use the filter. If the filter is not present, DX will issue an error. The Data Viewer does require the filter to be in place prior to launch.</p>
+<h4 id="iir-filters">IIR Filters<a class="headerlink" href="#iir-filters" title="Permanent link">&para;</a></h4>
+<p>This plugin implements an <strong>IIR (Infinite Impulse Response) high-pass digital filter.</strong> This module is activated by entering the following in the Arguments field:</p>
+<blockquote>
+<p>Filter File: <a href="#task_digital_filtering_iir_table">see below</a></p>
+</blockquote>
+<p>Filters are high pass only and not invertible. Most filters have 3 orders: 3, 6 and 10. The filter order dictates the sharpness of the transition region between the cutoff and pass band frequencies.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These filters will cause a phase distortion in the data therefore they should not be used if phase retention is desired.</p>
+</div>
+<p>Example:</p>
+<p>High pass filter of order 3 This plugin implements an IIR (Infinite Impulse Response) digital filter. This
+plugin is used at the <strong>time plugin</strong> stage of the processing.  It is activated
+by entering a line with one of the following two forms in the processing
+configuration:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>*Type Proto Order Fmin [Fmax [Ripple [Atten]]]*
+</code></pre></div>
+<p><img alt="dialog_digital_filter_IIR" src="sam3/dialog_digital_filter_IIR.png" /></p>
+<p><em>Where:</em></p>
+<blockquote>
+<ul>
+<li>Type: L, H, N, B.</li>
+</ul>
+<blockquote>
+<ul>
+<li>L = Low pass</li>
+<li>H = High pass</li>
+<li>N = Notch</li>
+<li>B = Band pass</li>
+<li>
+<p>Proto: BU, BE, CH, IC, EL.</p>
+</li>
+<li>
+<p>BU = Butterworth Filter.</p>
+</li>
+<li>BE = Bessel Filter.</li>
+<li>CH = Chebyshev Filter.</li>
+<li>IC = Inverse Chebyshev Filter.</li>
+<li>EL = Elliptical Filter.</li>
+<li>Order: Filter order (number of 'poles' and 'zeros').</li>
+<li>Fmin: Filter frequency (Low end value for notch and band pass).</li>
+<li>Fmax: High end frequency value for notch and band pass.</li>
+<li>Ripple: Pass band ripple in dB (0.01..6.0).</li>
+<li>Atten: Minimum stop band attenuation in dB (30..120).</li>
+<li>File: Filter coefficient file to use. See below.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>Synthesized Filters</strong></p>
+<p>All frequency specifications are for the cutoff frequency (or 3dB point) of the
+filter. The built-in synthesizer will accept the 0.05..99% range of the
+channel's Nyquist rate for the filter frequencies. The accepted order range is
+1..10. The Elliptical and both Chebyshev filter types can be tuned with the
+optional pass band ripple and stop band attenuation parameters. Defaults are
+0.1dB for ripple and 60dB for attenuation. Generally, using more permissive
+values for these will result in a sharper transition band.</p>
+<p><strong>Filters Created from Data Files</strong></p>
+<p>This module supports loading IIR filter coefficients from a custom APEX defined
+file format. Several such files have been included with this distribution,
+consult any of them for the supported syntax. Matlab generated 'FCF' format
+files are also supported.</p>
+<p>The included filter files are pre-generated low frequency high pass Butterworth
+filters mostly intended for removing low frequency noise (such as 50 or 60 Hz
+power, etc..) from measured channels. These filters are <strong>not</strong> invertible
+(unlike the FIR filter files listed above). Their naming convention is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>IIR_H_BU_###_##.dat
+</code></pre></div>
+<p>Where the first group of three digits represents the cutoff frequency in
+1/1000<sup>th</sup>-s of the sample rate. The second two-digit group indicates the filter
+order (3, 6 or 10). Filters were generated for every 1/1000<sup>th</sup> increment in the
+cutoff frequency, but only the numerically stable ones are included in this
+software distribution.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>IIR filters will cause a phase distortion in the data. They should
+not be used if phase retention is desired.</p>
+</div>
+<h4 id="half-power-filter">Half Power Filter<a class="headerlink" href="#half-power-filter" title="Permanent link">&para;</a></h4>
+<p>Filter flags peaks as noise if the neighboring peaks surrounding the peak being tested are less than 1/sqrt(2) times the peak being tested. Meaning this plugin identifies spectral peaks that are above the surrounding noise floor.</p>
+<p>The APEX <strong>Half Power Filter</strong> interrogates each spectral peak for every block of data and compares the amplitude of the surrounding spectral values against the half power amplitude of the peak. The half power amplitude of the peak is simply the amplitude of the peak divided by the square root of two.  If the neighboring spectral values are above the half power amplitude of the peak, then the peak is flagged as noise.  If the neighboring spectral values are below the half power point of the peak, the peak passes the filter as a valid peak (see figure).</p>
+<p><img alt="Filter Half Power Diagram" src="images/design/wf_filter_half_power_dia.jpg" /></p>
+<p>The idea behind the filter is that “important peaks” are those that rise above the noise floor as identified by the half power method.  This method is also sometimes used to compute damping so is an accepted way to identify responses that generally draw attention.</p>
+<h3 id="thermocouple-plugin">Thermocouple Plugin<a class="headerlink" href="#thermocouple-plugin" title="Permanent link">&para;</a></h3>
+<p>This plugin converts measured DC voltage data into a temperature value using
+standard thermocouple (type B, E, J, K, N, R, S, T) conversion tables available
+from NIST. Output can be scaled in different temperature units. This plugin
+executes at the <strong>time plugin</strong> stage of the data processing. It is activated by
+the following configuration line:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>*TYPE CJC UNIT*
+</code></pre></div>
+<p>image:: sam3/dialog_digital_filter_thermocouple.png</p>
+<p>Where:</p>
+<blockquote>
+<ul>
+<li>TYPE: thermocouple type (B, E, J, K, N, R, S, T)</li>
+<li>CJC: cold junction compensation</li>
+<li>UNIT: temperature units (K, C, F)</li>
+</ul>
+</blockquote>
+<h3 id="windowed-stats-plugin">Windowed Stats Plugin<a class="headerlink" href="#windowed-stats-plugin" title="Permanent link">&para;</a></h3>
+<p>This plugin produces a copy of the 'standard' APEX DS/DX channel stats over a
+longer time window instead of the duration of a single block. The new statistics
+are available under signals in the plot data selector tree and can be used in
+the alarms window. This plugin executes at the <strong>time plugin</strong> stage of the data
+processing.  It is activated by the following configuration line setup:</p>
+<p>avgtime</p>
+<p>image:: sam3/dialog_digital_filter_windowstats.png</p>
+<p>Where:</p>
+<blockquote>
+<p>avgtime: time interval in seconds over which the stats will be
+averaged. Specify time range from 0.01 to 10.00 seconds.</p>
+</blockquote>
+<h3 id="peak-filter"><img alt="Filter_Peak" src="images/icon2/designer_peaknoise.png" /> Peak Filter<a class="headerlink" href="#peak-filter" title="Permanent link">&para;</a></h3>
+<p>The <strong>Peak Filter</strong> seeks to use a series of algorithms to identify noise. If any positive determination of noise has been made, all spectral peaks within the flagged block will be marked as noise. Blocks marked as noise will be ignored by end-of-chain processes such as the Automatic Response Detection Elements. Because the peak filter only processes peak data collected from the Advanced Digital Signal Processor, it must be placed at the end of the process chain, connected from the <a href="#pke-advanced-digital-signal-processor-element">Adv. DSP</a> or another Peak Filter.</p>
+<p>There are 2 sections of the Peak Filter element dialogue: Noise Plugins and Noise Definition Files.</p>
+<p><img alt="designer_peakfilterdialogue1" src="sam/designer_peakfilterdialogue1.png" /></p>
+<p>There are 14 total noise plugins with adjustable arguments. Select a noise plugin by using the dropdown menu. Arguments are then added to the plugin accordingly. Not all plugins will have arguments. Arguments are detailed in the plugin description within the dialogue box. For easier reading, expand the dialogue box. More detail on each filter is found below.</p>
+<p>Noise Definition files are files created in the viewer by <a href="view.html#manual-noise-editing">manually drawing noise onto a Campbell plot.</a> Because noise definition files are created using specific data, they should only be applied to the same data file they were created with.</p>
+<h4 id="noisespikes">noisespikes<a class="headerlink" href="#noisespikes" title="Permanent link">&para;</a></h4>
+<p>This plugin marks those blocks as noise that were identified using the spikefilter in the digital filtering element. When a <a href="#task_digital_filtering_spike">spike filter</a> is used, it is applied only to the time domain data, meaning that if spikes occur on peaks (in between spectral lines and found by the <a href="#pke-advanced-digital-signal-processor-element">Advanced Digital Signal Processor</a>), the spike filter will not be able to remove the spike. However, the spike filter will identify those peaks that it cannot smooth and flag them to be marked as noise by the noisespikes plugin in the Peak Noise element. When the noisespikes element is applied, it will mark all peaks within a flagged block as noise. If all spikes were removed by the spikefilter, or no spikes were found, no peaks will be flagged as noise.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As the spike filter is applied to blocked time domain data, any blocks identified as noise that are used during spectral processing result in the spectral blocks also being flagged as noise. The time domain block size and the spectral domain block size may be different if an overlap is used to obtain the requested resolution and bandwidth.</p>
+</div>
+<h4 id="noisesat">noisesat<a class="headerlink" href="#noisesat" title="Permanent link">&para;</a></h4>
+<p>The noisesat filter is a clipping filter that will mark all peaks as noise within a block where clipping has been detected. Peaks are flagged if either the overall time domain or DC value equals the A/D saturation level. The comparison is made using volts as derived from the A/D bit resolution and engineering unit conversion values EU A and EU B. Both DC and AC saturation levels are evaluated. If either the DC value or the AC value equals the saturation voltage, all peaks within the block are flagged as noise.</p>
+<h4 id="noise1stoa">noise1stoa<a class="headerlink" href="#noise1stoa" title="Permanent link">&para;</a></h4>
+<p>This plugin implements a specific noise tagging algorithm based on the
+First Peak versus Overall Amplitude ratio test. The algorithm has
+the following arguments:</p>
+<ul>
+<li>MINRATIO: Minimum permitted ratio between the first peak and time overall amplitude</li>
+</ul>
+<p>The default value is:</p>
+<blockquote>
+<p>MINRATIO = 0.3</p>
+</blockquote>
+<p>If the ratio between the maximum peak and the time overall value is
+less than MINRATIO all peaks within the data block are flagged as noise.</p>
+<p>The test adds the ratio as a 1/block statistics value to the channels
+history and contributes to the channel's 1/block noise flag.</p>
+<blockquote>
+<blockquote>
+<p>[!NOTE]
+This module applies to processed data only.</p>
+</blockquote>
+</blockquote>
+<h4 id="engine-order-noiseeo">Engine order (noiseeo)<a class="headerlink" href="#engine-order-noiseeo" title="Permanent link">&para;</a></h4>
+<p>Description: Identify peaks as noise for a user defined engine order and tolerance.</p>
+<ul>
+<li><strong>Input fields:</strong>: - PARAMETER:  Speed based parameter for determining engine order.</li>
+<li>EO:  Engine order.</li>
+<li>TOLERANCE:  Engine order tolerance.</li>
+</ul>
+<p>Example:
+To flag as noise all peaks along engine order 9.9 to 10.1 using parameter N, enter the following:</p>
+<p>N 10 0.1</p>
+<h4 id="parameter-range-noiseparam">Parameter range (noiseparam)<a class="headerlink" href="#parameter-range-noiseparam" title="Permanent link">&para;</a></h4>
+<p>Description:  Identify peaks as noise for a user defined parameter range.</p>
+<ul>
+<li><strong>Input fields:</strong>: - PARAMETER:  Parameter name.</li>
+<li>VALUE:  Midpoint of parameter range.</li>
+<li>TOLERANCE:  Single peak parameter tolerance.</li>
+</ul>
+<p>Example:
+To flag as noise all peaks for parameter N from 9000 to 10000, enter the following:</p>
+<p>N 9500 500</p>
+<h4 id="frequency-range-noisefreq">Frequency range (noisefreq)<a class="headerlink" href="#frequency-range-noisefreq" title="Permanent link">&para;</a></h4>
+<p>Description:  Identify peaks as noise for a user defined frequency range.</p>
+<ul>
+<li><strong>Input fields:</strong>: - FREQUENCY:  Midpoint of frequency range.</li>
+<li>TOLERANCE:  Single peak frequency tolerance.</li>
+</ul>
+<p>Example:
+To flag as noise all peaks from 55 Hz to 65 Hz, enter the following:</p>
+<p>60 5</p>
+<h4 id="noise-definition-files">Noise Definition Files<a class="headerlink" href="#noise-definition-files" title="Permanent link">&para;</a></h4>
+<p>Once noise has been <a href="view.html#manual-noise-editing">manually drawn onto a Campbell plot in the viewer.</a>, it can be added as a noise definition file within the Peak Filter and will function the same way as a noise plugin does once within the Viewer. To add manual noise to a Peak Filter, click on the "Noise definition Files" button within the element, click "Add," and then choose a file to add to the list.</p>
+<h3 id="plugin-directories">Plugin Directories<a class="headerlink" href="#plugin-directories" title="Permanent link">&para;</a></h3>
+<p>Plugins must be located in the following directories in order to process:</p>
+<blockquote>
+<ul>
+<li>
+<ul>
+<li><strong>in the same directory as the application</strong>: - for example --- <code>/home/user/DX/bin</code></li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>in a subdirectory named "plugins" in the same directory as the application</strong>: - for example --- <code>/home/user/DX/bin/plugins</code></li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>in a subdirectory named "plugins" in the parent of directory which contains the application</strong>: - for example --- <code>/home/user/DX/plugins</code></li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>By default, plugins are located in the plugins folder in the DX bin directory. If this folder is changed, the changes must be reflected in the plugins section of DX preferences (located in the file menu.</p>
+<p>In addition to plugins some filters (FIR and IIR) require additional files which contain the settings. These files must be located in a directory named "filters" in one of the following directories:</p>
+<blockquote>
+<ul>
+<li>
+<ul>
+<li><strong>application directory</strong>: - for example --- <code>/home/user/DX/bin/filters</code></li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>the parent directory of the application directory</strong>: - for example --- <code>/home/user/DX/filters</code></li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>the parent directory of the parent directory of the application directory</strong>: - for example --- <code>/home/user/filters</code></li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>By default, filters are located in the filters folder in the DX bin directory.</p>
+<h2 id="automatic-response-detection-elements"><img alt="Grid_ARD" src="images/icon2/designer_ARDgrid.png" /> <img alt="EO_ARD" src="images/icon2/designer_ARDEO.png" /> <img alt="Largest_ARD" src="images/icon2/designer_ARDlargest.png" /> Automatic Response Detection Elements<a class="headerlink" href="#automatic-response-detection-elements" title="Permanent link">&para;</a></h2>
+<p>The <strong>Automatic Response Detection</strong> (formerly Collections) elements automatically identify and tabulate important responses from signals from one or more files. It is used to reduce/eliminate the need to review all signals for data points, transients, and files. All response detections are customizable and exportable for further processing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Automatic Response Detection Elements must be connected from the Advanced Digital Signal Processor element. While a processing chain will terminate with the Response detection elements (unless they are connected to an export element), they will appear in the signal tree under any viewer element that follows the Adv. DSP that they are connected to. See the <a href="connect.html">Connections Guide</a> for more on connections.</p>
+</div>
+<p><img alt="designer_ARDdesign1" src="sam/designer_ARDdesign1.png" /></p>
+<p><img alt="viewer_ARDdesign1" src="sam/viewer_ARDdesign1.png" /></p>
+<p>The Automatic Response Detection Element uses a speed parameter to collected peaks associated with the signals, so a speed parameter element must be present in the design and specified within the element. A speed parameter will be automatically assigned if it is included in the design after a Response Detection element is connected from the Adv. DSP.</p>
+<h3 id="mode-id">Mode ID<a class="headerlink" href="#mode-id" title="Permanent link">&para;</a></h3>
+<p>If a limits file is associated with the design, DX automatically assigns a Part Bias when computing the Mode ID. If no limits file is assigned, DX uses a signal bias. Each Automatic Response Detection Element contains a "Mode ID" tab for tuning the respective mode fit parameters based on contributions from frequency, magnitude, and phase.</p>
+<p><img alt="designer_ARDmodeID" src="sam/designer_ARDmodeID.png" /></p>
+<ul>
+<li>Frequency:  the "best" fit mode based on frequency is determined by performing a root-sum-square error calculation from all sensors on the part. If no response is found for corresponding sensors then that sensor is removed from the frequency fit calculation.</li>
+<li>Magnitude:  the "best" fit mode based on magnitude is determined by performing a root-sum-square error calculation from all sensors on the part using the relative magnitudes from each sensor compared to the relative absolute (magnitude ratios) as defined in the limits task. If no response is found for corresponding sensors then that sensor is assumed to have zero response, and it is retained in the magnitude fit calculation.</li>
+<li>Phase:  the "best" fit mode based on phase is determined by performing a root-sum-square error calculation from all sensors on the part using the cosine of the relative FFT phase with respect to the maximum responding sensor compared to the sign of the magnitude ratio defined in the limits task. If no response is found with magnitude above the value entered in the "Minimum Magnitude for phase fit" field then that sensor is removed from the phase fit calculation.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The frequency, magnitude, and phase fit contributions must sum to 1 before continuing to the next step.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Several of the fields in the collection elements accept a string value ("FileMin", "FileMax", "FileMax/10") instead of a specific numeric value. This is to allow a design to be used for several different files which may have different minimum or maximum frequency or parameter values. The string is replaced with the appropriate value when a file is processed.</p>
+</div>
+<p>All Response Detections can be run using either the Peak Domain or Time Domain based on a statistic (including noise). Time Domain peak collections operate over each parameter interval and identify the time (and associated block) at which the time domain statistic (Peak, Peak-to-Peak, RMS) reaches a maximum. Once this block has been identified, all peaks within the identified block above threshold are assigned a mode. The maximum magnitude peak for each unique mode is collected. If no limits are linked, then just the maximum peak is collected and all peaks collected have the same block number.</p>
+<h3 id="largest-response-detection-element"><img alt="Largest_ARD" src="images/icon2/designer_ARDlargest.png" /> Largest Response Detection Element<a class="headerlink" href="#largest-response-detection-element" title="Permanent link">&para;</a></h3>
+<p>The <strong>Largest Response Detection</strong> element will search an entire signal and extract the largest responses. Results can be narrowed down in the following ways:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Parameter Range:</strong>: 1. Specify Parameter range based on the speed parameter assigned to the Response Detection Element. Only peaks within the specified parameter range will be collected.</li>
+</ul>
+</li>
+<li>As mentioned above, string values are accepted in these fields such as "FileMax/10 or FileMin+50"</li>
+<li>
+<ul>
+<li><strong>Peaks to Collect:</strong>: 1. Sets the total number of peaks collected per signal.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>EO Tolerance:</strong>: 1. Used to compute Integral EO - specify engine order tolerance to identify a peak as integral or non-integral.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Magnitude Threshold</strong>: 1. Only collect peaks above a certain magnitude.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Minimum magnitude ratio for applying limit:</strong>: 1. If limits have been linked and ratios defined for modes, percent limits for modes with ratios below this value are not reported. This is intended to not skew the percent limit calculations for limits that may be very low.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Collect only on flagged noise</strong>: 1. If a noise filter has been used, or noise is defined in the file, collections will only be made on that noise.</li>
+</ul>
+</li>
+</ul>
+<h4 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h4>
+<p>In the below example, we are processing a test rig file with low vibratory responses. Everything over 350 Hz has been marked as noise and will not be taken into account by the Automatic Response Detection Elements.</p>
+<p>We have set up the Largest collections element to collect 5 total peaks. We have left the rest of the settings to default and are not using mode ID:</p>
+<p><img alt="designer_ARDlargestdialogue" src="sam/designer_ARDlargestdialogue.png" /></p>
+<p>After processing, we will create a plot of the first signal, SG01 and set the Y axis range to 350 to better see the important data. After we have done this, we can drag the Largest Response Detection from the viewer tree onto the plot and see the collection overlaid:</p>
+<p><img alt="viewer_ARDlargest1" src="sam/viewer_ARDlargest1.png" /></p>
+<p>The largest peaks in the signal have been collected. Zooming into these peaks will reveal that there are 5 total peaks collected:</p>
+<p><img alt="viewer_ARDlargest2" src="sam/viewer_ARDlargest2.png" /></p>
+<p>If any Auto Response Detection in the viewer tree is dragged directly to the grid, a table will be created with tabulated information for every collected peak. In this example, there are a total of 25 collected peaks, 5 per signal:</p>
+<p><img alt="viewer_ARDlargesttable" src="sam/viewer_ARDlargesttable.png" /></p>
+<h3 id="grid-response-detection-element"><img alt="Grid_ARD" src="images/icon2/designer_ARDgrid.png" /> Grid Response Detection Element<a class="headerlink" href="#grid-response-detection-element" title="Permanent link">&para;</a></h3>
+<p>The <strong>Grid Response Detection Element</strong> works the same as the Largest Response Detection Element, except instead of taking an entire signal into consideration at once, it splits each signal up into an evenly spaced grid and collects 1 peak per grid space. Results within a Grid Detection Element can be changed as follows:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Parameter Range:</strong>: 1. Specify Parameter range based on the speed parameter assigned to the Response Detection Element. Only peaks within the specified parameter range will be collected.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Parameter Bins</strong>: 1. The number of bins that lie between the parameter range specified. For example, if the parameter range is 1-100, and there are 4 parameter bins, then there will be 1 point collected between every 25 RPM (or other speed element unit).</li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The new 'All' option for Grid ARD will likely yield a larger number of peaks than using a large value such as '9999999'.</p>
+</div>
+<ul>
+<li>
+<ul>
+<li><strong>Frequency Range:</strong>: 1. Specify frequency range for the Grid Response Detection Element to take into account. Only peaks within the specified frequency range will be collected.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Frequency Bins</strong>: 1. The number of bins that lie between the frequency range specified. This functions the same as the Parameter bins, but for frequency.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>EO Tolerance:</strong>: 1. Used to compute Integral EO - specify engine order tolerance to identify a peak as integral or non-integral.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Magnitude Threshold</strong>: 1. Only collect peaks above a certain magnitude.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Minimum magnitude ratio for applying limit:</strong>: 1. If limits have been linked and ratios defined for modes, percent limits for modes with ratios below this value are not reported. This is intended to not skew the percent limit calculations for limits that may be very low.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Collect only on flagged noise</strong>: 1. If a noise filter has been used, or noise is defined in the file, collections will only be made on that noise.</li>
+</ul>
+</li>
+</ul>
+<h4 id="example_1">Example<a class="headerlink" href="#example_1" title="Permanent link">&para;</a></h4>
+<p>In the below example, we are processing a test rig file with low vibratory responses (same file as above). Everything over 350 Hz has been marked as noise and will not be taken into account by the Automatic Response Detection Elements.</p>
+<p>We have set up the Grid Collections element to collect 5 bins within the parameter range 0-2500 RPM (there are no responses before ~400 RPM) and 5 bins within the frequency range 0-350 Hertz. This means that there are grid lines every 500 RPM (2500/5) and grid lines every 70 Hertz (350/5). As can be seen below, there is one point collected in each grid space.</p>
+<p><img alt="viewer_ARDgridgrid" src="sam/viewer_ARDgridgrid.png" /></p>
+<p>The more bins there are, the smaller the grid space. Additionally, the smaller the data range for consideration, the smaller the grid space.</p>
+<h3 id="eo-response-detection-element"><img alt="EO_ARD" src="images/icon2/designer_ARDEO.png" /> EO Response Detection Element<a class="headerlink" href="#eo-response-detection-element" title="Permanent link">&para;</a></h3>
+<p><img alt="Dialog_ARD_EO_Settings" src="images/design/Dialog_ARD_EO_Settings.png" /></p>
+<p>The <strong>EO Response Detection</strong> element searches for important responses based on engine orders. If no limits are linked to the file, frequency space is divided into regular intervals. If limits are processed, the frequency space is defined by the limits file. The EO Response Detection element can be customized as follows:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Parameter Range</strong>: 1. Set the parameter range that the EO Response Detection takes into account. Based on speed parameter defined in the first field.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Frequency Range</strong>: 1. Set the frequency range that the EO Response Detection takes into account.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Number to Collect:</strong>: 1. Set the maximum number of Peaks to collect along a given EO. Settings changed in the "Advanced" tab will affect this number.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<ul>
+<li>
+<ul>
+<li><strong>Collect a range of IEOs</strong>: 1. This setting will take only a given range of Engine Orders into account when processing.</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<ul>
+<li>
+<ul>
+<li><strong>Collect for only these IEOs</strong>: 1. Select specific Engine Orders to take into account.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Collect additional non-integral peak</strong>: 1. Collects additional non-integral peaks</li>
+</ul>
+</li>
+</ul>
+<h3 id="advanced-tab">Advanced Tab<a class="headerlink" href="#advanced-tab" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The advanced tab provides additional settings that have good defaults for most cases. The primary purpose of the EO collection algorithm is to detect EO events. The collector will first collect all peaks along the EO line that are at or above the minimum set threshold. Afterwards, the algorithm will filter out peaks using the prominence level setting.</p>
+<p>Next, the algorithm looks for "Events" or "Blossoms" on the EO line. This is determined by identifying the peak and ensuring surrounding peaks (left and right) are below the half power threshold. The half power amplitude is set using the power ratio setting of the element. This requires that the surrounding peak magnitudes of the candidate are below the half power ratio threshold.</p>
+</div>
+<ul>
+<li>
+<ul>
+<li><strong>Noise Accommodation</strong>: 1. Computes noise level for EO speed using a spline estimation. Peaks wthin the noise level are considered to occur at the same speed. Enabling will result in more selective peak picking.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Prominence Level</strong>: 1. This setting provides the uniqueness of a peak to be above the x standard deviations from the mean peak amplitude. The default is 3. The higher this number, the more selective algorithm due to the uniqueness of the peaks. Setting a value of 0 should effectively turn this filtering off.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Power Ratio</strong>: 1. Setting this value to a smaller value will make the algorithm more selective as the power ratio threshold approaches 0. Setting this value to a value of 1 will require surrounding peaks to be less than the candidate magnitude. There is not a direct correlation between these set values and the "effective" peak threshold. However, setting a prominence level of 1 and given a power ratio of maximum value of 1, setting the peak threshold to less than (non-inclusive) Desired Peak threshold * sqrt(power ratio) should help. However, this requires there to be a peak surrounding the candidate peak &gt;= set threshold and &lt; candidate Peak * sqrt(power ratio). The safer approach would be to set the power ratio to the default of 0.5 and the peak threshold as desired peak threshold * sqrt(0.5).</li>
+</ul>
+</li>
+</ul>
+<h2 id="export-elements">Export Elements<a class="headerlink" href="#export-elements" title="Permanent link">&para;</a></h2>
+<p>DX supports a wide range of export options that can be used for file type conversion, tabulation, and reporting. These elements include Export RAW, Export Peaks, Export CSV, Export Automatic Response Detection, and <a href="report.html">Batch Reporting.</a></p>
+<p>Each of the following Export elements allows specification of either a file name directly or a template to use to create a file name - in either case the final file name will be modified to ensure nothing is being overwritten. Template names can contain one or more of the following special keys which are replaced by the appropriate value when the file is created. DX will organize exported files by input file name.</p>
+<blockquote>
+<ul>
+<li>
+<h1 id="e-element-name">E - element name<a class="headerlink" href="#e-element-name" title="Permanent link">&para;</a></h1>
+</li>
+<li>
+<h1 id="d-datapoint-flag">D - datapoint flag<a class="headerlink" href="#d-datapoint-flag" title="Permanent link">&para;</a></h1>
+</li>
+<li>
+<h1 id="f-input-file-name">F - input file name<a class="headerlink" href="#f-input-file-name" title="Permanent link">&para;</a></h1>
+</li>
+<li>
+<h1 id="n-datapoint-number">N - datapoint number<a class="headerlink" href="#n-datapoint-number" title="Permanent link">&para;</a></h1>
+</li>
+<li>
+<h1 id="s-split-block-range-t_start-end">S - split block range (T_start-end)<a class="headerlink" href="#s-split-block-range-t_start-end" title="Permanent link">&para;</a></h1>
+</li>
+<li>
+<h1 id="t-test-id">T - test id<a class="headerlink" href="#t-test-id" title="Permanent link">&para;</a></h1>
+</li>
+</ul>
+</blockquote>
+<ul>
+<li><strong>Below are some examples. The input file name is T1234.datx, and we are exporting peaks using the Peak Export element.</strong>: - #F becomes “TD1234.pkx”</li>
+<li>
+<h1 id="e-becomes-peak-exportpkx">E becomes “Peak Export.pkx”<a class="headerlink" href="#e-becomes-peak-exportpkx" title="Permanent link">&para;</a></h1>
+</li>
+<li>T#T.DP#N#D becomes “TD.DP001234A.Peak Export.pkx” (assuming test id is “D”, DP number is 1234, and DP type is “A”)</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The exported response detections are handled differently than other exporters. Response detections with the same file name are automatically concatenated and the collected information (settings used to create the response detection) are added to an index file in the same directory. An ID is added as the first column of the exported CSV, which matches the id associated with the settings in the index file.</p>
+</div>
+<h3 id="export-raw">Export RAW<a class="headerlink" href="#export-raw" title="Permanent link">&para;</a></h3>
+<p>The export RAW element can be used to export a matching or different dynamic data file type from anywhere in the process chain.</p>
+<ul>
+<li><strong>Export types include:</strong>: - APEX RAW files</li>
+<li>DSPCon DATX Files</li>
+<li>UFF 58 and 58b Files</li>
+<li>MATLAB Files</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li>Parameters are not included in UFF 58 and 58b files.</li>
+<li>MATLAB files export 1 file per signal and parameter</li>
+</ul>
+</div>
+<p>Export filename tags detailed above.</p>
+<h3 id="export-pkx">Export PKX<a class="headerlink" href="#export-pkx" title="Permanent link">&para;</a></h3>
+<p>Export PKX will export a processed APEX Peaks (PKX) file type. Because PKX files are a processed file type, they must be connected to, or after the Adv. DSP element.</p>
+<p>Export filename tags detailed above.</p>
+<h3 id="export-csv">Export CSV<a class="headerlink" href="#export-csv" title="Permanent link">&para;</a></h3>
+<p>The export CSV element is used to export various .csv file types to be used in other programs for reporting or further analysis. The Export CSV element can be connected anywhere in the process chain and will export only the data that is processed in the chain to that point. Ie. if an export csv element is connected from a signals element, it will only export the signal time domain data.</p>
+<ul>
+<li><strong>Export formats include:</strong>: - Time</li>
+<li>Time with Parameters</li>
+<li>Parameters</li>
+<li>Spectrum</li>
+<li>Spectrum Envelope</li>
+<li>Spectrum Average</li>
+<li>Extended Envelope</li>
+<li>Peaks</li>
+<li>Order Peaks</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike the rest of the CSV export options, Order Peaks CSV requires an Options section to be filled out in order to process. The format for this option is: [Speed Parameter(s)] [Tolerance] [Comma Separated Engine Orders].</p>
+</div>
+<h3 id="export-advanced-response-detection">Export Advanced Response Detection<a class="headerlink" href="#export-advanced-response-detection" title="Permanent link">&para;</a></h3>
+<p>The Export Advanced Response Detection Element will export a tabulated CSV or Binary file of the collected data from The Automatic Response Detection. This element will only connect from the automatic Response Detection Elements.</p>
+<h3 id="batch-exporting">Batch Exporting<a class="headerlink" href="#batch-exporting" title="Permanent link">&para;</a></h3>
+<p>Batch Exporting allows the export of PDF or image file reports for large numbers of data files at once. <a href="report.html">See section on batch exporting to learn more.</a></p>
+<h2 id="order-domain-processing"><img alt="OT" src="sam3/designer_OT.png" /> Order Domain Processing<a class="headerlink" href="#order-domain-processing" title="Permanent link">&para;</a></h2>
+<p>The OT element within DX allow Rotating Machinery processing at low orders. <a href="order.html">See the section on Order Domain Processing for more information.</a></p>
+<h3 id="general-idea-and-operation">General Idea and Operation:<a class="headerlink" href="#general-idea-and-operation" title="Permanent link">&para;</a></h3>
+<p>For order domain tracking, DX uses a backend “OT” (Order Tracking) module to handle processing. This component operates by identifying rising edge triggers based on a specified tach channel, then resampling all data channels to a consistent number of samples between triggers. The appropriate number of new blocks is gathered based on the averaged revs setting. The result is windowed and an FFT is run on the resampled data. Orders are gathered from the FFT bins to be displayed. Frequency domain FFT processing and multiple OT elements can be processed simultaneously for side-by-side comparison.</p>
+<h3 id="basic-settings">Basic Settings:<a class="headerlink" href="#basic-settings" title="Permanent link">&para;</a></h3>
+<p><img alt="designer_OTBasic" src="sam3/designer_OTBasic.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>Averaged Revs:</strong>: - This setting ranges from 1 to 100 and dictates how many engine revolutions of data will be stored for processing. Additionally, this setting dictates the order resolution as 1/{averaged revs}. The default setting is 10 which will result in 1/10 = 0.1 order resolution, so 3.9 would be a valid EO, but 3.92 would be rounded down to 3.9 and not run as a separate order.</li>
+</ul>
+</li>
+<li>High values will tend to smooth data but reduce time resolution, while smaller values give more dynamic response to changes in the data but are typically noisier.</li>
+<li>
+<ul>
+<li><strong>Tach Channel:</strong>: - The tach channel field specifies a channel name/number that will be used by the module to find triggers. The tach channel specified must have an integer number of pulses per rev. A tach speed parameter name will also function properly. Results are undefined and could include excessive memory or processor usage if a non-tach speed parameter or a channel lacking a well-defined trigger is used.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Continuous Transform:</strong>: - With continuous transform enabled, a distinct set of EOs is no longer produced and instead a result is produced from the first 32 peaks in the FFT calculation.</li>
+</ul>
+</li>
+</ul>
+<p>This feature is useful for finding the presence of an unknown order, and for producing improved order zmods.</p>
+<ul>
+<li>
+<ul>
+<li><strong>Orders:</strong>: - Specifies comma-separated engine orders to be processed. Whitespaces will be ignored, and any comma without a following number will result in the data containing a 0 EO (DC Avg) result. Orders are disabled if “Continuous Transform” is selected.</li>
+</ul>
+</li>
+<li>Phase Lag/Lead:</li>
+</ul>
+<blockquote>
+<ul>
+<li>This selection designates whether the phase of the channel is represented as how far the peak lags the trigger point versus how much it leads the trigger point. The result will be inverses of each other, although both will still be normalized to a 0-360-degree scale.</li>
+</ul>
+</blockquote>
+<h3 id="advanced-settings">Advanced Settings:<a class="headerlink" href="#advanced-settings" title="Permanent link">&para;</a></h3>
+<p><img alt="designer_OTAdvanced" src="sam3/designer_OTAdvanced.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong># Revs Overlap:</strong>: - This value is an integer representing how many revolutions will be shared between consecutive calculations. The default (and minimum) is 0, the maximum is {averaged revs} - 1. Values outside this range will result in an error from the module.</li>
+</ul>
+</li>
+<li>Increasing the number of revs overlap can improve time resolution for a larger number of averaged revs, however the frequency response of the results is still limited by the number of averaged revs. The main purpose of this setting is to increase the number of points on the chart.</li>
+<li>
+<ul>
+<li><strong>Pulses/Rev:</strong>: - This must be an integer greater than 0. The default is 1 and works for any typical 1/rev tach. Non-integers will result in undefined behavior. The pulses per rev, if not known, will equal 60/{tach ratio}. With the tach ratio available from the file setup if a speed parameter was used.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Blocksize:</strong>: - Blocksize should be a power of 2 ranging from 512 upwards (512, 1024, 2048 etc.) Blocksize helps decide the maximum EO that can be processed. This max EO is equal to {blocksize}/(2*{averaged revs}).</li>
+</ul>
+</li>
+<li>Generally, an increased blocksize will smooth the results and improve accuracy up to the point that it equals {sample rate} * {averaged revs} / {1EO frequency}. The recommended balance point for result and time is {sample rate} / {1EO frequency}. This should be calculated using the frequency at the lowest speed for the desired results.</li>
+<li>
+<ul>
+<li><strong>Window:</strong>: - This will apply the selected window and appropriate correction factor to the data before processing the orders. Blackman-Harris is default.</li>
+</ul>
+</li>
+</ul>
+<p>The available options here are the same FFT windows and have the same effect on the data as in the regular FFT element but are applied to the rev domain instead of the frequency domain.</p>
+<h3 id="specialty-settings">Specialty Settings:<a class="headerlink" href="#specialty-settings" title="Permanent link">&para;</a></h3>
+<p><img alt="designer_OTSpecial" src="sam3/designer_OTSpecial.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>Variable Trigger Level:</strong>: - Toggle this setting to choose between a single, fixed-threshold level or a dynamically calculated value.</li>
+</ul>
+</li>
+</ul>
+<p>We recommend keeping this setting toggled on, unless the data contains constant amplitude signals that also contain spikes which may affect the calculation of the variable threshold.</p>
+<ul>
+<li>
+<ul>
+<li><strong>Trigger Threshold:</strong>: - For a fixed threshold, this value represents the value above which the module will trigger. If a parameter is used as the tach channel the value entered here should be in counts, if a channel is used it should be in EU. If a variable trigger is used, the value should be between 0.0 and 1.0. For a value of 0.85 (default), the trigger value would be set at 85% from the minimum value to the maximum value of the last block.</li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Trigger threshold can be described as follows: 0.85 * {max value} + (1.0 – 0.85) * {min value}.</p>
+</div>
+<p>For signals with frequent jumping or spikes near the crest of the tach signal, we recommend that the trigger threshold be reduced. Conversely, for signals with jumping or spikes near the tach’s trough, the value should be increased. The value may also need to decrease if the sample rate was too low and aliasing is beginning to occur on the tach signal.</p>
+<ul>
+<li>Tooth Correction:</li>
+</ul>
+<blockquote>
+<ul>
+<li>Tooth correction is meant for trigger sources with a PPR greater than 7. The purpose of this feature is to align to a 1/rev regardless which pulse, in the multi-pulse revolution, the file started on. “None” disables its operation completely. “Low” is meant to correct a signal where there is a low tooth once per rev, and “High” does the same but for a higher response tooth.</li>
+<li>We recommend you contact us through our user site (apexturbine.com/users) before using this feature, as it is case-specific.</li>
+</ul>
+</blockquote>
+<h2 id="tach-decoder-element"><img alt="TD" src="sam3/designer_TD.png" /> Tach Decoder Element<a class="headerlink" href="#tach-decoder-element" title="Permanent link">&para;</a></h2>
+<p><img alt="designer_tachsettings" src="sam3/designer_tachsettings.png" /></p>
+<h3 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The Tach decoder was created to serve 3 purposes either simultaneously individually.</strong>: - Make multiple speeds out of a single speed</li>
+<li>Deal with non-optimal tach signals that had errors when initally processed</li>
+<li>Producing a virtual 1/Rev channel lfor the <a href="#ot-order-domain-processing">Order Track Element</a> to use</li>
+</ul>
+<p>The Tach Decoder searches for rising triggers using a dynamically calculated threshold level. Once there is an adequate time fram of triggers, the Tach Decoder will calculate a speed and will begin writing out a new virtual 1/Rev channel. This output channel calculated dorectly off of the original triggers, not off of integrating the speed, so as to maintain the revolution count, and thus phase, throughout the file.</p>
+<h3 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Input names:</li>
+</ul>
+<blockquote>
+<ul>
+<li>Defines tach signal to process</li>
+<li>Should be the name of a generic singnal that contains a tach signal, or the name of a tach speed parameter</li>
+<li>Can not be a DC speed parameter</li>
+<li>The output of one TD parameter can not be used as the input to another. Doing this could produce inconsistent results</li>
+<li>
+<p>Output Names</p>
+</li>
+<li>
+<p>Defines the name of the processed virtual paramteter output that will appear in the viewer</p>
+</li>
+<li>Sould be a unique name for both output speed paramter and virtual signal - using the same name for multiple outputs can lead to confusion and unexpected results in the viewer</li>
+<li>
+<p>Pulses/Rev Setup:</p>
+</li>
+<li>
+<p>When providing a parameter as the tach input, the user can check the “Use Parameter Settings” box, and the PPR will be automatically pulled from the setup for the parameter in the processed file</p>
+</li>
+<li>If turned off, it will allow the user to make a new speed with a different PPR out of the original parameter.</li>
+<li>The checkbox is not meant for use with channels</li>
+<li>
+<p>Mistriggered Tach Correction</p>
+</li>
+<li>
+<p>When a TD element is set to correction mode, the trigger criterion shift slightly and any triggers at seemingly non periodic points are removed</p>
+</li>
+<li>Conversely, if a range of time where a trigger was expected lacks any triggers, one will be added and the speed value will be updated</li>
+<li>May cause issues around strong accels and decels when trying to predict something that is rapidly changing</li>
+</ul>
+</blockquote>
+<p><img alt="viewer_tachvsnotach" src="sam3/viewer_tachvsnotach.png" /></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

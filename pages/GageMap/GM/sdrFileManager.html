@@ -1,0 +1,3282 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>SDR File Manager Utility - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sdr-file-manager-utility" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SDR File Manager Utility
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../DX/quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Custom%20Development/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Custom%20Development/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Custom%20Development/Phoenix%20API/Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Project Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loading-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading a Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving a Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loading-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading Geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loading-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading Shapes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loading-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading Sensors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loading-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading Groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-shapes-importing-user-defined-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting Shapes &amp; Importing User Defined Shapes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exporting Shapes &amp; Importing User Defined Shapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#user-defined-shape-file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Defined Shape File Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting Models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exporting Models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparing-model-for-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparing Model for Export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#displaying-the-sdr-file-exporter-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Displaying the SDR File Exporter Window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting the Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Shapes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding Shapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add-a-shape-by-selecting-an-existing-mode-or-static-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a Shape by Selecting an Existing Mode or Static Load
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-mode-using-shape-arithmetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a Mode Using Shape Arithmetic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-static-load-using-shape-arithmetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a Static Load Using Shape Arithmetic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-virtual-mode-shape-from-a-cyclic-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a Virtual Mode Shape from a Cyclic Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-a-shape-while-preserving-complex-cyclic-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a Shape While Preserving Complex Cyclic Relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-a-shape-at-maximum-phase-angle-while-preserving-the-complex-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a Shape at Maximum Phase Angle While Preserving the Complex Relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Sensors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trimming-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trimming Geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="sdr-file-manager-utility">SDR File Manager Utility<a class="headerlink" href="#sdr-file-manager-utility" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For the complete, updated standalone manual — including browser guides, <code>.sdr</code> schema details, batch <code>GmScript</code>/<code>SDRDump</code> workflows, and troubleshooting — see <strong><a href="../SDRFM/index.html">SDR File Manager Documentation</a></strong> (<a href="../SDRFM/browsers-and-operations.html">Browsers &amp; Operations</a>, <a href="../SDRFM/file-format-and-batch.html">File Format &amp; Batch</a>).</p>
+</div>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>The SDR File Manager (SDR-FM) provides the following functionality:</p>
+<ul>
+<li>Information regarding SDR file contents and basic model attributes.</li>
+<li>Export of reduced SDR files that can contain any subset of the following:</li>
+<li>FE geometry via GageMap groups.</li>
+<li>Static load cases.</li>
+<li>Modes</li>
+<li>Cyclic symmetric model expansion for arbitrary modes &amp; sectors.</li>
+<li>Export of cyclic symmetric virtual mode shapes</li>
+<li>Generation of user defined static load cases via a combination of existing static load cases. Load cases may be pre-multiplied by any real valued scalar prior to summation.</li>
+<li>Generation of user defined modes via a combination of existing modes. Modes may be pre-multiplied by a real or complex valued scalar prior to summation.</li>
+<li>Import of user defined nodal temperature definition.</li>
+<li>Import of user defined static load case nodal displacements, strains and stresses. All quantities must be real valued.</li>
+<li>Import of user defined modal displacements, strains and stresses. Quantities can be either real or complex valued.</li>
+</ul>
+<p><img alt="SDR File Manager GUI" src="images/sdrfm/fm_gui.png" /></p>
+<p>The SDR-FM interface contains three regions:</p>
+<ul>
+<li>The model tree which lists all modes, static load cases, groups, and sensors. Each level of the tree can be expanded or compressed by selecting the &plusmn; sign to the left of each of the items respectively.</li>
+<li>The information panel lists top level information for each item selected within the model tree. For example, selecting the SDR Model will provide information regarding the FE geometry (node &amp; element statistics, faces, materials, etc.).</li>
+<li>The history window provides a running list of user instructions with time stamps. Each instruction can either be colored green for success or red for failure.</li>
+</ul>
+<h2 id="project-management">Project Management<a class="headerlink" href="#project-management" title="Permanent link">&para;</a></h2>
+<p>A SDR-FM project is a file which contains all the modes, static loads, and gages which are loaded into the SDR File Manager window (groups are not stored with the project). The project file is saved with the SDR extension. A project allows the user to save out their working SDR Model to a file for continued use at a later time. When the SDR File Manager is started, a blank project is created automatically. From this point, geometry can be imported from any existing SDR file or the entire contents (geometry, shapes, sensors) of the SDR file can be imported..</p>
+<p>Below is the project definition after Loading Geometry, Loading Shapes, Loading Sensors, and Loading Groups operations have been performed. Each operation generates an additional entry in the project definition that can be expanded to obtain more information.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Geometry contains the following:  node labels, node coordinates, element labels, element connectivity, nodal temperatures and material properties. Shapes can be either static or modal, must contain displacements, and may contain strains and stresses (averaged at the nodes).</p>
+</div>
+<p><img alt="SDR File Manager Project Management" src="images/sdrfm/fm_project.png" /></p>
+<h3 id="loading-a-project">Loading a Project<a class="headerlink" href="#loading-a-project" title="Permanent link">&para;</a></h3>
+<p>A SDR-FM project can only be loaded when there is no current project. If another project is already loaded, the SDR File Manager must be exited and restarted. This is to prevent the overwriting of existing projects. To load a project, follow the steps below.</p>
+<ol>
+<li>Open the SDR File Manager utility.</li>
+<li>From the File menu, select the Load Project menu item.</li>
+<li>From the file browser window, browse and select any SDR file and press the Open button.</li>
+<li>The project will be loaded. Upon opening the desired SDR file the SDR-FM will scan the contents. This may take several minutes and is dependent on the size of the SDR file. A progress bar (Figure 3) provides the status of the SDR file scan.</li>
+</ol>
+<p><img alt="SDR FM Progress dialog" src="images/sdrfm/fm_load.png" /></p>
+<h3 id="saving-a-project">Saving a Project<a class="headerlink" href="#saving-a-project" title="Permanent link">&para;</a></h3>
+<p>Any project can be saved as a new project with the limitation that is cannot overwrite the existing project. All modes, static load cases and sensors that appear in the model tree will be saved to the new project. Groups are currently not saved within projects. To save a project, follow the steps below.</p>
+<ol>
+<li>Open an existing project or import the geometry (see sections below for further assistance).</li>
+<li>From the File menu, select the Save Project As menu item.</li>
+<li>From the file browser window, browse and select any SDR file or enter the name of a new SDR file and press the Save button.</li>
+<li>The project will be now be saved.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Saving a project will save all the modes and static loads to a project file. If only a subset of shapes is desired please see the Exporting Models section.</p>
+</div>
+<h2 id="loading-geometry">Loading Geometry<a class="headerlink" href="#loading-geometry" title="Permanent link">&para;</a></h2>
+<p>It is not necessary to load an existing project to work with SDR files. Geometry can be loaded directly from any SDR file. To load geometry, follow the instructions below.</p>
+<ol>
+<li>Using a new project with no existing geometry, select Geometry -&gt; Load from SDR File.</li>
+<li>From the file browser window, browse and select any SDR file and press the Open button.</li>
+<li>The model's geometry is now loaded. You can display some brief model statistics by click on SDR Model in the model tree.</li>
+</ol>
+<p><img alt="SDR FM Load Geometry" src="images/sdrfm/fm_geom.png" /></p>
+<h2 id="loading-shapes">Loading Shapes<a class="headerlink" href="#loading-shapes" title="Permanent link">&para;</a></h2>
+<p>Once a project has been opened or geometry has been loaded (see sections above), it is now possible to import shapes from any compatible SDR file.  A compatible SDR file is one that has identical geometry; number of nodes, elements faces, material properties, real constants (i.e., shell thickness), node temperatures, node and element labels, element connectivity, as the existing SDR project.  Geometry (coordinate) checks are performed for all nodes and must be within an absolute distance of 1E-08 in model units.  If any of the criteria above is violated no shapes will be imported.  Multiple shape instances for the same geometry can be imported.  Each occurrence is listed within the project definition.  No overwriting of shapes is permitted.</p>
+<p>To load shapes:</p>
+<ol>
+<li>Using a project with existing geometry, select Shapes -&gt; Load from SDR File.</li>
+<li>From the file browser window, browse and select any SDR file and press the Open button.</li>
+<li>The model's shapes are now loaded if the geometry checks succeed. A note will be made in the history log accordingly. Shape statistics can be displayed by clicking on the appropriate shape in the model tree.</li>
+</ol>
+<h2 id="loading-sensors">Loading Sensors<a class="headerlink" href="#loading-sensors" title="Permanent link">&para;</a></h2>
+<p>Sensors can be imported directly from an SGA file or an SDR file.  Sensors are listed in the same order that they are present in either file.  Information concerning each sensor is displayed as each sensor is highlighted.  Geometry information must be present in order to load sensors.  Sensor information is not guaranteed to be accurate because the sensor is not physically mapped onto the geometry.  More accurate sensor information can be obtained within GageMap.  Multiple sensor files can be loaded.  Each occurrence is listed within the project definition.  No overwriting of sensors is permitted.</p>
+<p>To load sensors:</p>
+<ol>
+<li>Using a project with existing geometry, select Sensors -&gt; Load from SDR File or Sensors -&gt; Load from SGA File.</li>
+<li>From the file browser window, browse and select any SDR or SGA file and press the Open button.</li>
+<li>The sensors are now loaded if the geometry checks succeed. A note will be made in the history log accordingly. Sensor statistics can be displayed by clicking on the appropriate sensor in the model tree.</li>
+</ol>
+<h2 id="loading-groups">Loading Groups<a class="headerlink" href="#loading-groups" title="Permanent link">&para;</a></h2>
+<p>If it is necessary to remove certain regions of the model in preparation for a GageMap analysis then groups must be imported. After loading in the group (GRP) file, all valid groups will be reported within the project definition.  Multiple group files can be loaded. Each occurrence is listed within the project definition. No overwriting of groups is permitted.</p>
+<p>To load groups:</p>
+<ol>
+<li>Using a project with existing geometry, select Groups -&gt; Load from GRP File.</li>
+<li>From the file browser window, browse and select any GRP file and press the Open button.</li>
+<li>The groups are now loaded.  Group options and members can be displayed by clicking on the appropriate group in the model tree.</li>
+</ol>
+<h2 id="exporting-shapes-importing-user-defined-shapes">Exporting Shapes &amp; Importing User Defined Shapes<a class="headerlink" href="#exporting-shapes-importing-user-defined-shapes" title="Permanent link">&para;</a></h2>
+<p>The SDR-FM has the ability to export shapes to a text file.  The text file contains nodal temperatures, header information for each shape as well as all of the shape information including displacements, stresses and strains.</p>
+<h3 id="user-defined-shape-file-format">User Defined Shape File Format<a class="headerlink" href="#user-defined-shape-file-format" title="Permanent link">&para;</a></h3>
+<p>The format of the file is as follows:</p>
+<blockquote>
+<p>nodetemp = node temperature</p>
+<p>START,<MODE or LOAD></p>
+<p>infofreq,<frequency (real float)></p>
+<p>infondd,<nodal diameter (real integer)></p>
+<p>inforpm,<rotational velocity (real float)></p>
+<p><data type>,<node label>,<vector or tensor/array data></p>
+<p>data type can be any of the following</p>
+<p>nodedisp = node displacement <em>(Ux, Uy, Uz)</em>, may be real or complex valued</p>
+<p>nodestrain = node strain <em>(ex, ey, ez, gxy, gyz, gzx)</em>, may be real or complex valued</p>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Engineering strains NOT tensor strains</p>
+<p>nodestress = node stress <em>(sx, sy, sz, txy, tyz, tzx)</em>, may be real or complex valued</p>
+<p><repeat above for each shape></p>
+<p>FINISH</p>
+</div>
+<p>User defined shapes can also be imported and/or appended to loaded projects.  The format of the import file is identical to the export file described above.  User defined mode shapes are not required to contain nodal values for all defined nodes.  Nodes that do not have values assigned will be assigned zero.  The amount of information per shape does not have to be consistent.  For example, shape 1 may only contain displacement information while shape 2 can contain displacement, stress and strain information.  Importing user defined shapes requires geometry to be present within the project.  Import shapes by selecting <strong>Shapes -&gt;  Import User-defined</strong></p>
+<h2 id="exporting-models">Exporting Models<a class="headerlink" href="#exporting-models" title="Permanent link">&para;</a></h2>
+<p>The size of an SDR file is limited only by the operating system, however, the ability to load SDR files into GageMap is limited by the amount of physical memory available when loading the SDR file within GageMap.  It may be necessary to reduce the size of the model in order to perform an analysis within GageMap.  The SDR FM provides a versatile and powerful means to reduce the size of the SDR file. Subsets of shapes and model geometry can be exported to a user specified SDR file.</p>
+<h3 id="preparing-model-for-export">Preparing Model for Export<a class="headerlink" href="#preparing-model-for-export" title="Permanent link">&para;</a></h3>
+<p>In order to export a subset of a project, a valid project must be constructed. This involves loading geometry, shapes, sensors, and groups prior to entering the SDR File Exporter.</p>
+<p>To prepare to export follow these steps:</p>
+<ol>
+<li>Create a project or load an existing one.  See the sections Loading a Project or Loading Geometry above.</li>
+<li>Load any additional shapes as needed for export from existing SDR files or import custom shapes.. See the section Loading Shapes above.</li>
+<li>Load any sensors into the project for export from either an SDR or SGA file. See the section Loading Sensors above.</li>
+<li>Load any groups into your project for trimming the model. See the section Loading Groups above.</li>
+</ol>
+<h3 id="displaying-the-sdr-file-exporter-window">Displaying the SDR File Exporter Window<a class="headerlink" href="#displaying-the-sdr-file-exporter-window" title="Permanent link">&para;</a></h3>
+<p>After preparing the project, an export can be performed. Open the SDR File Exporter window, select <strong>File -&gt; Export Model</strong> from the SDR File Manager window. The <strong>SDR File Exporter</strong> window is now displayed.</p>
+<blockquote>
+<p><img alt="fm_export_window" src="images/sdrfm/fm_export_window.png" /></p>
+</blockquote>
+<p>The SDR File Exporter window contains the following regions:</p>
+<ul>
+<li>The region in the center provides a status of the items to be exported, initially it is blank and becomes populated as shapes and sensors are added.</li>
+<li>The activity region to the right provides means to add/remove shapes, sensors and also trim geometry. There is no requirement to perform these steps in any predefined order.</li>
+<li>The status at the bottom provides the user with approximate size of the exported SDR file and an estimation of the memory requirements upon loading the file within GageMap.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Expand Geometry</strong> is only available if a cyclic symmetric model has been loaded.  <strong>Trim Geometry</strong> is only available if groups have been loaded.</p>
+</div>
+<h3 id="exporting-the-model">Exporting the Model<a class="headerlink" href="#exporting-the-model" title="Permanent link">&para;</a></h3>
+<p>After preparing the project and opening the SDR File Exporter window, the model can now be exported. To export a model, follow these steps.</p>
+<ol>
+<li>Add shapes to the export definition by selecting Add Shapes. See the Adding Shapes section below for further instructions.</li>
+<li>Add shapes to the export definition by selecting Add Sensors. See the Adding Sensors section below for further instructions.</li>
+<li>Trim your exported geometry by selecting Trim Geometry. See the Trimming Geometry section below for further instructions.</li>
+<li>Verify that the SDR Storage Size does not exceed the space available on the output storage device. If it does exceed the space, select a mode, static load, or sensor and press the Remove button or reduce the amount of geometry that is exported. Continue removing items until the size is reduced to the required level.</li>
+<li>Verify that the GageMap Model Size does not exceed the amount of available memory. If it does exceed the requirement, select a mode, static load, or sensor and press the Remove button or reduce the amount of geometry that is exported. Continue removing items until the size is reduced to the required level.</li>
+</ol>
+<blockquote>
+<p><img alt="fm_export_model" src="images/sdrfm/fm_export_model.png" />
+6. Select Next to continue.
+7. Enter or browse to a directory/filename to export the file.  Overwriting a loaded SDR files is not permitted.
+8. Select Export to export the file. A prompt is displayed asking if the model is to be exported again. Selecting Yes returns to the SDR File Exporter (step 1), selecting No exits the Exporter and returns to the SDR File Manager.</p>
+</blockquote>
+<h2 id="adding-shapes">Adding Shapes<a class="headerlink" href="#adding-shapes" title="Permanent link">&para;</a></h2>
+<p>Shapes can be selected for export via a variety of means. Shapes for export can be rescaled with arbitrary values, either real or complex, combining multiple shapes using shape arithmetic, creating a virtual mode shape from a cyclic symmetry mode and expanding cyclic symmetry modes to arbitrary sectors. Adding shapes is extremely easy and highly flexible with the ability to add one or more shapes numerous times with different attributes.</p>
+<p>To add a shape, simply follow the <strong>Shape Selection Wizard</strong>. To open the wizard, select <strong>Add Shapes</strong> from the <strong>SDR File Exporter</strong> window. The Shape Selection Wizard should now be available.</p>
+<blockquote>
+<p><img alt="fm_shapes_main" src="images/sdrfm/fm_shapes_main.png" /></p>
+</blockquote>
+<p>The following options are available for adding shapes for export ( each are explained below ):</p>
+<ul>
+<li><a href="#add-a-shape-by-selecting-an-existing-mode-or-static-load">Add a Shape by Selecting an Existing Mode or Static Load</a></li>
+<li><a href="#create-a-mode-using-shape-arithmetic">Create a Mode Using Shape Arithmetic</a></li>
+<li><a href="#create-a-static-load-using-shape-arithmetic">Create a Static Load Using Shape Arithmetic</a></li>
+<li><a href="#create-a-virtual-mode-shape-from-a-cyclic-model">Create a Virtual Mode Shape from a Cyclic Model</a></li>
+<li><a href="#add-a-shape-while-preserving-complex-cyclic-relationship">Add a Shape While Preserving Complex Cyclic Relationship</a></li>
+<li><a href="#add-a-shape-at-maximum-phase-angle-while-preserving-the-complex-relationship">Add a Shape at Maximum Phase Angle While Preserving the Complex Relationship</a></li>
+</ul>
+<h3 id="add-a-shape-by-selecting-an-existing-mode-or-static-load">Add a Shape by Selecting an Existing Mode or Static Load<a class="headerlink" href="#add-a-shape-by-selecting-an-existing-mode-or-static-load" title="Permanent link">&para;</a></h3>
+<p>This option is used to select modes and static load cases from the project for export into a new SDR file. This is the option to select if the objective is to reduce the size of the parent SDR file by selecting a subset of modes and/or static load cases. This option combined with Trim Geometry provides a powerful method to reduce the size of SDR files for use within GageMap. In addition to selecting modes and/or static load cases, either can be pre-multiplied by a real constant prior to export. Modes can be pre-multiplied by a complex scalar. The SDR-FM Shape Selector is shown in Figure 2. Simply use the navigation tree on the left side to select the desired mode(s) and/or static load case(s) for export. Use of the <Shift> and <Ctrl> keys is permitted for selecting multiple shapes. Once a shape or shapes are selected then select the Add button. Repeat the operation, as necessary, to append additional shapes. Note that shapes are exported in the same order as which they are appended, therefore, it is possible to change the mode and/or static load case order within this task. Figure 3 shows the result of appending the following shapes to the File Exporter:</p>
+<ol>
+<li>Mode 1 scaled by 1.0</li>
+<li>Mode 2 scaled by 1.0</li>
+<li>Mode 1 scaled by 0.7</li>
+<li>Mode scaled by the complex scalar 0.50 + i0.5</li>
+<li>Static Load 1 scaled by 1.0</li>
+</ol>
+<p>If shapes are appended in error they can simply be removed by high-lighting the desired shape and then selecting the Remove button.  Note that the storage and memory is updated with each appended shape.</p>
+<blockquote>
+<p><img alt="fm_shapes_op1_1" src="images/sdrfm/fm_shapes_op1_1.png" /></p>
+<p><img alt="fm_shapes_op1_2" src="images/sdrfm/fm_shapes_op1_2.png" /></p>
+</blockquote>
+<h3 id="create-a-mode-using-shape-arithmetic">Create a Mode Using Shape Arithmetic<a class="headerlink" href="#create-a-mode-using-shape-arithmetic" title="Permanent link">&para;</a></h3>
+<p>This option is used to combine modes from the project for export into a new SDR file. Modes can only be summed together, no other arithmetic operations are permitted. Multiple modes can be combined and each mode can be pre-multiplied by either a real or complex scalar prior to summation. Each resulting mode from mode summation must be created one at a time. Mode summation is performed using the GUI in Figure 4.  To perform mode summation perform the following steps:</p>
+<ol>
+<li>Select shape to be summed using drop down box.</li>
+<li>Select operation (currently restricted to sum).</li>
+<li>Apply scalars (real and/or imaginary coefficients).</li>
+<li>Select "Add Step".</li>
+<li>Repeat 1-4 above as often as necessary.</li>
+<li>Select "Create"</li>
+</ol>
+<blockquote>
+<p><img alt="fm_shapes_op2_1" src="images/sdrfm/fm_shapes_op2_1.png" /></p>
+<p><img alt="fm_shapes_op2_2" src="images/sdrfm/fm_shapes_op2_2.png" /></p>
+</blockquote>
+<h3 id="create-a-static-load-using-shape-arithmetic">Create a Static Load Using Shape Arithmetic<a class="headerlink" href="#create-a-static-load-using-shape-arithmetic" title="Permanent link">&para;</a></h3>
+<p>This option is used to combine static load cases from the project for export into a new SDR file. Static load cases can only be summed together, no other arithmetic operations are permitted.  Multiple static load cases can be combined and each static load case can be pre-multiplied by a real scalar prior to summation.   Each resulting static load case from static load case summation must be created one at a time. Static load case summation is performed using the GUI in Figure 6. To perform static load case summation perform the following steps:</p>
+<ol>
+<li>Select shape to be summed using drop down box.</li>
+<li>Select operation (currently restricted to sum).</li>
+<li>Apply scalars (real coefficient).</li>
+<li>Select "Add Step".</li>
+<li>Repeat 1-4 above as often as necessary.</li>
+<li>Select "Create"</li>
+</ol>
+<blockquote>
+<p><img alt="fm_shapes_op3_1" src="images/sdrfm/fm_shapes_op3_1.png" /></p>
+</blockquote>
+<h3 id="create-a-virtual-mode-shape-from-a-cyclic-model">Create a Virtual Mode Shape from a Cyclic Model<a class="headerlink" href="#create-a-virtual-mode-shape-from-a-cyclic-model" title="Permanent link">&para;</a></h3>
+<p>Virtual mode shape - A virtual mode shape results from the phase search of a cyclic symmetric mode pair on a node-by-node basis for the maximum value of a selected quantity. Therefore, a virtual mode shape does not represent a physical mode shape but the maximum value of the selected variable over the entire model on a per-node basis. The maximum value and corresponding phase angle at which the maximum is achieved is obtained using the cyclic symmetry expansion equation:</p>
+<blockquote>
+<p><img alt="fm_shape_equation" src="images/sdrfm/fm_shape_equation.png" /></p>
+</blockquote>
+<p>where:</p>
+<blockquote>
+<p>i = node number</p>
+<p>j = sector number (always 1)</p>
+<p>k = harmonic index or nodal diameter</p>
+<p>a = sector angle</p>
+<p>f = phase angle (0....360)</p>
+<p>U = user selected variable (displacement, stress, strain, etc.)</p>
+<p>U <sup>A</sup> = Real mode shape, cos mode shape, basic sector solution</p>
+<p>U <sup>A</sup> = Imaginary mode shape, sin mode shape, duplicate sector solution</p>
+</blockquote>
+<p>Once the phase angle is determined all other available variables at each node are expanded at the same phase angle using the formula above.</p>
+<p>The following variables are available for virtual mode shape expansion:</p>
+<ol>
+<li>Displacements <em>(Ux, Uy, Uz, Usum)</em></li>
+<li>Rotations <em>(Rx, Ry, Rz, Rsum)</em></li>
+<li>Strains <em>(ex, ey, ez, gxy, gyz, gzx)</em></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Strains must be available in the project, therefore, must be imported from the FE results during conversion..</p>
+</div>
+<ol>
+<li>Strain invariants (e <sub>eqv</sub> , Max principals)</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Stresses must be available in the project, therefore, must be imported from the FE results during conversion..</p>
+</div>
+<ol>
+<li>Stress components <em>(sx, sy, sz, txy, tyz, tzx)</em></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Stresses must be available in the project, therefore, must be imported from the FE results during conversion.</p>
+</div>
+<ol>
+<li>Stress invariants (VonMises, Max principals)</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Stresses must be available in the project, therefore, must be imported from the FE results during conversion.</p>
+</div>
+<p>The virtual mode shape GUI is shown in Figure 7. The panel consists of a mode selection region and a user preference region. The mode selection region lists all modes available within the current project. Only modes other than 0 or N/2 nodal diameter are available for virtual mode shape expansion.  Selecting each mode lists properties for that mode including if strains and stresses are available. The preference region contains the following options:</p>
+<ol>
+<li>Compute Max Phase by:  select variable for maximum phase search (see above).</li>
+<li>Phase angle increment (degrees): select the increment in phase angle to search for maximum value (0.1, 0.2, ..., 15.0)</li>
+<li>Mass Normalize Output Mode: if yes then all output variables will be multiplied by 1/sqrt(N/2)</li>
+<li>Output Additional Information Mode:  if yes then an additional mode at the same frequency is output that contains the maximum value and the corresponding phase angle at which the maximum occurs. Due to limitations within the SDR file format these variables are stored in the Ux and Uy locations respectively. All other variables are zero.</li>
+</ol>
+<blockquote>
+<p><img alt="fm_shapes_op4_1" src="images/sdrfm/fm_shapes_op4_1.png" /></p>
+</blockquote>
+<h3 id="add-a-shape-while-preserving-complex-cyclic-relationship">Add a Shape While Preserving Complex Cyclic Relationship<a class="headerlink" href="#add-a-shape-while-preserving-complex-cyclic-relationship" title="Permanent link">&para;</a></h3>
+<p>This option is used to expand cyclic symmetry results at arbitrary phase angles to arbitrary sectors. Options include normalization and output of complimentary mode shape. The complementary mode shape has a phase angle difference of 90º from the base mode shape. The complementary mode shape is used for traveling wave simulations and is not recommended for sensor placement.</p>
+<p>Both zero and N/2 modes can be expanded, however, the phase relationship is only available for non zero or N/2 modes. To expand a cyclic symmetric model follow the shape selection wizard to select modes that have common properties and then select <strong>Expansion</strong> on the <strong>SDR File Exporter</strong> panel.</p>
+<p>Select modes with a common phase angle, normalization options and output of complimentary modes. Use the <strong><Ctrl></strong> key to select individual modes or the <strong><Shift></strong> key to select all modes.</p>
+<blockquote>
+<p><img alt="fm_shapes_op5_1" src="images/sdrfm/fm_shapes_op5_1.png" /></p>
+</blockquote>
+<p>All modes and their properties are listed within the export panel:</p>
+<blockquote>
+<p><img alt="fm_shapes_op5_2" src="images/sdrfm/fm_shapes_op5_2.png" /></p>
+</blockquote>
+<p>Select Expand Geometry and the model expansion wizard will begin. This will guide the process of expanding the model in four steps.</p>
+<p>Step 1: Begin the wizard</p>
+<blockquote>
+<p><img alt="fm_shapes_op5_3" src="images/sdrfm/fm_shapes_op5_3.png" /></p>
+</blockquote>
+<p>Step 2: Select sectors. Select the desired sectors and then toggle them either on or off. On represents a sector for expansion while off will not expand to that sector.</p>
+<blockquote>
+<p><img alt="fm_shapes_op5_4" src="images/sdrfm/fm_shapes_op5_4.png" /></p>
+</blockquote>
+<p>Step 3: Select axis of symmetry.</p>
+<blockquote>
+<p><img alt="fm_shapes_op5_5" src="images/sdrfm/fm_shapes_op5_5.png" /></p>
+</blockquote>
+<p>Step 4:  Summary of the expansion options.  Select Finish</p>
+<blockquote>
+<p><img alt="fm_shapes_op5_6" src="images/sdrfm/fm_shapes_op5_6.png" /></p>
+</blockquote>
+<h3 id="add-a-shape-at-maximum-phase-angle-while-preserving-the-complex-relationship">Add a Shape at Maximum Phase Angle While Preserving the Complex Relationship<a class="headerlink" href="#add-a-shape-at-maximum-phase-angle-while-preserving-the-complex-relationship" title="Permanent link">&para;</a></h3>
+<p>This method option is used to expand cyclic symmetry results at the phase angle for which the selected nodal result achieves a maximum. This option produces a similar result as the one obtained under the <a href="task_cssPhaseSearch.html">Cyclic Symmetry Solutions</a> menu item. Options include normalization and output of the imaginary cyclic mode shape. The imaginary mode shape has a phase angle difference of 90º from the base mode shape. The imaginary mode shape is used for traveling wave simulations and is not recommended for sensor placement. Zero and N/2 modes are not available within this export option.</p>
+<p>The process is as follows:</p>
+<p>Step 1:  Select one or more (non-zero or N/2 nodal diameter) modes</p>
+<p><img alt="Information for any single mode is presented. Note that only non-zero and non N/2 modes are available." src="images/sdrfm/fm_shapes_op6_1.png" /></p>
+<p><em>Information for any single mode is presented. Note that only non-zero and non N/2 modes are available.</em></p>
+<p>Step 2:  Select the nodal variable to be used for the phase search. Only variables resident in the SDR file are available.</p>
+<p>Step 3:  Select the phase angle increment for conducting the phase search. Use either the slider and/or the <Tab> key to select the desired value.</p>
+<p>Step 4:  Enable Mass Normalization of the mode. This divides all nodal variables by the quantity 1/sqrt(N/2).</p>
+<p>Step 5:  Enable output of imaginary cyclic mode. This will result in the output SDR having 2 modes at the same frequency with a 90º phase difference. Export of this mode is only recommended if this procedure is to be followed by an expansion process.</p>
+<p>Step 6:  Select <strong>Add</strong>. All shapes selected for phase search are now added to the export panel. Any individual shape can be removed by selecting the <strong>Remove</strong> button. The model can be expanded and/or exported from this point.</p>
+<p><img alt="fm_shapes_op6_2" src="images/sdrfm/fm_shapes_op6_2.png" /></p>
+<h2 id="adding-sensors">Adding Sensors<a class="headerlink" href="#adding-sensors" title="Permanent link">&para;</a></h2>
+<p>Adding sensors is extremely easy with the ability to add one or more sensors numerous times or in combinations. This allows creating and exporting a model with a subset of the available sensors.</p>
+<p>To add one or more sensors, simply open the <strong>Sensor Export Selector</strong>. To open the Sensor Export Selector, select Add Sensors from the SDR File Exporter window. The Sensor Export Selector should now be shown.</p>
+<blockquote>
+<p><img alt="fm_sensor" src="images/sdrfm/fm_sensor.png" /></p>
+</blockquote>
+<p>To add a sensor:</p>
+<ol>
+<li>Expand the selection tree and select the sensors for export.  Use of the <Shift> and <Ctrl> keys is permitted. Also, all sensors can be selected using the Select All Sensors button.</li>
+<li>Click the Add Sensor(s) button.</li>
+<li>The Sensor Export Selector window should now be gone. The selected sensors are now available within the export definition on the SDR File Exporter window.</li>
+</ol>
+<h2 id="trimming-geometry">Trimming Geometry<a class="headerlink" href="#trimming-geometry" title="Permanent link">&para;</a></h2>
+<p>Trimming geometry is performed by using the <strong>Trim Wizard</strong>.  Trimming geometry requires a valid GageMap group file to be loaded within the project definition. GageMap group files are normally created during conversion but can be created within GageMap or any text editor. The Trim Wizard is shown in Figures 1-3.</p>
+<p>To open the Trim Wizard, select Trim Geometry from the SDR File Exporter window. If the button is disabled, no groups are currently loaded within the SDR-FM project.</p>
+<p>To trim the geometry simply select the desired group from the available groups and set the group Boolean to the desired value. Upon selecting a group, the group type and contents are displayed. Recall that all GageMap groups are node based, therefore, only node indices are shown as group members.  Group members cannot be modified within the SDR FM.  Selecting "Next" lists the contents of the exported model based on the Booleans provided.</p>
+<blockquote>
+<p><img alt="fm_trim1" src="images/sdrfm/fm_trim1.png" /></p>
+<p><img alt="fm_trim2" src="images/sdrfm/fm_trim2.png" /></p>
+<p><img alt="fm_trim3" src="images/sdrfm/fm_trim3.png" /></p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

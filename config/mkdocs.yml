@@ -36,7 +36,6 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
-    - content.action.edit
 
 plugins:
   - search
@@ -83,8 +82,15 @@ extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 exclude_docs: |
-  azure-pipelines.yml
-  staticwebapp.config.json
+  index.html
+  404.html
+  favicon.ico
+  CNAME
+  .nojekyll
+  pages/
+  pdf/
+  search/
+  assets/
   requirements.txt
   build_docs.py
   build.ps1

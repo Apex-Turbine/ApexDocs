@@ -1,0 +1,3517 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>PhoenixCore Message Architecture & Data Types - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phoenixcore-message-architecture-data-types" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PhoenixCore Message Architecture &amp; Data Types
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DX/quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../DX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX/formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message-memory-layout-binary-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Message Memory Layout &amp; Binary Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Message Memory Layout &amp; Binary Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed-header-fields-30-bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed Header Fields (30 Bytes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enumerations-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enumerations &amp; Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enumerations &amp; Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-types-enum-messagedata_types_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Types Enum (Message::data_types_t)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#message-types-enum-messagemsg_types_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Message Types Enum (Message::msg_types_t)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limit-states-limitstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit States (LimitState)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#composite-hierarchical-messages-data_messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Composite &amp; Hierarchical Messages (DATA_MESSAGES)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Composite &amp; Hierarchical Messages (DATA_MESSAGES)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#composite-message-rules-specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Composite Message Rules &amp; Specifications
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-ids-code-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long IDs &amp; Code Identifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-api-usage-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ API Usage &amp; Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C++ API Usage &amp; Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-creating-and-allocating-a-standard-vector-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Creating and Allocating a Standard Vector Message
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-creating-a-composite-message-data_messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Creating a Composite Message (DATA_MESSAGES)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-reading-and-unrolling-composite-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reading and Unrolling Composite Messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-message-architecture-in-memory-container-msg_json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Message Architecture &amp; In-Memory Container (MSG_JSON)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="JSON Message Architecture &amp; In-Memory Container (MSG_JSON)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#json-container-architecture-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Container Architecture &amp; Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-json-usage-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ JSON Usage Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-usage-phoenixpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python Usage (PhoenixPy)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="phoenixcore-message-architecture-data-types">PhoenixCore Message Architecture &amp; Data Types<a class="headerlink" href="#phoenixcore-message-architecture-data-types" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>The <code>Message</code> class (<code>PhoenixCore/DataTypes/Message.hpp</code>) is the universal, zero-copy binary data envelope used across the entire Phoenix ecosystem. It encapsulates raw telemetry streams, matrix/tensor buffers, video frames, JSON payloads, digital twin solution fields, and <strong>composite/hierarchical message trees</strong> as they travel between components, network sockets (ZeroMQ), and storage systems (files and databases).</p>
+<p>Key architectural capabilities:
+- <strong>Zero-Copy Memory Model</strong>: Data and header payloads are managed via reference-counted smart buffers (<code>std::shared_ptr&lt;std::string&gt;</code>), enabling fast pipeline dispatch across multiple subscriber nodes.
+- <strong>Fixed &amp; Extensible Headers</strong>: 30-byte fixed metadata packet + polymorphic header extensions (<code>MessageHeader</code>, <code>frameMessageHdr_t</code>, etc.).
+- <strong>Limit &amp; Health Tracking</strong>: Built-in modal and overall limit evaluation states (<code>GOOD</code>, <code>WARN</code>, <code>ALERT</code>).
+- <strong>High-Precision Timing</strong>: 64-bit nanosecond timestamps since Unix epoch UTC with duration and sample delta spacing.
+- <strong>High-Performance Serialization</strong>: Compact binary serialization for ZeroMQ network transport and binary file storage.
+- <strong>Composite / Hierarchical Messaging</strong>: Bundles multiple sub-messages into a single parent message (<code>DATA_MESSAGES</code>), preventing subscription handler queue overflow and reducing network/storage fragmentation for multi-statistic branches.</p>
+<pre class="mermaid"><code>graph TD
+    subgraph "Message Envelope (30-Byte Fixed Binary Header)"
+        SRC["Source Index (uint16_t)"]
+        STRM["Stream Index (uint16_t)"]
+        DT["Data Type (uint8_t)"]
+        MT["Message Type (uint8_t)"]
+        TS["Timestamp (uint64_t ns)"]
+        DUR["Duration (uint32_t ns)"]
+        DELTA["Delta Spacing (float / uint32_t)"]
+        DSZ["Data Size (uint32_t bytes)"]
+        HSZ["Header Size (uint32_t bytes)"]
+    end
+
+    subgraph "Polymorphic Header Payload (m_hdata)"
+        LM["Modal Limit State (uint8_t)"]
+        LO["Overall Limit State (uint8_t)"]
+        EXT["Subclass Extension Bytes (e.g. cols, rows, step)"]
+    end
+
+    subgraph "Binary Data Payload (m_data)"
+        BUF["Contiguous Byte Buffer (Float32, Float64, Complex, Points, Pixels, or Flattened Messages)"]
+    end</code></pre>
+<hr />
+<h2 id="message-memory-layout-binary-structure">Message Memory Layout &amp; Binary Structure<a class="headerlink" href="#message-memory-layout-binary-structure" title="Permanent link">&para;</a></h2>
+<p>When serialized or stored in memory, a <code>Message</code> comprises three distinct segments:</p>
+<pre class="mermaid"><code>packet-beta
+0-15: "Source Index (uint16_t)"
+16-31: "Stream Index (uint16_t)"
+32-39: "Data Type (uint8_t)"
+40-47: "Message Type (uint8_t)"
+48-79: "Timestamp High (uint32_t)"
+80-111: "Timestamp Low (uint32_t)"
+112-143: "Duration (uint32_t ns)"
+144-175: "Delta Spacing (float32)"
+176-207: "Data Byte Size (uint32_t)"
+208-239: "Header Byte Size (uint32_t)"
+240-271: "Polymorphic Header Bytes..."
+272-303: "Data Payload Bytes..."</code></pre>
+<h3 id="fixed-header-fields-30-bytes">Fixed Header Fields (30 Bytes)<a class="headerlink" href="#fixed-header-fields-30-bytes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Offset</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>m_srcidx</code></td>
+<td><code>uint16_t</code></td>
+<td>0</td>
+<td>Originating source index in the pipeline graph.</td>
+</tr>
+<tr>
+<td><code>m_streamidx</code></td>
+<td><code>uint16_t</code></td>
+<td>2</td>
+<td>Originating stream/channel index on the source.</td>
+</tr>
+<tr>
+<td><code>m_datatype</code></td>
+<td><code>uint8_t</code></td>
+<td>4</td>
+<td>Numeric/data encoding (see <a href="#data-types-enum"><code>data_types_t</code></a>).</td>
+</tr>
+<tr>
+<td><code>m_msgtype</code></td>
+<td><code>uint8_t</code></td>
+<td>5</td>
+<td>Structural shape (see <a href="#message-types-enum"><code>msg_types_t</code></a>).</td>
+</tr>
+<tr>
+<td><code>m_tstamp</code></td>
+<td><code>uint64_t</code></td>
+<td>6</td>
+<td>Timestamp in nanoseconds since Unix epoch UTC.</td>
+</tr>
+<tr>
+<td><code>m_tdur</code></td>
+<td><code>uint32_t</code></td>
+<td>14</td>
+<td>Duration of message block in nanoseconds.</td>
+</tr>
+<tr>
+<td><code>m_delta</code></td>
+<td><code>uint32_t</code></td>
+<td>18</td>
+<td>Packed <code>float32</code> sample interval (seconds for time, Hz for FFT, <code>0.0</code> for composite).</td>
+</tr>
+<tr>
+<td><code>m_sz</code></td>
+<td><code>uint32_t</code></td>
+<td>22</td>
+<td>Byte length of the data payload buffer.</td>
+</tr>
+<tr>
+<td><code>m_hsz</code></td>
+<td><code>uint32_t</code></td>
+<td>26</td>
+<td>Byte length of the polymorphic header buffer.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="enumerations-types">Enumerations &amp; Types<a class="headerlink" href="#enumerations-types" title="Permanent link">&para;</a></h2>
+<h3 id="data-types-enum-messagedata_types_t">Data Types Enum (<code>Message::data_types_t</code>)<a class="headerlink" href="#data-types-enum-messagedata_types_t" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Enum Value</th>
+<th>Hex</th>
+<th>Description</th>
+<th>Typical C++ Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATA_BYTES</code></td>
+<td><code>0x00</code></td>
+<td>1-byte integer / raw bytes</td>
+<td><code>uint8_t</code>, <code>char</code></td>
+</tr>
+<tr>
+<td><code>DATA_WORDS</code></td>
+<td><code>0x01</code></td>
+<td>2-byte integer</td>
+<td><code>int16_t</code>, <code>uint16_t</code></td>
+</tr>
+<tr>
+<td><code>DATA_DWORDS</code></td>
+<td><code>0x02</code></td>
+<td>4-byte integer</td>
+<td><code>int32_t</code>, <code>uint32_t</code></td>
+</tr>
+<tr>
+<td><code>DATA_QWORDS</code></td>
+<td><code>0x03</code></td>
+<td>8-byte integer</td>
+<td><code>int64_t</code>, <code>uint64_t</code></td>
+</tr>
+<tr>
+<td><code>DATA_FLOATS</code></td>
+<td><code>0x04</code></td>
+<td>4-byte single-precision float</td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>DATA_DOUBLES</code></td>
+<td><code>0x05</code></td>
+<td>8-byte double-precision float</td>
+<td><code>double</code></td>
+</tr>
+<tr>
+<td><code>DATA_CFLOATS</code></td>
+<td><code>0x06</code></td>
+<td>Complex float pair (Real, Imag)</td>
+<td><code>std::complex&lt;float&gt;</code></td>
+</tr>
+<tr>
+<td><code>DATA_CDOUBLES</code></td>
+<td><code>0x07</code></td>
+<td>Complex double pair (Real, Imag)</td>
+<td><code>std::complex&lt;double&gt;</code></td>
+</tr>
+<tr>
+<td><code>DATA_MESSAGES</code></td>
+<td><code>0x08</code></td>
+<td>Embedded flattened child messages (Composite Tree)</td>
+<td><code>std::vector&lt;Message&gt;</code></td>
+</tr>
+<tr>
+<td><code>DATA_STRUCTS</code></td>
+<td><code>0x09</code></td>
+<td>User-defined binary structure</td>
+<td>Custom struct</td>
+</tr>
+<tr>
+<td><code>DATA_STRING</code></td>
+<td><code>0x0A</code></td>
+<td>Text string</td>
+<td><code>std::string</code></td>
+</tr>
+<tr>
+<td><code>DATA_SOLUTION_FITS</code></td>
+<td><code>0x0B</code></td>
+<td>Digital twin modal fit data</td>
+<td><code>SolutionFitData</code></td>
+</tr>
+<tr>
+<td><code>DATA_BOOLEAN</code></td>
+<td><code>0x0C</code></td>
+<td>Boolean flags</td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>DATA_CUSTOM_TYPE_BEGIN</code></td>
+<td><code>0xA0</code></td>
+<td>Start of custom user types</td>
+<td>User defined</td>
+</tr>
+<tr>
+<td><code>DATA_CUSTOM_TYPE_END</code></td>
+<td><code>0xFE</code></td>
+<td>End of custom user types</td>
+<td>User defined</td>
+</tr>
+<tr>
+<td><code>DATA_TYPE_INVALID</code></td>
+<td><code>0xFF</code></td>
+<td>Uninitialized / Invalid</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h3 id="message-types-enum-messagemsg_types_t">Message Types Enum (<code>Message::msg_types_t</code>)<a class="headerlink" href="#message-types-enum-messagemsg_types_t" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Enum Value</th>
+<th>Hex</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MSG_ERR</code></td>
+<td><code>0x00</code></td>
+<td>Error report / diagnostic message.</td>
+</tr>
+<tr>
+<td><code>MSG_SYSTEM</code></td>
+<td><code>0x01</code></td>
+<td>System control message / broadcast.</td>
+</tr>
+<tr>
+<td><code>MSG_ENTRY</code></td>
+<td><code>0x02</code></td>
+<td>Single scalar / point measurement (or single child message).</td>
+</tr>
+<tr>
+<td><code>MSG_JSON</code></td>
+<td><code>0x03</code></td>
+<td>JSON formatted string payload.</td>
+</tr>
+<tr>
+<td><code>MSG_BSON</code></td>
+<td><code>0x04</code></td>
+<td>Binary JSON (BSON) payload.</td>
+</tr>
+<tr>
+<td><code>MSG_VECTOR_DATA</code></td>
+<td><code>0x05</code></td>
+<td>1-Dimensional contiguous array (or array of child messages).</td>
+</tr>
+<tr>
+<td><code>MSG_MATRIX_DATA</code></td>
+<td><code>0x06</code></td>
+<td>2-Dimensional matrix (header defines rows/cols).</td>
+</tr>
+<tr>
+<td><code>MSG_TENSOR_DATA</code></td>
+<td><code>0x07</code></td>
+<td>N-Dimensional tensor.</td>
+</tr>
+<tr>
+<td><code>MSG_POINT_DATA_2D</code></td>
+<td><code>0x08</code></td>
+<td>Array of 2D coordinates <code>Point2D&lt;T&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>MSG_POINT_DATA_3D</code></td>
+<td><code>0x09</code></td>
+<td>Array of 3D coordinates <code>Point3D&lt;T&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>MSG_VIDEO_FRAME</code></td>
+<td><code>0x0A</code></td>
+<td>Video image frame (uses <code>frameMessageHdr_t</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="limit-states-limitstate">Limit States (<code>LimitState</code>)<a class="headerlink" href="#limit-states-limitstate" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>LimitState::GOOD</code> (<code>0x00</code>)</strong>: Measurement within nominal operating thresholds.</li>
+<li><strong><code>LimitState::WARN</code> (<code>0x01</code>)</strong>: Measurement exceeds warning threshold.</li>
+<li><strong><code>LimitState::ALERT</code> (<code>0x02</code>)</strong>: Measurement exceeds critical alert threshold.</li>
+</ul>
+<hr />
+<h2 id="composite-hierarchical-messages-data_messages">Composite &amp; Hierarchical Messages (<code>DATA_MESSAGES</code>)<a class="headerlink" href="#composite-hierarchical-messages-data_messages" title="Permanent link">&para;</a></h2>
+<p>When components branch out an input stream into multiple computed metrics (e.g. the <strong>Statistics Processor</strong> calculating min, max, peak, p2p, rms, mean, and crest factor for every input channel), emitting individual messages for every metric across high channel counts causes severe queue contention, network framing overhead, and buffer overruns in <code>ComponentSubscriptionHandler</code>.</p>
+<p>To eliminate this bottleneck, PhoenixCore supports <strong>Composite Messages</strong> using <code>DATA_MESSAGES</code>.</p>
+<pre class="mermaid"><code>graph TD
+    subgraph "StreamJson Tree Definition"
+        ST["StreamJson: Chassis1/Chan01.Stats (dtype: message, mtype: vector)"]
+        SC0["Child [0]: Chassis1/Chan01.Stats.Min (logical: 'Min', dtype: number_32, mtype: entry)"]
+        SC1["Child [1]: Chassis1/Chan01.Stats.Max (logical: 'Max', dtype: number_32, mtype: entry)"]
+        SC2["Child [2]: Chassis1/Chan01.Stats.Peak (logical: 'Peak', dtype: number_32, mtype: entry)"]
+        SC3["Child [3]: Chassis1/Chan01.Stats.RMS (logical: 'RMS', dtype: number_32, mtype: entry)"]
+        ST --&gt; SC0
+        ST --&gt; SC1
+        ST --&gt; SC2
+        ST --&gt; SC3
+    end
+
+    subgraph "Composite Message Memory Layout"
+        M_TOP["Outer Message: DATA_MESSAGES / MSG_VECTOR_DATA (srcIdx: 1, streamIdx: 0, delta: 0.0)"]
+        M_C0["Child [0]: DATA_FLOATS / MSG_ENTRY (srcIdx: 1, streamIdx: 0, val: -4.2)"]
+        M_C1["Child [1]: DATA_FLOATS / MSG_ENTRY (srcIdx: 1, streamIdx: 0, val: 5.1)"]
+        M_C2["Child [2]: DATA_FLOATS / MSG_ENTRY (srcIdx: 1, streamIdx: 0, val: 5.1)"]
+        M_C3["Child [3]: DATA_FLOATS / MSG_ENTRY (srcIdx: 1, streamIdx: 0, val: 2.87)"]
+        M_TOP --&gt; M_C0
+        M_TOP --&gt; M_C1
+        M_TOP --&gt; M_C2
+        M_TOP --&gt; M_C3
+    end</code></pre>
+<h3 id="composite-message-rules-specifications">Composite Message Rules &amp; Specifications<a class="headerlink" href="#composite-message-rules-specifications" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Top-Level Container Message</strong>:</li>
+<li><code>datatype</code>: <code>Message::DATA_MESSAGES</code> (<code>0x08</code>)</li>
+<li><code>msgtype</code>: <code>Message::MSG_VECTOR_DATA</code> (<code>0x05</code>) for multiple child messages, or <code>Message::MSG_ENTRY</code> (<code>0x02</code>) for a single wrapped message.</li>
+<li><code>srcIdx</code> &amp; <code>streamIdx</code>: Assigned to the top-level stream channel.</li>
+<li><code>tstamp</code> &amp; <code>tdur</code>: Set to the block/interval timestamp and duration.</li>
+<li><code>delta</code>: <code>0.0</code>.</li>
+<li><code>m_data</code>: Contains the contiguous flattened binary bytes of all child messages via <code>setMessageVector()</code>.</li>
+<li>
+<p><code>MessageHeader</code>: Holds the aggregated limit state (e.g. <code>ALERT</code> if any child is in <code>ALERT</code>).</p>
+</li>
+<li>
+<p><strong>Child Messages</strong>:</p>
+</li>
+<li><code>srcIdx</code> &amp; <code>streamIdx</code>: <strong>Must match the parent container's <code>srcIdx</code> and <code>streamIdx</code></strong> (preserving single-channel routing through the pipeline engine).</li>
+<li>Each child maintains its own <code>datatype</code> (e.g. <code>DATA_FLOATS</code>), <code>msgtype</code> (<code>MSG_ENTRY</code> or <code>MSG_VECTOR_DATA</code>), <code>tstamp</code>, <code>tdur</code>, <code>delta</code>, payload buffer, and <code>MessageHeader</code> (with individual <code>LimitState</code>).</li>
+<li>
+<p><strong>Strict Positional Ordering</strong>: The order of child messages in the byte payload must match <span class="arithmatex">\(1:1\)</span> with the order of child streams defined in the <a href="GraphJson.html#hierarchical--composite-streams"><code>StreamJson</code></a> definition.</p>
+</li>
+<li>
+<p><strong>Stream Naming Scheme</strong>:</p>
+</li>
+<li><strong>Top-Level Stream Name</strong>: Follows the standard path format: <code>&lt;OriginSourceComponent&gt;/&lt;StreamName&gt;</code> (e.g. <code>Chassis1/Chan01</code> or <code>StatsProcessor/Chan01_Stats</code>).</li>
+<li><strong>Child Stream Names</strong>: Uses <strong>dot notation</strong> appended to the parent's <code>name</code>:<ul>
+<li>1-level child: <code>&lt;OriginSourceComponent&gt;/&lt;StreamName&gt;.&lt;stat&gt;</code> (e.g. <code>Chassis1/Chan01.Min</code>, <code>Chassis1/Chan01.Max</code>, <code>Chassis1/Chan01.RMS</code>).</li>
+<li>Multi-level child: <code>&lt;OriginSourceComponent&gt;/&lt;StreamName&gt;.&lt;level1&gt;.&lt;level2&gt;</code> (e.g. <code>Chassis1/Chan01.Harmonics.H1</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Logical Names</strong>: Concise, human-readable name of the specific level/leaf:</p>
+<ul>
+<li>Top-level: <code>"Channel 1"</code> or <code>"Channel 1 Statistics"</code>.</li>
+<li>Child stream: <code>"Min"</code>, <code>"Max"</code>, <code>"RMS"</code>, <code>"myStat"</code>.</li>
+<li>Multi-level child: <code>"H1"</code>, <code>"Harmonic 1"</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Recursive Multi-Level Trees</strong>:</p>
+</li>
+<li>
+<p>A child message can itself be of type <code>DATA_MESSAGES</code>, enabling N-ary tree structures (e.g., Channel <span class="arithmatex">\(\rightarrow\)</span> Harmonics <span class="arithmatex">\(\rightarrow\)</span> Harmonic Components).</p>
+</li>
+<li>
+<p><strong>Consumer Access (Plotting &amp; Storage)</strong>:</p>
+</li>
+<li>To plot or store a specific sub-statistic, consumers use <span class="arithmatex">\(O(1)\)</span> indexing by retrieving the child index from the <code>StreamJson</code> tree and unrolling <code>msg.getMessageVector()[childIndex]</code>.</li>
+</ol>
+<hr />
+<h2 id="long-ids-code-identifiers">Long IDs &amp; Code Identifiers<a class="headerlink" href="#long-ids-code-identifiers" title="Permanent link">&para;</a></h2>
+<p>For rapid lookup in stream routing tables, <code>Message</code> provides compound integer identifiers:</p>
+<ul>
+<li><strong><code>getLongId()</code></strong>: 32-bit integer combining source index and stream index:
+  $<span class="arithmatex">\(\text{LongID} = (\text{srcIdx} \ll 16) \mid \text{streamIdx}\)</span>$</li>
+<li><strong><code>getCode()</code></strong>: 64-bit integer combining source index, stream index, data type, and message type:
+  $<span class="arithmatex">\(\text{Code} = (\text{srcIdx} \ll 32) \mid (\text{streamIdx} \ll 16) \mid (\text{dataType} \ll 8) \mid \text{msgType}\)</span>$</li>
+</ul>
+<hr />
+<h2 id="c-api-usage-examples">C++ API Usage &amp; Examples<a class="headerlink" href="#c-api-usage-examples" title="Permanent link">&para;</a></h2>
+<h3 id="1-creating-and-allocating-a-standard-vector-message">1. Creating and Allocating a Standard Vector Message<a class="headerlink" href="#1-creating-and-allocating-a-standard-vector-message" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;PhoenixCore/DataTypes/Message.hpp&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">Message</span><span class="w"> </span><span class="nf">createTelemetryMessage</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">srcIdx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">streamIdx</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">samples</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">delta</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">{</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">Message</span><span class="w"> </span><span class="n">msg</span><span class="p">;</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setSrcIdx</span><span class="p">(</span><span class="n">srcIdx</span><span class="p">);</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setStreamIdx</span><span class="p">(</span><span class="n">streamIdx</span><span class="p">);</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setDataType</span><span class="p">(</span><span class="n">Message</span><span class="o">::</span><span class="n">DATA_FLOATS</span><span class="p">);</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setMessageType</span><span class="p">(</span><span class="n">Message</span><span class="o">::</span><span class="n">MSG_VECTOR_DATA</span><span class="p">);</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setDelta</span><span class="p">(</span><span class="n">delta</span><span class="p">);</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">duration_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">nanoseconds</span><span class="o">&gt;</span><span class="p">(</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">system_clock</span><span class="o">::</span><span class="n">now</span><span class="p">().</span><span class="n">time_since_epoch</span><span class="p">()).</span><span class="n">count</span><span class="p">();</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setTimeNano</span><span class="p">(</span><span class="n">now</span><span class="p">);</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setDurationNano</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">uint32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">samples</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">delta</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="p">));</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="c1">// Allocate payload and copy data</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setSize</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">uint32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">samples</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">)),</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">getPtr</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="n">samples</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">samples</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">));</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="c1">// Set Limit State in Header</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">hdr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MessageHeader</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="n">hdr</span><span class="o">-&gt;</span><span class="n">setLimitOverall</span><span class="p">(</span><span class="n">LimitState</span><span class="o">::</span><span class="n">GOOD</span><span class="p">);</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="n">msg</span><span class="p">.</span><span class="n">setHeader</span><span class="p">(</span><span class="n">hdr</span><span class="p">);</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">msg</span><span class="p">;</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="2-creating-a-composite-message-data_messages">2. Creating a Composite Message (<code>DATA_MESSAGES</code>)<a class="headerlink" href="#2-creating-a-composite-message-data_messages" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Message</span><span class="w"> </span><span class="nf">createStatisticsCompositeMessage</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">srcIdx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">streamIdx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">timestamp</span><span class="p">,</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">                                         </span><span class="kt">float</span><span class="w"> </span><span class="n">minVal</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">maxVal</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">peakVal</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">rmsVal</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;</span><span class="w"> </span><span class="n">childMessages</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">makeScalarChild</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="kt">float</span><span class="w"> </span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">LimitState</span><span class="w"> </span><span class="n">limit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="n">Message</span><span class="w"> </span><span class="n">child</span><span class="p">;</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setSrcIdx</span><span class="p">(</span><span class="n">srcIdx</span><span class="p">);</span><span class="w">       </span><span class="c1">// Must match parent srcIdx</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setStreamIdx</span><span class="p">(</span><span class="n">streamIdx</span><span class="p">);</span><span class="w"> </span><span class="c1">// Must match parent streamIdx</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setDataType</span><span class="p">(</span><span class="n">Message</span><span class="o">::</span><span class="n">DATA_FLOATS</span><span class="p">);</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setMessageType</span><span class="p">(</span><span class="n">Message</span><span class="o">::</span><span class="n">MSG_ENTRY</span><span class="p">);</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setTimeNano</span><span class="p">(</span><span class="n">timestamp</span><span class="p">);</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setDelta</span><span class="p">(</span><span class="mf">0.0f</span><span class="p">);</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setSize</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">),</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="o">*</span><span class="n">child</span><span class="p">.</span><span class="n">getPtr</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">hdr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MessageHeader</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">        </span><span class="n">hdr</span><span class="o">-&gt;</span><span class="n">setLimitOverall</span><span class="p">(</span><span class="n">limit</span><span class="p">);</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">        </span><span class="n">child</span><span class="p">.</span><span class="n">setHeaderData</span><span class="p">(</span><span class="n">hdr</span><span class="p">);</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">child</span><span class="p">;</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="c1">// Strict ordering matching StreamJson definition: [0]=Min, [1]=Max, [2]=Peak, [3]=RMS</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">    </span><span class="n">childMessages</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">makeScalarChild</span><span class="p">(</span><span class="n">minVal</span><span class="p">,</span><span class="w"> </span><span class="n">LimitState</span><span class="o">::</span><span class="n">GOOD</span><span class="p">));</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">    </span><span class="n">childMessages</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">makeScalarChild</span><span class="p">(</span><span class="n">maxVal</span><span class="p">,</span><span class="w"> </span><span class="n">LimitState</span><span class="o">::</span><span class="n">GOOD</span><span class="p">));</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">    </span><span class="n">childMessages</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">makeScalarChild</span><span class="p">(</span><span class="n">peakVal</span><span class="p">,</span><span class="w"> </span><span class="n">LimitState</span><span class="o">::</span><span class="n">GOOD</span><span class="p">));</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">    </span><span class="n">childMessages</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">makeScalarChild</span><span class="p">(</span><span class="n">rmsVal</span><span class="p">,</span><span class="w"> </span><span class="n">LimitState</span><span class="o">::</span><span class="n">WARN</span><span class="p">));</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">    </span><span class="c1">// Outer Container Message</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">    </span><span class="n">Message</span><span class="w"> </span><span class="n">container</span><span class="p">;</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setSrcIdx</span><span class="p">(</span><span class="n">srcIdx</span><span class="p">);</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setStreamIdx</span><span class="p">(</span><span class="n">streamIdx</span><span class="p">);</span>
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setDataType</span><span class="p">(</span><span class="n">Message</span><span class="o">::</span><span class="n">DATA_MESSAGES</span><span class="p">);</span>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setMessageType</span><span class="p">(</span><span class="n">Message</span><span class="o">::</span><span class="n">MSG_VECTOR_DATA</span><span class="p">);</span>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setTimeNano</span><span class="p">(</span><span class="n">timestamp</span><span class="p">);</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setDelta</span><span class="p">(</span><span class="mf">0.0f</span><span class="p">);</span>
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setMessageVector</span><span class="p">(</span><span class="n">childMessages</span><span class="p">);</span>
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">    </span><span class="c1">// Set overall container limit state to worst-case (WARN)</span>
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">outerHdr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MessageHeader</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">    </span><span class="n">outerHdr</span><span class="o">-&gt;</span><span class="n">setLimitOverall</span><span class="p">(</span><span class="n">LimitState</span><span class="o">::</span><span class="n">WARN</span><span class="p">);</span>
+<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">    </span><span class="n">container</span><span class="p">.</span><span class="n">setHeaderData</span><span class="p">(</span><span class="n">outerHdr</span><span class="p">);</span>
+<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>
+<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">container</span><span class="p">;</span>
+<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="3-reading-and-unrolling-composite-messages">3. Reading and Unrolling Composite Messages<a class="headerlink" href="#3-reading-and-unrolling-composite-messages" title="Permanent link">&para;</a></h3>
+<p>Composite messages store an in-memory <code>MessageVectorContainer</code> (<code>std::vector&lt;Message&gt;</code>), eliminating payload copies and intermediate serializations during in-process message passing:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">processCompositeMessage</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Message</span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">desiredSubStreamIndex</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">msg</span><span class="p">.</span><span class="n">valid</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">getDataType</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Message</span><span class="o">::</span><span class="n">DATA_MESSAGES</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">        </span><span class="c1">// Option A: Direct O(1) single child access (0 heap allocations, 0 copies)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">desiredSubStreamIndex</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">getChildMessageCount</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="n">Message</span><span class="o">&amp;</span><span class="w"> </span><span class="n">subMsg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">getChildMessage</span><span class="p">(</span><span class="n">desiredSubStreamIndex</span><span class="p">);</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">            </span><span class="kt">float</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">subMsg</span><span class="p">.</span><span class="n">getPtr</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">            </span><span class="n">LimitState</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subMsg</span><span class="p">.</span><span class="n">getHeaderPtr</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">subMsg</span><span class="p">.</span><span class="n">getHeaderPtr</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">getLimitOverall</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">LimitState</span><span class="o">::</span><span class="n">GOOD</span><span class="p">;</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Direct Child [&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">desiredSubStreamIndex</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;]: Value=&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">                      </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;, Limit=&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">limit</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LimitState</span><span class="o">::</span><span class="n">GOOD</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;GOOD&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;WARN/ALERT&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="c1">// Option B: Zero-copy reference to all child messages</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Message</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">children</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">getMessageVectorRef</span><span class="p">();</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">children</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="n">Message</span><span class="o">&amp;</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">children</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">            </span><span class="kt">float</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">child</span><span class="p">.</span><span class="n">getPtr</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Child [&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;]: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="json-message-architecture-in-memory-container-msg_json">JSON Message Architecture &amp; In-Memory Container (<code>MSG_JSON</code>)<a class="headerlink" href="#json-message-architecture-in-memory-container-msg_json" title="Permanent link">&para;</a></h2>
+<p>High-rate pipeline components (such as the <code>FrequencyBinnerProcessor</code> and <code>LimitsMonitorStream</code>) frequently exchange structured JSON metadata, health metrics, and limits status definitions at block rate (50–100+ Hz). </p>
+<p>Serializing (<code>dump()</code>) and parsing (<code>parse()</code>) JSON strings on every block in the hot loop introduces massive CPU overhead, memory allocations, thread contention, and buffer overruns in pipeline handlers.</p>
+<p>To eliminate this bottleneck, <code>Message</code> manages JSON objects via an <strong>in-memory reference-counted container</strong> (<code>MessageJsonContainer</code>) backed by <code>std::shared_ptr&lt;std::string&gt;</code> with a custom deleter:</p>
+<pre class="mermaid"><code>graph LR
+    subgraph "Producer (e.g. FrequencyBinnerProcessor)"
+        J_PROD["nlohmann::json Object"]
+        SET_JSON["msg.setJson(jsonObj)"]
+        J_PROD --&gt; SET_JSON
+    end
+
+    subgraph "In-Memory Envelope"
+        CTR["MessageJsonContainer (magic: 'MSGJ', json: jsonObj)"]
+        PTR["m_data: std::shared_ptr&lt;std::string&gt; (custom deleter)"]
+        SET_JSON --&gt; CTR
+        CTR -. wrapped by .-&gt; PTR
+    end
+
+    subgraph "Consumer (e.g. LimitsMonitorStream / PhoenixViewer)"
+        GET_JSON["const nlohmann::json&amp; j = msg.getJsonRef()"]
+        PTR --&gt; GET_JSON
+        ZERO_COPY["Zero string serialization / Zero parsing"]
+        GET_JSON --&gt; ZERO_COPY
+    end
+
+    subgraph "Network / Storage Boundary (Only on Serialization)"
+        DUMP["msg.serialize() / msg.getString() -&gt; json.dump()"]
+        PTR --&gt; DUMP
+    end</code></pre>
+<h3 id="json-container-architecture-rules">JSON Container Architecture &amp; Rules<a class="headerlink" href="#json-container-architecture-rules" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Zero-Copy In-Process Pass-Through</strong>:</li>
+<li><code>msg.setJson(const nlohmann::json&amp; j)</code> wraps <code>j</code> inside an in-memory <code>MessageJsonContainer</code> with magic <code>0x4D53474A</code> (<code>MSGJ</code>) and sets <code>m_msgtype = MSG_JSON</code>.</li>
+<li><code>m_data</code> holds a <code>std::shared_ptr&lt;std::string&gt;</code> that reinterprets the container pointer and cleans it up with a custom deleter upon destruction.</li>
+<li>
+<p>Calling <code>msg.getJsonRef()</code> returns a direct <code>const nlohmann::json&amp;</code> reference to the in-memory object in <span class="arithmatex">\(O(1)\)</span> time with <strong>zero parsing and zero allocations</strong>.</p>
+</li>
+<li>
+<p><strong>On-Demand Lazy Serialization &amp; Deserialization</strong>:</p>
+</li>
+<li><strong>Serialization</strong>: <code>msg.serialize()</code> and <code>msg.serializeData()</code> only call <code>json.dump()</code> when writing across network boundaries (ZeroMQ) or saving to disk/databases.</li>
+<li><strong>Deserialization</strong>: When raw JSON strings are received over the network or loaded from disk, the payload is initially stored as raw string bytes. When <code>msg.getJsonRef()</code> or <code>msg.getJson()</code> is first invoked, the message <strong>lazily parses</strong> the string into the in-memory container and caches it for future reads.</li>
+</ol>
+<h3 id="c-json-usage-example">C++ JSON Usage Example<a class="headerlink" href="#c-json-usage-example" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// 1. Producing a JSON Message (No dump())</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">Message</span><span class="w"> </span><span class="n">msg</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="w"> </span><span class="n">limitsStatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">{</span><span class="s">&quot;overall_status&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;GOOD&quot;</span><span class="p">},</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="p">{</span><span class="s">&quot;channels&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="p">{{</span><span class="s">&quot;name&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Blade1&quot;</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;modal_status&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}},</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">        </span><span class="p">{{</span><span class="s">&quot;name&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Blade2&quot;</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;modal_status&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}}</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="p">}}</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">};</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">msg</span><span class="p">.</span><span class="n">setSrcIdx</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">msg</span><span class="p">.</span><span class="n">setStreamIdx</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">msg</span><span class="p">.</span><span class="n">setMessageType</span><span class="p">(</span><span class="n">Message</span><span class="o">::</span><span class="n">MSG_JSON</span><span class="p">);</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">msg</span><span class="p">.</span><span class="n">setJson</span><span class="p">(</span><span class="n">limitsStatus</span><span class="p">);</span><span class="w"> </span><span class="c1">// Stored directly in-memory</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">sendMsg</span><span class="p">(</span><span class="n">msg</span><span class="p">);</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="c1">// 2. Consuming a JSON Message (No parse())</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="kt">void</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Message</span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">getMessageType</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Message</span><span class="o">::</span><span class="n">MSG_JSON</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="o">&amp;</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">getJsonRef</span><span class="p">();</span><span class="w"> </span><span class="c1">// Direct O(1) access</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">overall</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">value</span><span class="p">(</span><span class="s">&quot;overall_status&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UNKNOWN&quot;</span><span class="p">);</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ch</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="s">&quot;channels&quot;</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ch</span><span class="p">[</span><span class="s">&quot;name&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ch</span><span class="p">[</span><span class="s">&quot;modal_status&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="python-usage-phoenixpy">Python Usage (<code>PhoenixPy</code>)<a class="headerlink" href="#python-usage-phoenixpy" title="Permanent link">&para;</a></h2>
+<p>Under <code>phoenixpy</code>, <code>Message</code> is available via <code>phoenixpy.message</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p><strong>Strict Byte Handling (<code>SWIG_PYTHON_STRICT_BYTE_CHAR</code>)</strong>:
+In <code>phoenixpy</code>, <code>std::string</code> is mapped to Python <code>bytes</code>. When working with binary payload buffers, packed structs, or serialization formats packed into <code>Message</code>, the buffers remain raw <code>bytes</code> in Python without UTF-8 decoding corruption. If reading human-readable text properties, explicitly decode via <code>.decode('utf-8', errors='replace')</code>.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">phoenixpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">message</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">handle_composite_telemetry</span><span class="p">():</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="c1"># 1. Create Child Messages</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">min_msg</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="p">()</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">min_msg</span><span class="o">.</span><span class="n">setSrcIdx</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">min_msg</span><span class="o">.</span><span class="n">setStreamIdx</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">min_msg</span><span class="o">.</span><span class="n">setDataType</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="o">.</span><span class="n">DATA_FLOATS</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="n">min_msg</span><span class="o">.</span><span class="n">setMessageType</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="o">.</span><span class="n">MSG_ENTRY</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">min_msg</span><span class="o">.</span><span class="n">setF32Vector</span><span class="p">([</span><span class="o">-</span><span class="mf">2.5</span><span class="p">])</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">max_msg</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="p">()</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">max_msg</span><span class="o">.</span><span class="n">setSrcIdx</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">max_msg</span><span class="o">.</span><span class="n">setStreamIdx</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">max_msg</span><span class="o">.</span><span class="n">setDataType</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="o">.</span><span class="n">DATA_FLOATS</span><span class="p">)</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="n">max_msg</span><span class="o">.</span><span class="n">setMessageType</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="o">.</span><span class="n">MSG_ENTRY</span><span class="p">)</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="n">max_msg</span><span class="o">.</span><span class="n">setF32Vector</span><span class="p">([</span><span class="mf">8.4</span><span class="p">])</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="c1"># 2. Package into Composite Container</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="n">container</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="p">()</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    <span class="n">container</span><span class="o">.</span><span class="n">setSrcIdx</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="n">container</span><span class="o">.</span><span class="n">setStreamIdx</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>    <span class="n">container</span><span class="o">.</span><span class="n">setDataType</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="o">.</span><span class="n">DATA_MESSAGES</span><span class="p">)</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    <span class="n">container</span><span class="o">.</span><span class="n">setMessageType</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="o">.</span><span class="n">MSG_VECTOR_DATA</span><span class="p">)</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    <span class="n">container</span><span class="o">.</span><span class="n">setTimeNano</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">))</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>    <span class="n">container</span><span class="o">.</span><span class="n">setDelta</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>    <span class="n">container</span><span class="o">.</span><span class="n">setMessageVector</span><span class="p">([</span><span class="n">min_msg</span><span class="p">,</span> <span class="n">max_msg</span><span class="p">])</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>    <span class="c1"># 3. Unroll and Read on Consumer Side</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>    <span class="k">if</span> <span class="n">container</span><span class="o">.</span><span class="n">getDataType</span><span class="p">()</span> <span class="o">==</span> <span class="n">message</span><span class="o">.</span><span class="n">Message</span><span class="o">.</span><span class="n">DATA_MESSAGES</span><span class="p">:</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>        <span class="c1"># Direct indexed access</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>        <span class="n">count</span> <span class="o">=</span> <span class="n">container</span><span class="o">.</span><span class="n">getChildMessageCount</span><span class="p">()</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Container holds </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> sub-streams:&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>            <span class="n">child</span> <span class="o">=</span> <span class="n">container</span><span class="o">.</span><span class="n">getChildMessage</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>            <span class="n">val</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">getF32Vector</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Sub-Stream [</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]: Val=</span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>    <span class="n">handle_composite_telemetry</span><span class="p">()</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

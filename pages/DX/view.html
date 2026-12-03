@@ -1,0 +1,4817 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+        <link rel="prev" href="design.html">
+      
+      
+        <link rel="next" href="formats.html">
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Viewer - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dx-viewer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Viewer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Custom%20Development/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="view.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-signal-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Signal Tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-canvas-plot-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Canvas // Plot Layouts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Canvas // Plot Layouts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plot Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selector-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zoom-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zoom Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pan-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pan Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plot-options-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Options Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zoom-in-zoom-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zoom In // Zoom Out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-zoom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Zoom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clear-traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clear Traces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plot Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#axes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#history-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        History Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#magnitude-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magnitude Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#envelope-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Envelope Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#magenv-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mag+Env Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracking-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campbell-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campbell Plots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campbell Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-campbell-display-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Campbell Display Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options - Campbell Display Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#display-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-limitsmodes-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Limits/Modes Tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-markers-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Markers Tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#z-mod-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Z-mod Plots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Z-mod Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-z-mod-display-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Z-mod Display Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-z-mod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order Z-mod
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order Z-mod">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-order-z-mod-display-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Order Z-mod Display Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-response-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic Response Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automatic Response Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Waterfall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Waterfall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-waterfall-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Waterfall Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speed-waterfall-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Speed Waterfall Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strip-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strip Charts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orbit-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orbit Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-noise-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Noise Editing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Style
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-loading-plot-setups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving / Loading Plot Setups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Saving / Loading Plot Setups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reprocessed-setups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprocessed Setups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plot-setups-with-different-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Setups with different files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Pages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Pages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#duplicating-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duplicating Pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#campbell-triple-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campbell Triple Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-and-saving-scope-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing and Saving Scope Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/Phoenix%20API/Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-signal-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Signal Tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-canvas-plot-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Canvas // Plot Layouts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Canvas // Plot Layouts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plot Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selector-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zoom-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zoom Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pan-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pan Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plot-options-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Options Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zoom-in-zoom-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zoom In // Zoom Out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-zoom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Zoom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clear-traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clear Traces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plot Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#axes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#history-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        History Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#magnitude-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magnitude Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#envelope-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Envelope Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#magenv-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mag+Env Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracking-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campbell-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campbell Plots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campbell Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-campbell-display-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Campbell Display Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Options - Campbell Display Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#display-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-limitsmodes-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Limits/Modes Tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-markers-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Markers Tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#z-mod-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Z-mod Plots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Z-mod Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-z-mod-display-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Z-mod Display Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-z-mod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order Z-mod
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order Z-mod">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-order-z-mod-display-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options - Order Z-mod Display Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-response-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic Response Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automatic Response Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plotting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Waterfall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Waterfall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-waterfall-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time Waterfall Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speed-waterfall-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Speed Waterfall Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strip-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strip Charts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orbit-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orbit Plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-noise-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Noise Editing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Style
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-loading-plot-setups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving / Loading Plot Setups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Saving / Loading Plot Setups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reprocessed-setups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprocessed Setups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plot-setups-with-different-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plot Setups with different files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Pages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Pages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#duplicating-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duplicating Pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#campbell-triple-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campbell Triple Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-and-saving-scope-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing and Saving Scope Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dx-viewer">DX Viewer<a class="headerlink" href="#dx-viewer" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>Once a design has been processed using the process designer, DX will automatically navigate to the <strong>Process Viewer</strong>. Inside the viewer, reports can be created, data can be viewed and interrogated, and plots can be highly customized and exported. All plots created in the viewer are instantaneous and fully interactive.</p>
+<h2 id="the-signal-tree">The Signal Tree<a class="headerlink" href="#the-signal-tree" title="Permanent link">&para;</a></h2>
+<p>The <strong>Signal Tree</strong> displays all plottable  signals and parameters, arranged by file, split, viewer, and group. To plot a signal, click and drag a signal, parameter or entire viewer or parameter section to the canvas. Signal statistics are located under signals by clicking the twirler to its left.</p>
+<p>Collapse / Expand All buttons are located on the top of the tree. The Tree can be filtered to look for specific signal, parameter, viewer, split, or file names. This is useful for data files with large numbers of signals and/or parameters.</p>
+<p><img alt="viewer_tree" src="sam3/viewer_tree.png" /></p>
+<p><img alt="viewer_tree2" src="sam2/viewer_tree2.png" /></p>
+<h2 id="the-canvas-plot-layouts">The Canvas // Plot Layouts<a class="headerlink" href="#the-canvas-plot-layouts" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_canvas" src="sam3/viewer_canvas.png" /></p>
+<p>The <strong>Canvas</strong> is the main space where plots are created and interacted with. It can be divided into almost any custom layout to provide maximum flexibility for plot creation and reporting. The canvas layout is customizable by using the "Layouts" section of the ribbon. Plot spaces may also be customized through the right click menu on a blank space.</p>
+<p><img alt="viewer_layouts" src="sam3/viewer_layouts.png" /></p>
+<h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
+<p>To begin customizing a plot layout, first select a grid size. For this example, we will start with a 3X3 grid layout.</p>
+<p><img alt="viewer_3x3layout" src="sam2/viewer_3x3layout.png" /></p>
+<p>Once we have created the grid, we will remove the merge in the middle plot space vertically using the right click menu.</p>
+<p><img alt="viewer_removemerge1" src="sam2/viewer_removemerge1.png" /></p>
+<p>Once we have done this, we will repeat the remove merge vertical again to make one tall plot space in the middle. We are left with the following result:</p>
+<p><img alt="viewer_removemerge2" src="sam2/viewer_removemerge2.png" /></p>
+<p>After we have one tall plot space in the center, we can split it horizontally to create an even space down the middle of the plot:</p>
+<p><img alt="viewer_splithor1" src="sam2/viewer_splithor1.png" /></p>
+<p>Once we have done this, we will remove the space in the middle plot space on the left and right. The remove space option will always remove the plot below the selected one unless the plot is on the bottom space.</p>
+<p><img alt="viewer_removespace" src="sam2/viewer_removespace.png" /></p>
+<p>Once we are happy with our plot layout, we can fill in the plots in any way we choose:</p>
+<p><img alt="viewer_finallayout1" src="sam2/viewer_finallayout1.png" /></p>
+<p>Of course, the plot layout can be edited while plots are already on the canvas (unless the new layout would require a plot to be removed). In addition to the right click menu, the dropdown next to the "Edit Layout" button in the layouts section of the ribbon can be used to change the grid layout. If the "Edit Layout" button is unchecked, it will disable the grid from being changed.</p>
+<p><img alt="viewer_editlayoutdropdown" src="sam2/viewer_editlayoutdropdown.png" /></p>
+<p>*See information on plot linking tool <a href="#link-tool">here.</a> *</p>
+<p>Any grid layout can be saved and used later using the "Save Layout" button. Once a grid layout has been saved, it will be added to the "Custom" layout dropdown next to the Grid selection. Note the layout created in the example is saved in the image.</p>
+<p><img alt="viewer_customgrid" src="sam2/viewer_customgrid.png" /></p>
+<p>Finally, the grid can be toggled on and off with the "Show Grid" button.</p>
+<h2 id="pages">Pages<a class="headerlink" href="#pages" title="Permanent link">&para;</a></h2>
+<p>Any number of plot pages can be created to accommodate any analysis situation. To create a page, click the small "Page +" button in the upper right side of the canvas. To Remove a plot page, click the "Page -" button next to it. Pages are inserted next to the current page.</p>
+<p><img alt="viewer_pagesettings" src="sam3/viewer_pagesettings.png" /></p>
+<p>Pages can be navigated through using the up/down arrow buttons next to the page creation/removal buttons can be navigated to directly through the page name dropdown. Every page can have a custom name for added organization. Pages can be moved up or down with the page up/down buttons.</p>
+<p><img alt="viewer_pages" src="sam2/viewer_pages.png" /></p>
+<p>To delete all pages from the viewer, click the "Remove All" broom icon next to the Add/Remove page buttons.</p>
+<h2 id="plots">Plots<a class="headerlink" href="#plots" title="Permanent link">&para;</a></h2>
+<p>To create a plot, simply drag and drop it onto the canvas. To create a plot versus a parameter, or to overlay multiple signals, ctrl+select or shift+select multiple signals or parameters and drag them to the canvas.</p>
+<p><img alt="viewer_createplot" src="sam3/viewer_createplot.png" /></p>
+<p>Once a signal, parameter, or mixture of both has been dragged to the canvas, select a plot from the list to create the plot.</p>
+<p>All plots have a wide range of settings, each plot is detailed below.</p>
+<p><img alt="viewer_plottypes" src="sam3/viewer_plottypes.png" /></p>
+<h2 id="plot-tools">Plot Tools<a class="headerlink" href="#plot-tools" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_plottools" src="sam2/viewer_plottools.png" /></p>
+<p>All plots can be interrogated using a variety of useful plot tools.</p>
+<h3 id="selector-tool">Selector Tool<a class="headerlink" href="#selector-tool" title="Permanent link">&para;</a></h3>
+<p>Use the <strong>Select Tool</strong> to make plot markers and select plot spaces (multiples with ctrl). The Selector tool can be activated by either clicking the tool button in the ribbon, or with the hotkey "C".</p>
+<p>To create a plot marker, click on any point on a plot and it will display pertinent information for that point. Markers can be moved around by clicking on the text and dragging them to another location. Moving a plot marker will create an arrow showing where the point is.</p>
+<p><img alt="viewer_markers1" src="sam2/viewer_markers1.png" /></p>
+<p>Multiple markers can be places on any plot by selecting Right Click &gt; Markers &gt; Multi-Mode. "Clear Markers" and a marker list is also available in the right click menu. Enabling the "Tracker" in the right click menu will show pointer information anchored to the mouse.</p>
+<p>A Campbell plot can be sliced from any axis to create a spectrum plot of that axis. Using the Select Tool, click and drag along any axis to enable the slicer, release the left mouse button to see the slice. To return to the Campbell plot, either click on the "Revert" button in the "Plot Tools" section of the ribbon or select Right Click &gt; Revert.</p>
+<p><img alt="viewer_campbellslice1" src="sam2/viewer_campbellslice1.png" /></p>
+<p><img alt="viewer_campbellslice2" src="sam2/viewer_campbellslice2.png" /></p>
+<p>The Select Tool is also used for <a href="#manual-noise-editing">Manual Noise Editing on Campbell plots.</a></p>
+<h3 id="zoom-tool">Zoom Tool<a class="headerlink" href="#zoom-tool" title="Permanent link">&para;</a></h3>
+<p>Use the <strong>Zoom Tool</strong> to zoom in on specific points of data by clicking and dragging on the plot. To reset zoom, select either "Zoom Defaults" (which resets the plot to its default axis settings) or "Zoom Reset" (which resets the plot to the last manual axis range). Clicking the Middle-Mouse Button will also trigger the "Zoom Reset" functionality. The Zoom tool can be selected by either clicking the tool button in the ribbon, or with the hotkey "Z".</p>
+<p><img alt="viewer_zoom1" src="sam2/viewer_zoom1.png" /></p>
+<p><img alt="viewer_zoom2" src="sam2/viewer_zoom2.png" /></p>
+<h3 id="pan-tool">Pan Tool<a class="headerlink" href="#pan-tool" title="Permanent link">&para;</a></h3>
+<p>Use the <strong>Pan Tool</strong> to move data ranges after a plot has been zoomed. The Pan tool can be selected by either clicking the tool button in the ribbon, or with the hotkey "X".</p>
+<h3 id="plot-options-button">Plot Options Button<a class="headerlink" href="#plot-options-button" title="Permanent link">&para;</a></h3>
+<p>All <a href="#plot-options">plot options</a> can be accessed through either the right click menu, or the plot options button in the "Plot Tools" section of the ribbon.</p>
+<h3 id="link-tool">Link Tool<a class="headerlink" href="#link-tool" title="Permanent link">&para;</a></h3>
+<p>Any plots and axis can be linked together using the <strong>Link Tool.</strong> When the link tool has been selected, DX will enter "link mode" where lines can be connected between axis or plots. Click and drag from one axis or plot to another to link them. Once linking has been completed, click the link tool again to exit link mode. The Link tool can be selected by either clicking the tool button in the ribbon, or with the hotkey "L".</p>
+<p><img alt="viewer_links" src="sam2/viewer_links.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While linking does work in both directions, the plot that the link is drawn from is considered the "parent plot" and will control the plot(s) it is connected to.</p>
+</div>
+<p>To link all axes together, connect plots from the center. Playable plots block numbers will also be linked in this way.</p>
+<h3 id="zoom-in-zoom-out">Zoom In // Zoom Out<a class="headerlink" href="#zoom-in-zoom-out" title="Permanent link">&para;</a></h3>
+<p>Zoom In/Out buttons are also available in the "Plot Tools" section of the ribbon for smaller zooms. "Ctrl + &plusmn;" may also be used.</p>
+<h3 id="quick-zoom">Quick Zoom<a class="headerlink" href="#quick-zoom" title="Permanent link">&para;</a></h3>
+<p>If multiple plots exist on a plot page, they can be double clicked to be made full screen and then double clicked again to return to their original placement. This functionality is also available as the <strong>"Quick Zoom"</strong> button in the "Plot Tools" section of the ribbon.</p>
+<h3 id="clear-traces">Clear Traces<a class="headerlink" href="#clear-traces" title="Permanent link">&para;</a></h3>
+<p>To remove all traces from a plot, select the <strong>"Clear Traces"</strong> button. This is also available from the right click menu. New signals can be dragged onto the blank plot space to create plots with the same ranges.</p>
+<h2 id="plot-options">Plot Options<a class="headerlink" href="#plot-options" title="Permanent link">&para;</a></h2>
+<p>All plots have a similar set of options, and a number of settings specific to the plot. Each plot (excluding tables) has General Settings section, an Axis Settings section, and a Traces Settings section. Not all options are available for all plots.</p>
+<h3 id="general">General<a class="headerlink" href="#general" title="Permanent link">&para;</a></h3>
+<p><img alt="viewer_generaloptions_history" src="sam2/viewer_generaloptions_history.png" /></p>
+<ul>
+<li><strong>Font Settings:</strong>: - - <strong>Change font sizes for title, axis ticks, and axis title size</strong>: 1. "Auto" font sizes will automatically scale with the plot size within the canvas grid.</li>
+<li>Manual font sizes can be selected from 8pt font to 28pt font.</li>
+<li><strong>General:</strong>: - Swap the X and Y axes to view plot vertically.</li>
+<li>
+<ul>
+<li><strong>Absolute time</strong>: 1. On plots vs time, "Absolute time" may be selected. Absolute time is based off of the timestamps in the file (IRIG).</li>
+</ul>
+</li>
+<li>Absolute time is reflected in the axis settings section</li>
+<li><strong>Title:</strong>: - Enable/disable plot title</li>
+<li>Change Title text</li>
+<li>Enable internal title to view the title inside of the plot</li>
+<li><strong>Legend:</strong>: - Plot legends can be aligned anywhere within the plot (default top right corner)</li>
+<li>An external plot legend will place the plot legend outside of the plot</li>
+<li>If multiple traces are displayed on the same plot, the legend can be displayed in the specified number of columns</li>
+<li>Font size plot legends can be changed here</li>
+</ul>
+<h3 id="axes">Axes<a class="headerlink" href="#axes" title="Permanent link">&para;</a></h3>
+<p><img alt="viewer_axisoptions_zmod" src="sam2/viewer_axisoptions_zmod.png" /></p>
+<ul>
+<li><strong>In the Axis settings for the time plot, the following settings are adjustable  for each axis:</strong>: - - <strong>Label</strong>: 1. Plot label settings are linked directly to the settings defined by the file or signals element in the designer seciton. Unit labels will always match actual data units.</li>
+<li>Toggle "Show" to turn labels on and off.</li>
+<li>
+<ul>
+<li><strong>Range</strong>: 1. Adjust the X axis data range for the plot</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Scaling</strong>: 1. - <strong>Change between manual, half automatic, and fully automatic scaling.</strong>: 1. Manual scaling will not change with data and will stay at user defined values.</li>
+<li>Half Auto will scale with the data to the largest value and stay at that data range</li>
+<li>Full Auto will always scale to the data and grow and shrink the data scales.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Mapping</strong>: 1. Change between linear and log axes mapping for certain plots</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Ticks</strong>: 1. Show Labels toggles on and off axis tick labels</li>
+</ul>
+</li>
+<li>Angle will rotate the axis ticks</li>
+<li>
+<ul>
+<li><strong>Invert Axes</strong>: 1. Reverse axis values to view the plot backwards</li>
+</ul>
+</li>
+</ul>
+<h3 id="traces">Traces<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h3>
+<p><img alt="viewer_traceoptions_magenvelope" src="sam2/viewer_traceoptions_magenvelope.png" /></p>
+<ul>
+<li><strong>Multiple trace settings can be adjusted within the Traces Tab as follows:</strong>: - - <strong>Traces selector</strong>: 1. Within the trace selection box, one or multiple traces can be selected at time to be edited.</li>
+<li>Navigate through the traces by clicking on them directly</li>
+<li>Rearrange or remove traces with the buttons on the bottom of the section.</li>
+<li>
+<ul>
+<li><strong>Trace</strong>: 1. Change Trace color and fill color to differentiate traces on the plot</li>
+</ul>
+</li>
+<li>Symbol includes 15 different shapes to be used as data point markers. (Default None)</li>
+<li>Symbol size adjusts the size of the data point marker symbols up to 35 pt.</li>
+<li>Line Width adjusts trace width up to 50 pt.</li>
+<li>Line style allows trace to be changed from a solid line to, dots, dashes, or combinations of both</li>
+<li>Fill style allows plots like envelope and magnitude plots to be filled in below the trace with a variety of different tick marks or gradients</li>
+<li>Transparency sets the opacity of the selected trace(s)</li>
+<li>Smooth toggles on and off anti-aliasing for a trace that makes the traces appear smoother.</li>
+<li>
+<ul>
+<li><strong>Legend</strong>: 1. Use a number of legend keys to clarify traces.</li>
+</ul>
+</li>
+<li>All trace keys are surrounded by "%" symbols</li>
+<li>Descriptions for trace keys are available in the description section of the legend tab</li>
+<li>Consistent strings may also be added to traces by typing plain text into the legend text box</li>
+<li>Once a Legend Key has been set, selecting "Set as Default" will cause any plots created after that point have the same legend information. This includes <a href="#quick-pages">Quick pages</a>.</li>
+<li>Legends are saved in plot setups</li>
+<li>
+<ul>
+<li><strong>Overlay</strong>: 1. Show Limits / Modes Overlay - Toggle on-plot display of limits and modes</li>
+</ul>
+</li>
+<li>Auto Response Detections - Quickly enable or disable response detection overlays</li>
+<li>Show / Hide frequency and parameterer bounds if they have been set by the ARD element</li>
+</ul>
+<h2 id="time-plots">Time Plots<a class="headerlink" href="#time-plots" title="Permanent link">&para;</a></h2>
+<p>The first plot type available is a playable <strong>Time Plot.</strong></p>
+<p><img alt="viewer_timeplot1" src="sam2/viewer_timeplot1.png" /></p>
+<p>Time plots display time domain data per block, and can be played in the following ways:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Play Through Blocks</strong>: 1. - <strong>This will play the plot through one block or second at a time and loop at the end.</strong>: 1. Play speed can be changed from 25% to 1000% speed</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Drag the slider bar</strong>: 1. This will allow for specific combing through the file.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Use the arrow keys</strong>: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Select a block number directly</strong>: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.</li>
+</ul>
+</li>
+</ul>
+<p>The Time Plot can be changed between Block and Time values by shift-clicking on the top right side of the plot where it says "Block" or "Time" respectively. Time plots still only show one block of data at a time (even while "time" is displayed instead of block number), so increasing the X value in the axis settings past default will not display more time data.</p>
+<p><img alt="viewer_timeplot2" src="sam2/viewer_timeplot2.png" /></p>
+<h2 id="history-plots">History Plots<a class="headerlink" href="#history-plots" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_historyplot1" src="sam2/viewer_historyplot1.png" /></p>
+<p><strong>History plots</strong> can be created from parameter data or signal statistics. Dragging a signal to the grid and selecting "History" will open a dialogue box where a statistic can be chosen, in addition, a signal statistic can be dragged directly onto the canvas by clicking on the twirler next to the desired signal and dragging the respective statistic to the canvas.</p>
+<p>DX built in statistics include DC, Pk2Pk, Peak, HalfP2P, RMS Avg, MaxPeakAmp, and MaxPeakFreq. The fftoverall statistic can be enabled in the signals element (in the designer) to enable oaRMS, oaPK and oaAVG. In addition, more custom statistics can be added through plugins. % Limits and modes for a given signal can also be plotted as history plots and are available below the signal in the tree.</p>
+<p><img alt="viewer_statistics" src="sam2/viewer_statistics.png" /></p>
+<h2 id="magnitude-plots">Magnitude Plots<a class="headerlink" href="#magnitude-plots" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_magnitudeplot1" src="sam2/viewer_magnitudeplot1.png" /></p>
+<p><strong>Magnitude Plots</strong> display spectral data per block, and can be played in the following ways:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Play Through Blocks</strong>: 1. - <strong>This will play the plot through one block or second at a time and loop at the end.</strong>: 1. Play speed can be changed from 25% to 1000% speed</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Drag the slider bar</strong>: 1. This will allow for specific combing through the file.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Use the arrow keys</strong>: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Select a block number directly</strong>: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.</li>
+</ul>
+</li>
+</ul>
+<p>Magnitude plots can be plotted by either magnitude or power density in the spectral section of the plot options. All unit integration takes place within the signals element in the designer. Flexible trace settings allow plots to be filled and customized as desired.</p>
+<p><img alt="viewer_magnitudeplot2" src="sam2/viewer_magnitudeplot2.png" /></p>
+<h2 id="envelope-plots">Envelope Plots<a class="headerlink" href="#envelope-plots" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_envelopeplot1" src="sam2/viewer_envelopeplot1.png" /></p>
+<p>The <strong>Envelope Plot</strong> is an overall spectral plot. View by magnitude or power density in the settings menu.</p>
+<h2 id="magenv-plots">Mag+Env Plots<a class="headerlink" href="#magenv-plots" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_magenvplot3" src="sam2/viewer_magenvplot3.png" /></p>
+<p><strong>Magnitude+Envelope Plots</strong> are a combination of a magnitude and envelope plot in the same plot space. As the magnitude plot plays, the envelope trace is drawn to indicate the maximum points up to where the plot has been played. Playing through all plots will give the overall envelope (regular envelope plot) for the signal.</p>
+<p>Mag+Env plots can be played in the following ways:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Play Through Blocks</strong>: 1. - <strong>This will play the plot through one block or second at a time and loop at the end.</strong>: 1. Play speed can be changed from 25% to 1000% speed</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Drag the slider bar</strong>: 1. This will allow for specific combing through the file.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Use the arrow keys</strong>: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Select a block number directly</strong>: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.</li>
+</ul>
+</li>
+</ul>
+<p>Mag+Env Plots can be viewed by magnitude or power density in the spectral settings tab of the plot options. In addition, traces can be edited independently for greater clarity and customizability.</p>
+<p><img alt="viewer_magenvplot4" src="sam2/viewer_magenvplot4.png" /></p>
+<h2 id="tracking-plots">Tracking Plots<a class="headerlink" href="#tracking-plots" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_trackingplot1" src="sam2/viewer_trackingplot1.png" /></p>
+<p><strong>Tracking Plots</strong> show a track from specified IEOs. Multiple IEO traces can be placed on the same plot.</p>
+<p>Tracking options can be changed in the following ways (plot options &rarr; Tracking):</p>
+<ul>
+<li>
+<ul>
+<li><strong>Top Traces Selector</strong>: 1. Select trace or traces to edit here</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Tracking Options</strong>: 1. Tracking Type: select either Magnitude or Phase</li>
+</ul>
+</li>
+<li>Engine Order: select IEO that the selected trace displays</li>
+<li>EO Tolerance: Tolerance for how close to the IEO the points collected need to be in order to be traced.</li>
+<li>Mag Threshold: Exclude points below a certain magnitude threshold on the plot</li>
+<li>Sort Points: If speed signal is jittery, the tracking plot will plot points back and forth. Checking this option make points them monotonically increase.  This will smooth out the trace, but points are no longer arranged by time.</li>
+</ul>
+<p>Tracking plots are especially useful with order domain processing, which allows for lower RPM EOs to be more accurately and clearly plotted.</p>
+<h2 id="campbell-plots">Campbell Plots<a class="headerlink" href="#campbell-plots" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_campbellplot1" src="sam2/viewer_campbellplot1.png" /></p>
+<p><strong>Campbell Plots</strong> are one of APEX DX's primary analysis features and provide a large amount of plot flexibility and options to ensure clear and accurate data is displayed. Two different types of Campbell plots area available:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Time Campbell</strong>: 1. Created by dragging a signal to a plot.</li>
+</ul>
+</li>
+<li>Displays Y axis signal units (ie. Hertz) versus an X axis time value (ie. seconds)</li>
+<li>
+<ul>
+<li><strong>Speed Campbell</strong>: 1. Created by dragging a signal and a speed parameter onto a plot simultaneously</li>
+</ul>
+</li>
+<li>Displays Y axis signal units (ie. Hertz) versus an X axis speed value (ie. RPM) versus a Y1 Axis engine order track.</li>
+</ul>
+<p>Multiple signals may be overlaid on both Campbell plot types.</p>
+<h3 id="options-campbell-display-options">Options - Campbell Display Options<a class="headerlink" href="#options-campbell-display-options" title="Permanent link">&para;</a></h3>
+<p>A Campbell plot can be customized in the following ways (Plot Options &rarr; Campbell):</p>
+<h4 id="display-modes">Display Modes<a class="headerlink" href="#display-modes" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Standard - Show points as uniform color (unless limits settings dictate otherwise)</li>
+</ul>
+<p><img alt="viewer_campbell_standard" src="sam2/viewer_campbell_standard.png" /></p>
+<ul>
+<li>Color Contour - Color points by magnitude.</li>
+</ul>
+<p><img alt="viewer_campbell_colorcontour" src="sam2/viewer_campbell_colorcontour.png" /></p>
+<ul>
+<li>Phase - Draw points by directional phase. Ticks point in the direction of the phase value and length denotes magnitude.</li>
+</ul>
+<p><img alt="viewer_campbell_phase" src="sam2/viewer_campbell_phase.png" /></p>
+<ul>
+<li>Color Phase - Color points by directional phase.</li>
+</ul>
+<p><img alt="viewer_campbell_colorphase" src="sam2/viewer_campbell_colorphase.png" /></p>
+<ul>
+<li>Limits - Color points by % limits</li>
+</ul>
+<p><img alt="viewer_campbell_limits" src="sam2/viewer_campbell_limits.png" /></p>
+<h4 id="other-settings">Other Settings<a class="headerlink" href="#other-settings" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<ul>
+<li><strong>Z Axis Range</strong>: 1. Set the Z axis range sensitivity. Changing this value will grow or shrink the size of the points and the scale on the top left of the plot.</li>
+</ul>
+</li>
+<li>The arrows next to the value on the top left of the plot will also change the Z axis range</li>
+<li>
+<ul>
+<li><strong>Z Axis Threshold</strong>: 1. Prohibit points from being drawn below a certain magnitude</li>
+</ul>
+</li>
+<li>The threshold range can also be changed by clicking and dragging the slider on the top left side of the canvas</li>
+</ul>
+<p><img alt="viewer_campbell_zaxis" src="sam2/viewer_campbell_zaxis.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>EO Line Display (only available for Speed Campbells)</strong>: 1. Display all EO lines, a custom user specified number of lines, or none</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Contour Scaling (only available for Color Contour display mode)</strong>: 1. Change contour scaling for the color contour display mode from linear to log.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="viewer_campbellplot3" src="sam2/viewer_campbellplot3.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>Draw (only available for speed Campbells)</strong>: 1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Symbol</strong>: 1. Change the plot point symbols to Double Tick, Single Tick, Circle, Square Diamond, Upwards Triangle or Downwards Triangle.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="viewer_campbellplot2" src="sam2/viewer_campbellplot2.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>Draw Noise</strong>: 1. When a noise filter is applied, DX will remove it from a plot by default. Checking this option will show the noisy points in the color assigned.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="viewer_campbellnoise" src="sam2/viewer_campbellnoise.png" /></p>
+<h3 id="options-limitsmodes-tab">Options - Limits/Modes Tab<a class="headerlink" href="#options-limitsmodes-tab" title="Permanent link">&para;</a></h3>
+<p>Limits/Modes settings are only available if Limits have been assigned to the file in the designer.</p>
+<ul>
+<li>
+<ul>
+<li><strong>Alt Modes</strong>: 1. Enabling this setting will highlight mode ranges in alternating colors</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Mode colors</strong>: 1. "Selected:" - color that is used to highlight a mode range when the mode is selected on the plot</li>
+</ul>
+</li>
+<li>"Alt:" - color that is used for the alternating mode range color. The color that the mode will alternate with is the plot's trace color.</li>
+<li>
+<ul>
+<li><strong>Info Format</strong>: 1. Show % value for frequency, ratio, or limits per mode line.</li>
+</ul>
+</li>
+<li>To show each, type [%freq], [%ratio], and/or [%limit]</li>
+<li>Text strings may also be entered here</li>
+</ul>
+<h3 id="options-markers-tab">Options - Markers Tab<a class="headerlink" href="#options-markers-tab" title="Permanent link">&para;</a></h3>
+<p>Selecting statistics in this tab will show more information about a selected point. Example:</p>
+<p><img alt="viewer_campbelloptionsallselect" src="sam2/viewer_campbelloptionsallselect.png" /></p>
+<p><img alt="viewer_campbellmanymarkers" src="sam2/viewer_campbellmanymarkers.png" /></p>
+<h2 id="response-tables">Response Tables<a class="headerlink" href="#response-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Response Tables</strong> use information based on spectrum data and the half power filters to indicate important responses for a given signal. Parameters displayed in the table include Frequency, Magnitude, Parameter and Noise. Points that have been collected that are marked as noise will be flagged in read and read as "True" in the "Noise" column.</p>
+<p><img alt="viewer_responsetable" src="sam2/viewer_responsetable.png" /></p>
+<p>Response tables can be <a href="#link-tool">linked</a> to other plots and will update when the plot is zoomed or panned.</p>
+<h2 id="z-mod-plots">Z-mod Plots<a class="headerlink" href="#z-mod-plots" title="Permanent link">&para;</a></h2>
+<p>Similarly to Campbell plots, <strong>Z-mod Plots</strong> can be either plotted as a signal alone, or as a "speed" Z-mod with speed parameter. Z-mod plots are heatmap plots that display spectrum magnitudes by color. Larger responses appear more red, while smaller responses appear blue. Because of this, the APEX Advanced Digital Signal Processor is especially useful because by extracting and interpolating only peaks from the FFT data, it allows the plot to be cleared of spectral lines. Below is an example of this using the same signal and data from a signal chain that outputs only the FFT data, and another chain that has been processed with the Adv. DSP Element.</p>
+<p><img alt="viewer_zmodfftvszmodpeaks" src="sam2/viewer_zmodfftvszmodpeaks.png" /></p>
+<h3 id="options-z-mod-display-options">Options - Z-mod Display Options<a class="headerlink" href="#options-z-mod-display-options" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<ul>
+<li><strong>Z Axis Range</strong>: 1. Set the Z axis range sensitivity. Changing this value will alter the colors on the plot. Larger numbers set the range to cooler colors.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Z Axis Threshold</strong>: 1. Prohibit points from being drawn below a certain magnitude</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Contour Scaling</strong>: 1. Change contour scaling for the color contour display mode from linear to log</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Draw (only available for speed Z-mods)</strong>: 1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot</li>
+</ul>
+</li>
+<li>Integral Tolerance - Set the nearness to the selected value for integral or non-integral points to be drawn</li>
+</ul>
+<h2 id="order-z-mod">Order Z-mod<a class="headerlink" href="#order-z-mod" title="Permanent link">&para;</a></h2>
+<p>An <strong>Order Z-mod</strong> works the same as a regular Z-mod plot, but frequency is replaced by order. While Order Z-Mods can be created with any signal versus a speed parameter, they are the clearest when processed with the RM COT element.</p>
+<p><img alt="viewer_orderzmod1" src="sam2/viewer_orderzmod1.png" /></p>
+<h3 id="options-order-z-mod-display-options">Options - Order Z-mod Display Options<a class="headerlink" href="#options-order-z-mod-display-options" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<ul>
+<li><strong>Z Axis Range</strong>: 1. Set the Z axis range sensitivity. Changing this value will alter the colors on the plot. Larger numbers set the range to cooler colors.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Z Axis Threshold</strong>: 1. Prohibit points from being drawn below a certain magnitude</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Contour Scaling</strong>: 1. Change contour scaling for the color contour display mode from linear to log</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Draw (only available for speed Z-mods)</strong>: 1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot</li>
+</ul>
+</li>
+<li>Integral Tolerance - Set the nearness to the selected value for integral or non-integral points to be drawn</li>
+</ul>
+<p><img alt="viewer_orderzmodsettings" src="sam2/viewer_orderzmodsettings.png" /></p>
+<h2 id="automatic-response-detection">Automatic Response Detection<a class="headerlink" href="#automatic-response-detection" title="Permanent link">&para;</a></h2>
+<p>If a design has been processed with one or more <a href="#ard-design">Automatic Response Detection Elements,</a> the elements will appear in the viewer tree under the viewer section to which the elements are connected. These elements can be used in a variety of ways in the viewer.</p>
+<p><img alt="viewer_ARDtree" src="sam2/viewer_ARDtree.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>How each Automatic Response Detection Element is setup is detailed in the "Designer" section of this help documentation. Refer to <a href="#ard-design">that section</a> to learn how and what peaks are selected by the element.</p>
+</div>
+<h3 id="tables">Tables<a class="headerlink" href="#tables" title="Permanent link">&para;</a></h3>
+<p>All points collected by the Automatic Response Detection elements can be listed with all important information by simply dragging the element from the viewer tree directly onto a blank space on the viewer canvas. This table can then be edited and exported in a variety of ways.</p>
+<p><img alt="viewer_ARDtable1" src="sam2/viewer_ARDtable1.png" /></p>
+<p>In the above image, all peaks collected by the Automatic Response Detection Element are displayed in the table. Results can be easily narrowed down by using the search bar along the top of the table. For instance, if the information for only one signal is needed, simply type the name of that signal into the bar. Multiple criteria can be entered into the box by selecting the green "+" button next to the search bar.</p>
+<p><img alt="viewer_ARDtable2" src="sam2/viewer_ARDtable2.png" /></p>
+<p>If the text in the search bar has been changed, the blue "refresh" button will refresh the table with the updated results. Alternatively, the return key may be pressed to update results. If multiple search criteria have been entered into the able, they can be removed by the red "-" button.</p>
+<p>Table categories can also be narrowed down by right-clicking the categories on the top of the table and selecting / deselecting a given parameter. Selecting "Save State" will allow the current table state to be returned to after edits have been made to an existing table, or new tables have been made by selecting "Restore State". "Show All" and "Hide All" Show all categories or hide all categories on the table respectively.</p>
+<p><img alt="viewer_ARDtable3" src="sam2/viewer_ARDtable3.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If "Hide All" is selected, in order to select more categories, right click must be selected right along the top line of the table.</p>
+</div>
+<p>Any column can be moved right or left within the table by clicking and dragging it from the top. "Freeze Column" will disallow this function for the selected column(s).</p>
+<p>Clicking on the top of a column will order all other rows according the selected column. Clicking a column more than once will toggle through ascending, descending, and default, which returns the row order to the last arrangement.</p>
+<p>The current state of the response table can be exported as a .csv or .bcx (binary file) in the right click menu &rarr; Export Auto Response Detection.</p>
+<h3 id="plotting">Plotting<a class="headerlink" href="#plotting" title="Permanent link">&para;</a></h3>
+<p>Once a plot has been created in the viewer, an Automatic Response Detection can be dragged and dropped on top of it to view all the collected peaks directly on the plot.</p>
+<p><img alt="viewer_ARDlargest1" src="sam/viewer_ARDlargest1.png" /></p>
+<p>Points can be selected or edited in the Plot Options &rarr; Traces &rarr; Overlays section of all plot options tabs that support Response Detection overlays. If multiple response detections are included in the designer, they can be added or taken away in this section of the plot options menu. To change the color of an Auto Response Detection marker, double click the detection in the dialogue and choose the color from the selector.</p>
+<p><img alt="viewer_overlayoptionsARD" src="sam2/viewer_overlayoptionsARD.png" /></p>
+<p><img alt="viewer_ARDall" src="sam2/viewer_ARDall.png" /></p>
+<h2 id="bode">Bode<a class="headerlink" href="#bode" title="Permanent link">&para;</a></h2>
+<p>A <strong>Bode Plot</strong> is a dual plot that includes two tracking plots, one with Magnitude versus speed, and the other with Phase versus speed. Bode plots are automatically linked together on the X axis, so interrogating them with the zoom or pan tools will move them together.</p>
+<p><img alt="viewer_bodeplot1" src="sam2/viewer_bodeplot1.png" /></p>
+<p>Similarly to the Tracking plot, a dialogue will appear when creating a bode plot where a reference parameter, reference speed, engine order(s), EO Tolerance, Magnitude Threshold and sort points can be specified.</p>
+<p><img alt="viewer_bodeplotcreation" src="sam2/viewer_bodeplotcreation.png" /></p>
+<h2 id="waterfall">Waterfall<a class="headerlink" href="#waterfall" title="Permanent link">&para;</a></h2>
+<p><strong>Waterfall Plots</strong> are 3D spectrum plots that can be created versus time or a speed parameter. When created versus time (just a signal), the waterfall plot is a playable plot that shows magnitude units (like KSI) versus frequency units (Hertz) versus time delay. Playing the plot will move the traces forwards by time.</p>
+<p><img alt="viewer_waterfallspeed" src="sam2/viewer_waterfallspeed.png" /></p>
+<p>Waterfall plots can be played in the following ways:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Play Through Blocks</strong>: 1. - <strong>This will play the plot through one block or second at a time and loop at the end.</strong>: 1. Play speed can be changed from 25% to 1000% speed</li>
+</ul>
+</li>
+<li>Waterfall plot displays time range specified by plot options</li>
+<li>
+<ul>
+<li><strong>Drag the slider bar</strong>: 1. This will allow for specific combing through the file.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Use the arrow keys</strong>: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Select a block number directly</strong>: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="viewer_waterfallgradient" src="sam2/viewer_waterfallgradient.png" /></p>
+<h3 id="time-waterfall-settings">Time Waterfall Settings<a class="headerlink" href="#time-waterfall-settings" title="Permanent link">&para;</a></h3>
+<p><img alt="viewer_timewaterfallsettings" src="sam2/viewer_timewaterfallsettings.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>View</strong>: 1. Waterfall plots can be viewed by either magnitude or power density</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Waterfall</strong>: 1. X Offset: arranges the plot to the left or right. 0 offset views the plot directly on.</li>
+</ul>
+</li>
+<li>Y Offset: tilts the vertical axis for the plot. 0 offset makes a flat plot.</li>
+<li>Step: sets the amount of distance in seconds between each trace. Higher time values mean less traces on the plot, and more space between each trace. Minimum 0.25.</li>
+<li>Range: sets the time range of the Y2 axis. Higher numbers display more data.</li>
+<li>Min / Max Hz: set the Hertz range for the waterfall plot</li>
+<li>Trace Gradient: Colormaps waterfall plot based on magnitude. Green for lower magnitude, blue for higher frequency.</li>
+</ul>
+<h3 id="speed-waterfall-settings">Speed Waterfall Settings<a class="headerlink" href="#speed-waterfall-settings" title="Permanent link">&para;</a></h3>
+<p><img alt="viewer_speedwaterfallsettings" src="sam2/viewer_speedwaterfallsettings.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>View</strong>: 1. Waterfall plots can be viewed by either magnitude or power density</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Waterfall</strong>: 1. X Offset: arranges the plot to the left or right. 0 offset views the plot directly on.</li>
+</ul>
+</li>
+<li>Y Offset: tilts the vertical axis for the plot. 0 offset makes a flat plot.</li>
+<li>Bins: Increase or decrease the resolution of the Y2 axis by drawing more or less bins</li>
+<li>Min / Max Hz: set the Hertz range for the waterfall plot</li>
+<li>Trace Gradient: Colormaps waterfall plot based on magnitude. Green for lower magnitude, blue for higher frequency.</li>
+</ul>
+<h2 id="strip-charts">Strip Charts<a class="headerlink" href="#strip-charts" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_stripchart" src="sam2/viewer_stripchart.png" /></p>
+<p>A <strong>Strip Chart</strong> is an overview plot that contains all time data for a given signal. Because every data point is drawn on a Strip chart, compression will occur. To view exact points, zoom in on the plot.</p>
+<p><img alt="viewer_stripchartzoom" src="sam3/viewer_stripchartzoom.png" /></p>
+<h2 id="orbit-plots">Orbit Plots<a class="headerlink" href="#orbit-plots" title="Permanent link">&para;</a></h2>
+<p><strong>Orbit Plots</strong> display the phase between two signals. To create an orbit plot, drag two signals onto the canvas and select the "orbit" plot. They can be played in the following ways:</p>
+<ul>
+<li>
+<ul>
+<li><strong>Play Through Blocks</strong>: 1. - <strong>This will play the plot through one block or second at a time and loop at the end.</strong>: 1. Play speed can be changed from 25% to 1000% speed</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Drag the slider bar</strong>: 1. This will allow for specific combing through the file.</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Use the arrow keys</strong>: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time</li>
+</ul>
+</li>
+<li>
+<ul>
+<li><strong>Select a block number directly</strong>: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="viewer_orbitplot1" src="sam2/viewer_orbitplot1.png" /></p>
+<h2 id="manual-noise-editing">Manual Noise Editing<a class="headerlink" href="#manual-noise-editing" title="Permanent link">&para;</a></h2>
+<p><strong>Manual Noise</strong> can be drawn directly onto a Campbell plot to be saved and used in conjunction with the <a href="design.html#filter_peak-peak-filter">Peak Filter Element.</a></p>
+<p><img alt="viewer_manualnoise1" src="sam2/viewer_manualnoise1.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Although manual noise is file specific and drawn on a specific Campbell plot, it can be loaded in any design with any file using the "Noise Definition Files" section of a peak filter. It is recommended that manual noise files are created for each specific file to avoid inaccurate flagging on different files.</p>
+</div>
+<p>To create manual noise, right click on a Campbell or Speed Campbell plot and select "Manual Noise."</p>
+<p><img alt="viewer_manualnoiseon" src="sam2/viewer_manualnoiseon.png" /></p>
+<p>This will turn on manual noise drawing and expand the right click menu to include options for manual noise:</p>
+<p><img alt="viewer_manualnoisedialogue" src="sam2/viewer_manualnoisedialogue.png" /></p>
+<ul>
+<li>
+<ul>
+<li><strong>Manual Noise Options:</strong>: 1. Open Definition - This will open a currently existing noise definition file for Editing</li>
+</ul>
+</li>
+<li>Bad - All selections will be marked as noise</li>
+<li>Good - All selections will be marked as "good." this is useful if an automatic noise filter is marking data as noise that needs to be still included in processing. "Good" markings take precedence over "bad" markings.</li>
+<li>Flag All as Noise -  marks entire Campbell plot as noise.</li>
+<li>Plot Tool - use selector tool while remaining in the noise editor</li>
+<li>Rectangle Select - make rectangular selections on the Campbell plot</li>
+<li>Lasso Select - make free-form selections on the Campbell plot</li>
+<li>Remove Selection - Clicking within a selected noise area will remove noise marking</li>
+<li>Clear Noise - Remove all noise from selected Campbell plot</li>
+</ul>
+<p>Once manual noise has been drawn onto the plot (or plots) - it can be saved as a Noise Definition file under the "Noise Editing" section of the viewer ribbon.</p>
+<p><img alt="viewer_manualnoisesaveload" src="sam2/viewer_manualnoisesaveload.png" /></p>
+<p>Once a noise definition file has been saved, it can then be added to any design using a peak noise filter and selecting  the "Noise Definition File" setting.</p>
+<p><img alt="designer_manualnoise1" src="sam2/designer_manualnoise1.png" /></p>
+<p>Once in the peak noise element, the marked sections will appear as noise throughout the viewer and will behave the same way as the rest of the DX noise filters.</p>
+<p><img alt="viewer_manualnoise1result" src="sam2/viewer_manualnoise1result.png" /></p>
+<h2 id="plot-style">Plot Style<a class="headerlink" href="#plot-style" title="Permanent link">&para;</a></h2>
+<p>Next to the "Viewer" tab in the ribbon, the <strong>"Plot Style"</strong> tab is available, here a number of different plot themes can be chosen so plots may be colored and customized. Available plot styles include, White (default), Midnight, Blue, Engineer, and Gray. Note that Changing plot styles will change some axis label text colors, but not trace or unit text colors.</p>
+<p><img alt="viewer_midnightstyle" src="sam2/viewer_midnightstyle.png" /></p>
+<p><em>Midnight Style</em></p>
+<h2 id="saving-loading-plot-setups">Saving / Loading Plot Setups<a class="headerlink" href="#saving-loading-plot-setups" title="Permanent link">&para;</a></h2>
+<p>Once a plot page or pages have been created in the viewer, they can be saved for future use using <strong>Plot Setups.</strong> Plot setups save plots as they are in the viewer with full settings and layouts and can be used with the same data files OR different data files that use the same signal names, parameter names, and viewer element names. Plot setups are also used in conjunction with batch exporting in the designer. See the section on batch exporting <a href="report.html">here</a> for more information.</p>
+<h3 id="saving">Saving<a class="headerlink" href="#saving" title="Permanent link">&para;</a></h3>
+<p>To save a plot setup, first create a plot page or pages in the viewer. In this example, we have 2 plot pages. One overview plot page with a number of plot types, and a plot page with a Campbell and axis-swapped Envelope linked together. Once plots have been created, click the "Save" icon near the top left of the ribbon, next to the page creation / deletion buttons. Alternatively, plot setups can be saved with "Ctrl + S". We will save our plot setup as "PlotSetupOverview.dxs"</p>
+<p><img alt="viewer_plotsetupsave" src="sam3/viewer_plotsetupsave.png" /></p>
+<p><img alt="viewer_plotsetupsave2" src="sam3/viewer_plotsetupsave2.png" /></p>
+<p><img alt="viewer_plotsetupsave3" src="sam2/viewer_plotsetupsave3.png" /></p>
+<h3 id="loading">Loading<a class="headerlink" href="#loading" title="Permanent link">&para;</a></h3>
+<p>After a plot setup has been saved it can be loaded again at any time. Select the "Load" icon (next to the "Save" icon) to load a plot setup. Alternatively, plot setups can be loaded with "Ctrl + L". In the below example, we have deleted all of the plots from the viewer and loaded the plot setup file saved above.</p>
+<p><img alt="viewer_plotsetupload" src="sam3/viewer_plotsetupload.png" /></p>
+<p><img alt="viewer_plotsetupload2" src="sam2/viewer_plotsetupload2.png" /></p>
+<p><img alt="viewer_plotsetupload3" src="sam3/viewer_plotsetupload3.png" /></p>
+<p><img alt="viewer_plotsetupload4" src="sam3/viewer_plotsetupload4.png" /></p>
+<h3 id="reprocessed-setups">Reprocessed Setups<a class="headerlink" href="#reprocessed-setups" title="Permanent link">&para;</a></h3>
+<p>DX uses the same process for plot setups that it uses to keep plots consistent in the viewer between reprocesses. This means that if a plot is created in the viewer, it will stay in the viewer even if the file or design is changed. For example, using the plot setup in the above example, we return to the designer and add a number of noise filters to flag the 60 cycle hum in the data. Once we have created those filters, we reprocess the file and return to the viewer.</p>
+<p><img alt="designer_noisefiltersplotsetup" src="sam2/designer_noisefiltersplotsetup.png" /></p>
+<p><img alt="designer_noisefiltersplotsetup2" src="sam3/designer_noisefiltersplotsetup2.png" /></p>
+<p><img alt="designer_noisefiltersplotsetup3" src="sam3/designer_noisefiltersplotsetup3.png" /></p>
+<h3 id="plot-setups-with-different-files">Plot Setups with different files<a class="headerlink" href="#plot-setups-with-different-files" title="Permanent link">&para;</a></h3>
+<p>One of the most powerful features of plot setups is its ability to be used with varied files. Once a plot setup has been created, it can then be loaded using a different file than it was created with.</p>
+<ul>
+<li><strong>When loading with different files ensure that:</strong>: 1. The viewer element name matches the viewer element name that the plot setup was created with. If a plot setup is saved with a viewer element named "viewer_filter," the plot setup must be loaded with a viewer element named "viewer_filter" in the design. Unknown results may occur if viewer name does not match.</li>
+<li>Consistent signal and parameter names. If a different file is loaded, it must have the same signal and parameter names as is in the plot setup or it will not load the plots.</li>
+<li>Plot ranges are saved in plot setups, so if a file is loaded with a different range, the plots will need to be rescaled unless they are set to Half or Fully Automatic scaling.</li>
+</ul>
+<p>In the below example, a similar file is loaded that meets the above criteria using the design and plot setup we created in the last subsections.</p>
+<p><img alt="designer_plotsetupnewfile" src="sam3/designer_plotsetupnewfile.png" /></p>
+<p><img alt="designer_plotsetupnewfile2" src="sam3/designer_plotsetupnewfile2.png" /></p>
+<h2 id="quick-pages">Quick Pages<a class="headerlink" href="#quick-pages" title="Permanent link">&para;</a></h2>
+<p><img alt="viewer_quickpage1" src="sam3/viewer_quickpage1.png" /></p>
+<p>On the far right side of the viewer toolbar is the Quick Page section. This section allows the user to quickly create duplicate pages for all or a subsection of signals in the tree, create APEX Preset pages (Campbell Triple), and <a href="#saving-loading-plot-setups">Save and Load Plot Setups.</a></p>
+<h3 id="duplicating-pages">Duplicating Pages<a class="headerlink" href="#duplicating-pages" title="Permanent link">&para;</a></h3>
+<p><img alt="viewer_quickpage2" src="sam3/viewer_quickpage2.png" /></p>
+<p>The duplicate pages button allows the user to copy the current page setup and apply it to any number of signals selected in the viewer. When creating a page setup to duplicate, ensure that only one signal is present on the page. Once a page has been setup, click the "Duplicate Page Button." This will open a dialogue where signals can be selected to apply to the current page.</p>
+<p><img alt="viewer_quickpagedialogue" src="sam3/viewer_quickpagedialogue.png" /></p>
+<p>All plots, parameters, statistics, links, axis ranges and plot settings will be copied onto new pages. If a signal name is found in the page title, it will be concatenated to match the new signal on the page. If no signal name is in the page name, the signal name will be added to the page name. All new pages are inserted after the duplicated page.</p>
+<p><img alt="viewer_quickpage3" src="sam3/viewer_quickpage3.png" /></p>
+<p>The duplicate function can be used in conjunction with the <a href="#plot-setup">plot setup</a> features to save and load page setups for use on other files, tests, and projects. If a single page is saved, it can be easily loaded with another file and duplicated from there.</p>
+<h3 id="campbell-triple-button">Campbell Triple Button<a class="headerlink" href="#campbell-triple-button" title="Permanent link">&para;</a></h3>
+<p><img alt="viewer_quickpagecampbelltriple" src="sam3/viewer_quickpagecampbelltriple.png" /></p>
+<p>The Campbell Triple plot is a comon plot layout for aeromechanical analysis that includes a speed Campbell plot linked to a tracking plot, and envelope plot and a response table. To automatically generate a Campbell Triple plot, select a signal and ctrl+select a speed parameter from the viewer tree and click the Campbell Triple button. This will spawn a Tracking plot option box, change the parameters as needed and click "okay" or click "cancel" to create let DX choose what orders the tracking plot contains.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<p>If limits have been assigned to a file, they will appear on the following plots if limits information is available for them:</p>
+<ol>
+<li>
+<ul>
+<li><strong><a href="#time-plots">Time Plots</a></strong>: Limits show as horizontal lines marking the upper and lower limits on time plots if min/max limits have been assigned to the file.</li>
+</ul>
+</li>
+</ol>
+<p>..image:: sam2/viewer_timelimits.png</p>
+<ol>
+<li>
+<ul>
+<li><strong><a href="issues.html#envelope-plots">Envelope plots</a></strong>: Limits appear as horizontal red or yellow lines on envelope plots indicating the magnitude limits of certain frequencies in the file.</li>
+</ul>
+</li>
+</ol>
+<p><img alt="viewer_envelopelimits" src="sam2/viewer_envelopelimits.png" /></p>
+<ol>
+<li>
+<ul>
+<li><strong><a href="#campbell-plots">Campbell Plots</a></strong>: Limits will appear along mode lines on Campbell plots. These mode lines can be moved up or down according to the instructions <a href="#editing-and-saving-scope-limits">below.</a> By default, points on a Campbell plot will alternate in colors according to their mode assignment. Campbell plots can also be colored by % limits.</li>
+</ul>
+</li>
+</ol>
+<p><img alt="viewer_campbelllimits" src="sam2/viewer_campbelllimits.png" /></p>
+<p>Limits files can be created with the APEX <a href="limits.html">limits utility</a> that can be downloaded for free through the <a href="https://www.apexturbine.com/users">APEX User Site.</a></p>
+<h2 id="editing-and-saving-scope-limits">Editing and Saving Scope Limits<a class="headerlink" href="#editing-and-saving-scope-limits" title="Permanent link">&para;</a></h2>
+<p>When a limits file is loaded, mode lines will appear on Campbell plots. These modes can be moved and editing using the "Edit Modes" option in the right-click menu. This will enable "Edit Limits" Mode.</p>
+<p><img alt="viewer_editmodesoption" src="sam2/viewer_editmodesoption.png" /></p>
+<p>When the Edit Limits mode is turned on, mode lines can be clicked and dragged using the cursor tool on a Campbell plot.</p>
+<p><img alt="viewer_movemodes" src="sam2/viewer_movemodes.png" /></p>
+<p>Once modes have been moved, they can be saved in the "Scope Limits" tab. Once a scope limit file has been edited and saved, the data file will need to be reprocessed with the new scope limits so they can take effect on the Campbell plot. Save options include "Save" which will overwrite the current scope limits file, and "Save As" which will save a new scope limits file. When modes have been edited and scope limits can be saved, an asterisk (*) will appear next to the Scope Limits tab indicating that changes have been made.</p>
+<p><img alt="viewer_scopelimitssave" src="sam2/viewer_scopelimitssave.png" /></p>
+<p>The "Open" button will open the limits .csv file that can be edited and saved. Making changes to the scope limits file will require the design to reprocess with the edited limits. "View" will open a text version of the scope limits file within DX for quick viewing. "Scope Limit Info" indicates the file name and directory location of the limits file.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

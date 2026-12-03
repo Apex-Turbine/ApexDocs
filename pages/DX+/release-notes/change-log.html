@@ -1,0 +1,3205 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Change Log - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#change-log" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Change Log
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../DX/quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Custom%20Development/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DX/formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Custom%20Development/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Custom%20Development/Phoenix%20API/Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Custom%20Development/Phoenix%20API/Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20262125-released-2026-05-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026.21.25 (released 2026-05-25)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20255223-released-2025-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2025.52.23 (released 2025-12-23)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202515-released-2025-04-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2025.15 (released 2025-04-15)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202439-released-2024-09-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2024.39 (released 2024-09-30)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="change-log">Change Log<a class="headerlink" href="#change-log" title="Permanent link">&para;</a></h1>
+<p><img alt="DX+ Logo" src="../images/dxplus-logo-dark.svg" /></p>
+<h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
+<hr />
+<h2 id="20262125-released-2026-05-25">2026.21.25 (released 2026-05-25)<a class="headerlink" href="#20262125-released-2026-05-25" title="Permanent link">&para;</a></h2>
+<ul>
+<li>New Features</li>
+<li>New DX+ Data Acquisition application with a tabular setup process. See the <a href="../DX%2BDAQ/index.html">DX+ DAQ documentation</a>.<ul>
+<li>New virtual device that lets users configure their setups and plots before connecting to a device.</li>
+</ul>
+</li>
+<li>Relative Phase compute added for Campbell and general phase plots</li>
+<li>Viewer Tree:<ul>
+<li>Added a sort option to sort by channel or by processor (previous default)</li>
+<li>Filter text box moved to the top of the panel</li>
+</ul>
+</li>
+<li>Plotting:<ul>
+<li>Plot setups can now be loaded onto designs they were not originally created with</li>
+<li>Scatter plot trace settings now allow entering an X-axis position value, defaulting to the index value</li>
+</ul>
+</li>
+<li>
+<p>New Designer Elements</p>
+<ul>
+<li>Processors</li>
+<li>Relative Phase</li>
+</ul>
+</li>
+<li>
+<p>Fixed Bugs:</p>
+</li>
+<li>User Interface Fixes<ul>
+<li>Pull Setup badges now display without clicking the element</li>
+<li>Fixed SQLite output icon size discrepancy and output dock scrollbar visibility</li>
+<li>Fixed multiple component icons not appearing in the Viewer tree</li>
+<li>Fixed pop-out button being disabled for an existing page right after popping out another page</li>
+<li>Fixed ribbon collapsing when changing a combo box while in "show only" mode</li>
+<li>Fixed the last/only item in the outputs dock not showing stream count</li>
+<li>Offline Analysis status bar file path is now left-aligned with item order matching DX/DX+</li>
+<li>Designer slider and spin box no longer appear in the Viewer</li>
+</ul>
+</li>
+<li>Plotting Fixes<ul>
+<li>Improved plot setup loading reliability</li>
+<li>Graphic Plot now offers only the Text option when the item type is text</li>
+<li>Fixed error when plotting Mecalc Health Stats as graphic plots</li>
+<li>Fixed error when starting DAQ with a Scope plot of a Mecalc channel</li>
+<li>Fixed error when starting DAQ with a text plot of a health stat</li>
+<li>Fixed plot-wide settings not applying to traces added at plot creation (e.g., History plot time window)</li>
+<li>Fixed crash when dropping a text-type health channel onto a plot</li>
+<li>Fixed Scope plot being selectable for data types it does not support</li>
+<li>Fixed video/plot sync using relative time instead of the linked timestamp</li>
+<li>Fixed Campbell/ZMod Z-axis range getting stuck in "Auto" mode</li>
+<li>Fixed crash when enabling "Edit Layout" after loading an absolute layout file</li>
+<li>Fixed crash when using sliders after a File Viewer plot load where traces failed to load</li>
+</ul>
+</li>
+<li>Performance Fixes<ul>
+<li>Submitting a design that still requires Pull Setup now reports an error</li>
+<li>Fixed RWX/DATX File Writer crash at start when "Record at Start" was toggled</li>
+<li>Fixed error when processing a .db file in DX+ Analysis</li>
+<li>Fixed error when opening a model in a 1x1 grid while a model was present but the grid space was not selected</li>
+<li>Fixed error when clicking the FFT element</li>
+<li>Fixed crash when submitting a design with an uninitialized DS element</li>
+<li>Fixed crash when quickly starting and resizing the window while a model is loading</li>
+<li>Fixed disabled streams being re-enabled when loading a design (EU Scalar)</li>
+<li>Fixed crash when deleting a resource-bound plot (e.g., video plot) before its resources finished loading</li>
+<li>Fixed error when scrolling the Stream Selection "Type" combo box with a Cyres database loaded</li>
+<li>Fixed event number incrementing twice when stopping an event and stopping recording</li>
+<li>Fixed crash when dragging an element from the ribbon onto the Designer</li>
+<li>Fixed crash when submitting a Tunnel D database design in Offline Analysis</li>
+<li>Fixed crash when closing the program right after starting it in Online Analysis</li>
+<li>Fixed Statistics component stat selection not being retained when saving/loading</li>
+<li>Fixed Tach settings not being saved to the design file</li>
+<li>Fixed crash when submitting a design while a model is still loading in the Viewer</li>
+<li>Fixed crash when starting DAQ a second time</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="20255223-released-2025-12-23">2025.52.23 (released 2025-12-23)<a class="headerlink" href="#20255223-released-2025-12-23" title="Permanent link">&para;</a></h2>
+<ul>
+<li>New Features</li>
+<li>Video Input added<ul>
+<li>Added support for video input in plots, allowing video from file, datastore, or live recorder, with time-synced display alongside sensor data.</li>
+</ul>
+</li>
+<li>Model and Simulation integration added<ul>
+<li>Adding ability to enable the use of simulation data and models within DX+ for analysis and visualization.</li>
+</ul>
+</li>
+<li>Pull setup button will highlight when changes were applied that require pull setup to be re-clicked</li>
+<li>Added support for IRIG timing signals</li>
+<li>Clicking submit design automatically takes user to the Viewer page</li>
+<li>
+<p>Plotting:</p>
+<ul>
+<li>Scatter plot added</li>
+<li>Tracking plot added</li>
+<li>Bar plot added</li>
+<li>Reset data button added to plot options for relative plots</li>
+<li>Plot Linking added to plot tools ribbon</li>
+<li>Y-axis offset option added for visual stacking</li>
+<li>The ability to place Markers/Cursor sticks on the Y-axis. </li>
+<li>Auto title feature added to plot options, automatically on</li>
+</ul>
+</li>
+<li>
+<p>New Designer Elements</p>
+<ul>
+<li>Inputs</li>
+<li>DewesoftNet</li>
+<li>Processors</li>
+<li>Stream Selection</li>
+<li>Time Aligner</li>
+<li>Signal Math</li>
+<li>Static Fit</li>
+<li>Mode Fit</li>
+<li>Outputs</li>
+<li>DATX File Writer</li>
+<li>RWX File Writer</li>
+<li>Model Transmit</li>
+<li>Model Viewer</li>
+<li>IDDS Transmitter</li>
+</ul>
+</li>
+<li>
+<p>UI Changes:</p>
+<ul>
+<li>All designer elements have updated icons</li>
+<li>Designer page &gt; all ribbons have updated icons</li>
+<li>Viewer page &gt; all ribbons have updated icons</li>
+<li>Viewer page &gt; added tabs for video and model</li>
+<li>Installer page UI/UX improvements</li>
+</ul>
+</li>
+<li>
+<p>Fixed Bugs:</p>
+</li>
+<li>
+<p>APEX License Manager and Installer Fixes</p>
+<ul>
+<li>Failure with ALM on first startup/initial install.</li>
+<li>Failure with ALM on restart.</li>
+<li>ALM crash when license server is down.</li>
+<li>Switching to License Server when there isn't one caused various issues.</li>
+<li>Fixed various installer and APEX License Manager issues, including errors during installation, problems launching the license manager, and license application inconsistencies.</li>
+</ul>
+</li>
+<li>
+<p>User Interface Fixes</p>
+<ul>
+<li>Page status section in the ribbon could be clipped at smaller window sizes in the DX+ Viewer.</li>
+<li>Updated all references to Mecalc to use correct branding.</li>
+<li>Clear button would previously be disabled when loading a design; now enabled.</li>
+<li>Scrollbars in the designer page would not appear unless the side panel was collapsed.</li>
+</ul>
+</li>
+<li>
+<p>Plotting Fixes</p>
+<ul>
+<li>Offline playback plots now display the current time during file playback.</li>
+<li>Previously, plots played at maximum speed and only showed the first 10 seconds of data; All time-based plots now play at correct speed and duration during file playback. </li>
+<li>Campbell indexing issue with displaying OrderFFT data.</li>
+<li>Campbell plot hang with analog trigger tach.</li>
+<li>Using absolute time wouldn't show date/time with point selection.</li>
+<li>Plot settings dialog would not display when activated through context menu.</li>
+<li>Plot options dialog would not open after resubmit.</li>
+<li>Plot settings would not work when the page was popped-out.</li>
+<li>Starting and stopping DAQ, all Campbell plot peaks would appear at speed 0 until the plot is reloaded, randomly would occur.</li>
+<li>Issue would occur when displaying time vs time data with FFT's Campbell plot.</li>
+<li>Disabled channels in offline mode still appeared in the Viewer tree.</li>
+<li>XY-plots had misaligned time between time based traces.</li>
+<li>Plot export(print) would previously not show graphic plots.</li>
+<li>Gauge Values for tach2 and tach3 would previously display unstable/rapid changing decimal values.</li>
+<li>Tabulated plot windows would not close when quitting DX+.</li>
+<li>Right clicking on a plot and selecting "tabulate" would cause a crash.</li>
+<li>Cursors could previously not be moved; improved cursor selection, dragging, and context menu responsiveness for all cursor types.</li>
+<li>Pointer tool is now selected by default.</li>
+<li>Clearing markers now updates the plot immediately.</li>
+<li>Graphic plot labels now have improved scaling and performance.</li>
+<li>Text plots would appear in arbitrary order when dragged from viewer tree, now they maintain correct order.</li>
+<li>XY plots would not save or restore selected data components for the x/y axes, causing incorrect plot outputs after reload.</li>
+<li>Marker arrows in DX+ Viewer would not scale correctly when plots were maximized.</li>
+<li>Loading a Speed Campbell plot and dropping an FFT channel without speed did not revert the plot to a Time Campbell; Y2 axis incorrectly remained as engine orders.</li>
+<li>First Plot would appear black and grid colors would be incorrect when loading plots with other styles enabled.</li>
+<li>Propagated channels in Publisher/Subscriber mode would not remain organized by processing type.</li>
+<li>Z-axis range arrows would disappear in Zmod and Campbell plots when range limit was reached; the correct arrow is now disabled instead.</li>
+<li>Y2 axis would not appear in plot options and changes in the ribbon would not take effect.</li>
+<li>ZMod images appeared offset when exported or printed.</li>
+<li>IIR Processor default frequency would not update correctly when switching filter types.</li>
+</ul>
+</li>
+<li>
+<p>Performance Fixes</p>
+<ul>
+<li>DX+ would be unresponsive when submitting a design as DAQ was running.</li>
+<li>Pulling setup from device or DS overwrites previously enabled/disabled items.</li>
+<li>Data Simulator unselected channels appeared in the viewer.</li>
+<li>Selecting stale Viewer elements or channels from removed components caused crash.</li>
+<li>Octave Band design did not function correctly until the pull setup process was completed.</li>
+<li>Activating QAquire button through a released package would cause a crash.</li>
+<li>Multiple inputs into the Rev Resample would cause streams to not be correctly selected nor propagated.</li>
+<li>Limits would not save when using Data Simulator.</li>
+<li>Errors with Sqlite input data would cause application freeze.</li>
+<li>Added more error handling to ensure errors were getting reported to users.</li>
+<li>Error messages would not appear after first popup has happened.</li>
+<li>Designs with errors would not show errors until design was opened twice.</li>
+<li>Processing would continue after a setup error, error is now shown to the user.</li>
+<li>If a design was submitted and resulted in an error but was fixed then resubmitted, the design would continue to not work.</li>
+<li>Deleting plots would sometimes cause a crash.</li>
+<li>Re-submitting DS designs would occasionally cause a crash.</li>
+<li>SQLite input would periodically buffer the longer it played.</li>
+<li>Entering decimal numbers was previously difficult in EU Scalar and similar entry elements.</li>
+<li>Page Status window no longer remains open when DX+ is closed.</li>
+<li>DX+ Viewer's expand ribbon button no longer changes locations when window size changes.</li>
+<li>Ram usage previously would sometimes show incorrect values.</li>
+<li>Data Simulator would not load parameters or speed streams correctly, preventing the viewer from enabling.</li>
+<li>Input components now correctly save and load all available streams, not just selected ones.</li>
+<li>Unselected channels in the Viewer component were appearing in plotting tree, now only selected channels are shown.</li>
+<li>Viewer used system time as initial timestamp, now uses oldest message time as the reference.</li>
+<li>Designs now fully save when saving and closing a design simultaneously.</li>
+</ul>
+</li>
+</ul>
+<h2 id="202515-released-2025-04-15">2025.15 (released 2025-04-15)<a class="headerlink" href="#202515-released-2025-04-15" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Updated Installer</li>
+<li>Added ability to select individual devices, processors, outputs, etc. for installation</li>
+<li>Separated and Named Apps Based on Functionality</li>
+<li>DX+ Data Acquisition</li>
+<li>DX+ Analysis</li>
+<li>DX+ File Viewer</li>
+<li>DX+ Remote Viewer</li>
+<li>Plotting Updates</li>
+<li>Added Plot Selector Dialog</li>
+<li>Added Signal vs. Signal capability for Time, History &amp; Strip plots</li>
+<li>New Designer Elements</li>
+<li>Input<ul>
+<li>Audio Input</li>
+<li>Cyres</li>
+<li>Scanivavle Device</li>
+<li>Apex-H5 (offline mode)</li>
+<li>CADDMAS-H5 (offline mode)</li>
+</ul>
+</li>
+<li>Output<ul>
+<li>Apex-H5 (HDF5)</li>
+</ul>
+</li>
+<li>Updated Designer Elements</li>
+<li>FFT &amp; DFT elements have been combined<ul>
+<li>"Mode" option enables switching between FFT &amp; DFT</li>
+</ul>
+</li>
+<li>Tach element settings now support digital and analog trigger options </li>
+<li>Added Help tab to element settings panels to easily reference documentation about elements &amp; API</li>
+<li>Renamed Items</li>
+<li>DX+ Subscriber Element -&gt; Receive Element</li>
+<li>DX+ Publisher Element -&gt; Transmit Element</li>
+<li>Peak Processor Element -&gt; Adv. DSP Element</li>
+<li>APEX DX+ Subscriber Connection (Viewer) -&gt; DX+Net Receiver</li>
+<li>Time Plot -&gt; Scope Plot</li>
+<li>Fixed Bugs</li>
+<li>Plot Functionality<ul>
+<li>Plot Auto Axis scaling not working</li>
+<li>Ribbon Axis min/max doesn't correctly handle steady state values</li>
+<li>Bar plot cannot perform remove trace / clear traces</li>
+<li>Unable to pick points / place markers on Bar Plots</li>
+<li>Legend Settings are not applied when Legend Type is set to Internal</li>
+<li>Plot information text box defaults to white, making it invisible on white plots</li>
+<li>Frequency Sweep Simulator Units not showing up</li>
+<li>Legend Font Size does not work</li>
+<li>Peaks output lags behind FFT</li>
+<li>Inconsistent Strip Chart behavior</li>
+<li>Trace Does Not Update with Axis on Playback Plots</li>
+<li>Plot Options Blank</li>
+<li>Auto and Half-Auto scaling having issues in some plots</li>
+<li>Viewer Not Loading Non-Datapoint Data</li>
+<li>Plot Setup Loading not working</li>
+<li>Campbell gets overwhelmed with FFT</li>
+<li>IIR Filters missing Filter Prototype Selection</li>
+<li>Limits Traces added/removed incorrectly</li>
+<li>Trace line colors missing from legend</li>
+<li>Strip Chart Shows 1969 absolute time</li>
+<li>WARN Level not applying for plot coloring (Always red)</li>
+<li>Plot Reload in Viewer is Slow</li>
+<li>Plot Settings Reset When New Design Submitted</li>
+<li>Orbit Plot Flashing</li>
+<li>FIR/IIR Filters auto-size determination not working</li>
+<li>Graphic Plots Display issues</li>
+<li>Time, History, and Strip Plots Show Same Trace</li>
+<li>Pan Tool Sticks to Plots</li>
+<li>Plots Cannot be Created from Peaks Output</li>
+<li>Hist and Strip auto ranges not working</li>
+<li>Strip Chart Slow</li>
+<li>Bar Plots not scaling correctly</li>
+<li>External Legend Issue</li>
+<li>Octave Bank Processor not Getting Correct Input Sampling Rates</li>
+<li>Cannot Create Multiple Speed Campbells</li>
+<li>Bar Plots Not Functional in Offline Analysis</li>
+<li>FFT Processor Sets Resolution instead of Block Size</li>
+<li>Octave Plots X Axis Does Not Show All Values</li>
+<li>Plot Options are too tall for 1080p screen</li>
+<li>Plot Spaces cannot be Deselected if All Spaces are Selected</li>
+<li>DX+ Peaks element produces no graphable data</li>
+<li>Strip Chart Y-axis not auto scaling for P2A Signal</li>
+<li>Saved viewer page with History plot doesn't load X axis range</li>
+<li>Order FFT Campbell vs P(N) can freeze during load</li>
+<li>Campbell Slow down issue over long duration</li>
+<li>Freq Sweep Sim drops out occasionally</li>
+<li>Zmod - Similar issues to Campbell (Plotting scatter)</li>
+<li>Peak Processor Chan. # does not update with a new file in RWX - resets to 0</li>
+</ul>
+</li>
+<li>User Interface<ul>
+<li>Component Settings and Streams tabs can disappear or overlap</li>
+<li>File menu not wide enough to show filenames</li>
+<li>Ribbon Popout buttons missing icons</li>
+<li>Viewer file menu says About DX+ incorrectly</li>
+<li>Pause buttons on playing plots reset to play icon when style changes</li>
+<li>Bar chart slider styled incorrectly</li>
+<li>Bar plot buttons missing icons</li>
+<li>DX+ Plot Pages window can obscure the Save Successful dialog</li>
+<li>DX+ File&gt;Open error message isn't descriptive</li>
+<li>DX+ Receive can incorrectly stop/start DX+ Transmit </li>
+<li>Submitting Design with Existing Plots Enables Plot Playback Slider</li>
+<li>DX Plus about dialog missing logo</li>
+<li>Plot placement during multiplot creation places plots in different order than the tree</li>
+<li>Plot Selection "Loses Focus" or becomes stuck</li>
+<li>Elements can be placed on top of each other</li>
+<li>Can't switch to Viewer/Designer in full screen mode</li>
+<li>DX+ File menu doesn't close after clicking an action</li>
+<li>All plots do not remain selected after '1 Trace Per' action</li>
+<li>Designer Ribbon Resizes Incorrectly</li>
+<li>Context Menu displaying incorrectly</li>
+<li>'Remove Connection' option not working on components</li>
+<li>Usage Indicator not Showing in Ribbon</li>
+<li>Units missing in various displays</li>
+</ul>
+</li>
+<li>Data Processing<ul>
+<li>Issue with Tach Processor when Tachometer Level set to 0</li>
+<li>Tach Stream passed incorrectly from Rev Resample Element</li>
+<li>DX+ SQLite Input error issues</li>
+<li>Changing properties in elements doesn't mark design as changed</li>
+<li>Copy &amp; Paste SQLite Input doesn't populate with streams</li>
+<li>Rev Resample Always Returns first Rev if PPR Less Than 1</li>
+<li>IIR Filter has no filter types</li>
+<li>Datatel Device not streaming slow data</li>
+<li>DS device stats not working</li>
+<li>Processor items connection issues</li>
+<li>EU Scalar Element needs way to specify Units</li>
+<li>Trigger Processing Settings Allow negative threshold</li>
+<li>Octave Banks and Statistics Channel Issues when connecting</li>
+<li>Avg Statistic Not Returning Expected Results</li>
+<li>Tach processor not working as expected</li>
+</ul>
+</li>
+<li>File Management<ul>
+<li>Pressing "Cancel" on save design window still opens file selection</li>
+<li>Open Design with DataSim Error</li>
+<li>Successfully saved designs won't load elements, only outputs</li>
+<li>Loading saved design not working</li>
+<li>DX+ "Submit Design" not enabled after opening a design</li>
+<li>DX+ File&gt;New Design doesn't clear outputs</li>
+<li>Loading plots from saved plot layout doesn't apply limits</li>
+<li>Loading Designs does not load saved settings</li>
+<li>Edited names do not come back when loading saved design</li>
+<li>Saving Plot Layouts does not work</li>
+</ul>
+</li>
+<li>Other Issues<ul>
+<li>When an error occurs on start, the DAQ should call stop</li>
+<li>DAQ is sometimes uninitialized after Submit Design and going to Viewer</li>
+<li>Datastore records with -1 timestamps showing</li>
+<li>X Axis should be static time windows for History and Time Plots</li>
+<li>Updates need to occur per page</li>
+<li>Plot Slowness When Switching Pages</li>
+<li>Trace settings changed in ribbon don't apply until plot options are opened</li>
+</ul>
+</li>
+<li>Performance Issues<ul>
+<li>DAQ Control Not Hiding in Offline Analysis Mode</li>
+<li>APEX Data Simulator stream badge updating incorrectly</li>
+<li>License Manager token count incorrect with Statistics streams</li>
+<li>Page numbering doesn't return to zero</li>
+<li>Recording indicated with no DB filename defined</li>
+<li>Changing Design and Submit while system is running</li>
+<li>Outputs "Inputs" selections not reflected in "Streams" Tree</li>
+<li>Tree does not contain processed results when loading a design</li>
+<li>Num Connections on PSQL Output not keeping input value</li>
+<li>When deleting elements from canvas, they still appear in component list</li>
+</ul>
+</li>
+<li>Fixed Items for Improved Stability</li>
+<li>Design Operations<ul>
+<li>Crash when creating plot pages from DS Receiver</li>
+<li>Crash when clicking Submit while design is saving</li>
+<li>Crash when clicking Transmit output element after submitting design</li>
+<li>Crash after doing New Design and trying to Remove outputs</li>
+<li>Crash when clearing unsaved design when changing from DAQ to Offline mode</li>
+<li>Crash on close - offline mode</li>
+<li>Crash during Offline Analysis</li>
+<li>Crash reordering traces in Trace Options Widget</li>
+<li>Crashes when Resubmitting twice in Offline Mode after Submitting in DAQ mode</li>
+<li>Crash on Close with DAQ Tab</li>
+<li>Crash when adding graphic plot when style is NULL</li>
+<li>Crash on failed setup</li>
+<li>Crash after failed licensing in RWX Reader</li>
+<li>Offline Analysis Crashes on Submit when there are no Streams</li>
+<li>DX+ crashes on failed setup</li>
+<li>Crash with RWX Simulator and "Parameter" history plot</li>
+<li>Crash in Start/Stop operations</li>
+<li>Crash - DX+ Remote Viewer crashes without Crash Reporter when store unreachable</li>
+<li>DX+ Viewer - Closing DX+ Receive - App becomes unresponsive</li>
+<li>DX+ Viewer - DX+ Receive doesn't handle invalid URI</li>
+<li>DX+ DAQ - Unable to submit design infinite loop with no timeout</li>
+</ul>
+</li>
+<li>Plot Management<ul>
+<li>Crash when opening old plot setup file</li>
+<li>Crash when deleting Campbell plot</li>
+<li>Crash when plotting too many signals</li>
+<li>Offline Mode Crash when Placing Multiple-Traces on Plots</li>
+<li>Axis Widget Causes Crash on some calls to Setup Axes</li>
+<li>Load Pages Slider Crash</li>
+<li>SQLInput Crash on old .dbs files</li>
+<li>Datatel Crash</li>
+<li>Crash when selecting Single Cursor on Campbell Plot</li>
+<li>Crash when adjusting Campbell Z Axis Threshold too fast</li>
+<li>Campbell Crashes on Color Phase mode after pressing delete</li>
+<li>Crash when clicking clear all plots</li>
+<li>Graphic Plot Element Right Click Plotsetup Crash</li>
+<li>Plot Setups Crash DX+</li>
+<li>Deleting Spectrum Plots Crashes Viewer</li>
+<li>Viewer Crashes when switching</li>
+<li>Removing Cells Reorders Plots + Crash</li>
+<li>Crash when deleting Plot Page and Navigating to DAQControl Page</li>
+<li>Crash when right-clicking on Plot Space After Plot Has Been Deleted</li>
+<li>Crash when right-clicking on Datatel stream count or IP address</li>
+</ul>
+</li>
+<li>File Operations<ul>
+<li>Standalone Viewer crashes when plotting data from a changing SQLite file</li>
+<li>Crash when switching to Viewer with no Viewer Element</li>
+</ul>
+</li>
+<li>Element Management<ul>
+<li>Copy/Paste Elements cause crash when connected</li>
+<li>Paste crashes the designer</li>
+<li>Deleting components doesn't delete properly</li>
+<li>Stream Tags Ignore Disabled Elements causing crash</li>
+<li>Crash when removing connection</li>
+<li>Component Manager Sorting Issue Returns resulting in Invalid design</li>
+<li>Rev Resample setting for PPR defaults to 0 until clicked</li>
+</ul>
+</li>
+<li>Application Lifecycle<ul>
+<li>Viewer becomes unresponsive and must be force quit</li>
+<li>DX+ Crashing on Close</li>
+<li>ALM crashes when applying demo license</li>
+<li>ALM shuts down after install even after clicking no on installer dialog</li>
+<li>Restart Button does not function in Crash Reporter</li>
+<li>ALM Install first launch error</li>
+</ul>
+</li>
+</ul>
+<h2 id="202439-released-2024-09-30">2024.39 (released 2024-09-30)<a class="headerlink" href="#202439-released-2024-09-30" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Initial release of DX+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

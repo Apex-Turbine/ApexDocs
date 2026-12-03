@@ -4,7 +4,23 @@
 
 Welcome to the unified user and developer documentation portal for **APEX** (`APEX Testing Technologies`) acquisition systems, dynamic signal analysis suites, finite-element sensor optimization tools, and software developer kits.
 
-Browse the full documentation tree in the **[Index](DOC_INDEX.md)**, or jump directly to any product Quick Start Guide and Master Documentation below.
+Browse the full documentation tree in the **[Index](DOC_INDEX.md)**, jump directly to any product Quick Start Guide and Master Documentation below, or download compiled offline PDF manuals.
+
+---
+
+## Downloadable PDF Manuals
+
+Every product suite is compiled into a printable, self-contained PDF manual hosted directly from this portal:
+
+| Product Suite | Coverage | Download |
+| :--- | :--- | :--- |
+| **APEX DS Suite** | DS Acquisition, DR Remote, DM Automation, DO Output & Hardware Drivers | **[DS.pdf](pdf/DS.pdf)** |
+| **APEX DX** | Post-Test Data Visualization, Processing, Filtering & Limits Analysis | **[DX.pdf](pdf/DX.pdf)** |
+| **APEX GageMap Suite** | GageMap Classic (`GM`), `GMx`, `GmScript`, `GM Theory`, `SDRFM` & `SDR Converter` | **[GageMap.pdf](pdf/GageMap.pdf)** |
+| **APEX DX+ Platform** | `DX+DAQ`, Online & Offline Analysis, Viewers, `DB Manager` & `DXNet` Bridges | **[DX-Plus.pdf](pdf/DX-Plus.pdf)** |
+| **Custom Development & APIs** | `DS-API` (`C++`, `MATLAB`, `Python`) & `Phoenix API` (`C++`, `Python`) | **[Custom-Development.pdf](pdf/Custom-Development.pdf)** |
+| **APEX License Manager (`ApexLM`)** | Workstation & Floating Server Daemons, CLI Tools, Web Admin UI & Reservations | **[License-Manager.pdf](pdf/License-Manager.pdf)** |
+| **Software Release Policies & SLA** | Distribution, 18-Month Lifecycle, System Requirements, Maintenance & End-User SLA | **[Release-Policies.pdf](pdf/Release-Policies.pdf)** |
 
 ---
 
@@ -53,7 +69,7 @@ flowchart LR
 
 The **APEX DS** family provides synchronized multi-chassis dynamic data acquisition (`DS`), remote engineering display stations (`DR`), distributed `N:M` cluster and batch CLI automation (`DM`), real-time digital-to-analog waveform output (`DO`), and `30+` hardware driver modules (`Drivers`).
 
-- **[DS Quick Start Guide](DS/quick-start.md)** · **[DS Master Documentation](DS/README.md)**
+- **[DS Quick Start Guide](DS/quick-start.md)** · **[DS Master Documentation](DS/README.md)** · **[DS PDF Manual](pdf/DS.pdf)**
 - **Applications & Drivers**: [APEX DS](DS/DS/README.md) · [APEX DR](DS/DR/README.md) · [APEX DM](DS/DM/README.md) · [APEX DO](DS/DO/README.md) · [Hardware Drivers](DS/Drivers/README.md)
 
 ---
@@ -62,7 +78,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 **APEX DX** is the high-speed post-test dynamic signal explorer and workflow designer for aeromechanics, rotating machinery, FFT/order tracking, parameter merging, and scope-limit evaluation over `.rwx`, `.pkx`, `.datx`, `.raw`, and `.pks` runs.
 
-- **[DX Quick Start Guide](DX/quickstart.md)** · **[DX Master Documentation](DX/README.md)**
+- **[DX Quick Start Guide](DX/quickstart.md)** · **[DX Master Documentation](DX/README.md)** · **[DX PDF Manual](pdf/DX.pdf)**
 - **Core References**: [Overview](DX/overview.md) · [Licensing (`ApexLM` & FlexNet)](DX/licensing.md) · [DX Designer](DX/design.md) · [DX Viewer](DX/view.md) · [Data Formats](DX/formats.md)
 
 ---
@@ -71,16 +87,16 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 **APEX GageMap** converts ANSYS, ABAQUS, and NASTRAN finite-element models into reduced `.sdr` representations (`SDR Converter`), inspects and trims reduced models (`SDRFM`), optimizes sensor placement and evaluates HCF fatigue margins (`GM` / `GMx`), and automates workflows in Lua (`GmScript`), backed by the `GM Theory` reference manual.
 
-- **[GageMap Quick Start Guide](GageMap/quick-start.md)** · **[GageMap Master Documentation](GageMap/README.md)**
+- **[GageMap Quick Start Guide](GageMap/quick-start.md)** · **[GageMap Master Documentation](GageMap/README.md)** · **[GageMap PDF Manual](pdf/GageMap.pdf)**
 - **Suite Manuals**: [GageMap Classic (`GM`)](GageMap/GM/README.md) · [GageMap Next Gen (`GMx`)](GageMap/GMx/README.md) · [GmScript](GageMap/GmScript/README.md) · [GM Theory](GageMap/GM%20Theory/README.md) · [SDRFM](GageMap/SDRFM/README.md) · [SDR Converter](GageMap/SDR%20Converter/README.md)
 
 ---
 
 ## DX+ — Modern Acquisition, Streaming & Analytics Platform
 
-**APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open SQLite (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges. *(Maintained via the `dxplus-doc` Git submodule.)*
+**APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open SQLite (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges. *(Maintained via the `dxplus-doc` Git submodule on `main`.)*
 
-- **[DX+ Quick Start Guide](DX+/quick-start.md)** · **[DX+ Master Documentation](DX+/README.md)**
+- **[DX+ Quick Start Guide](DX+/quick-start.md)** · **[DX+ Master Documentation](DX+/README.md)** · **[DX+ PDF Manual](pdf/DX-Plus.pdf)**
 - **Applications**: [DX+DAQ](DX+/DX+DAQ/README.md) · [DX+OnlineAnalysis](DX+/DX+OnlineAnalysis/README.md) · [DX+OfflineAnalysis](DX+/DX+OfflineAnalysis/README.md) · [DX+RemoteViewer](DX+/DX+RemoteViewer/README.md) · [DX+DataViewer](DX+/DX+DataViewer/README.md)
 - **Tools & Services**: [DB Manager](DX+/Tools/DB%20Manager/README.md) · [DXNet Bridge (OPCUA)](DX+/Services/DXNet%20Bridge%20%28OPCUA%29/README.md) · [DXNet Bridge (PLC)](DX+/Services/DXNet%20Bridge%20%28PLC%29/README.md) · [Installation & Licensing](DX+/introduction/installing-and-licensing.md)
 
@@ -88,9 +104,9 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 ## Custom Development — Developer APIs & SDKs
 
-Build custom file converters, live acquisition clients, automated test-stand controllers, composable streaming pipelines, database readers/writers, and C++ plugins using **DS-API** (C/C++, 64-bit MATLAB, Python) and **Phoenix API** (C++20, `phoenixpy` Python, maintained via the `phoenix-doc` Git submodule), including complete developer licensing details.
+Build custom file converters, live acquisition clients, automated test-stand controllers, composable streaming pipelines, database readers/writers, and C++ plugins using **DS-API** (C/C++, 64-bit MATLAB, Python) and **Phoenix API** (C++20, `phoenixpy` Python, maintained via the `phoenix-doc` Git submodule on `main`), including complete developer licensing details.
 
-- **[Custom Development Quick Start Guide](Custom%20Development/quick-start.md)** · **[Custom Development Master Documentation](Custom%20Development/README.md)**
+- **[Custom Development Quick Start Guide](Custom%20Development/quick-start.md)** · **[Custom Development Master Documentation](Custom%20Development/README.md)** · **[Custom Development PDF Manual](pdf/Custom-Development.pdf)**
 - **SDKs**: [DS-API (`C++`, `MATLAB`, `Python`)](Custom%20Development/DS-API/README.md) · [Phoenix API (`C++`, `Python`)](Custom%20Development/Phoenix%20API/README.md) · [End-User API & Format SLA](Release%20Policies/software-license-agreement.md)
 
 ---
@@ -99,7 +115,7 @@ Build custom file converters, live acquisition clients, automated test-stand con
 
 **APEX License Manager (`ApexLM`)** replaces legacy FLEXlm (`lmgrd`, **discontinued as of October 2027**) across all **APEX** applications and SDKs. Deploy node-locked workstation daemons (`LOCAL`), central floating license servers (`SERVER` + `PASSTHROUGH`), loopback Web Admin UI dashboards (`27887` / `27888`), CLI automation (`ApexLM_CLI` / `ApexLM_Server_CLI`), and 30-day offline license reservations (`Reserve`).
 
-- **[License Manager Quick Start Guide](License%20Manager/quick-start.md)** · **[License Manager Master Documentation](License%20Manager/README.md)**
+- **[License Manager Quick Start Guide](License%20Manager/quick-start.md)** · **[License Manager Master Documentation](License%20Manager/README.md)** · **[License Manager PDF Manual](pdf/License-Manager.pdf)**
 - **Administration Guides**: [Workstation Daemon & Floating Server Setup](License%20Manager/setup-and-server.md) · [CLI Tools Reference](License%20Manager/cli-reference.md) · [Web Admin UI, Configuration & Reservations](License%20Manager/web-ui-and-reservations.md)
 
 ---
@@ -108,5 +124,53 @@ Build custom file converters, live acquisition clients, automated test-stand con
 
 Official **APEX** software distribution policy, **18-month version maintenance lifecycle** and update mandate, **64-bit `x86-64` / mandatory `AVX2`** hardware and RAM sizing guidelines, Windows primary OS & Linux support matrix, Software Maintenance & ticket/telephone support SLAs, and the exhaustive **Software License Agreement** governing end-user software, developer APIs, and APEX data formats.
 
-- **[Release Policies & 18-Month Lifecycle](Release%20Policies/README.md)** · **[Software License Agreement (`SLA`)](Release%20Policies/software-license-agreement.md)**
+- **[Release Policies & 18-Month Lifecycle](Release%20Policies/README.md)** · **[Software License Agreement (`SLA`)](Release%20Policies/software-license-agreement.md)** · **[Release Policies PDF Manual](pdf/Release-Policies.pdf)**
 - **Policies & Requirements**: [System Requirements (`AVX2`, RAM & OS)](Release%20Policies/system-requirements.md) · [Maintenance & Support Policy](Release%20Policies/maintenance-and-support.md)
+
+<!-- maintainer-only-start -->
+---
+
+## Building & Publishing Documentation (GitHub Pages)
+
+> [!NOTE]
+> This repository is hosted directly on **GitHub Pages** from the **`main` branch root (`/`)** at **`https://docs.apexturbine.com/`** (`CNAME` + `.nojekyll`). When Markdown sources or submodules change, rebuild the static HTML site and PDF artifacts locally using the build script and push to `main`.
+
+### Prerequisites
+
+1. **Python 3.11+** with packages from `requirements.txt`:
+   ```powershell
+   py -3.13 -m pip install --upgrade pip
+   py -3.13 -m pip install -r requirements.txt
+   ```
+2. **Headless browser for Playwright PDF & favicon rendering**:
+   - **Windows**: Uses Playwright Chromium if installed, or automatically falls back to **Microsoft Edge**.
+   - **Linux / macOS**: Run `python3 -m playwright install chromium` once.
+
+### Build & Push Procedure
+
+1. **Pull latest `main` and update submodules**:
+   ```powershell
+   git checkout main
+   git pull origin main
+   git submodule update --init --recursive --remote
+   ```
+2. **Build PDFs, favicons, and the GitHub Pages web root**:
+   ```powershell
+   # Windows (direct Python or PowerShell wrapper)
+   py -3.13 build_docs.py
+   .\build.ps1
+
+   # Linux / macOS
+   ./build.sh
+   ```
+   This compiles all 7 downloadable PDFs into `pdf/*.pdf`, generates `favicon.ico` and `assets/images/favicon.png` from the APEX logo, and builds/validates (`--strict`) the GitHub Pages HTML site at the repository root (`index.html`, `404.html`, `pages/`, `assets/`, `search/`).
+3. **Commit and push to `main` to publish**:
+   ```powershell
+   git add -A
+   git commit -m "docs: rebuild HTML and PDF documentation"
+   git push origin main
+   ```
+   GitHub Pages automatically serves the updated `index.html`, subpages under `pages/`, and downloadable manuals under `pdf/` at **`https://docs.apexturbine.com/`**.
+
+See **[`deployment/README.md`](deployment/README.md)** for full details on build flags (`-SkipPdf`, `-PdfOnly`, `--standalone-html`) and submodule workflows.
+<!-- maintainer-only-end -->

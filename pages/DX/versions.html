@@ -1,0 +1,4219 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified user and developer documentation for APEX products (DS, DX, GageMap, DX+, and Custom Development APIs).">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" type="image/svg+xml" href="../../assets/images/apex-favicon.svg">
+      <link rel="alternate icon" href="../../favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>DX Version History - APEX Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/apex.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dx-version-history" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="APEX Documentation" class="md-header__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APEX Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DX Version History
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../DOC_INDEX.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../PDF_MANUALS.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PDF Manuals
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DS/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="quickstart.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../GageMap/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GageMap
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DX%2B/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DX+
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Custom%20Development/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Custom Development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../License%20Manager/quick-start.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  License Manager
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Release%20Policies/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Release Policies
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="APEX Documentation" class="md-nav__button md-logo" aria-label="APEX Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/apex-logo-dark.svg" alt="logo">
+
+    </a>
+    APEX Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apex-Turbine/ApexDocs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apex-Turbine/ApexDocs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOC_INDEX.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PDF_MANUALS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF Manuals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DS/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DS/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DR/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/DO/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APEX DO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DS/Drivers/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Drivers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quickstart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="licensing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="design.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="formats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../GageMap/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GageMap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Classic (GM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GMx/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GageMap Next Gen (GMx)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GmScript/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GmScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/GM%20Theory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDRFM/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDRFM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GageMap/SDR%20Converter/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDR Converter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DX%2B/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DX+
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/introduction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDAQ/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOnlineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OnlineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BOfflineAnalysis/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+OfflineAnalysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BRemoteViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+RemoteViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/DX%2BDataViewer/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DX+DataViewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Tools/DB%20Manager/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - DB Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28OPCUA%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (OPCUA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DX%2B/Services/DXNet%20Bridge%20%28PLC%29/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services - DXNet Bridge (PLC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Custom Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Overview & Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/MatLab/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API MATLAB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/DS-API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DS-API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/C%2B%2B/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Python/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix API Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Custom%20Development/Phoenix%20API/Apps/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixFoundry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixFoundry (DB Manager)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixOPCUA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixOPCUA (OPC UA Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixPLC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixPLC (PLC Bridge)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Custom%20Development/Phoenix%20API/Apps/PhoenixEngine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PhoenixEngine (Pipeline Server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../License%20Manager/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License Manager
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License Manager
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/setup-and-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workstation & Server Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/cli-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../License%20Manager/web-ui-and-reservations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI & Reservations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Release%20Policies/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Policies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/system-requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Requirements (AVX2 & OS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/maintenance-and-support.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance & Support Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Release%20Policies/software-license-agreement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software License Agreement (SLA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#202550" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2025.50
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202439" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2024.39
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202431" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2024.31
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20244" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2024.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202339" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2023.39
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202250" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2022.50
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202223" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2022.23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202150" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2021.50
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202129" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2021.29
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2020473055" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2020.47.3055
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2020.26
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202017" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2020.17
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-202081884" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2020.8.1884
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-2019521687" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.52.1687
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-2019471589" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.47.1589
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-2019461560" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.46.1560
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-2019431459" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.43.1459
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-2019281060" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.28.1060
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-201918758" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.18.758
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2019.18.758">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixes-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes / Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-201910651" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.10.651
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2019.10.651">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-20198647" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.8.647
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2019.8.647">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-20195601" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2019.5.601
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2019.5.601">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-201849553" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2018.49.553
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2018.49.553">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-201844364" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2018.44.364
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2018.44.364">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-201821" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2018.2.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2018.2.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-20182" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2018.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2018.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-201732" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2017.3.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-201731" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2017.3.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-20173" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2017.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2017.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-20172" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2017.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2017.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-2017-q1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2017-Q1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2017-Q1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-features_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-2016-q4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 2016-Q4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DX 2016-Q4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overall-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overall Updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#designer-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designer updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#viewer-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewer updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dx-10-dx-2016-q2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DX 1.0 DX 2016-Q2
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dx-version-history">DX Version History<a class="headerlink" href="#dx-version-history" title="Permanent link">&para;</a></h1>
+<p>see also: <a href="issues.html">Issues &amp; Limitations</a></p>
+<h2 id="202550">2025.50<a class="headerlink" href="#202550" title="Permanent link">&para;</a></h2>
+<p><strong>Sensitivity UI Improvements:</strong></p>
+<blockquote>
+<ul>
+<li>Updated the Signals element with clearer instructions on how to apply sensitivity, including a new help button and improved target unit display for easier configuration.</li>
+</ul>
+</blockquote>
+<p><strong>Grid ARD "All" Option:</strong></p>
+<blockquote>
+<ul>
+<li>Added "All" option for bins in Grid ARD element to select all blocks of data instead of requiring users to enter a large parameter number (e.g. 9999999). This provides a clearer and more user-friendly interface.</li>
+</ul>
+</blockquote>
+<p><strong>Parameter Display Number Formatting and Overflow Control:</strong></p>
+<blockquote>
+<ul>
+<li>Added ability to configure significant figures and number formatting across different parameter display types. Users can now set specific formatting for LED displays, Gauge displays, Thermometer displays, and Text displays.</li>
+</ul>
+</blockquote>
+<p><strong>Parameter Display Automatic Resizing:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where RPM values would get clipped past 10,000 on Gauge displays. Text numbers now automatically resize when additional digits are displayed, preventing overflow and ensuring all values are visible regardless of magnitude.</li>
+</ul>
+</blockquote>
+<p><strong>Offsetting Time:</strong></p>
+<blockquote>
+<ul>
+<li>Added time offset functionality to allow alignment of files from different systems with &plusmn; time nudging capabilities. Also improved support for maintaining symbol colors for strain gage names across multiple files in composite Campbell diagrams.</li>
+</ul>
+</blockquote>
+<p><strong>Upper Threshold Option for Campbell Diagrams:</strong></p>
+<blockquote>
+<ul>
+<li>Added upper threshold setting called 'Ceiling' to Campbell diagrams to complement the existing lower threshold, now called 'Floor.' This allows users to filter out peaks above a specified upper threshold, useful for isolating lower responding signals when high response peaks are present. This feature is separate from the Max Z range setting.</li>
+</ul>
+</blockquote>
+<p><strong>RWX and Dewesoft Data File Processing:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed crash that occurred when processing RWX and Dewesoft data files.</li>
+</ul>
+</blockquote>
+<p><strong>Waterfall Plot Setup Loading:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed crash that occurred when loading plot setup files containing Waterfall plots. This resolves stability issues when restoring saved plot configurations with waterfall visualizations.</li>
+</ul>
+</blockquote>
+<p><strong>Merged Parameters File Processing:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed crash that occurred when processing files with merged parameters. This improves stability when working with parameter-merged data files.</li>
+</ul>
+</blockquote>
+<p><strong>Dewesoft DXD to RAW File Conversion:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where RAW files created from splitting and saving segments of Dewesoft DXD data files could not be read back into DX. The conversion process now properly handles speed traces and other parameters, allowing the converted RAW files to be processed as if they were recorded originally in that format.</li>
+</ul>
+</blockquote>
+<p><strong>DATX Multi-Channel Reading:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where DATX multi-channel files were not correctly reading channel names beyond the first channel. All channels now retain their proper names instead of being assigned generic labels like C0002, C0003, etc.</li>
+</ul>
+</blockquote>
+<p><strong>Playable Plots Block Number with FFT Overlap:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where playable plots displayed incorrect block numbers when FFT overlap was set to anything other than 1x. Block numbers now correctly align between Time plots and History plots, ensuring that data values match exactly for the same block. The offset issue where 2x overlap caused a 1-block offset and 4x overlap caused a 2-block offset has been resolved.</li>
+</ul>
+</blockquote>
+<p><strong>PDF Generation for Multiple Files:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed crash that occurred when generating PDF files in batch mode, particularly when processing multiple Dewesoft DXD files. The system now properly handles batch PDF creation without crashing during file output. Additionally, improved batch compatibility for creating composite plots with multiple overlaid traces from the same file, such as all gages from one rotor or speed trace overlays.</li>
+</ul>
+</blockquote>
+<p><strong>Autoscaling RPM Plots with Spike Filter:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where RPM history plots and speed Campbell plots incorrectly autoscaled the RPM axis minimum to zero instead of the actual minimum RPM value when using a spike filter between the Signals element and FFT element. The RPM axis now correctly autoscales from minimum to maximum RPM values, providing properly scaled plots for accel/decel runs.</li>
+</ul>
+</blockquote>
+<p><strong>Plot Block Number Manual Entry:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where manually typing a block number in Time plots, Synchronous Oscope plots, and other playable plots resulted in incorrect block number display or navigation. Block numbers now correctly update and navigate to the specified block when manually entered.</li>
+</ul>
+</blockquote>
+<p><strong>Sensor Health Sheet Clear Function:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where using the 'Clear sheet' function did not close the open sensor health sheet window. The sensor health sheet now properly closes when cleared, and a new sheet correctly replaces the old one when assigning and viewing a sheet again.</li>
+</ul>
+</blockquote>
+<p><strong>Per-Block Metrics Versus Parameters Plotting:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where dragging a signal and parameter onto a plot area to create a history plot resulted in two traces plotted versus time instead of plotting the signal versus the parameter. History plots now correctly display the signal metric plotted against the parameter as expected. This also fixes plot setup files (.dxs) that previously contained signal versus parameter plots.</li>
+</ul>
+</blockquote>
+<p><strong>Sensor Health Sheet Peaks Collection Filtering:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed issue where gages marked as "0" in the sensor health sheet were not omitted or flagged as noise in peaks collections (BCX/CSV exports). Gages marked as inactive in the sensor health sheet now properly affect collection outputs, ensuring they are either omitted or flagged as noise in the exported data.</li>
+</ul>
+</blockquote>
+<p><strong>Style Theme Preference Change:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed crash that occurred when changing the style theme preference to Fusion while a plot setup file was loaded. Style theme changes now complete successfully without causing application crashes.</li>
+</ul>
+</blockquote>
+<p><strong>ZMod Plot Deletion:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed crash that could occur when deleting a ZMod plot. All ZMod plots can now be deleted safely.</li>
+</ul>
+</blockquote>
+<h2 id="202439">2024.39<a class="headerlink" href="#202439" title="Permanent link">&para;</a></h2>
+<p><strong>Scopelimit Ratios and Frequencies:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed an issue where the full table of scopelimit ratios, frequencies, and limits for a given block of data could not be read from a bcx file in version 2022.33.6671. Fixed ARD Mode Frequency field for CSV output to fix formatting bug. Support Ticket #102752</li>
+</ul>
+</blockquote>
+<p><strong>PWMIP.dll Version Confirmation:</strong></p>
+<blockquote>
+<ul>
+<li>We now append a -${VERSION} to the PWMIP.dll name to confirm the version. The version should match the version of DS/DX for which it was built. Support Ticket #102800</li>
+</ul>
+</blockquote>
+<p><strong>Absolute Time Setting for Tracking Plots:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed an issue where applying the "Absolute Time" setting to a time-based tracking plot also incorrectly applied it to a speed-based tracking plot when plot settings were shared. Support Ticket #102847</li>
+</ul>
+</blockquote>
+<p><strong>DATX File Absolute Time:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed an issue where DX did not read absolute time correctly from DATX files, displaying the time axis as midnight January 1, 1970, and showing incorrect recorded start and final times in the validation report. Support Ticket #102926</li>
+</ul>
+</blockquote>
+<p><strong>Signal Math in Viewer:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed an issue where signals created and validated using signal math did not appear in the viewer and could not be plotted. Support Ticket #102933</li>
+</ul>
+</blockquote>
+<p><strong>Additional Fields for .mat Files:</strong></p>
+<blockquote>
+<ul>
+<li>Added datapoint fields to .mat files to align with what CSVs have available. Updated DX documentation on the Help page to indicate how to populate these fields. Support Ticket #102934</li>
+</ul>
+</blockquote>
+<p><strong>Build from Limits Unresponsive:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed an issue where the "Build from Limits" function was unresponsive, preventing the creation of signal elements from an existing scopelimit file. Support Tickets #102935 &amp; #102942</li>
+</ul>
+</blockquote>
+<p><strong>Multi Sample Rate DATX+1 Data Set:</strong></p>
+<blockquote>
+<ul>
+<li>Fixed an issue where processing a multi sample rate DATX+1 data set resulted in incorrect record lengths, showing doubled or quadrupled lengths in validation reports, strip chart plots, and calculated frequency ranges. Support Ticket #102938</li>
+</ul>
+</blockquote>
+<h2 id="202431">2024.31<a class="headerlink" href="#202431" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Corrected DX issue with reading parameter flagged data from Datx files</li>
+</ul>
+<h2 id="20244">2024.4<a class="headerlink" href="#20244" title="Permanent link">&para;</a></h2>
+<ul>
+<li>"Info Format" on Zmod scope limit options now updates properly (#102893)</li>
+<li>DX now properly tracks duplicated speed channels after export (#102884)</li>
+</ul>
+<h2 id="202339">2023.39<a class="headerlink" href="#202339" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Playable Plots (Time, Magnitude, Magnitude+Envelope, Waterfall, and Orbit) now fully load when selected or created, instead of being read directly from the file based on current block number. This change fixes several issues related to block numbering consistency, especially in cases where channels have been filtered or have overlap applied to the FFT. In addition, once loaded, playable plots will generally be more responsive. Plots are playable while loading and load from beginning to end. Once a plot type has been loaded for a specific channel, it will not need to be reloaded until the file is reprocessed or DX is closed. Note: In some cases, it is possible to seek faster than the plot loads, which will cause playback to stop at the last loaded block, waiting a moment for the plot to load will continue playback.</li>
+<li>Fixed issue where time and magnitude block number would not show the same values when linked #102737</li>
+<li>Playable plots no longer decrement when their slider is clicked - #102791</li>
+<li>Time and magnitude plots now properly match when processing with spike filter - #102812</li>
+<li>[Beta Issue] Second time plot now correctly shows data - #102860</li>
+<li>Filtering no longer causes block number shift in Time Plots - #102862</li>
+<li>Block Numbers and Times are now correctly zero-aligned when first data block is non-zero - #102863</li>
+<li>Fixed Issue where DX would hold CSV files open until after close -  #102383</li>
+<li>Dewesoft file driver improvements and stability fixes</li>
+<li>Fixed crash when processing multiple files and plotting RPM #102734</li>
+<li>Fixed file crashing on process - #102810</li>
+<li>Fixed dewesoft dxd compatibility issue - #102866</li>
+<li>Fixed issue where Batch Export did not work with a parameter created with Parameter Math -#102740</li>
+<li>Fixed issue with some files crashing when using Grid Response Detection - #102741</li>
+<li>Fixed error on damping fit tabulation nomenclature. “Center RPM” now correctly reads “Center” - #102753</li>
+<li>Fixed plot creation issue when selecting multiple of the same parameter from different files to overlay on a single plot. All selected channels are now properly added. - #102754</li>
+<li>Auto Scaling absolute time now works for overlaid channels containing different time ranges - #102755</li>
+<li>Updated wording for appending or overwriting noise definition files for clarity - #102771</li>
+<li>Fixed bug where the Campbell Slice feature would be activated when left or middle clicking on a Campbell Plot immediately after reprocessing - #102787</li>
+<li>Fixed issue where text cursor would jump to the end of the field when editing some text boxes - #102792</li>
+<li>Multi-Samplerate DATX Improvements - #102796</li>
+<li>Fixed Shift-Clicking to remove marker when in multi-mode. Note: Shift-click to remove marker only works if Auto Link Markers has been turned <em>off</em> - #102797</li>
+<li>“isParameter” keyword to load Signal as Parameter in indexed DATX files. - #102804</li>
+<li>DATX Validation Reader Improvements - #102859</li>
+<li>Fixed issue where the UI was not properly showing a loaded limits file when loading limits with a design - #102809</li>
+<li>Generic Parameters can now be plotted as absolute time.</li>
+<li>Corrected issue where default units were sometimes incorrect when loading through the signals element - #102819</li>
+<li>Fixed bug where waterfall plot was not keeping settings changed in the spectral tab of the plot options - #102825</li>
+<li>Fixed backwards compatibility issues with specific rwx files - #102827</li>
+<li>Signals set as parameters now appear as parameters in exports - #102830</li>
+<li>Fixed linux incompatibility with PWD and TDMS files - #102831, #102833</li>
+<li>ARD and ARD Export can no longer include signals not found in the design - #102836</li>
+<li>fftoverall bug fixed - #102838</li>
+</ul>
+<h2 id="202250">2022.50<a class="headerlink" href="#202250" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fixed an issue where inputting signal name with Chinese name caused a crash</li>
+<li>Fixed an issue present in version 2021.50.6009 where DX was not collecting all of the peaks that were collected in 2020.47.3055 or 2020.47.4980.</li>
+<li>Fixed an issue where dragging a signal onto the canvas in viewer and selecting Magnitude plot, the Time and Block Number did not display in the top left corner.</li>
+<li>Fixed an issue where the x-axis selection for envelope plots was greyed out and could only be set to linear in the plot options</li>
+<li>Fixed an issue where history plots of a time parameter could not be tabulated without causing a crash</li>
+<li>Fixed an issue where a speed pulse train signal defined as a parameter in a .rwx or .datx file could not be converted to a signal and plotted.</li>
+<li>Fixed an issue where batch export of plots did not include Z scale and threshold on the Campbell.</li>
+<li>Fixed an issue where DX crashed with an error message when opening .uff files.</li>
+<li>Fixed an issue where a speed pulse train signal defined as a parameter in an .rwx or .datx file could not be converted to a signal and plotted. This capability existed in previous versions and is useful for visualizing alignment of other signals with 1/rev or multi-tooth tach pulses.</li>
+<li>Fixed an issue where history plots of a time parameter couldn't be tabulated from the right-click menu.</li>
+<li>Fixed an issue where processing a design with multiple ADRs and creating a tracking plot with both ADRs caused DX to crash. This occurred when dragging speed and signal from one ADR, and then dragging the same signal from another ADR on top.</li>
+<li>Fixed an issue where processing a design with multiple ADRs and creating a speed Campbell with both ADRs could impact the result. Dragging speed and signal from one ADR onto the canvas, selecting Campbell, and then dragging the same signal from a different ADR on top caused the plot to generate incorrectly.</li>
+<li>Fixed an issue where the noise definition file was not correctly applied to Dewesoft files. Manually selecting noise on a Campbell plot, saving the noise selection to a noise definition file, and reprocessing the file with a filter element containing the noise definition file did not remove the defined noise. This issue was specific to Dewesoft files, as the noise definition file worked correctly with .datx files.</li>
+<li>Fixed an issue where DX crashed when plotting an RPM-based Campbell with channels from multiple Dewesoft files that had extra calculated channels.</li>
+<li>Fixed an issue where time did not increment correctly when linking the slider between a time plot and a magnitude plot. The time block number and time were offset between the two plots.</li>
+<li>Fixed an issue where processing the same signal with multiple block sizes on the same tracking plot resulted in different plots depending on which block size was plotted first.</li>
+</ul>
+<h2 id="202223">2022.23<a class="headerlink" href="#202223" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fixed issue where low frequencies were not handled correctly for integration and differentiation in 2022.14.6409</li>
+<li>Fixed block / time offset in Time, Magnitude, and StripChart plots when using certain filters</li>
+<li>Expanded Signal Element tolerance for custom unit integrations not found in unit table / simplified formatting for custom integrations</li>
+<li>Re-introduced ability to overlay filtered and unfiltered signals in time, magnitude and strip chart plots</li>
+<li>Fixed crash with spike filters on certain files</li>
+<li>Disabled settings changes on synchronous oscope plots during playback as this could occasionally cause a block offset</li>
+<li>Updated dewesoft driver to read asynchronous channels as parameters</li>
+<li>Fixed bug with SimpleCSV format that would cause crash if CSV had a prime number of rows</li>
+</ul>
+<h2 id="202150">2021.50<a class="headerlink" href="#202150" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Signal Math added</li>
+<li>Phase calculations improved. Phase calculation is performed at block center and used in calculations/reference in this manner. For reporting and collections, phase is reported for front of block.</li>
+<li>Additional tach channel setup options: rising/falling edge and minimum signal amplitude for decoding</li>
+<li>Processing Speeds improved for all file types, greatly improved for simple CSVs</li>
+<li>Parameter history plots can now be created vs other parameters (#102559, #102313)</li>
+<li>Speed reference for Tracking / Bode plots now appears on plot as text in top left corner (#102607)</li>
+<li>Peak Noise plugins, noise1stoa, noisebias, noisecfl, noisethpk, noiseovr, noiserem, and noisesum now correctly create signal statistics in viewer (#102319)</li>
+<li>Zeros are written for empty data in Pramater CSV Exports (#102508)</li>
+<li>Ordertrack Plugin in DS data now supported in DX (#102545)</li>
+<li>Time zones are now read correctly in rwx files (#102544)</li>
+<li>MATLAB RAW files now export correctly (#102552</li>
+<li>“Show Export Directory” now functions as expected (#102553)</li>
+<li>"All Statistics" Order Peaks Export – removed extra 5 peaks columns that should not be present (#102509)</li>
+<li>Single FFT for multiple Adv. DSP elements now yields correct results when processed without Viewer (#102589, #102420)</li>
+<li>Peak noise plugins that require a speed parameter now function with speeds created by parameter math (#102484)</li>
+<li>Order Zmods now export correctly in batch (#102325)</li>
+<li>Fixed query filters for response detection tables (#102375)</li>
+<li>Filename string option will now appear after choosing export directory for tabulated files (#102365)</li>
+<li>Batch export memory leak fixed (#102382)</li>
+<li>Auto Setting added to Z axis for Campbell, Zmod and Order Zmod plots. (#102419)</li>
+<li>Fixed parameters for export - parameters that are not in the file will no longer be added to the export (#102413)</li>
+<li>Fixed plot title edit crash (#102615)</li>
+<li>Linked markers are no longer drawn outside of plot bounds</li>
+<li>Linked markers are turned off by default</li>
+</ul>
+<h2 id="202129">2021.29<a class="headerlink" href="#202129" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This package has been removed, all features included in 2021.50</p>
+</div>
+<ul>
+<li>Linked Cursors</li>
+<li>Format Painter-Right Click&gt;Copy/Paste Formatting On Plots</li>
+<li>Added Text and Image Plots</li>
+<li>Tracking Plot Signal Subtraction</li>
+<li>Auto/Response Detection Tables Can Now Have Text and Labels Resized, Resolved Scaling Issue on 4K Displays</li>
+<li>Updated Ribbon for Better Performance and 4K Support</li>
+<li>Enhancement to Grid Resizer for 4K Displays</li>
+<li>Tabulation Information for Campbell Diagrams Now Includes Extra Information Based on Markers Selected in Options Menu</li>
+<li>Campbell Diagrams Can Now Be Created with Other Parameters Other Than Speed</li>
+<li>FFT Zoom Added To FFT Element</li>
+<li>Improved Matlab Reader</li>
+<li>Fix for Split Element Bug</li>
+<li>Dewesoft, HDF5, and Other File Format Driver Improvements</li>
+</ul>
+<h2 id="2020473055">2020.47.3055<a class="headerlink" href="#2020473055" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ribbon update - High DPI scaling now better supported / “Fusion” theme now preferred DX style</li>
+<li>Zmod Triple auto-page button added</li>
+<li>101665 + 102432 – O’scope Plot added</li>
+<li>102151 – Parameter display added</li>
+<li>102113 + 102429 + 102398 – Quality of life changes to plotting and apply all</li>
+<li>102431 – Updated gird response detection to take speed parameter</li>
+<li>101693 + 102235 – 'C01_reference_delay' considered when processing DATX files.</li>
+<li>102358 + 101696 + 102374 – Block Offset with filter data fixed</li>
+<li>102404 – All plots on a current page can now be copied / pasted into another document as an image with the “copy page” button in the ribbon.</li>
+<li>102366 + 101459 – Additional file naming strings added to exporters</li>
+<li>102408 – Custom unit conversion now have a higher acceptability</li>
+<li>102449 – Plot moving area is now more obvious and easier to grab</li>
+<li>102185 – Signals from different processing chains can now be overlaid on the same playable plot</li>
+<li>101583 – Plot marker font size can now be changed</li>
+<li>101347 – Ability to set any axis setting as default for all plots</li>
+<li>102359 – DX samplerate issue fixed</li>
+<li>101651 – Damping fit now only takes current plot boundaries into consideration on creation</li>
+<li>Damping fit annotation can now be copied to clipboard</li>
+<li>102396 – Tracking plots from different files now overlay correctly</li>
+</ul>
+<blockquote>
+<ul>
+<li>MOD: 102468</li>
+<li>MOD: Independent Selection vs. Group selection and drag to plot</li>
+</ul>
+</blockquote>
+<ul>
+<li>102446 – Extended Envelope output now allows users to specify what speed parameters to export</li>
+<li>102448 + 102301 – Exporters now include DS legacy 2.8.X options</li>
+<li>102447 – DX now reads in CSV files with more flexibility</li>
+<li>102310 – Adv. DSP - Threshold Now Applied correctly</li>
+<li>102414 – Export response detection now only includes peaks specified in Adv. DSP</li>
+<li>102309 – Collections now collecting peaks correctly as specified in min + max ranges throughout the design path</li>
+<li>
+<ul>
+<li><strong>102460 – Mode ID with Speed Dependent ScopeLimits File now functioning correctly</strong>: - MOD: Speed Dependent Mode Lines on Campbell Auto Selected Param from Limits</li>
+</ul>
+</li>
+<li>102441 – Strip Charts now scale correctly</li>
+<li>102415 – Sony files now process and are read correctly</li>
+<li>102435 + 102354 – DX now correctly reads CDF files</li>
+<li>102445 – Modifying a legend label in Plot Options now changes the correct legend entry for the selected trace</li>
+<li>102403 – EO Displayed on Speed Campbell no longer Rounds to Nearest Integer</li>
+<li>102378 – Multiple time plots may now be dragged and overlayed at once</li>
+<li>101779 – More significant digits added to EO cursor display on Campbell plots</li>
+<li>101820 – Orbit plots can no longer be created with parameters</li>
+<li>101604 – Mode lines now match signal colors on overlay plots</li>
+<li>102188 – History plot manual scaling issue resolved</li>
+<li>101827 – IRIG now displays correct year when read into DX</li>
+<li>102092 – “Smooth Factor” is now considered an advanced option</li>
+<li>102008 - Increased Max BCX Extracted Peaks</li>
+<li>102007 – Max peaks increased in Adv. DSP to 16384</li>
+<li>101977 – Min/Max frequency added to tracking plots</li>
+<li>102469 – Extended envelope now matches tabulated results</li>
+<li>102391 – DB Display now allows more digits</li>
+<li>RWX files with Chinese characters in channel names now replay correctly</li>
+<li>Reloading tracking plots no longer loses axis settings</li>
+<li>UFF58 and UFF58b now separate export options</li>
+<li>Parameters can now be merged to different directories</li>
+<li>Time Waterfall Point selection fixed</li>
+</ul>
+<h2 id="202026">2020.26<a class="headerlink" href="#202026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fixed issue with block offset when using digital filters (101696, 102358, 102374, 102421)</li>
+<li>Fixed CDF import failure (102354)</li>
+<li>Fixed waterfall point selection issue</li>
+<li>Removed Log scaling on Waterfall plots due to performance issues</li>
+<li>General plot settings bug fixes</li>
+<li>Improved manual / auto scaling feature when new traces are added to an existing plot</li>
+</ul>
+<h2 id="202017">2020.17<a class="headerlink" href="#202017" title="Permanent link">&para;</a></h2>
+<ul>
+<li>"Apply All" and "Apply Page" plot overhaul implemented to make plot edits more in line with APEX DS (#101719, #101851, #101861, #101871, #101884)</li>
+<li>Improvements to the "Print" function including improvements to Zmod printing and page sizing (#102392, #102392, #102394, #102395)</li>
+<li>"Duplicate Page" feature now works with parameter data (#102377)</li>
+<li>Parameter Merge bug fixes relating to time zones (#102287)</li>
+<li>File format reading improvements (#102269, #102415)</li>
+<li>Various minor bug fixes</li>
+</ul>
+<h2 id="dx-202081884">DX 2020.8.1884<a class="headerlink" href="#dx-202081884" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Added training license file to package with training data files to package directory "training" (DX#770)</li>
+<li>Fixed issue where Time Campbell in ABS time mode would not show marker (102346)</li>
+<li>Fixed issue where Time plot could show incorrect trace information with multiple viewers (DX#773)</li>
+<li>Several internal OT fixes (DX#771)</li>
+<li>Fixed OT lead lag phase issue (DX#771)</li>
+<li>Fixed issue where designer mode buttons were both active (102348)</li>
+<li>Fixed playable plots to seek to block indicated (102297)</li>
+<li>Fix to print value for zero bin parameter values for exteneded envelope csv (102266)</li>
+</ul>
+<h2 id="dx-2019521687">DX 2019.52.1687<a class="headerlink" href="#dx-2019521687" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Added Tach processing element, provides converting signal to speed parameter (102018)</li>
+<li>Removed quick plots and replaced with quick pages (102304)</li>
+<li>Improved Order Track phase accuracy (102265)</li>
+</ul>
+<h2 id="dx-2019471589">DX 2019.47.1589<a class="headerlink" href="#dx-2019471589" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Improved digital filters. Frequency cutoffs and filter types directly specified, no need for predefined filter files. (101976)</li>
+<li>Added HDF5 file driver (102329)</li>
+<li>Updated and improved RM package, COT DOT now in single element OT - order track (102265, 101921, 101915, 101970, 101972, 101971, 102023)</li>
+<li>Fixed crash when using circle symbol type on linked campbell plots to response table (102057)</li>
+<li>Added additional statistic for long term averaging for use from DS recorded data files (102315)</li>
+</ul>
+<h2 id="dx-2019461560">DX 2019.46.1560<a class="headerlink" href="#dx-2019461560" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fixed RM tokens being acquired when using AM plots (102328)</li>
+<li>Fixed speed decoder to properly handle non-(integer/adc count) data types (102332)</li>
+</ul>
+<h2 id="dx-2019431459">DX 2019.43.1459<a class="headerlink" href="#dx-2019431459" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Added parameter math using formulas (102284)</li>
+<li>Added ability to borrow tokens (requires license with borrow enabled) (DX#741)</li>
+<li>Added dB scaling to Mag Env plots (102213)</li>
+<li>Fixed Datx multirate file sample rate (102206)</li>
+<li>Fixed Time Parameter CSV export to use data proper file time stamp (102224)</li>
+<li>Fixed CSV export errors related to file type (101631)</li>
+<li>Added optional ability to password protect licensing panel (102284)</li>
+<li>Added Thermocouple conversion plugin, requires DS recorded data. (102284)</li>
+<li>Extended signal integration to allow custom scaling with integrated and DC signals (102256)</li>
+<li>Changed CSV export to be compatible with CSV import (102285)</li>
+<li>Fixed Y2 axis controls disabling after using Campbell Y2 (102243)</li>
+<li>Fixed crash when tabulating a History plot (102271)</li>
+<li>Fixed crash on Time Campbell Y2 click-drag (102281)</li>
+<li>Added ability to specify ARD (collections) parameters for export (102252,102036)</li>
+<li>Added ability to specify multiple speeds for Order Peaks CSV output (102266)</li>
+<li>Added exporting of all parameters to Extended Envelope CSV output (102266)</li>
+<li>Fixed Order Peaks CSV output to always select highest peak in EO band (102266)</li>
+</ul>
+<h2 id="dx-2019281060">DX 2019.28.1060<a class="headerlink" href="#dx-2019281060" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Added ability to include Training files with license (102189)</li>
+<li>Fixed RWX process crash with malformed setup (102179)</li>
+<li>Fixed #C naming on export (102168)</li>
+<li>Fixed DP Flag name on export (102183)</li>
+<li>Fixed Licensing crash on Linux w/multiple users (102159)</li>
+<li>Fixed USE_SERVER option in Licensing (102150)</li>
+<li>Fixed issue with exporting CSV from RWX (102186, 102165)</li>
+<li>Added Token counter to main window, set default token to base (102125)</li>
+<li>Fixed Permanent license indicator (102125)</li>
+<li>Fixed Token Manager to show token counts properly over 999 (102125)</li>
+<li>Fixed missing DX icon on windows (102173)</li>
+<li>Added ability to export additional peaks as CSV (101528)</li>
+</ul>
+<h2 id="dx-201918758">DX 2019.18.758<a class="headerlink" href="#dx-201918758" title="Permanent link">&para;</a></h2>
+<p>Large feature and quality of life update.</p>
+<h3 id="fixes-features">Fixes / Features<a class="headerlink" href="#fixes-features" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Parameter CSV file – fixed units exported and imported (DX#637)</li>
+<li>Design from file group by units (102056)</li>
+<li>Enabled Time Campbell frequency slice (101929)</li>
+<li>Fixed Time/Param Campbell frequency slicing (101929)</li>
+<li>Fixed memory leak and files being left open (DX#562)</li>
+<li>Fixed dialogs off screen (102074)</li>
+<li>Fixed massive matlab file reader memory leak (102069)</li>
+<li>Fixed .unv crash when using multiple rates (102068)</li>
+<li>Fixed inoperable Cancel buttons (102067)</li>
+<li>Fixed stale cursor on Campbell when slicing (DX#639)</li>
+<li>Fixed Y1/Y2 Axis labeling when using mixed units (101884)</li>
+<li>Fixed Axis labeling to match designer unit changes (DX#655)</li>
+<li>Removed ability for changing plot Axis Labels (DX#656)</li>
+<li>Added ability to use alternate Param CSV time (102063)</li>
+<li>Added built-in integration conversions, e.g. g-&gt;ips (102056)</li>
+<li>Added ability to change units w/o integration, e.g. meters-&gt;inches (102056)</li>
+<li>Added ability to use “Load” button for signal to select units for integration (102056)</li>
+<li>Added plot legend for Unit name</li>
+<li>Removed plot based (freq domain) integration (DX#663)</li>
+<li>Fixed waterfall trace selection (DX#630)</li>
+<li>Set FFT Scaling to legend default (DX#662)</li>
+<li>Made FFT Scaling names consistent (DX#662)</li>
+<li>Removed custom scaling option for integration (DX#665)</li>
+<li>Fixed (windows) cursor behavior (DX#667)</li>
+<li>Added color coding of axis labels based on units (DX#677)</li>
+<li>Fixed mag and env plots to label PSD properly (DX#669)</li>
+<li>Updated “Hotkeys” in Designer and Viewer (See Tooltips) (DX#660)</li>
+<li>Updated designer to prevent non-sense connections between elements (102071)</li>
+<li>Added units as trace legend option (DX#678)</li>
+<li>Fixed incorrect overlapping mode assignment (101804)</li>
+<li>Added ability to load units for integration from signals load button (DX#699)</li>
+<li>Fixed default plugins to run after filters (101659)</li>
+<li>Fixed Mag and Mag/Env playback with overlap (101963)</li>
+<li>Marker now works with XY axis swap (102112)</li>
+<li>Added indication that 5 tokens are required to run DX (102093)</li>
+<li>Fixed error message when exporting peaks to .csv (101631)</li>
+<li>Fixed campbell plot scaling when selecting absolute time (101829)</li>
+<li>Fixed issue when creating multiple tracking/bode plots (101859)</li>
+<li>Fixed issue where plot scaling would reset when add a signal to existing plot (DX#679)</li>
+<li>Fixed issue where campbell z axis slider would disappear (DX#631)</li>
+<li>Fixed issue where waterfall vs param would not load properly (DX#668)(102109)</li>
+<li>Removed dark theme due to external library problems. (102026)</li>
+<li>Fixed incorrect number of columns for external legend. (101869)</li>
+</ul>
+<h2 id="dx-201910651">DX 2019.10.651<a class="headerlink" href="#dx-201910651" title="Permanent link">&para;</a></h2>
+<h3 id="new-features">New Features<a class="headerlink" href="#new-features" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Added ability to specify Flexera license server port using GUI (102025)</li>
+<li>Added ability to specify Flexera license server port using ENV variable (102025)</li>
+</ul>
+<h3 id="fixes">Fixes<a class="headerlink" href="#fixes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Parameter math crash fix (101991)</li>
+</ul>
+<h2 id="dx-20198647">DX 2019.8.647<a class="headerlink" href="#dx-20198647" title="Permanent link">&para;</a></h2>
+<h3 id="new-features_1">New Features<a class="headerlink" href="#new-features_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Token licensing (101708)</li>
+<li>Parameter merge (101689)</li>
+</ul>
+<h3 id="fixes_1">Fixes<a class="headerlink" href="#fixes_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Parameter math crash fix (101991)</li>
+<li>Campbell triple tracking scaling fixes (102000,101999, 101872)</li>
+<li>Collections renamed to "Auto Response Detection" (101998)</li>
+<li>BCX export crash fix (101997)</li>
+<li>BCX sort fix (102009)</li>
+<li>Waterfall parameter cursor fix (101959)</li>
+</ul>
+<h2 id="dx-20195601">DX 2019.5.601<a class="headerlink" href="#dx-20195601" title="Permanent link">&para;</a></h2>
+<h3 id="fixes_2">Fixes<a class="headerlink" href="#fixes_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Playable plot block seek was not seeking to correct block number, some issues still present when seeking .raw files (101963)</li>
+<li>Dewesoft file reader shared library was missing from install packages (589)</li>
+<li>Noise element when using multiple noise files was using last noise file (101933)</li>
+</ul>
+<h2 id="dx-201849553">DX 2018.49.553<a class="headerlink" href="#dx-201849553" title="Permanent link">&para;</a></h2>
+<h3 id="new-features_2">New Features<a class="headerlink" href="#new-features_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Batch Reporting</li>
+<li>Plot setup version checking</li>
+<li>Changed some element icons and names to be more user-friendly</li>
+<li>'Collect only on flagged noise' option for Collections</li>
+</ul>
+<h3 id="fixes_3">Fixes<a class="headerlink" href="#fixes_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Deleting a very large number of plots sometimes caused a crash on Windows</li>
+<li>Some hyperlinks in the software were incorrect</li>
+<li>Sometimes the Crash Handler didn't appear on Linux</li>
+<li>Many plot setup items weren't being saved and/or loaded</li>
+<li>Sometimes plot setups used signals from the wrong scope or file</li>
+<li>Sometimes selecting a parameter Campbell after loading a plot setup caused a crash</li>
+<li>Waterfall plots were slow to be created and sometimes didn't display correctly</li>
+<li>Sometimes processing TDMS files caused a crash</li>
+<li>Sometimes removing Linear Gradient colors caused a crash</li>
+<li>Disabled some options for ZMod/Order ZMod that don't apply to those plots</li>
+<li>Speed Campbell zoom caused shift with regard to the Y2 axis</li>
+<li>Speed Campbell plot picking did not qork correctly</li>
+<li>Mag trace on mag+env plots changed when the plot legend was edited</li>
+<li>Some elements could connect to other elements when it they shouldn't have been able to</li>
+<li>Swapping XY axes didn't work or produced incorrect results on some plots</li>
+<li>Many of the Bode Plot options were not working correctly</li>
+<li>Printing some plots to PDF covered the header information</li>
+<li>Campbell Triple Envelope Plot had the wrong title</li>
+<li>Bode Plot internal Legend didn't work</li>
+<li>Adding a parameter to a time plot caused a crash</li>
+<li>RAW part files didn't play DX</li>
+<li>Changing coupling from DC to AC and reprocessing with an Orbit Plot casued a crash</li>
+<li>Creating a waterfall from a file that had overlaps caused a crash</li>
+</ul>
+<h2 id="dx-201844364">DX 2018.44.364<a class="headerlink" href="#dx-201844364" title="Permanent link">&para;</a></h2>
+<h3 id="new-features_3">New Features<a class="headerlink" href="#new-features_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Orbit Plot</li>
+<li>Y2 Axis - Time &amp; Magnitude</li>
+<li>Y2 Axis - History</li>
+<li>Y2 Axis - Time Campbell</li>
+<li>Y1 Y2 Legend Indicators</li>
+<li>Zmod Legend</li>
+<li>Campbell Block Variables in Markers</li>
+<li>Custom "Print" File Names &amp; Patterns</li>
+<li>Campbell Triple Speed Choice</li>
+<li>Improved Collection Noise Checkbox</li>
+<li>Change Legend Font Size</li>
+<li>Help Documentation Online</li>
+<li>Decimal Precision in Manual Split Ranges</li>
+<li>History Plot Default Axis Scaling</li>
+<li>Plot Tabulation Decimal Precision</li>
+<li>Link Noise File to Data File</li>
+<li>Append to Noise Definition</li>
+<li>Campbell Threshold Slider</li>
+<li>Campbell Auto EO Lines</li>
+</ul>
+<h3 id="fixes_4">Fixes<a class="headerlink" href="#fixes_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Damping Fit curve was sometimes shifted and incorrect</li>
+<li>Some pks files caused a crash on Windows when processing</li>
+<li>Some plots used signals from the wrong file if the signal names were the same</li>
+<li>Noise definition regions were not always displayed correctly</li>
+<li>Marker size and line color were reset on reprocess</li>
+<li>Annotations were not always correctly loaded from plot setup</li>
+<li>Disabling an External Legend and reprocessing caused a crash</li>
+<li>External Legend was missing contents after reprocess</li>
+<li>Y2 axis was not always loaded correctly from plot setup</li>
+<li>Creating a waterfall from a datx_index signal and reprocessing caused crash</li>
+<li>Custom range scales on Mag+Env plots were reset on reprocess</li>
+<li>Accel &amp; decel parameters from the same file confused plot setup</li>
+<li>Filtered &amp; unfiltered signals from the same file confused plot setup</li>
+<li>Couldn't scale the y-axis for the Magnitude or Phase independently</li>
+<li>Changing the order of mode lines wasn't reflected in saved limits file</li>
+<li>Peak noise element ribbon didn't update properly</li>
+<li>CSV Export tooltip showed incorrect information</li>
+<li>Custom page labels did not persist after reprocess</li>
+<li>Damping Fit Legend persisted after damping fit was cleared and reprocessed</li>
+<li>Some plot types were available when they shouldn't have been</li>
+<li>Viewer tree was empty if processed file could no longer be found</li>
+<li>Zooming on a plot affected picking ability</li>
+<li>Custom Campbell marker would not apply to all pages</li>
+<li>Tabulating a Tracking Plot that included a Damping Fit caused a crash</li>
+<li>Plot setup failed for split files of similar data</li>
+<li>Grid &amp; EO Collections couldn't be easily placed on the same plot</li>
+<li>Accel &amp; Decel noise were not both saved in the noise definition</li>
+<li>Collections noise wasn't drawn on Campbell</li>
+<li>Default Design preference didn't load design or limits name into status bar</li>
+<li>Exported scope limits strainratio values were all zeros for the last gage</li>
+<li>Mulitple noise elements in series didn't function properly</li>
+<li>Custom text on marker was lost when cursor was moved</li>
+<li>Scope element name didn't show up in legend</li>
+<li>Speed dependent mode lines on a Campbell moved as speed range was changed</li>
+<li>Link button didn't untoggle when hitting Esc key</li>
+<li>Text was clipped in EO &amp; Grid Collection dialogs</li>
+</ul>
+<h2 id="dx-201821">DX 2018.2.1<a class="headerlink" href="#dx-201821" title="Permanent link">&para;</a></h2>
+<h3 id="fixes_5">Fixes<a class="headerlink" href="#fixes_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Improved plot persistence and loading/saving plot setups files</li>
+<li>Fixes for identifying filtered signals and split parameters</li>
+<li>Added additional parameters including: Min/Max Peak frequency range, peak threshold, number of peaks</li>
+<li>Additional checks for recreating History plots when reloading</li>
+<li><em>NOTE:</em> Older plot setup files will not take advantage of the loading improvements</li>
+<li>Fixed crash that appeared sometimes when configuring real time plots on reload</li>
+<li>Fixed issue where limits were marked “*” as editing when they were not</li>
+<li>Fixed issue where loading a setup or quickplot would use a parameter not in the design</li>
+<li>Fixed design from file issues with DATX/raw files and unused channels</li>
+<li>Fixed issues with IRIG decoding in non-APEX file formats</li>
+<li>Fixed issue with plot titles, all plots titles are now static, adding data to a plot no longer overrides the title</li>
+<li>Fixed issue when switching between “Time” &amp; “Block” using the shift key on real time plots</li>
+<li>Changed EO collection settings to allow more than ‘All’ or ‘Maximum Peak’, a number can now be entered</li>
+<li>Checks added to ensure order resolution is in the range: 0 &lt; resolution &lt;= 1.000, with 3 decimal places</li>
+<li>Fixed inconsistent reference time (1970/epoch) from DATX files</li>
+<li>Fixed issue where invalid limits files still loaded</li>
+<li>Fixed issue with DX creating corrupt limits file</li>
+<li>Fixed issue with DSPCon Dataflex file loading incorrect sample rate</li>
+<li>Fixed FlexNet license issue where licenses would check in and out randomly</li>
+<li>Fixed limited zoom issue on strip chart</li>
+<li>Fixed issue with non-integer custom EO’s on Campbell plots</li>
+<li>Campbell plot now shows legend on creation</li>
+<li>Fixed issue where connecting components would not mark (*) the design as edited</li>
+<li>Fixed issue where ftol entries in excess of number of modes caused DX to crash</li>
+<li>Fixed issue where user plot symbol changes were not retained when switching pages/plots</li>
+<li>Fixed issues with exporting foreign files to RWX/PKX with “parameter from signal”</li>
+<li>Fixed possible crash when attempting to convert a signal to a parameter using invalid parameter type</li>
+<li>Fixed issue with manual noise flagging not using ‘Flag All as Noise’ option</li>
+<li>Added additional open SSL library to Linux packages, to fix some xdg-open issues</li>
+<li>Parameters added to quick plot signal selection, allows History quickplots to use parameters</li>
+<li>Quick plots with multiple history plots that are “one channel per page” will now be prompted to select ‘n’ number of statistics</li>
+<li>Overwriting quick plots now works correctly</li>
+<li>Improvements made to playing real time plots with overlapped data, or data using filters requiring an overlap</li>
+<li>Made additional improvements to real time plots when seeking through a file, slider jump back issue fixed</li>
+<li>Fixed an RM issue where users received error messages when using parameters created from signals as the speed parameter.</li>
+<li>Fixed an RM issue where it would sometimes fail when the tach ratio was an exact multiple of revs per trigger.</li>
+<li>Fixed an issue where files exported to the RWX format and containing parameters created from signals would fail to play history plots in DV for those parameters.</li>
+<li>Additional stability improvements</li>
+</ul>
+<h2 id="dx-20182">DX 2018.2<a class="headerlink" href="#dx-20182" title="Permanent link">&para;</a></h2>
+<h3 id="new-features_4">New Features<a class="headerlink" href="#new-features_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Waterfall Plot</li>
+<li>Strip Chart</li>
+<li>Improved EO collection algorithm</li>
+<li>Improved collection processing speed</li>
+<li>Manual noise flagging added</li>
+<li>Absolute time added to more plots</li>
+<li>Playback speed is now adjustable</li>
+<li>Viewer tabulate/export collections added</li>
+<li>Custom plot trace labels added</li>
+<li>Ability to add statistics to Campbell markers</li>
+<li>Improved plot persistence (collections, tables, etc.)</li>
+<li>Copy/paste tabulation</li>
+<li>Remove trace added to trace options dialog</li>
+<li>DEWEsoft format added</li>
+<li>Added speed dependent limits on Mag+Env plots</li>
+<li>Default trace colors now customizable</li>
+<li>Plot trace options cleaned up and improved</li>
+<li>Recent files menu added to 'Process' button</li>
+<li>Recent files menu added to 'Assign Limits' button</li>
+<li>'New Design' button added</li>
+<li>Added ability to copy paste from tabulated table</li>
+<li>Non integer custom EOs now supported in Campbell plots</li>
+</ul>
+<p>Note: Internal version number changed, DX may require a new license file</p>
+<h3 id="fixes_6">Fixes<a class="headerlink" href="#fixes_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Fixed RM processing for some file types</li>
+<li>UFF export improved, ouputs 1 file now</li>
+<li>MAT export improved, ouputs 1 file now</li>
+<li>File parameter decoding fixed for floating point files</li>
+<li>Fixed issues with exporting plot images</li>
+<li>Improved swapping XY axis on plots</li>
+<li>Axis min/max spinboxes decimal places fixed</li>
+<li>Fixed mode line drawing on Campbell plots</li>
+<li>Fixed plot options ribbon updating</li>
+<li>Numerous performance and stability improvements</li>
+<li>Fixed DPFlag export name in designs with a splitter</li>
+<li>Improved quickplot axis scaling and linking</li>
+<li>Fixed split report in the validation report</li>
+<li>Fixed crash when dragging invalid large files onto the canvas</li>
+<li>Fixed Windows issue with element badges not updating after change</li>
+<li>Fixed issues with disabling or not having scopes while exporting files</li>
+<li>Fixed plot axis ribbon changing issues</li>
+<li>Fixed collection table column persistance</li>
+<li>Fixed issue with exporting parameter subsets to rwx pkx files</li>
+<li>Fixed quick plot reference parameter issues</li>
+<li>Fixed issue with saving and loading designs with custom axes/title font sizes</li>
+<li>Fixed UI issue with quickplots gallery on some resolution screens</li>
+<li>Design badge and label update issues on windows resolved</li>
+<li>Fixed zoom reset inconsistencies in Campbell plots</li>
+</ul>
+<h2 id="dx-201732">DX 2017.3.2<a class="headerlink" href="#dx-201732" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fixed issue splitting files that have been reblocked</li>
+<li>Fixed Campbell/zmod peak block number offset</li>
+</ul>
+<h2 id="dx-201731">DX 2017.3.1<a class="headerlink" href="#dx-201731" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fixed issue replaying (magnitude, time) for some reblocked datafiles.</li>
+<li>Fixed issue where you could not save modified limits on plots created from a quick plot</li>
+<li>Fixed permissions issues when assigning limits under some conditions in Windows</li>
+<li>Fixed issue where a signal when converted to a parameter was then not available as a signal in the viewer</li>
+<li>Fixed issue with 'Apply to all plots' after using a quickplot the first time</li>
+<li>Fix for additional legend text on History plots (scope component name etc.)</li>
+<li>Fixed non-integral EO collection algorithm, also allow user to set 0 integral peaks to collect</li>
+<li>Added missing options for Ordered Peaks CSV export</li>
+<li>Fixed 1xInt, 2xInt &amp; Diff coefficient processing for signals</li>
+<li>Some signal history statistics have been renamed, “Peak” = “0-Pk”, “Pk2Pk" = “P2P”, and “HalfP2P” = “sa-Pk”</li>
+</ul>
+<h2 id="dx-20173">DX 2017.3<a class="headerlink" href="#dx-20173" title="Permanent link">&para;</a></h2>
+<h3 id="new-features_5">New Features<a class="headerlink" href="#new-features_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Added Order Processing (DX-RM)</li>
+<li>Components<ul>
+<li>REV breaks file into 1/rev packets</li>
+<li>COT (Computed Order Track)</li>
+<li>DOT (Discrete Order Track)</li>
+</ul>
+</li>
+<li>Plots<ul>
+<li>Order ZMod - ZMod plot with order on the y-axis</li>
+</ul>
+</li>
+<li>Improved the Engine Order collection</li>
+<li>Renamed the column variables when writing a binary collection .bcx file</li>
+<li>We always write the column names when saving a collection (even in the merged file)</li>
+<li>Added a sensor health sheet feature</li>
+<li>Dynamically adjust mode lines on Campbell plots and save/as the altered limits file</li>
+<li>NIV/IV filters - flag non-integral or integral peaks, respectively, as noise</li>
+<li>Added capability to export plot images in the viewer</li>
+<li>Plot setups can now be saved and reloaded in the viewer</li>
+<li>Peak element frequency range added</li>
+<li>History plots time axis can be changed to absolute time in the plot options</li>
+</ul>
+<h2 id="dx-20172">DX 2017.2<a class="headerlink" href="#dx-20172" title="Permanent link">&para;</a></h2>
+<h3 id="new-features_6">New Features<a class="headerlink" href="#new-features_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Manual and event based file splitting added to split element</li>
+<li>New spectrum statistic - FFT Overall</li>
+<li>New Plot: Bode Plot</li>
+<li>Damping estimates for single traces on Envelope, History, and Tracking plots</li>
+<li>Exported collections can be concatenated to the same collection file</li>
+<li>All exported files are saved in the specified export directory (without sub-directories)</li>
+<li>Validation report is automatically exported whenever anything else is exported</li>
+<li>Ability to order track vs any parameter added to Tracking Plots</li>
+<li>Improved support for Hi-Res monitors</li>
+<li>Simple text plot annotations added to all plot types</li>
+</ul>
+<h2 id="dx-2017-q1">DX 2017-Q1<a class="headerlink" href="#dx-2017-q1" title="Permanent link">&para;</a></h2>
+<h3 id="new-features_7">New Features<a class="headerlink" href="#new-features_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Improved validation process and resulting validation report.</li>
+<li>Added Parameter Math element, which allows for applying basic math functions to parameter data.</li>
+<li>Added the Half Power Filter and Saturation Filter to the digital filtering element.</li>
+<li>Support added for third-party data formats via plugins.</li>
+<li>Binary export feature added to collection exporter.</li>
+<li>First run quick design and default design preferences added.</li>
+<li>One click tabulate all pages feature added to the viewer.</li>
+<li>Ability to disable elements on the design added.</li>
+</ul>
+<h2 id="dx-2016-q4">DX 2016-Q4<a class="headerlink" href="#dx-2016-q4" title="Permanent link">&para;</a></h2>
+<h3 id="new-requirements">New requirements<a class="headerlink" href="#new-requirements" title="Permanent link">&para;</a></h3>
+<blockquote>
+<ul>
+<li>all designs must now include a "Parameters" or "Parameters*" element. Designs created in previous versions are automatically updated to include all parameters.</li>
+<li>Only one FFT element can be connected to a Scope.</li>
+</ul>
+</blockquote>
+<h3 id="overall-updates">Overall Updates<a class="headerlink" href="#overall-updates" title="Permanent link">&para;</a></h3>
+<blockquote>
+<ul>
+<li>Layout</li>
+</ul>
+<blockquote>
+<ul>
+<li>updated ribbon design</li>
+<li>redesigned window layout</li>
+<li>removed modes (Designer, Viewer, Export) along the left side of the window. Switching between Designer and Viewer is now handled by two buttons in the upper right corner of the screen and exporting was move to a new set of elements.</li>
+<li>Designer and Viewer can now be undocked and Help is in its own window</li>
+<li>
+<p>Features</p>
+</li>
+<li>
+<p>the user can now modify the FFT size when processing with multi-sample-rate files</p>
+</li>
+<li>added a preferences dialog to view/change program-wide options</li>
+<li>two versions</li>
+</ul>
+<blockquote>
+<ul>
+<li>PRO which includes the following features</li>
+</ul>
+<blockquote>
+<ul>
+<li>the user can select multiple files to process with the same design - all processed output is available in the viewer</li>
+<li>various collection options</li>
+<li>multiple export options</li>
+<li>ability to automatically split input files into accel/decel sections</li>
+<li>
+<p>Basic</p>
+</li>
+<li>
+<p>the user can add a single export element to a design</p>
+</li>
+</ul>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<h3 id="designer-updates">Designer updates<a class="headerlink" href="#designer-updates" title="Permanent link">&para;</a></h3>
+<blockquote>
+<ul>
+<li>New features</li>
+</ul>
+<blockquote>
+<ul>
+<li>the user can now create Quick Designs</li>
+<li>the user can zoom and pan designs - there is also a new navigation map in the upper right of the Designer window to show you where you are in a design</li>
+<li>
+<p>New elements</p>
+</li>
+<li>
+<p>parameter - parameters, parameters*</p>
+</li>
+<li>export - raw, pkx, csv, and collections</li>
+<li>collection - grid, EO, and largest peak</li>
+<li>filter - digital and peak</li>
+<li>auto split</li>
+</ul>
+</blockquote>
+</blockquote>
+<h3 id="viewer-updates">Viewer updates<a class="headerlink" href="#viewer-updates" title="Permanent link">&para;</a></h3>
+<blockquote>
+<ul>
+<li>New features</li>
+</ul>
+<blockquote>
+<ul>
+<li>plot linking</li>
+<li>the user can now create Quick Plots</li>
+<li>peaks identified in collections can be highlighted in Campbell and Envelope plots</li>
+<li>the tree on the left side where you select which channels to plot can be filtered to only show certain items</li>
+<li>General, Axis, Trace options can be changed from the ribbon.</li>
+<li>
+<p>Feature updates</p>
+</li>
+<li>
+<p>the tracking plot interface has been re-designed</p>
+</li>
+<li>the tree on the left side where you select which channels to plot has been re-organize by file (multiple input files) and collection output has been added. Additionally items are sorted by Scope name, channel indices, and statistic ids.</li>
+<li>the user can now define a page layout using a standard grid button</li>
+<li>typically accessed plot settings can now be changed in the ribbon</li>
+<li>the user can choose to apply plot option changes to the selected plot, all similar plots on the same page, or all pages</li>
+<li>
+<p>New plots</p>
+</li>
+<li>
+<p>collection table</p>
+</li>
+</ul>
+</blockquote>
+</blockquote>
+<h2 id="dx-10-dx-2016-q2">DX 1.0 DX 2016-Q2<a class="headerlink" href="#dx-10-dx-2016-q2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Initial Release</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid.min.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
