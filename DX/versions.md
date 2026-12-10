@@ -2,6 +2,56 @@
 
 see also: [Issues & Limitations](issues.md)
 
+## 2026.52
+
+**ARD Filter Element:**
+
+> - Added an ARD filter element that filters collections by available criteria, including Mode ID, with validation of the filter settings.
+
+**SQLite (DX+) Datastore Support:**
+
+> - Added support for reading DX+ SQLite datastores, including selecting records and indexes and handling multi-rate data.
+
+**Filtered and Unfiltered Trace Alignment:**
+
+> - Fixed issue where filtered and unfiltered traces did not line up on the same recording blocks, including recordings that do not start at block zero. Reloaded plot setups now start at the first playable block.
+
+**Split Files and FFT Overlap:**
+
+> - Fixed incorrect elapsed time and block numbers when processing with auto-split. Also fixed block linking, History and Tracking plot markers, and absolute-time cursor behavior when working with split files or FFT overlap.
+
+**Parameter Versus Parameter History Plots:**
+
+> - History plots can now use a parameter as the reference data, allowing one parameter to be plotted against another.
+
+**Axis Autoscaling Options:**
+
+> - Added options for half and full automatic axis scaling to include zero or use a symmetric range on linear axes.
+
+**Plot Title Tokens:**
+
+> - Plot titles now support tokens with completion in the title editor. Also fixed Bode plot title synchronization, the `%build%` token, and Y-axis title updates.
+
+**Plot Settings and Styles:**
+
+> - Expanded copy and paste of plot settings, fixed plot styles not being kept, added engine order lines to time-based Campbell plots, and fixed parsing of connecting words in table filters.
+
+**Opening Plot Setups:**
+
+> - Opening a plot setup no longer asks whether to add or replace pages when the existing pages contain no plots.
+
+**Data File Handling:**
+
+> - Improved TDMS raw data type conversion, kept the start time of MAT files, and fixed DATX index file paths.
+
+**Processing Fixes:**
+
+> - Fixed histogram bounds handling, and DX now skips DLLs that are not plugins when loading plugins.
+
+**Licensing:**
+
+> - Improved license startup, checkout, error reporting, and shutdown with the APEX License Manager.
+
 ## 2025.50
 
 **Sensitivity UI Improvements:**
