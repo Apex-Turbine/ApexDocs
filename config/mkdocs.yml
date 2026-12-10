@@ -108,32 +108,280 @@ nav:
   - Overview: README.md
   - Index: DOC_INDEX.md
   - DS:
-      - Quick Start: DS/quick-start.md
       - DS Suite Overview: DS/README.md
-      - APEX DS: DS/DS/README.md
-      - APEX DR: DS/DR/README.md
-      - APEX DM: DS/DM/README.md
+      - Quick Start: DS/quick-start.md
+      - APEX DS:
+          - DS/DS/README.md
+          - Overview:
+              - DS/DS/overview/README.md
+              - DS/DS/overview/hardware.md
+              - DS/DS/overview/software.md
+              - DS/DS/overview/dataproc.md
+              - DS/DS/overview/datastore.md
+          - Installation:
+              - DS/DS/installation/README.md
+              - DS/DS/installation/hwrequired.md
+              - DS/DS/installation/swrequired.md
+              - DS/DS/installation/installation.md
+              - DS/DS/installation/licensing.md
+          - Interface:
+              - DS/DS/interface/README.md
+              - DS/DS/interface/menubar.md
+              - DS/DS/interface/recordbar.md
+              - DS/DS/interface/statusbar.md
+              - DS/DS/interface/plotarea.md
+              - DS/DS/interface/testops.md
+              - DS/DS/interface/calibration.md
+              - DS/DS/interface/simulator.md
+              - DS/DS/interface/preferences.md
+              - DS/DS/interface/datapoint.md
+              - DS/DS/interface/alarmview.md
+              - DS/DS/interface/licensing.md
+          - Plots:
+              - DS/DS/plots/README.md
+              - DS/DS/plots/plotarea.md
+              - DS/DS/plots/plotcreate.md
+              - DS/DS/plots/plotscaling.md
+              - DS/DS/plots/plotcursors.md
+              - DS/DS/plots/plotactions.md
+              - DS/DS/plots/plotmenu.md
+              - DS/DS/plots/plotsetup.md
+              - DS/DS/plots/plotexport.md
+              - DS/DS/plots/plotmatrix.md
+              - DS/DS/plots/ptypetime.md
+              - DS/DS/plots/ptypescope.md
+              - DS/DS/plots/ptypeorbit.md
+              - DS/DS/plots/ptypestripchart.md
+              - DS/DS/plots/ptypemagnitude.md
+              - DS/DS/plots/ptypewaterfall.md
+              - DS/DS/plots/ptypecrossfft.md
+              - DS/DS/plots/ptypeoctave.md
+              - DS/DS/plots/ptypecampbell.md
+              - DS/DS/plots/ptypezmod.md
+              - DS/DS/plots/ptypetracking.md
+              - DS/DS/plots/ptypehistory.md
+              - DS/DS/plots/ptypetext.md
+              - DS/DS/plots/ptypebar.md
+              - DS/DS/plots/ptypegauge.md
+          - Setup:
+              - DS/DS/setup/README.md
+              - DS/DS/setup/common.md
+              - DS/DS/setup/devices.md
+              - DS/DS/setup/amplifiers.md
+              - DS/DS/setup/channels.md
+              - DS/DS/setup/duplicated.md
+              - DS/DS/setup/computed.md
+              - DS/DS/setup/processing.md
+              - DS/DS/setup/advanced.md
+              - DS/DS/setup/parameters.md
+              - DS/DS/setup/storage.md
+              - DS/DS/setup/networking.md
+              - DS/DS/setup/plugins.md
+          - Appendix:
+              - DS/DS/appendix/README.md
+              - DS/DS/appendix/projectfile.md
+              - DS/DS/appendix/scopelimits.md
+              - DS/DS/appendix/unittable.md
+              - DS/DS/appendix/datxtemplate.md
+              - DS/DS/appendix/dspsettings.md
+              - DS/DS/appendix/networking.md
+          - FAQ:
+              - DS/DS/faq/README.md
+              - DS/DS/faq/ptp.md
+      - APEX DR:
+          - DS/DR/README.md
+          - Overview:
+              - DS/DR/overview/README.md
+              - DS/DR/overview/software.md
+              - DS/DR/overview/dataproc.md
+              - DS/DR/overview/datastore.md
+          - Installation:
+              - DS/DR/installation/README.md
+              - DS/DR/installation/swrequired.md
+              - DS/DR/installation/installation.md
+              - DS/DR/installation/licensing.md
+          - Interface:
+              - DS/DR/interface/README.md
+              - DS/DR/interface/menubar.md
+              - DS/DR/interface/recordbar.md
+              - DS/DR/interface/statusbar.md
+              - DS/DR/interface/servers.md
+              - DS/DR/interface/channels.md
+              - DS/DR/interface/plotarea.md
+              - DS/DR/interface/preferences.md
+              - DS/DR/interface/datapoint.md
+              - DS/DR/interface/alarmview.md
+              - DS/DR/interface/licensing.md
+          - Plots:
+              - DS/DR/plots/README.md
+              - DS/DR/plots/plotarea.md
+              - DS/DR/plots/plotcreate.md
+              - DS/DR/plots/plotscaling.md
+              - DS/DR/plots/plotcursors.md
+              - DS/DR/plots/plotactions.md
+              - DS/DR/plots/plotmenu.md
+              - DS/DR/plots/plotsetup.md
+              - DS/DR/plots/plotexport.md
+              - DS/DR/plots/plotmatrix.md
+              - DS/DR/plots/ptypetime.md
+              - DS/DR/plots/ptypescope.md
+              - DS/DR/plots/ptypeorbit.md
+              - DS/DR/plots/ptypestripchart.md
+              - DS/DR/plots/ptypemagnitude.md
+              - DS/DR/plots/ptypewaterfall.md
+              - DS/DR/plots/ptypecrossfft.md
+              - DS/DR/plots/ptypeoctave.md
+              - DS/DR/plots/ptypecampbell.md
+              - DS/DR/plots/ptypezmod.md
+              - DS/DR/plots/ptypetracking.md
+              - DS/DR/plots/ptypehistory.md
+              - DS/DR/plots/ptypetext.md
+              - DS/DR/plots/ptypebar.md
+              - DS/DR/plots/ptypegauge.md
+          - Setup:
+              - DS/DR/setup/README.md
+              - DS/DR/setup/projectfile.md
+              - DS/DR/setup/scopelimits.md
+              - DS/DR/setup/unittable.md
+      - APEX DM:
+          - DS/DM/README.md
+          - DS/DM/dm-cmd-reference.md
+          - DS/DM/automation-utilities.md
       - APEX DO: DS/DO/README.md
-      - Hardware Drivers: DS/Drivers/README.md
+      - Hardware Drivers:
+          - DS/Drivers/README.md
+          - DS/Drivers/architecture-and-licensing.md
+          - DS/Drivers/national-instruments.md
+          - DS/Drivers/vti-instruments.md
+          - DS/Drivers/general-standards-and-pci.md
+          - DS/Drivers/telemetry-and-high-speed.md
+          - DS/Drivers/pressure-and-auxiliary.md
   - DX:
-      - Quick Start: DX/quickstart.md
       - DX Overview: DX/README.md
-      - Licensing: DX/licensing.md
-      - Designer: DX/design.md
-      - Viewer: DX/view.md
-      - Data Formats: DX/formats.md
+      - Quick Start: DX/quickstart.md
+      - Getting Started:
+          - DX/overview.md
+          - DX/require.md
+          - DX/install.md
+          - DX/licensing.md
+      - Using DX:
+          - DX/design.md
+          - DX/view.md
+          - DX/connect.md
+          - DX/prefs.md
+          - DX/order.md
+          - DX/parametermerge.md
+          - DX/report.md
+      - Reference:
+          - DX/faq.md
+          - DX/formats.md
+          - DX/limits.md
+          - DX/issues.md
+          - DX/regexp.md
+          - DX/versions.md
+          - DX/flex.md
+      - About & Legal:
+          - DX/attr.md
+          - DX/about.md
+          - DX/sla.md
   - GageMap:
-      - Quick Start: GageMap/quick-start.md
       - GageMap Suite Overview: GageMap/README.md
-      - GageMap Classic (GM): GageMap/GM/README.md
-      - GageMap Next Gen (GMx): GageMap/GMx/README.md
-      - GmScript: GageMap/GmScript/README.md
-      - GM Theory: GageMap/GM Theory/README.md
-      - SDRFM: GageMap/SDRFM/README.md
-      - SDR Converter: GageMap/SDR Converter/README.md
+      - Quick Start: GageMap/quick-start.md
+      - GageMap Classic (GM):
+          - GageMap/GM/README.md
+          - GageMap/GM/intro.md
+          - GageMap/GM/install.md
+          - GageMap/GM/overview.md
+          - GageMap/GM/aba2sdr.md
+          - GageMap/GM/abq_required.md
+          - GageMap/GM/ansys2sdr.md
+          - GageMap/GM/nastran2sdr.md
+          - GageMap/GM/usingSDR.md
+          - GageMap/GM/sdrFileManager.md
+          - GageMap/GM/task_modelAnim.md
+          - GageMap/GM/task_group.md
+          - GageMap/GM/task_optimize.md
+          - GageMap/GM/task_sensors.md
+          - GageMap/GM/tiptiming.md
+          - GageMap/GM/task_fatigue.md
+          - GageMap/GM/task_cssPhaseSearch.md
+          - GageMap/GM/task_meanStress.md
+          - GageMap/GM/task_modelValid.md
+          - GageMap/GM/flex.md
+          - GageMap/GM/versions.md
+          - GageMap/GM/known_issues.md
+          - GageMap/GM/about.md
+          - GageMap/GM/SGA_File_Formats.md
+      - GageMap Next Gen (GMx):
+          - GageMap/GMx/README.md
+          - GageMap/GMx/intro.md
+          - GageMap/GMx/install.md
+          - GageMap/GMx/overview.md
+          - GageMap/GMx/require.md
+          - GageMap/GMx/aba2sdr.md
+          - GageMap/GMx/abq_required.md
+          - GageMap/GMx/ansys2sdr.md
+          - GageMap/GMx/nastran2sdr.md
+          - GageMap/GMx/files.md
+          - GageMap/GMx/usingSDR.md
+          - GageMap/GMx/sdrFileManager.md
+          - GageMap/GMx/modelcon.md
+          - GageMap/GMx/task_modelAnim.md
+          - GageMap/GMx/task_group.md
+          - GageMap/GMx/task_optimize.md
+          - GageMap/GMx/task_sensors.md
+          - GageMap/GMx/tiptiming.md
+          - GageMap/GMx/task_fatigue.md
+          - GageMap/GMx/custom_fatigue_library_support.md
+          - GageMap/GMx/task_cssPhaseSearch.md
+          - GageMap/GMx/task_meanStress.md
+          - GageMap/GMx/task_modelValid.md
+          - GageMap/GMx/flex.md
+          - GageMap/GMx/versions.md
+          - GageMap/GMx/known_issues.md
+          - GageMap/GMx/about.md
+          - GageMap/GMx/SGA_File_Formats.md
+      - GmScript:
+          - GageMap/GmScript/README.md
+          - GageMap/GmScript/intro.md
+          - GageMap/GmScript/install.md
+          - GageMap/GmScript/script_overview.md
+          - GageMap/GmScript/script_basics.md
+          - GageMap/GmScript/script_funcGroups.md
+          - GageMap/GmScript/script_main.md
+          - GageMap/GmScript/script_task_animate.md
+          - GageMap/GmScript/script_task_fatigue.md
+          - GageMap/GmScript/script_task_sensors.md
+          - GageMap/GmScript/script_task_grouping.md
+          - GageMap/GmScript/script_task_optimization.md
+          - GageMap/GmScript/script_sdrfm.md
+          - GageMap/GmScript/script_ansys.md
+          - GageMap/GmScript/script_export.md
+          - GageMap/GmScript/script_collection.md
+          - GageMap/GmScript/script_validate.md
+      - GM Theory:
+          - GageMap/GM Theory/README.md
+          - GageMap/GM Theory/intro.md
+          - GageMap/GM Theory/strainStress.md
+          - GageMap/GM Theory/PreTestOpt.md
+          - GageMap/GM Theory/css.md
+          - GageMap/GM Theory/anisthropicMat.md
+          - GageMap/GM Theory/meanStress.md
+          - GageMap/GM Theory/TipTimingSensors.md
+          - GageMap/GM Theory/MappingSensors.md
+          - GageMap/GM Theory/fatigueassessment.md
+      - SDRFM:
+          - GageMap/SDRFM/README.md
+          - GageMap/SDRFM/file-format-and-batch.md
+          - GageMap/SDRFM/browsers-and-operations.md
+      - SDR Converter:
+          - GageMap/SDR Converter/README.md
+          - GageMap/SDR Converter/ansys.md
+          - GageMap/SDR Converter/abaqus.md
+          - GageMap/SDR Converter/nastran.md
   - DX+:
-      - Quick Start: DX+/quick-start.md
       - DX+ Overview: DX+/README.md
+      - Quick Start: DX+/quick-start.md
       - Getting Started & Licensing:
           - DX+/introduction/README.md
           - DX+/introduction/introduction.md
@@ -207,24 +455,129 @@ nav:
           - DX+/legal/software-license-agreement.md
           - DX+/legal/software-maintenance-policy.md
   - Custom Development:
-      - Quick Start: Custom Development/quick-start.md
       - Developer Portal: Custom Development/README.md
-      - DS-API Overview & Licensing: Custom Development/DS-API/README.md
-      - DS-API C++: Custom Development/DS-API/C++/README.md
-      - DS-API MATLAB: Custom Development/DS-API/MatLab/README.md
-      - DS-API Python: Custom Development/DS-API/Python/README.md
-      - Phoenix API Overview: Custom Development/Phoenix API/README.md
-      - Phoenix API C++: Custom Development/Phoenix API/C++/README.md
-      - Phoenix API Python: Custom Development/Phoenix API/Python/README.md
-      - Phoenix Applications:
-          - Overview & Ports: Custom Development/Phoenix API/Apps/README.md
-          - PhoenixFoundry (DB Manager): Custom Development/Phoenix API/Apps/PhoenixFoundry.md
-          - PhoenixOPCUA (OPC UA Bridge): Custom Development/Phoenix API/Apps/PhoenixOPCUA.md
-          - PhoenixPLC (PLC Bridge): Custom Development/Phoenix API/Apps/PhoenixPLC.md
-          - PhoenixEngine (Pipeline Server): Custom Development/Phoenix API/Apps/PhoenixEngine.md
+      - Quick Start: Custom Development/quick-start.md
+      - DS-API:
+          - Custom Development/DS-API/README.md
+          - C++:
+              - Custom Development/DS-API/C++/README.md
+              - Custom Development/DS-API/C++/data-types.md
+              - Custom Development/DS-API/C++/file-io.md
+              - Custom Development/DS-API/C++/streaming-client.md
+              - Custom Development/DS-API/C++/system-manager-and-clusters.md
+              - Custom Development/DS-API/C++/driver-plugins-and-param-server.md
+          - MATLAB:
+              - Custom Development/DS-API/MatLab/README.md
+              - Custom Development/DS-API/MatLab/network-streaming-and-manager.md
+              - Custom Development/DS-API/MatLab/file-reader.md
+          - Python:
+              - Custom Development/DS-API/Python/README.md
+              - Custom Development/DS-API/Python/setup-and-configuration.md
+              - Custom Development/DS-API/Python/file-and-network-api.md
+      - Phoenix API:
+          - Custom Development/Phoenix API/README.md
+          - PhoenixCore:
+              - Custom Development/Phoenix API/PhoenixCore/Component.md
+              - Custom Development/Phoenix API/PhoenixCore/Database.md
+              - Custom Development/Phoenix API/PhoenixCore/Device.md
+              - Custom Development/Phoenix API/PhoenixCore/File.md
+              - Custom Development/Phoenix API/PhoenixCore/GraphJson.md
+              - Custom Development/Phoenix API/PhoenixCore/Message.md
+              - Custom Development/Phoenix API/PhoenixCore/PhoenixCore.md
+              - Custom Development/Phoenix API/PhoenixCore/PhoenixJson.md
+              - Custom Development/Phoenix API/PhoenixCore/PhoenixLic.md
+              - Custom Development/Phoenix API/PhoenixCore/Stream.md
+              - Custom Development/Phoenix API/PhoenixCore/TableJson.md
+              - Custom Development/Phoenix API/PhoenixCore/Utilities.md
+              - Custom Development/Phoenix API/PhoenixCore/Video.md
+              - Custom Development/Phoenix API/PhoenixCore/Virtual.md
+              - Custom Development/Phoenix API/PhoenixCore/ports.md
+          - C++:
+              - Custom Development/Phoenix API/C++/README.md
+              - Custom Development/Phoenix API/C++/licensing.md
+              - Custom Development/Phoenix API/C++/pipeline-and-components.md
+              - Custom Development/Phoenix API/C++/devices-streams-and-io.md
+              - Custom Development/Phoenix API/C++/custom-plugins.md
+              - Custom Development/Phoenix API/C++/data-types-and-utilities.md
+          - Python:
+              - Custom Development/Phoenix API/Python/README.md
+              - Custom Development/Phoenix API/Python/licensing.md
+              - Custom Development/Phoenix API/Python/pipelines-and-graphs.md
+              - Custom Development/Phoenix API/Python/data-io-and-databases.md
+              - Custom Development/Phoenix API/Python/module-reference.md
+          - Components:
+              - Inputs:
+                  - Custom Development/Phoenix API/Components/Inputs/README.md
+                  - Custom Development/Phoenix API/Components/Inputs/CyresSubscriber.md
+                  - Custom Development/Phoenix API/Components/Inputs/DATXFileReader.md
+                  - Custom Development/Phoenix API/Components/Inputs/DSReceiver.md
+                  - Custom Development/Phoenix API/Components/Inputs/DX+Receive.md
+                  - Custom Development/Phoenix API/Components/Inputs/DataSimulator.md
+                  - Custom Development/Phoenix API/Components/Inputs/Datatel.md
+                  - Custom Development/Phoenix API/Components/Inputs/DewesoftNetComponent.md
+                  - Custom Development/Phoenix API/Components/Inputs/FocisDevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/HDF5FileReader.md
+                  - Custom Development/Phoenix API/Components/Inputs/HDF5Input.md
+                  - Custom Development/Phoenix API/Components/Inputs/HGLComponent.md
+                  - Custom Development/Phoenix API/Components/Inputs/MeCalcDevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/NIDevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/PS9016Device.md
+                  - Custom Development/Phoenix API/Components/Inputs/PacificDevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/RWXDevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/SQLiteInput.md
+                  - Custom Development/Phoenix API/Components/Inputs/ScanivalveDevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/SoundDevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/SweepSimulator.md
+                  - Custom Development/Phoenix API/Components/Inputs/VTI10xxADevice.md
+                  - Custom Development/Phoenix API/Components/Inputs/VTIDSADevice.md
+              - Outputs:
+                  - Custom Development/Phoenix API/Components/Outputs/README.md
+                  - Custom Development/Phoenix API/Components/Outputs/DATXFileWriter.md
+                  - Custom Development/Phoenix API/Components/Outputs/DX+Transmit.md
+                  - Custom Development/Phoenix API/Components/Outputs/HDF5Output.md
+                  - Custom Development/Phoenix API/Components/Outputs/IddsOutput.md
+                  - Custom Development/Phoenix API/Components/Outputs/ModelOutput.md
+                  - Custom Development/Phoenix API/Components/Outputs/ModelViewer.md
+                  - Custom Development/Phoenix API/Components/Outputs/PostgreSQLOutput.md
+                  - Custom Development/Phoenix API/Components/Outputs/RWXFileWriter.md
+                  - Custom Development/Phoenix API/Components/Outputs/SQLiteOutput.md
+                  - Custom Development/Phoenix API/Components/Outputs/SoundOutput.md
+                  - Custom Development/Phoenix API/Components/Outputs/Viewer.md
+              - Processors:
+                  - Custom Development/Phoenix API/Components/Processors/README.md
+                  - Custom Development/Phoenix API/Components/Processors/DFTProcessor.md
+                  - Custom Development/Phoenix API/Components/Processors/EU Scalar.md
+                  - Custom Development/Phoenix API/Components/Processors/FIRFilter.md
+                  - Custom Development/Phoenix API/Components/Processors/FdftProcessorComponent.md
+                  - Custom Development/Phoenix API/Components/Processors/FrequencyBinner.md
+                  - Custom Development/Phoenix API/Components/Processors/IIRFilter.md
+                  - Custom Development/Phoenix API/Components/Processors/ModeFit.md
+                  - Custom Development/Phoenix API/Components/Processors/OctaveBand.md
+                  - Custom Development/Phoenix API/Components/Processors/OrderFFT.md
+                  - Custom Development/Phoenix API/Components/Processors/PeakProcessor.md
+                  - Custom Development/Phoenix API/Components/Processors/PolyProcessor.md
+                  - Custom Development/Phoenix API/Components/Processors/RelativePhaseProcessor.md
+                  - Custom Development/Phoenix API/Components/Processors/RevResample.md
+                  - Custom Development/Phoenix API/Components/Processors/SignalMathProcessor.md
+                  - Custom Development/Phoenix API/Components/Processors/StaticFit.md
+                  - Custom Development/Phoenix API/Components/Processors/Statistics.md
+                  - Custom Development/Phoenix API/Components/Processors/StreamSelect.md
+                  - Custom Development/Phoenix API/Components/Processors/TWProcessor.md
+                  - Custom Development/Phoenix API/Components/Processors/Tach.md
+                  - Custom Development/Phoenix API/Components/Processors/TimeAligner.md
+                  - Custom Development/Phoenix API/Components/Processors/Triggers.md
+                  - Custom Development/Phoenix API/Components/Processors/Units Processor.md
+                  - Custom Development/Phoenix API/Components/Processors/WSBStrainProcessor.md
+          - Custom Development/Phoenix API/readme/outputs/apex-h5.md
+          - Phoenix Applications:
+              - Custom Development/Phoenix API/Apps/README.md
+              - Custom Development/Phoenix API/Apps/PhoenixFoundry.md
+              - Custom Development/Phoenix API/Apps/PhoenixOPCUA.md
+              - Custom Development/Phoenix API/Apps/PhoenixPLC.md
+              - Custom Development/Phoenix API/Apps/PhoenixEngine.md
   - License Manager:
-      - Quick Start: License Manager/quick-start.md
       - Overview & Format v2: License Manager/README.md
+      - Quick Start: License Manager/quick-start.md
       - Workstation & Server Setup: License Manager/setup-and-server.md
       - CLI Tools Reference: License Manager/cli-reference.md
       - Web UI & Reservations: License Manager/web-ui-and-reservations.md
