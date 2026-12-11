@@ -218,7 +218,8 @@ The second tab is the time domain settings. Here the signal type, coefficient, a
   > - AC - AC coupled, permits only the alternating portion of the signal through. DC portion is zero.
   > - AC 1xInt - Removes the DC portion of the signal and then performs time domain integration, i.e., conversion of g's to velocity.
   > - AC 2xInt - Removes the DC portion of the signal and then performs time domain integration twice, i.e., conversion of g's to displacement.
-  > - - **AC Diff - Removes the DC portion and performs time domain differentiation.**: - Other - Set custom unit conversion factor
+  > - AC Diff - Removes the DC portion and performs time domain differentiation.
+  > - Other - Set custom unit conversion factor
 - Coefficient -  If a channel's type is changed to either AC 1xInt, AC 2xInt, or AC Diff the integration/differentiation coefficient will be supplied to account for the change in units. For example, changing from AC (g’s) to AC 1xInt (velocity, inches/second) or AC 2xInt (inches) the integration coefficient would be ~386.4. To change from g’s to mm/second or mm, the integration coefficient would be ~9810. This coefficient is applied prior to conversion to engineering units. The Coefficient drop down box lists available conversions. The coefficient value (EU Scalar) is automatically selected based on the coefficient conversion unless the "Other" coefficient is selected. Changes within a domain are supported (inches to millimeters, for example).
 - EU Scalar - An EU Scalar value greater than zero can be specified and will be applied to both EU A and EU B values
 - Units - Can not be changed. This box shows original units loaded with the file or converted units after integration or differentiation.
@@ -326,20 +327,28 @@ The following math functions are also supported: "abs", "sqr", "sqrt", "sin", "c
 
 Average, Average Ratio and Sum types are also included to support legacy Parameter Math designs.
 
-- **Average Module:**: - Input1 [Input2 [ Input3 ... ]]
+**Average Module:**
+
+- Input1 [Input2 [ Input3 ... ]]
 
 Calculates the average value of all given inputs and assign it as the value of the output.
 
-- **Average Ratio Module:**: - averageratio Input1 [Input2 [ Input3 ... ]]]
+**Average Ratio Module:**
+
+- averageratio Input1 [Input2 [ Input3 ... ]]]
 
 Calculates the average of all but the last inputs, divide this with the last input, and then assign the result as the value of the output.
 
-- **Sum module:**: - Input1 Weight1 [ Input2 Weight2 [ Input3 Weight3 ... ]]
+**Sum module:**
+
+- Input1 Weight1 [ Input2 Weight2 [ Input3 Weight3 ... ]]
 - Offset Input1 Weight1 [ Input2 Weight2 [ Input3 Weight3 ... ]]
 
 The first will calculate the weighted sum of the given parameters multiplied with their respective weights. The second form is similar but adds a constant term.
 
-- **Input values can be either:**: - 1/block parameters identified by their names. (i.e. N1, P25, etc..)
+**Input values can be either:**
+
+- 1/block parameters identified by their names. (i.e. N1, P25, etc..)
 - 1/block channel statistics values identified by the channel name and the statistics field name, joined by '::'. (i.e. SG23::P2P, etc..)
 - Numerical constants (i.e. 12.34, etc..)
 
@@ -377,12 +386,20 @@ The Auto Split Element is set up as follows:
 
 We have entered "N" as the parameter to split by. In addition to this entry, a parameters element that includes "N" must be attached to the split element.
 
-- **Time settings**: - Min Accel / Decel Time: 20 seconds. This is the minimum time threshold for our Accel/ Decel range.  We won't have any splits that start before 20 seconds, so we can leave this setting.
+**Time settings**
+
+- Min Accel / Decel Time: 20 seconds. This is the minimum time threshold for our Accel/ Decel range.  We won't have any splits that start before 20 seconds, so we can leave this setting.
 - Steady-State Time: 30 seconds. This sets the minimum time required with no large change in the parameter to be considered steady-state. Because there are no sections of our Accel/Decel without large change for longer than 30 seconds, there will be no "Steady" splits in our data.
 - Min Split Time: 30 seconds. This sets the minimum length of the input file. Because our file is longer than 30 seconds, it will be split. If our file were shorter than the entered 30 seconds, it would be marked "X" - Not split.
-- **Transient Settings**: - Transient Threshold (% of max): 10%. This sets the minimum change (as percent of largest data value) required to trigger an accel/decel. This number would need to be higher if the data had many large jumps and drops. Because our data is a stead accel/decel 10% is more than enough to trigger the accel/decel.
+
+**Transient Settings**
+
+- Transient Threshold (% of max): 10%. This sets the minimum change (as percent of largest data value) required to trigger an accel/decel. This number would need to be higher if the data had many large jumps and drops. Because our data is a stead accel/decel 10% is more than enough to trigger the accel/decel.
 - Transient Threshold (Magnitude): Unchecked. This sets the minimum change in data value required to trigger an accel/decel. If both "% max" and "Magnitude" are checked, DX will use the smaller value to trigger the accel/decel.
-- **Noise Settings**: - Exclude spikes from processing: Unchecked.  Activating this will allow the split element to ignore spikes and drops in the data to better determine Accel/Decel ranges.  When enabled, the split element will compare data with a spline curve to determine erroneous samples. Because there are no spikes or drops in data in our file, we can leave this unchecked.
+
+**Noise Settings**
+
+- Exclude spikes from processing: Unchecked.  Activating this will allow the split element to ignore spikes and drops in the data to better determine Accel/Decel ranges.  When enabled, the split element will compare data with a spline curve to determine erroneous samples. Because there are no spikes or drops in data in our file, we can leave this unchecked.
 - Splinefit Curve Order: This is the Degree of polynomials used for the spline (default = 3)
 - Max Splinefit Error: This sets the max error permitted between data and spline fit of data. Points that exceed this value will be removed from processing.
 - Max Data Error: This sets the max error permitted of invalid samples relative to total samples. If percent of invalid samples exceeds this value, file is marked as Not-Split (‘X’).
@@ -471,7 +488,9 @@ One of the main processing features of DX, the **Advanced Digital Signal Process
 
 ![designer_AdvDSP](sam/designer_AdvDSP.png)
 
-- **The Advanced Digital Signal Processor Element dialogue (shown above) contains the following settings:**: - Maximum Peaks - The maximum number of peaks saved on a per-block basis.
+**The Advanced Digital Signal Processor Element dialogue (shown above) contains the following settings:**
+
+- Maximum Peaks - The maximum number of peaks saved on a per-block basis.
 - Peak Threshold - Minimum value for peak extraction (i.e. no peaks will be extracted below this level). Values greater than 0 may result in fewer peaks than requested.
 - Frequency Range - Peaks will only be collected for frequencies that fall within the provided range.
 
@@ -479,7 +498,9 @@ One of the main processing features of DX, the **Advanced Digital Signal Process
 
 Below are some examples of how the Advanced Digital Signal Processing Element collects and displays peak data.
 
-- **Example 1 - Magnitude+Envelope Plots**: - In this example, we have zoomed in on a small section of a Magnitude+Envelope plot with each datapoint marked with a dot.
+**Example 1 - Magnitude+Envelope Plots**
+
+- In this example, we have zoomed in on a small section of a Magnitude+Envelope plot with each datapoint marked with a dot.
 - On the top plot is the processed data, on the bottom plot is the straight FFT data.
 - Note the extra points drawn between the spectral lines on the processed plot. These points are where a peak occurred between the spectral lines.
 
@@ -489,12 +510,16 @@ Below are some examples of how the Advanced Digital Signal Processing Element co
 
 #.. image:: sam/designer_peaksdemo.gif
 
-- **Example 2 - Campbell Plots**: - In this example we have compared FFT data with Advanced Digital Signal Processed data on two Campbell plots. On the right is the FFT data, on the left is the peak data.
+**Example 2 - Campbell Plots**
+
+- In this example we have compared FFT data with Advanced Digital Signal Processed data on two Campbell plots. On the right is the FFT data, on the left is the peak data.
 - Campbell plots display only peak data when processing has been applied to the file, so this yields much more accurate - but less - data on the plot.
 
 ![viewer_AdvDSPvsFFT_campbell](sam/viewer_AdvDSPvsFFT_campbell.png)
 
-- **Example 3 - Z-mod Plots**: - On the left is a Z-mod plot of the FFT data for a signal, on the right is the processed data of the same plot.
+**Example 3 - Z-mod Plots**
+
+- On the left is a Z-mod plot of the FFT data for a signal, on the right is the processed data of the same plot.
 - As with Campbell plots, Z-mod plots will show only the peak data on processed files, so spectral lines will be eliminated from the plots, revealing much cleaner data.
 
 ![viewer_AdvDSPvsFFT_zmod](sam/viewer_AdvDSPvsFFT_zmod.png)
@@ -940,7 +965,9 @@ history and contributes to the channel's 1/block noise flag.
 
 Description: Identify peaks as noise for a user defined engine order and tolerance.
 
-- **Input fields:**: - PARAMETER:  Speed based parameter for determining engine order.
+**Input fields:**
+
+- PARAMETER:  Speed based parameter for determining engine order.
 - EO:  Engine order.
 - TOLERANCE:  Engine order tolerance.
 
@@ -953,7 +980,9 @@ N 10 0.1
 
 Description:  Identify peaks as noise for a user defined parameter range.
 
-- **Input fields:**: - PARAMETER:  Parameter name.
+**Input fields:**
+
+- PARAMETER:  Parameter name.
 - VALUE:  Midpoint of parameter range.
 - TOLERANCE:  Single peak parameter tolerance.
 
@@ -966,7 +995,9 @@ N 9500 500
 
 Description:  Identify peaks as noise for a user defined frequency range.
 
-- **Input fields:**: - FREQUENCY:  Midpoint of frequency range.
+**Input fields:**
+
+- FREQUENCY:  Midpoint of frequency range.
 - TOLERANCE:  Single peak frequency tolerance.
 
 Example:
@@ -982,21 +1013,21 @@ Once noise has been [manually drawn onto a Campbell plot in the viewer.](view.md
 
 Plugins must be located in the following directories in order to process:
 
-> - - **in the same directory as the application**: - for example --- `/home/user/DX/bin`
-> - - **in a subdirectory named "plugins" in the same directory as the application**: - for example --- `/home/user/DX/bin/plugins`
-> - - **in a subdirectory named "plugins" in the parent of directory which contains the application**: - for example --- `/home/user/DX/plugins`
+> - **in the same directory as the application**: for example --- `/home/user/DX/bin`
+> - **in a subdirectory named "plugins" in the same directory as the application**: for example --- `/home/user/DX/bin/plugins`
+> - **in a subdirectory named "plugins" in the parent of directory which contains the application**: for example --- `/home/user/DX/plugins`
 
 By default, plugins are located in the plugins folder in the DX bin directory. If this folder is changed, the changes must be reflected in the plugins section of DX preferences (located in the file menu.
 
 In addition to plugins some filters (FIR and IIR) require additional files which contain the settings. These files must be located in a directory named "filters" in one of the following directories:
 
-> - - **application directory**: - for example --- `/home/user/DX/bin/filters`
-> - - **the parent directory of the application directory**: - for example --- `/home/user/DX/filters`
-> - - **the parent directory of the parent directory of the application directory**: - for example --- `/home/user/filters`
+> - **application directory**: for example --- `/home/user/DX/bin/filters`
+> - **the parent directory of the application directory**: for example --- `/home/user/DX/filters`
+> - **the parent directory of the parent directory of the application directory**: for example --- `/home/user/filters`
 
 By default, filters are located in the filters folder in the DX bin directory.
 
-## ![Grid_ARD](images/icon2/designer_ARDgrid.png) ![EO_ARD](images/icon2/designer_ARDEO.png) ![Largest_ARD](images/icon2/designer_ARDlargest.png) Automatic Response Detection Elements
+## ![Grid_ARD](images/icon2/designer_ARDgrid.png) ![EO_ARD](images/icon2/designer_ARDEO.png) ![Largest_ARD](images/icon2/designer_ARDlargest.png) ![Filter_ARD](images/icon2/designer_ARDfilter.png) Automatic Response Detection Elements
 
 The **Automatic Response Detection** (formerly Collections) elements automatically identify and tabulate important responses from signals from one or more files. It is used to reduce/eliminate the need to review all signals for data points, transients, and files. All response detections are customizable and exportable for further processing.
 
@@ -1031,13 +1062,14 @@ All Response Detections can be run using either the Peak Domain or Time Domain b
 
 The **Largest Response Detection** element will search an entire signal and extract the largest responses. Results can be narrowed down in the following ways:
 
-- - **Parameter Range:**: 1. Specify Parameter range based on the speed parameter assigned to the Response Detection Element. Only peaks within the specified parameter range will be collected.
-  2. As mentioned above, string values are accepted in these fields such as "FileMax/10 or FileMin+50"
-- - **Peaks to Collect:**: 1. Sets the total number of peaks collected per signal.
-- - **EO Tolerance:**: 1. Used to compute Integral EO - specify engine order tolerance to identify a peak as integral or non-integral.
-- - **Magnitude Threshold**: 1. Only collect peaks above a certain magnitude.
-- - **Minimum magnitude ratio for applying limit:**: 1. If limits have been linked and ratios defined for modes, percent limits for modes with ratios below this value are not reported. This is intended to not skew the percent limit calculations for limits that may be very low.
-- - **Collect only on flagged noise**: 1. If a noise filter has been used, or noise is defined in the file, collections will only be made on that noise.
+- **Parameter Range**:
+    1. Specify Parameter range based on the speed parameter assigned to the Response Detection Element. Only peaks within the specified parameter range will be collected.
+    2. As mentioned above, string values are accepted in these fields such as "FileMax/10 or FileMin+50"
+- **Peaks to Collect**: Sets the total number of peaks collected per signal.
+- **EO Tolerance**: Used to compute Integral EO - specify engine order tolerance to identify a peak as integral or non-integral.
+- **Magnitude Threshold**: Only collect peaks above a certain magnitude.
+- **Minimum magnitude ratio for applying limit**: If limits have been linked and ratios defined for modes, percent limits for modes with ratios below this value are not reported. This is intended to not skew the percent limit calculations for limits that may be very low.
+- **Collect only on flagged noise**: If a noise filter has been used, or noise is defined in the file, collections will only be made on that noise.
 
 #### Example
 
@@ -1063,18 +1095,18 @@ If any Auto Response Detection in the viewer tree is dragged directly to the gri
 
 The **Grid Response Detection Element** works the same as the Largest Response Detection Element, except instead of taking an entire signal into consideration at once, it splits each signal up into an evenly spaced grid and collects 1 peak per grid space. Results within a Grid Detection Element can be changed as follows:
 
-- - **Parameter Range:**: 1. Specify Parameter range based on the speed parameter assigned to the Response Detection Element. Only peaks within the specified parameter range will be collected.
-- - **Parameter Bins**: 1. The number of bins that lie between the parameter range specified. For example, if the parameter range is 1-100, and there are 4 parameter bins, then there will be 1 point collected between every 25 RPM (or other speed element unit).
+- **Parameter Range**: Specify Parameter range based on the speed parameter assigned to the Response Detection Element. Only peaks within the specified parameter range will be collected.
+- **Parameter Bins**: The number of bins that lie between the parameter range specified. For example, if the parameter range is 1-100, and there are 4 parameter bins, then there will be 1 point collected between every 25 RPM (or other speed element unit).
 
 > [!NOTE]
 > The new 'All' option for Grid ARD will likely yield a larger number of peaks than using a large value such as '9999999'.
 
-- - **Frequency Range:**: 1. Specify frequency range for the Grid Response Detection Element to take into account. Only peaks within the specified frequency range will be collected.
-- - **Frequency Bins**: 1. The number of bins that lie between the frequency range specified. This functions the same as the Parameter bins, but for frequency.
-- - **EO Tolerance:**: 1. Used to compute Integral EO - specify engine order tolerance to identify a peak as integral or non-integral.
-- - **Magnitude Threshold**: 1. Only collect peaks above a certain magnitude.
-- - **Minimum magnitude ratio for applying limit:**: 1. If limits have been linked and ratios defined for modes, percent limits for modes with ratios below this value are not reported. This is intended to not skew the percent limit calculations for limits that may be very low.
-- - **Collect only on flagged noise**: 1. If a noise filter has been used, or noise is defined in the file, collections will only be made on that noise.
+- **Frequency Range**: Specify frequency range for the Grid Response Detection Element to take into account. Only peaks within the specified frequency range will be collected.
+- **Frequency Bins**: The number of bins that lie between the frequency range specified. This functions the same as the Parameter bins, but for frequency.
+- **EO Tolerance**: Used to compute Integral EO - specify engine order tolerance to identify a peak as integral or non-integral.
+- **Magnitude Threshold**: Only collect peaks above a certain magnitude.
+- **Minimum magnitude ratio for applying limit**: If limits have been linked and ratios defined for modes, percent limits for modes with ratios below this value are not reported. This is intended to not skew the percent limit calculations for limits that may be very low.
+- **Collect only on flagged noise**: If a noise filter has been used, or noise is defined in the file, collections will only be made on that noise.
 
 #### Example
 
@@ -1092,14 +1124,14 @@ The more bins there are, the smaller the grid space. Additionally, the smaller t
 
 The **EO Response Detection** element searches for important responses based on engine orders. If no limits are linked to the file, frequency space is divided into regular intervals. If limits are processed, the frequency space is defined by the limits file. The EO Response Detection element can be customized as follows:
 
-- - **Parameter Range**: 1. Set the parameter range that the EO Response Detection takes into account. Based on speed parameter defined in the first field.
-- - **Frequency Range**: 1. Set the frequency range that the EO Response Detection takes into account.
-- - **Number to Collect:**: 1. Set the maximum number of Peaks to collect along a given EO. Settings changed in the "Advanced" tab will affect this number.
+- **Parameter Range**: Set the parameter range that the EO Response Detection takes into account. Based on speed parameter defined in the first field.
+- **Frequency Range**: Set the frequency range that the EO Response Detection takes into account.
+- **Number to Collect**: Set the maximum number of Peaks to collect along a given EO. Settings changed in the "Advanced" tab will affect this number.
 
-> - - **Collect a range of IEOs**: 1. This setting will take only a given range of Engine Orders into account when processing.
+> - **Collect a range of IEOs**: This setting will take only a given range of Engine Orders into account when processing.
 
-- - **Collect for only these IEOs**: 1. Select specific Engine Orders to take into account.
-- - **Collect additional non-integral peak**: 1. Collects additional non-integral peaks
+- **Collect for only these IEOs**: Select specific Engine Orders to take into account.
+- **Collect additional non-integral peak**: Collects additional non-integral peaks
 
 ### Advanced Tab
 
@@ -1108,9 +1140,23 @@ The **EO Response Detection** element searches for important responses based on 
 >
 > Next, the algorithm looks for "Events" or "Blossoms" on the EO line. This is determined by identifying the peak and ensuring surrounding peaks (left and right) are below the half power threshold. The half power amplitude is set using the power ratio setting of the element. This requires that the surrounding peak magnitudes of the candidate are below the half power ratio threshold.
 
-- - **Noise Accommodation**: 1. Computes noise level for EO speed using a spline estimation. Peaks wthin the noise level are considered to occur at the same speed. Enabling will result in more selective peak picking.
-- - **Prominence Level**: 1. This setting provides the uniqueness of a peak to be above the x standard deviations from the mean peak amplitude. The default is 3. The higher this number, the more selective algorithm due to the uniqueness of the peaks. Setting a value of 0 should effectively turn this filtering off.
-- - **Power Ratio**: 1. Setting this value to a smaller value will make the algorithm more selective as the power ratio threshold approaches 0. Setting this value to a value of 1 will require surrounding peaks to be less than the candidate magnitude. There is not a direct correlation between these set values and the "effective" peak threshold. However, setting a prominence level of 1 and given a power ratio of maximum value of 1, setting the peak threshold to less than (non-inclusive) Desired Peak threshold * sqrt(power ratio) should help. However, this requires there to be a peak surrounding the candidate peak >= set threshold and < candidate Peak * sqrt(power ratio). The safer approach would be to set the power ratio to the default of 0.5 and the peak threshold as desired peak threshold * sqrt(0.5).
+- **Noise Accommodation**: Computes noise level for EO speed using a spline estimation. Peaks wthin the noise level are considered to occur at the same speed. Enabling will result in more selective peak picking.
+- **Prominence Level**: This setting provides the uniqueness of a peak to be above the x standard deviations from the mean peak amplitude. The default is 3. The higher this number, the more selective algorithm due to the uniqueness of the peaks. Setting a value of 0 should effectively turn this filtering off.
+- **Power Ratio**: Setting this value to a smaller value will make the algorithm more selective as the power ratio threshold approaches 0. Setting this value to a value of 1 will require surrounding peaks to be less than the candidate magnitude. There is not a direct correlation between these set values and the "effective" peak threshold. However, setting a prominence level of 1 and given a power ratio of maximum value of 1, setting the peak threshold to less than (non-inclusive) Desired Peak threshold * sqrt(power ratio) should help. However, this requires there to be a peak surrounding the candidate peak >= set threshold and < candidate Peak * sqrt(power ratio). The safer approach would be to set the power ratio to the default of 0.5 and the peak threshold as desired peak threshold * sqrt(0.5).
+
+### ![Filter_ARD](images/icon2/designer_ARDfilter.png) Filter Based Response Detection Element
+
+![designer_ARDfilter](sam/designer_ARDfilter.png)
+
+The **Filter Based Response Detection** element collects the responses that match a set of filters. Filters are added on the Filter Definition tab:
+
+- **Filters**:
+    1. Each filter compares a field (Channel Name, Part Name, Component Name, Mode Name, Datapoint Number, Datapoint Flags, Units, Peak Frequency, Peak Phase, Peak Magnitude, Elapsed Time, IRIG Time, Parameter, Statistic, EO, or IEO) to a value using Equals, Not Equals, Contains, Not Contains, Less Than, Greater Than, Less Or Equal, Greater Or Equal, or Wildcard.
+    2. Select the "+" button to add a filter and the "-" button to remove one. Each added filter is joined to the filter above it with "And" or "Or".
+    3. Filters are associated from top to bottom and evaluated from bottom to top. For example, "A and B or C and D" is interpreted as "((A and B) or C) and D".
+- **Mode ID**: Filters can use Mode Name to collect responses for specific modes. The Mode ID tab works the same as for the other response detection elements. See [Mode ID](#mode-id).
+
+In the example above, the element collects responses on channels matching "SG*" that are identified as mode "1F".
 
 ## Export Elements
 
@@ -1125,7 +1171,9 @@ Each of the following Export elements allows specification of either a file name
 > - #S - split block range (T_start-end)
 > - #T - test id
 
-- **Below are some examples. The input file name is T1234.datx, and we are exporting peaks using the Peak Export element.**: - #F becomes “TD1234.pkx”
+**Below are some examples. The input file name is T1234.datx, and we are exporting peaks using the Peak Export element.**
+
+- #F becomes “TD1234.pkx”
 - #E becomes “Peak Export.pkx”
 - T#T.DP#N#D becomes “TD.DP001234A.Peak Export.pkx” (assuming test id is “D”, DP number is 1234, and DP type is “A”)
 
@@ -1136,7 +1184,9 @@ Each of the following Export elements allows specification of either a file name
 
 The export RAW element can be used to export a matching or different dynamic data file type from anywhere in the process chain.
 
-- **Export types include:**: - APEX RAW files
+**Export types include:**
+
+- APEX RAW files
 - DSPCon DATX Files
 - UFF 58 and 58b Files
 - MATLAB Files
@@ -1157,7 +1207,9 @@ Export filename tags detailed above.
 
 The export CSV element is used to export various .csv file types to be used in other programs for reporting or further analysis. The Export CSV element can be connected anywhere in the process chain and will export only the data that is processed in the chain to that point. Ie. if an export csv element is connected from a signals element, it will only export the signal time domain data.
 
-- **Export formats include:**: - Time
+**Export formats include:**
+
+- Time
 - Time with Parameters
 - Parameters
 - Spectrum
@@ -1190,14 +1242,15 @@ For order domain tracking, DX uses a backend “OT” (Order Tracking) module to
 
 ![designer_OTBasic](sam3/designer_OTBasic.png)
 
-- - **Averaged Revs:**: - This setting ranges from 1 to 100 and dictates how many engine revolutions of data will be stored for processing. Additionally, this setting dictates the order resolution as 1/{averaged revs}. The default setting is 10 which will result in 1/10 = 0.1 order resolution, so 3.9 would be a valid EO, but 3.92 would be rounded down to 3.9 and not run as a separate order.
-  - High values will tend to smooth data but reduce time resolution, while smaller values give more dynamic response to changes in the data but are typically noisier.
-- - **Tach Channel:**: - The tach channel field specifies a channel name/number that will be used by the module to find triggers. The tach channel specified must have an integer number of pulses per rev. A tach speed parameter name will also function properly. Results are undefined and could include excessive memory or processor usage if a non-tach speed parameter or a channel lacking a well-defined trigger is used.
-- - **Continuous Transform:**: - With continuous transform enabled, a distinct set of EOs is no longer produced and instead a result is produced from the first 32 peaks in the FFT calculation.
+- **Averaged Revs**:
+    - This setting ranges from 1 to 100 and dictates how many engine revolutions of data will be stored for processing. Additionally, this setting dictates the order resolution as 1/{averaged revs}. The default setting is 10 which will result in 1/10 = 0.1 order resolution, so 3.9 would be a valid EO, but 3.92 would be rounded down to 3.9 and not run as a separate order.
+    - High values will tend to smooth data but reduce time resolution, while smaller values give more dynamic response to changes in the data but are typically noisier.
+- **Tach Channel**: The tach channel field specifies a channel name/number that will be used by the module to find triggers. The tach channel specified must have an integer number of pulses per rev. A tach speed parameter name will also function properly. Results are undefined and could include excessive memory or processor usage if a non-tach speed parameter or a channel lacking a well-defined trigger is used.
+- **Continuous Transform**: With continuous transform enabled, a distinct set of EOs is no longer produced and instead a result is produced from the first 32 peaks in the FFT calculation.
 
 This feature is useful for finding the presence of an unknown order, and for producing improved order zmods.
 
-- - **Orders:**: - Specifies comma-separated engine orders to be processed. Whitespaces will be ignored, and any comma without a following number will result in the data containing a 0 EO (DC Avg) result. Orders are disabled if “Continuous Transform” is selected.
+- **Orders**: Specifies comma-separated engine orders to be processed. Whitespaces will be ignored, and any comma without a following number will result in the data containing a 0 EO (DC Avg) result. Orders are disabled if “Continuous Transform” is selected.
 - Phase Lag/Lead:
 
   > - This selection designates whether the phase of the channel is represented as how far the peak lags the trigger point versus how much it leads the trigger point. The result will be inverses of each other, although both will still be normalized to a 0-360-degree scale.
@@ -1206,12 +1259,14 @@ This feature is useful for finding the presence of an unknown order, and for pro
 
 ![designer_OTAdvanced](sam3/designer_OTAdvanced.png)
 
-- - **# Revs Overlap:**: - This value is an integer representing how many revolutions will be shared between consecutive calculations. The default (and minimum) is 0, the maximum is {averaged revs} - 1. Values outside this range will result in an error from the module.
-  - Increasing the number of revs overlap can improve time resolution for a larger number of averaged revs, however the frequency response of the results is still limited by the number of averaged revs. The main purpose of this setting is to increase the number of points on the chart.
-- - **Pulses/Rev:**: - This must be an integer greater than 0. The default is 1 and works for any typical 1/rev tach. Non-integers will result in undefined behavior. The pulses per rev, if not known, will equal 60/{tach ratio}. With the tach ratio available from the file setup if a speed parameter was used.
-- - **Blocksize:**: - Blocksize should be a power of 2 ranging from 512 upwards (512, 1024, 2048 etc.) Blocksize helps decide the maximum EO that can be processed. This max EO is equal to {blocksize}/(2*{averaged revs}).
-  - Generally, an increased blocksize will smooth the results and improve accuracy up to the point that it equals {sample rate} * {averaged revs} / {1EO frequency}. The recommended balance point for result and time is {sample rate} / {1EO frequency}. This should be calculated using the frequency at the lowest speed for the desired results.
-- - **Window:**: - This will apply the selected window and appropriate correction factor to the data before processing the orders. Blackman-Harris is default.
+- **# Revs Overlap**:
+    - This value is an integer representing how many revolutions will be shared between consecutive calculations. The default (and minimum) is 0, the maximum is {averaged revs} - 1. Values outside this range will result in an error from the module.
+    - Increasing the number of revs overlap can improve time resolution for a larger number of averaged revs, however the frequency response of the results is still limited by the number of averaged revs. The main purpose of this setting is to increase the number of points on the chart.
+- **Pulses/Rev**: This must be an integer greater than 0. The default is 1 and works for any typical 1/rev tach. Non-integers will result in undefined behavior. The pulses per rev, if not known, will equal 60/{tach ratio}. With the tach ratio available from the file setup if a speed parameter was used.
+- **Blocksize**:
+    - Blocksize should be a power of 2 ranging from 512 upwards (512, 1024, 2048 etc.) Blocksize helps decide the maximum EO that can be processed. This max EO is equal to {blocksize}/(2*{averaged revs}).
+    - Generally, an increased blocksize will smooth the results and improve accuracy up to the point that it equals {sample rate} * {averaged revs} / {1EO frequency}. The recommended balance point for result and time is {sample rate} / {1EO frequency}. This should be calculated using the frequency at the lowest speed for the desired results.
+- **Window**: This will apply the selected window and appropriate correction factor to the data before processing the orders. Blackman-Harris is default.
 
 The available options here are the same FFT windows and have the same effect on the data as in the regular FFT element but are applied to the rev domain instead of the frequency domain.
 
@@ -1219,11 +1274,11 @@ The available options here are the same FFT windows and have the same effect on 
 
 ![designer_OTSpecial](sam3/designer_OTSpecial.png)
 
-- - **Variable Trigger Level:**: - Toggle this setting to choose between a single, fixed-threshold level or a dynamically calculated value.
+- **Variable Trigger Level**: Toggle this setting to choose between a single, fixed-threshold level or a dynamically calculated value.
 
 We recommend keeping this setting toggled on, unless the data contains constant amplitude signals that also contain spikes which may affect the calculation of the variable threshold.
 
-- - **Trigger Threshold:**: - For a fixed threshold, this value represents the value above which the module will trigger. If a parameter is used as the tach channel the value entered here should be in counts, if a channel is used it should be in EU. If a variable trigger is used, the value should be between 0.0 and 1.0. For a value of 0.85 (default), the trigger value would be set at 85% from the minimum value to the maximum value of the last block.
+- **Trigger Threshold**: For a fixed threshold, this value represents the value above which the module will trigger. If a parameter is used as the tach channel the value entered here should be in counts, if a channel is used it should be in EU. If a variable trigger is used, the value should be between 0.0 and 1.0. For a value of 0.85 (default), the trigger value would be set at 85% from the minimum value to the maximum value of the last block.
 
 > [!NOTE]
 > Trigger threshold can be described as follows: 0.85 * {max value} + (1.0 – 0.85) * {min value}.
@@ -1241,7 +1296,9 @@ For signals with frequent jumping or spikes near the crest of the tach signal, w
 
 ### Overview
 
-- **The Tach decoder was created to serve 3 purposes either simultaneously individually.**: - Make multiple speeds out of a single speed
+**The Tach decoder was created to serve 3 purposes either simultaneously individually.**
+
+- Make multiple speeds out of a single speed
 - Deal with non-optimal tach signals that had errors when initally processed
 - Producing a virtual 1/Rev channel lfor the [Order Track Element](#ot-order-domain-processing) to use
 

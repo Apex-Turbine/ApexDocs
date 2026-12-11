@@ -155,15 +155,31 @@ All plots have a similar set of options, and a number of settings specific to th
 
 ![viewer_generaloptions_history](sam2/viewer_generaloptions_history.png)
 
-- **Font Settings:**: - - **Change font sizes for title, axis ticks, and axis title size**: 1. "Auto" font sizes will automatically scale with the plot size within the canvas grid.
-  2. Manual font sizes can be selected from 8pt font to 28pt font.
-- **General:**: - Swap the X and Y axes to view plot vertically.
-- - **Absolute time**: 1. On plots vs time, "Absolute time" may be selected. Absolute time is based off of the timestamps in the file (IRIG).
-  2. Absolute time is reflected in the axis settings section
-- **Title:**: - Enable/disable plot title
+**Font Settings:**
+
+- **Change font sizes for title, axis ticks, and axis title size**:
+    1. "Auto" font sizes will automatically scale with the plot size within the canvas grid.
+    2. Manual font sizes can be selected from 8pt font to 28pt font.
+
+**General:**
+
+- Swap the X and Y axes to view plot vertically.
+- **Absolute time**:
+    1. On plots vs time, "Absolute time" may be selected. Absolute time is based off of the timestamps in the file (IRIG).
+    2. Absolute time is reflected in the axis settings section
+
+**Title:**
+
+- Enable/disable plot title
 - Change Title text
 - Enable internal title to view the title inside of the plot
-- **Legend:**: - Plot legends can be aligned anywhere within the plot (default top right corner)
+- Add tokens to the title text. Type "%" in the title field to choose from the list of available tokens (for example, `%build%`). Tokens are replaced with values from the file when the plot is displayed.
+
+![viewer_titletokens](sam2/viewer_titletokens.png)
+
+**Legend:**
+
+- Plot legends can be aligned anywhere within the plot (default top right corner)
 - An external plot legend will place the plot legend outside of the plot
 - If multiple traces are displayed on the same plot, the legend can be displayed in the specified number of columns
 - Font size plot legends can be changed here
@@ -172,41 +188,57 @@ All plots have a similar set of options, and a number of settings specific to th
 
 ![viewer_axisoptions_zmod](sam2/viewer_axisoptions_zmod.png)
 
-- **In the Axis settings for the time plot, the following settings are adjustable  for each axis:**: - - **Label**: 1. Plot label settings are linked directly to the settings defined by the file or signals element in the designer seciton. Unit labels will always match actual data units.
-  2. Toggle "Show" to turn labels on and off.
-- - **Range**: 1. Adjust the X axis data range for the plot
-- - **Scaling**: 1. - **Change between manual, half automatic, and fully automatic scaling.**: 1. Manual scaling will not change with data and will stay at user defined values.
+**In the Axis settings for the time plot, the following settings are adjustable  for each axis:**
+
+- **Label**:
+    1. Plot label settings are linked directly to the settings defined by the file or signals element in the designer seciton. Unit labels will always match actual data units.
+    2. Toggle "Show" to turn labels on and off.
+- **Range**: Adjust the X axis data range for the plot
+- **Scaling**: Change between manual, half automatic, and fully automatic scaling.
+    1. Manual scaling will not change with data and will stay at user defined values.
     2. Half Auto will scale with the data to the largest value and stay at that data range
     3. Full Auto will always scale to the data and grow and shrink the data scales.
-- - **Mapping**: 1. Change between linear and log axes mapping for certain plots
-- - **Ticks**: 1. Show Labels toggles on and off axis tick labels
-  2. Angle will rotate the axis ticks
-- - **Invert Axes**: 1. Reverse axis values to view the plot backwards
+    4. In Half Auto or Full Auto, check the box next to the minimum or maximum range value to clamp that bound. The axis will not scale past a clamped value.
+    5. Symmetric (Y axes only) keeps auto scaling centered at zero, using the largest value for both bounds. This is useful for plotting AC data.
+
+![viewer_axisoptions_clamp](sam2/viewer_axisoptions_clamp.png)
+
+- **Mapping**: Change between linear and log axes mapping for certain plots
+- **Ticks**:
+    1. Show Labels toggles on and off axis tick labels
+    2. Angle will rotate the axis ticks
+- **Invert Axes**: Reverse axis values to view the plot backwards
 
 ### Traces
 
 ![viewer_traceoptions_magenvelope](sam2/viewer_traceoptions_magenvelope.png)
 
-- **Multiple trace settings can be adjusted within the Traces Tab as follows:**: - - **Traces selector**: 1. Within the trace selection box, one or multiple traces can be selected at time to be edited.
-  2. Navigate through the traces by clicking on them directly
-  3. Rearrange or remove traces with the buttons on the bottom of the section.
-- - **Trace**: 1. Change Trace color and fill color to differentiate traces on the plot
-  2. Symbol includes 15 different shapes to be used as data point markers. (Default None)
-  3. Symbol size adjusts the size of the data point marker symbols up to 35 pt.
-  4. Line Width adjusts trace width up to 50 pt.
-  5. Line style allows trace to be changed from a solid line to, dots, dashes, or combinations of both
-  6. Fill style allows plots like envelope and magnitude plots to be filled in below the trace with a variety of different tick marks or gradients
-  7. Transparency sets the opacity of the selected trace(s)
-  8. Smooth toggles on and off anti-aliasing for a trace that makes the traces appear smoother.
-- - **Legend**: 1. Use a number of legend keys to clarify traces.
-  2. All trace keys are surrounded by "%" symbols
-  3. Descriptions for trace keys are available in the description section of the legend tab
-  4. Consistent strings may also be added to traces by typing plain text into the legend text box
-  5. Once a Legend Key has been set, selecting "Set as Default" will cause any plots created after that point have the same legend information. This includes [Quick pages](#quick-pages).
-  6. Legends are saved in plot setups
-- - **Overlay**: 1. Show Limits / Modes Overlay - Toggle on-plot display of limits and modes
-  2. Auto Response Detections - Quickly enable or disable response detection overlays
-  3. Show / Hide frequency and parameterer bounds if they have been set by the ARD element
+**Multiple trace settings can be adjusted within the Traces Tab as follows:**
+
+- **Traces selector**:
+    1. Within the trace selection box, one or multiple traces can be selected at time to be edited.
+    2. Navigate through the traces by clicking on them directly
+    3. Rearrange or remove traces with the buttons on the bottom of the section.
+- **Trace**:
+    1. Change Trace color and fill color to differentiate traces on the plot
+    2. Symbol includes 15 different shapes to be used as data point markers. (Default None)
+    3. Symbol size adjusts the size of the data point marker symbols up to 35 pt.
+    4. Line Width adjusts trace width up to 50 pt.
+    5. Line style allows trace to be changed from a solid line to, dots, dashes, or combinations of both
+    6. Fill style allows plots like envelope and magnitude plots to be filled in below the trace with a variety of different tick marks or gradients
+    7. Transparency sets the opacity of the selected trace(s)
+    8. Smooth toggles on and off anti-aliasing for a trace that makes the traces appear smoother.
+- **Legend**:
+    1. Use a number of legend keys to clarify traces.
+    2. All trace keys are surrounded by "%" symbols
+    3. Descriptions for trace keys are available in the description section of the legend tab
+    4. Consistent strings may also be added to traces by typing plain text into the legend text box
+    5. Once a Legend Key has been set, selecting "Set as Default" will cause any plots created after that point have the same legend information. This includes [Quick pages](#quick-pages).
+    6. Legends are saved in plot setups
+- **Overlay**:
+    1. Show Limits / Modes Overlay - Toggle on-plot display of limits and modes
+    2. Auto Response Detections - Quickly enable or disable response detection overlays
+    3. Show / Hide frequency and parameterer bounds if they have been set by the ARD element
 
 ## Time Plots
 
@@ -216,10 +248,11 @@ The first plot type available is a playable **Time Plot.**
 
 Time plots display time domain data per block, and can be played in the following ways:
 
-- - **Play Through Blocks**: 1. - **This will play the plot through one block or second at a time and loop at the end.**: 1. Play speed can be changed from 25% to 1000% speed
-- - **Drag the slider bar**: 1. This will allow for specific combing through the file.
-- - **Use the arrow keys**: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
-- - **Select a block number directly**: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
+- **Play Through Blocks**: This will play the plot through one block or second at a time and loop at the end.
+    - Play speed can be changed from 25% to 1000% speed
+- **Drag the slider bar**: This will allow for specific combing through the file.
+- **Use the arrow keys**: After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
+- **Select a block number directly**: The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
 
 The Time Plot can be changed between Block and Time values by shift-clicking on the top right side of the plot where it says "Block" or "Time" respectively. Time plots still only show one block of data at a time (even while "time" is displayed instead of block number), so increasing the X value in the axis settings past default will not display more time data.
 
@@ -233,6 +266,10 @@ The Time Plot can be changed between Block and Time values by shift-clicking on 
 
 DX built in statistics include DC, Pk2Pk, Peak, HalfP2P, RMS Avg, MaxPeakAmp, and MaxPeakFreq. The fftoverall statistic can be enabled in the signals element (in the designer) to enable oaRMS, oaPK and oaAVG. In addition, more custom statistics can be added through plugins. % Limits and modes for a given signal can also be plotted as history plots and are available below the signal in the tree.
 
+History plots can also plot one parameter against another. Ctrl+select two parameters (for example, N1 and N2), drag them to the canvas, and select "History". One parameter is used as the X axis reference instead of time.
+
+![viewer_historyparamvsparam](sam2/viewer_historyparamvsparam.png)
+
 ![viewer_statistics](sam2/viewer_statistics.png)
 
 ## Magnitude Plots
@@ -241,10 +278,11 @@ DX built in statistics include DC, Pk2Pk, Peak, HalfP2P, RMS Avg, MaxPeakAmp, an
 
 **Magnitude Plots** display spectral data per block, and can be played in the following ways:
 
-- - **Play Through Blocks**: 1. - **This will play the plot through one block or second at a time and loop at the end.**: 1. Play speed can be changed from 25% to 1000% speed
-- - **Drag the slider bar**: 1. This will allow for specific combing through the file.
-- - **Use the arrow keys**: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
-- - **Select a block number directly**: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
+- **Play Through Blocks**: This will play the plot through one block or second at a time and loop at the end.
+    - Play speed can be changed from 25% to 1000% speed
+- **Drag the slider bar**: This will allow for specific combing through the file.
+- **Use the arrow keys**: After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
+- **Select a block number directly**: The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
 
 Magnitude plots can be plotted by either magnitude or power density in the spectral section of the plot options. All unit integration takes place within the signals element in the designer. Flexible trace settings allow plots to be filled and customized as desired.
 
@@ -264,10 +302,11 @@ The **Envelope Plot** is an overall spectral plot. View by magnitude or power de
 
 Mag+Env plots can be played in the following ways:
 
-- - **Play Through Blocks**: 1. - **This will play the plot through one block or second at a time and loop at the end.**: 1. Play speed can be changed from 25% to 1000% speed
-- - **Drag the slider bar**: 1. This will allow for specific combing through the file.
-- - **Use the arrow keys**: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
-- - **Select a block number directly**: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
+- **Play Through Blocks**: This will play the plot through one block or second at a time and loop at the end.
+    - Play speed can be changed from 25% to 1000% speed
+- **Drag the slider bar**: This will allow for specific combing through the file.
+- **Use the arrow keys**: After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
+- **Select a block number directly**: The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
 
 Mag+Env Plots can be viewed by magnitude or power density in the spectral settings tab of the plot options. In addition, traces can be edited independently for greater clarity and customizability.
 
@@ -281,12 +320,13 @@ Mag+Env Plots can be viewed by magnitude or power density in the spectral settin
 
 Tracking options can be changed in the following ways (plot options --> Tracking):
 
-- - **Top Traces Selector**: 1. Select trace or traces to edit here
-- - **Tracking Options**: 1. Tracking Type: select either Magnitude or Phase
-  2. Engine Order: select IEO that the selected trace displays
-  3. EO Tolerance: Tolerance for how close to the IEO the points collected need to be in order to be traced.
-  4. Mag Threshold: Exclude points below a certain magnitude threshold on the plot
-  5. Sort Points: If speed signal is jittery, the tracking plot will plot points back and forth. Checking this option make points them monotonically increase.  This will smooth out the trace, but points are no longer arranged by time.
+- **Top Traces Selector**: Select trace or traces to edit here
+- **Tracking Options**:
+    1. Tracking Type: select either Magnitude or Phase
+    2. Engine Order: select IEO that the selected trace displays
+    3. EO Tolerance: Tolerance for how close to the IEO the points collected need to be in order to be traced.
+    4. Mag Threshold: Exclude points below a certain magnitude threshold on the plot
+    5. Sort Points: If speed signal is jittery, the tracking plot will plot points back and forth. Checking this option make points them monotonically increase.  This will smooth out the trace, but points are no longer arranged by time.
 
 Tracking plots are especially useful with order domain processing, which allows for lower RPM EOs to be more accurately and clearly plotted.
 
@@ -296,10 +336,12 @@ Tracking plots are especially useful with order domain processing, which allows 
 
 **Campbell Plots** are one of APEX DX's primary analysis features and provide a large amount of plot flexibility and options to ensure clear and accurate data is displayed. Two different types of Campbell plots area available:
 
-- - **Time Campbell**: 1. Created by dragging a signal to a plot.
-  2. Displays Y axis signal units (ie. Hertz) versus an X axis time value (ie. seconds)
-- - **Speed Campbell**: 1. Created by dragging a signal and a speed parameter onto a plot simultaneously
-  2. Displays Y axis signal units (ie. Hertz) versus an X axis speed value (ie. RPM) versus a Y1 Axis engine order track.
+- **Time Campbell**:
+    1. Created by dragging a signal to a plot.
+    2. Displays Y axis signal units (ie. Hertz) versus an X axis time value (ie. seconds)
+- **Speed Campbell**:
+    1. Created by dragging a signal and a speed parameter onto a plot simultaneously
+    2. Displays Y axis signal units (ie. Hertz) versus an X axis speed value (ie. RPM) versus a Y1 Axis engine order track.
 
 Multiple signals may be overlaid on both Campbell plot types.
 
@@ -331,24 +373,28 @@ A Campbell plot can be customized in the following ways (Plot Options --> Campbe
 
 #### Other Settings
 
-- - **Z Axis Range**: 1. Set the Z axis range sensitivity. Changing this value will grow or shrink the size of the points and the scale on the top left of the plot.
-  2. The arrows next to the value on the top left of the plot will also change the Z axis range
-- - **Z Axis Threshold**: 1. Prohibit points from being drawn below a certain magnitude
-  2. The threshold range can also be changed by clicking and dragging the slider on the top left side of the canvas
+- **Z Axis Range**:
+    1. Set the Z axis range sensitivity. Changing this value will grow or shrink the size of the points and the scale on the top left of the plot.
+    2. The arrows next to the value on the top left of the plot will also change the Z axis range
+- **Z Axis Threshold**:
+    1. Prohibit points from being drawn below a certain magnitude
+    2. The threshold range can also be changed by clicking and dragging the slider on the top left side of the canvas
 
 ![viewer_campbell_zaxis](sam2/viewer_campbell_zaxis.png)
 
-- - **EO Line Display (only available for Speed Campbells)**: 1. Display all EO lines, a custom user specified number of lines, or none
-- - **Contour Scaling (only available for Color Contour display mode)**: 1. Change contour scaling for the color contour display mode from linear to log.
+- **EO Line Display**:
+    1. Display all EO lines, a custom user specified number of lines, or none
+    2. On Time Campbells, EO lines use the speed parameter selected in "EO Speed Reference"
+- **Contour Scaling (only available for Color Contour display mode)**: Change contour scaling for the color contour display mode from linear to log.
 
 ![viewer_campbellplot3](sam2/viewer_campbellplot3.png)
 
-- - **Draw (only available for speed Campbells)**: 1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot.
-- - **Symbol**: 1. Change the plot point symbols to Double Tick, Single Tick, Circle, Square Diamond, Upwards Triangle or Downwards Triangle.
+- **Draw (only available for speed Campbells)**: Draw All points, Integral Points, Non-Integral Points, or no points on a given plot.
+- **Symbol**: Change the plot point symbols to Double Tick, Single Tick, Circle, Square Diamond, Upwards Triangle or Downwards Triangle.
 
 ![viewer_campbellplot2](sam2/viewer_campbellplot2.png)
 
-- - **Draw Noise**: 1. When a noise filter is applied, DX will remove it from a plot by default. Checking this option will show the noisy points in the color assigned.
+- **Draw Noise**: When a noise filter is applied, DX will remove it from a plot by default. Checking this option will show the noisy points in the color assigned.
 
 ![viewer_campbellnoise](sam2/viewer_campbellnoise.png)
 
@@ -356,12 +402,14 @@ A Campbell plot can be customized in the following ways (Plot Options --> Campbe
 
 Limits/Modes settings are only available if Limits have been assigned to the file in the designer.
 
-- - **Alt Modes**: 1. Enabling this setting will highlight mode ranges in alternating colors
-- - **Mode colors**: 1. "Selected:" - color that is used to highlight a mode range when the mode is selected on the plot
-  2. "Alt:" - color that is used for the alternating mode range color. The color that the mode will alternate with is the plot's trace color.
-- - **Info Format**: 1. Show % value for frequency, ratio, or limits per mode line.
-  2. To show each, type [%freq], [%ratio], and/or [%limit]
-  3. Text strings may also be entered here
+- **Alt Modes**: Enabling this setting will highlight mode ranges in alternating colors
+- **Mode colors**:
+    1. "Selected:" - color that is used to highlight a mode range when the mode is selected on the plot
+    2. "Alt:" - color that is used for the alternating mode range color. The color that the mode will alternate with is the plot's trace color.
+- **Info Format**:
+    1. Show % value for frequency, ratio, or limits per mode line.
+    2. To show each, type [%freq], [%ratio], and/or [%limit]
+    3. Text strings may also be entered here
 
 ### Options - Markers Tab
 
@@ -387,11 +435,12 @@ Similarly to Campbell plots, **Z-mod Plots** can be either plotted as a signal a
 
 ### Options - Z-mod Display Options
 
-- - **Z Axis Range**: 1. Set the Z axis range sensitivity. Changing this value will alter the colors on the plot. Larger numbers set the range to cooler colors.
-- - **Z Axis Threshold**: 1. Prohibit points from being drawn below a certain magnitude
-- - **Contour Scaling**: 1. Change contour scaling for the color contour display mode from linear to log
-- - **Draw (only available for speed Z-mods)**: 1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot
-  2. Integral Tolerance - Set the nearness to the selected value for integral or non-integral points to be drawn
+- **Z Axis Range**: Set the Z axis range sensitivity. Changing this value will alter the colors on the plot. Larger numbers set the range to cooler colors.
+- **Z Axis Threshold**: Prohibit points from being drawn below a certain magnitude
+- **Contour Scaling**: Change contour scaling for the color contour display mode from linear to log
+- **Draw (only available for speed Z-mods)**:
+    1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot
+    2. Integral Tolerance - Set the nearness to the selected value for integral or non-integral points to be drawn
 
 ## Order Z-mod
 
@@ -401,11 +450,12 @@ An **Order Z-mod** works the same as a regular Z-mod plot, but frequency is repl
 
 ### Options - Order Z-mod Display Options
 
-- - **Z Axis Range**: 1. Set the Z axis range sensitivity. Changing this value will alter the colors on the plot. Larger numbers set the range to cooler colors.
-- - **Z Axis Threshold**: 1. Prohibit points from being drawn below a certain magnitude
-- - **Contour Scaling**: 1. Change contour scaling for the color contour display mode from linear to log
-- - **Draw (only available for speed Z-mods)**: 1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot
-  2. Integral Tolerance - Set the nearness to the selected value for integral or non-integral points to be drawn
+- **Z Axis Range**: Set the Z axis range sensitivity. Changing this value will alter the colors on the plot. Larger numbers set the range to cooler colors.
+- **Z Axis Threshold**: Prohibit points from being drawn below a certain magnitude
+- **Contour Scaling**: Change contour scaling for the color contour display mode from linear to log
+- **Draw (only available for speed Z-mods)**:
+    1. Draw All points, Integral Points, Non-Integral Points, or no points on a given plot
+    2. Integral Tolerance - Set the nearness to the selected value for integral or non-integral points to be drawn
 
 ![viewer_orderzmodsettings](sam2/viewer_orderzmodsettings.png)
 
@@ -473,11 +523,12 @@ Similarly to the Tracking plot, a dialogue will appear when creating a bode plot
 
 Waterfall plots can be played in the following ways:
 
-- - **Play Through Blocks**: 1. - **This will play the plot through one block or second at a time and loop at the end.**: 1. Play speed can be changed from 25% to 1000% speed
-  2. Waterfall plot displays time range specified by plot options
-- - **Drag the slider bar**: 1. This will allow for specific combing through the file.
-- - **Use the arrow keys**: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
-- - **Select a block number directly**: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
+- **Play Through Blocks**: This will play the plot through one block or second at a time and loop at the end.
+    - Play speed can be changed from 25% to 1000% speed
+    - Waterfall plot displays time range specified by plot options
+- **Drag the slider bar**: This will allow for specific combing through the file.
+- **Use the arrow keys**: After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
+- **Select a block number directly**: The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
 
 ![viewer_waterfallgradient](sam2/viewer_waterfallgradient.png)
 
@@ -485,24 +536,26 @@ Waterfall plots can be played in the following ways:
 
 ![viewer_timewaterfallsettings](sam2/viewer_timewaterfallsettings.png)
 
-- - **View**: 1. Waterfall plots can be viewed by either magnitude or power density
-- - **Waterfall**: 1. X Offset: arranges the plot to the left or right. 0 offset views the plot directly on.
-  2. Y Offset: tilts the vertical axis for the plot. 0 offset makes a flat plot.
-  3. Step: sets the amount of distance in seconds between each trace. Higher time values mean less traces on the plot, and more space between each trace. Minimum 0.25.
-  4. Range: sets the time range of the Y2 axis. Higher numbers display more data.
-  5. Min / Max Hz: set the Hertz range for the waterfall plot
-  6. Trace Gradient: Colormaps waterfall plot based on magnitude. Green for lower magnitude, blue for higher frequency.
+- **View**: Waterfall plots can be viewed by either magnitude or power density
+- **Waterfall**:
+    1. X Offset: arranges the plot to the left or right. 0 offset views the plot directly on.
+    2. Y Offset: tilts the vertical axis for the plot. 0 offset makes a flat plot.
+    3. Step: sets the amount of distance in seconds between each trace. Higher time values mean less traces on the plot, and more space between each trace. Minimum 0.25.
+    4. Range: sets the time range of the Y2 axis. Higher numbers display more data.
+    5. Min / Max Hz: set the Hertz range for the waterfall plot
+    6. Trace Gradient: Colormaps waterfall plot based on magnitude. Green for lower magnitude, blue for higher frequency.
 
 ### Speed Waterfall Settings
 
 ![viewer_speedwaterfallsettings](sam2/viewer_speedwaterfallsettings.png)
 
-- - **View**: 1. Waterfall plots can be viewed by either magnitude or power density
-- - **Waterfall**: 1. X Offset: arranges the plot to the left or right. 0 offset views the plot directly on.
-  2. Y Offset: tilts the vertical axis for the plot. 0 offset makes a flat plot.
-  3. Bins: Increase or decrease the resolution of the Y2 axis by drawing more or less bins
-  4. Min / Max Hz: set the Hertz range for the waterfall plot
-  5. Trace Gradient: Colormaps waterfall plot based on magnitude. Green for lower magnitude, blue for higher frequency.
+- **View**: Waterfall plots can be viewed by either magnitude or power density
+- **Waterfall**:
+    1. X Offset: arranges the plot to the left or right. 0 offset views the plot directly on.
+    2. Y Offset: tilts the vertical axis for the plot. 0 offset makes a flat plot.
+    3. Bins: Increase or decrease the resolution of the Y2 axis by drawing more or less bins
+    4. Min / Max Hz: set the Hertz range for the waterfall plot
+    5. Trace Gradient: Colormaps waterfall plot based on magnitude. Green for lower magnitude, blue for higher frequency.
 
 ## Strip Charts
 
@@ -516,10 +569,11 @@ A **Strip Chart** is an overview plot that contains all time data for a given si
 
 **Orbit Plots** display the phase between two signals. To create an orbit plot, drag two signals onto the canvas and select the "orbit" plot. They can be played in the following ways:
 
-- - **Play Through Blocks**: 1. - **This will play the plot through one block or second at a time and loop at the end.**: 1. Play speed can be changed from 25% to 1000% speed
-- - **Drag the slider bar**: 1. This will allow for specific combing through the file.
-- - **Use the arrow keys**: 1. After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
-- - **Select a block number directly**: 1. The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
+- **Play Through Blocks**: This will play the plot through one block or second at a time and loop at the end.
+    - Play speed can be changed from 25% to 1000% speed
+- **Drag the slider bar**: This will allow for specific combing through the file.
+- **Use the arrow keys**: After the slider bar has been clicked on, the keyboard arrow keys can be used to tab through blocks or seconds 1 at a time
+- **Select a block number directly**: The top left of the plot shows the block number for the current data displayed. To change this to a specific block number, double click on the number and type in the desired value. Typing a value is not available for time values.
 
 ![viewer_orbitplot1](sam2/viewer_orbitplot1.png)
 
@@ -540,15 +594,16 @@ This will turn on manual noise drawing and expand the right click menu to includ
 
 ![viewer_manualnoisedialogue](sam2/viewer_manualnoisedialogue.png)
 
-- - **Manual Noise Options:**: 1. Open Definition - This will open a currently existing noise definition file for Editing
-  2. Bad - All selections will be marked as noise
-  3. Good - All selections will be marked as "good." this is useful if an automatic noise filter is marking data as noise that needs to be still included in processing. "Good" markings take precedence over "bad" markings.
-  4. Flag All as Noise -  marks entire Campbell plot as noise.
-  5. Plot Tool - use selector tool while remaining in the noise editor
-  6. Rectangle Select - make rectangular selections on the Campbell plot
-  7. Lasso Select - make free-form selections on the Campbell plot
-  8. Remove Selection - Clicking within a selected noise area will remove noise marking
-  9. Clear Noise - Remove all noise from selected Campbell plot
+- **Manual Noise Options**:
+    1. Open Definition - This will open a currently existing noise definition file for Editing
+    2. Bad - All selections will be marked as noise
+    3. Good - All selections will be marked as "good." this is useful if an automatic noise filter is marking data as noise that needs to be still included in processing. "Good" markings take precedence over "bad" markings.
+    4. Flag All as Noise -  marks entire Campbell plot as noise.
+    5. Plot Tool - use selector tool while remaining in the noise editor
+    6. Rectangle Select - make rectangular selections on the Campbell plot
+    7. Lasso Select - make free-form selections on the Campbell plot
+    8. Remove Selection - Clicking within a selected noise area will remove noise marking
+    9. Clear Noise - Remove all noise from selected Campbell plot
 
 Once manual noise has been drawn onto the plot (or plots) - it can be saved as a Noise Definition file under the "Noise Editing" section of the viewer ribbon.
 
@@ -610,7 +665,9 @@ DX uses the same process for plot setups that it uses to keep plots consistent i
 
 One of the most powerful features of plot setups is its ability to be used with varied files. Once a plot setup has been created, it can then be loaded using a different file than it was created with.
 
-- **When loading with different files ensure that:**: 1. The viewer element name matches the viewer element name that the plot setup was created with. If a plot setup is saved with a viewer element named "viewer_filter," the plot setup must be loaded with a viewer element named "viewer_filter" in the design. Unknown results may occur if viewer name does not match.
+**When loading with different files ensure that:**
+
+1. The viewer element name matches the viewer element name that the plot setup was created with. If a plot setup is saved with a viewer element named "viewer_filter," the plot setup must be loaded with a viewer element named "viewer_filter" in the design. Unknown results may occur if viewer name does not match.
 2. Consistent signal and parameter names. If a different file is loaded, it must have the same signal and parameter names as is in the plot setup or it will not load the plots.
 3. Plot ranges are saved in plot setups, so if a file is loaded with a different range, the plots will need to be rescaled unless they are set to Half or Fully Automatic scaling.
 
@@ -650,15 +707,15 @@ The Campbell Triple plot is a comon plot layout for aeromechanical analysis that
 
 If limits have been assigned to a file, they will appear on the following plots if limits information is available for them:
 
-1. - **[Time Plots](#time-plots)**: Limits show as horizontal lines marking the upper and lower limits on time plots if min/max limits have been assigned to the file.
+1. **[Time Plots](#time-plots)**: Limits show as horizontal lines marking the upper and lower limits on time plots if min/max limits have been assigned to the file.
 
 ..image:: sam2/viewer_timelimits.png
 
-1. - **[Envelope plots](issues.md#envelope-plots)**: Limits appear as horizontal red or yellow lines on envelope plots indicating the magnitude limits of certain frequencies in the file.
+1. **[Envelope plots](issues.md#envelope-plots)**: Limits appear as horizontal red or yellow lines on envelope plots indicating the magnitude limits of certain frequencies in the file.
 
 ![viewer_envelopelimits](sam2/viewer_envelopelimits.png)
 
-1. - **[Campbell Plots](#campbell-plots)**: Limits will appear along mode lines on Campbell plots. These mode lines can be moved up or down according to the instructions [below.](#editing-and-saving-scope-limits) By default, points on a Campbell plot will alternate in colors according to their mode assignment. Campbell plots can also be colored by % limits.
+1. **[Campbell Plots](#campbell-plots)**: Limits will appear along mode lines on Campbell plots. These mode lines can be moved up or down according to the instructions [below.](#editing-and-saving-scope-limits) By default, points on a Campbell plot will alternate in colors according to their mode assignment. Campbell plots can also be colored by % limits.
 
 ![viewer_campbelllimits](sam2/viewer_campbelllimits.png)
 
