@@ -26,7 +26,7 @@ see also: [Issues & Limitations](issues.md)
 
 **Axis Autoscaling Options:**
 
-> - Added options for half and full automatic axis scaling to include zero or use a symmetric range on linear axes.
+> - Added options to clamp minimum and maximum bounds when using half- or full-auto axis scaling on plots to prevent arbitrary growth of axis bounds in auto modes. Also added option to force symmetric bounds centered at zero for Y-axis data for plotting of AC data.
 
 **Plot Title Tokens:**
 
@@ -46,7 +46,7 @@ see also: [Issues & Limitations](issues.md)
 
 **Processing Fixes:**
 
-> - Fixed histogram bounds handling, and DX now skips DLLs that are not plugins when loading plugins.
+> - Fixed histogram bounds handling.
 
 **Licensing:**
 
