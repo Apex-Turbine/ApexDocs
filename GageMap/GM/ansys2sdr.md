@@ -18,6 +18,7 @@ This will require some paths be added to your PATH environment variable with you
 3. C:/Program Files/ANSYS Inc/${ANSYS_VER}/tp/IntelCompiler/2019.3.203/winx64
 
 Where ${ANSYS_VER} is your ansys version directory:
+
 1. v201 for 2020 R1
 2. v202 for 2020 R2
 3. v211 for 2021 R1
@@ -25,6 +26,7 @@ Where ${ANSYS_VER} is your ansys version directory:
 5. etc.
 
 Please verify these directories exist for your installation and the following libraries exist in the first path:
+
 1. CadoeKernel.dll & CadoeReader.dll for 2021 R1 and above
 2. CadoeCore.dll for 2019 R2 to 2020 R2
 

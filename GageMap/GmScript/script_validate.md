@@ -190,12 +190,11 @@ This is the results structure created in the validator. The "run_validation" **M
 **Returns:**
 
 - Array of structures with the length being the number of gages validated.
-
-  > - Gage: The name of the gage
-  > - dx: The delta X value
-  > - dy: The delta Y value
-  > - dtheta: The delta Theta value
-  > - error: The average error for placing the gage at the specified deltas
+    - Gage: The name of the gage
+    - dx: The delta X value
+    - dy: The delta Y value
+    - dtheta: The delta Theta value
+    - error: The average error for placing the gage at the specified deltas
 
 **Example:**
 

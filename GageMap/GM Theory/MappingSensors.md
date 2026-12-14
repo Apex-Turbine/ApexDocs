@@ -4,21 +4,19 @@ GageMap scripting contains the ability (see the command geom_remap) to map strai
 Limitations/Restrictions/Assumptions:
 
 1. The following (3-D) element types are supported:
-
-  > - Linear tetrahedral - 4 nodes.
-  > - Linear wedge - 6 nodes.
-  > - Linear hexahedral - 8 nodes.
-  > - Quadratic tetrahedral - 10 nodes.
-  > - Quadratic wedge - 15 nodes.
-  > - Quadratic hexahedral - 20 nodes.
+    - Linear tetrahedral - 4 nodes.
+    - Linear wedge - 6 nodes.
+    - Linear hexahedral - 8 nodes.
+    - Quadratic tetrahedral - 10 nodes.
+    - Quadratic wedge - 15 nodes.
+    - Quadratic hexahedral - 20 nodes.
 2. The finite element properties in both models are required to be identical. The following will be verified:
-
-  > - Number of nodes.
-  > - Node indices/labels.
-  > - Number of elements.
-  > - Element indices/labels.
-  > - Element connectivity.
-  > - Number of faces.
+    - Number of nodes.
+    - Node indices/labels.
+    - Number of elements.
+    - Element indices/labels.
+    - Element connectivity.
+    - Number of faces.
 3. The curvature of the geometry between SDR files is not significant such that the new gage positions on the “to_filename” SDR file will not map.
 4. Only strain gage sensors are supported. All other sensor types will be ignored.
 5. Only gages that are mapped will be transformed.

@@ -65,12 +65,12 @@ Change the converter options.
 **Arguments:**
 
 - option = converter option, string
-
-  > - 'modal_stress', converts modal strains and stresses, default is yes (1)
-  > - 'static_stress', converts static strains and stresses, default is yes (1)
-  > - 'cyclic', converts model as cyclic symmetric, default is no (0)
-  > - 'first_order', converts the model using first order faces, default is no (0)
-  > - - **'local_coord', retain element results in local coordinate system, default is no (0)**: - 'apply_nl', enables application of NL geometry, default is no(0). Takes a third argument for file index, if none given defaults to first.
+    - 'modal_stress', converts modal strains and stresses, default is yes (1)
+    - 'static_stress', converts static strains and stresses, default is yes (1)
+    - 'cyclic', converts model as cyclic symmetric, default is no (0)
+    - 'first_order', converts the model using first order faces, default is no (0)
+    - 'local_coord', retain element results in local coordinate system, default is no (0)
+    - 'apply_nl', enables application of NL geometry, default is no(0). Takes a third argument for file index, if none given defaults to first.
 - setting = converter option toggle, INTEGER/FLOAT
 
 **Example:**

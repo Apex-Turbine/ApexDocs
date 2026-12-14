@@ -25,34 +25,37 @@ All groups in GageMap are node based.  Groups can be created in GageMap or impor
 1. Open the Model Groups window by select Tasks > Grouping from the GageMap Main window.
 2. Click on the New button. The Group Parameter dialog should now be shown.
 
-  > ![grp_param](images/grp/grp_param.png)
+    > ![grp_param](images/grp/grp_param.png)
+
 3. Enter the name of your new group in the Name field and click OK. The Group Parameter dialog should now be closed. You should now see your group listed in the Groups section of the Model Groups window.
 4. Click on the group from the Groups section which you just created to select and highlight.
 5. Choose your Group Options. See the section name Group Options below for further details.
 6. Choose your group Operation.
 
-  > ![grp_op](images/grp/grp_op.png)
-  >
-  > There are three types of operations. Each operation allows you to interact with the model different. The 3 operations are explained as follows:
-  >
-  > 1. **Add/Remove selected:** This operation allows you to use a selection rectangle over the model to Add, Remove, Invert, or Clear All selected nodes, faces, or elements.
-  > 2. **Click to select:** This operation allows you to use the mouse to click and select any node, element, or face on the model.
-  > 3. **Click to deselect:** This operation allows you to deselect any node, element, or face on the model using your mouse.
-  >
-  > > [!NOTE]
-  > > The name of all operations will change based on your group Type. See the section Grouping Options for further details on the group Types.
+    > ![grp_op](images/grp/grp_op.png)
+    >
+    > There are three types of operations. Each operation allows you to interact with the model different. The 3 operations are explained as follows:
+    >
+    > 1. **Add/Remove selected:** This operation allows you to use a selection rectangle over the model to Add, Remove, Invert, or Clear All selected nodes, faces, or elements.
+    > 2. **Click to select:** This operation allows you to use the mouse to click and select any node, element, or face on the model.
+    > 3. **Click to deselect:** This operation allows you to deselect any node, element, or face on the model using your mouse.
+    >
+    > > [!NOTE]
+    > > The name of all operations will change based on your group Type. See the section Grouping Options for further details on the group Types.
+
 7. Choose your group Filtering.
 
-  > ![grp_filter](images/grp/grp_filter.png)
-  >
-  > There are three types of operations. Each operation allows you to interact with the model different. The 3 operations are explained as follows:
-  >
-  > 1. **All within selection rectangle:** This filtering method will select all nodes, faces, or elements normal to the screen within the defining selection rectangle. Imagine extruding the selection rectangle through the volume in a direction normal to the screen. All faces/elements within that volume will be selected. If selecting large regions of elements it is usually good practice to make the selection rectangle large such that it extends beyond the boundary of all desired nodes, faces, or elements.
-  > 2. **Forward facing only:** This filtering method will select all nodes, faces, or elements, which are normal to the screen in the forward facing direction only. All nodes, faces, or elements which are not normal to the screen will be unable to be selected until the model is rotated in such a fashion that they are now normal to the screen.
-  > 3. **Visible only:** This filtering method will select all nodes, faces, or elements which are visible on the model. This will exclude those nodes, faces, or elements which are not on any surface of the model.
-  >
-  > > [!NOTE]
-  > > This option will select internal nodes, faces, and elements if they are on a surface of a cooling passage for example.
+    > ![grp_filter](images/grp/grp_filter.png)
+    >
+    > There are three types of operations. Each operation allows you to interact with the model different. The 3 operations are explained as follows:
+    >
+    > 1. **All within selection rectangle:** This filtering method will select all nodes, faces, or elements normal to the screen within the defining selection rectangle. Imagine extruding the selection rectangle through the volume in a direction normal to the screen. All faces/elements within that volume will be selected. If selecting large regions of elements it is usually good practice to make the selection rectangle large such that it extends beyond the boundary of all desired nodes, faces, or elements.
+    > 2. **Forward facing only:** This filtering method will select all nodes, faces, or elements, which are normal to the screen in the forward facing direction only. All nodes, faces, or elements which are not normal to the screen will be unable to be selected until the model is rotated in such a fashion that they are now normal to the screen.
+    > 3. **Visible only:** This filtering method will select all nodes, faces, or elements which are visible on the model. This will exclude those nodes, faces, or elements which are not on any surface of the model.
+    >
+    > > [!NOTE]
+    > > This option will select internal nodes, faces, and elements if they are on a surface of a cooling passage for example.
+
 8. In the GageMap Main window, manipulate the selection rectangle (if necessary). This is only necessary if you are using the Add/Remove selected group operation
 
 > [!NOTE]
@@ -62,14 +65,17 @@ All groups in GageMap are node based.  Groups can be created in GageMap or impor
 
 1. Click on Add in Update Selection options (if necessary). This is only necessary if you are using the Add/Remove selected group operation.
 
-  > ![grp_add](images/grp/grp_add.png)
+    > ![grp_add](images/grp/grp_add.png)
+
 2. The model should be contoured from the faces that you selected.
 
-  > ![grp_contour](images/grp/grp_contour.png)
+    > ![grp_contour](images/grp/grp_contour.png)
+
 3. Click to select or deselect the individual nodes, faces, or elements (if necessary). This is only necessary if you are using the Click to select or Click to deselect group operation.
 4. Manually select nodes or faces based upon the index of the entity using the Manually Specifying Grouping box.
 
-  > ![grp_specify](images/grp/grp_specify.png)
+    > ![grp_specify](images/grp/grp_specify.png)
+
 5. Repeat steps 2-11 to create multiple groups.
 6. Save out your groups to a file. See the Loading and Saving section below for further details.
 7. Verify that no uninted nodes are included in the group.
@@ -86,24 +92,27 @@ The group options allow you to specify your group functions, group type, group c
 1. Select a group from the Groups selection box. The group that you selected should now be highlighted.
 2. Select a Function for the group.
 
-  > Grouping functionality utilizes Boolean functions. Each group can have a Function of Disabled, And, Or, or Not. Each group, no matter its type, is evaluated to a set of nodes which have been selected. Each group can contain one or more nodes in its set. So, when you define a group with a Function of And, all other groups with a Function of And will be And'ed to this group to create of union of nodes.
-  >
-  > Each group is evaluated by its Boolean Function in order from top to bottom. Each And has a higher precedence before the Or which has a higher precedence before the Not groups.
-  >
-  > The default Function for a group is always Disabled. If you wish not to use this group in your grouping, set its Function to Disabled.
+    > Grouping functionality utilizes Boolean functions. Each group can have a Function of Disabled, And, Or, or Not. Each group, no matter its type, is evaluated to a set of nodes which have been selected. Each group can contain one or more nodes in its set. So, when you define a group with a Function of And, all other groups with a Function of And will be And'ed to this group to create of union of nodes.
+    >
+    > Each group is evaluated by its Boolean Function in order from top to bottom. Each And has a higher precedence before the Or which has a higher precedence before the Not groups.
+    >
+    > The default Function for a group is always Disabled. If you wish not to use this group in your grouping, set its Function to Disabled.
+
 3. Select the Type for the group.
 
-  > There are 3 types that a group can be defined as:
-  >
-  > 1. **Nodes:** A Node group will only contain nodes. It has no higher level function. Each node has to be selected individually.
-  > 2. **Faces:** A Face group is group of nodes defined by faces. As you select or deselect a face, each node of that face is flagged as included or excluded from the node list of its group. This is why the Contour Faces by option is available. See below for an explanation of the Contour Face by option.
-  > 3. **Elements:** An Element group is a group of nodes defined by elements. As you select or deselect an element, each node of that element is flagged as included or excluded from the node list of its group. This is why the Contour Faces by option is available. See below for an explanation of the Contour Face by option.
+    > There are 3 types that a group can be defined as:
+    >
+    > 1. **Nodes:** A Node group will only contain nodes. It has no higher level function. Each node has to be selected individually.
+    > 2. **Faces:** A Face group is group of nodes defined by faces. As you select or deselect a face, each node of that face is flagged as included or excluded from the node list of its group. This is why the Contour Faces by option is available. See below for an explanation of the Contour Face by option.
+    > 3. **Elements:** An Element group is a group of nodes defined by elements. As you select or deselect an element, each node of that element is flagged as included or excluded from the node list of its group. This is why the Contour Faces by option is available. See below for an explanation of the Contour Face by option.
+
 4. Select how to Contour faces by.
 
-  > Even though groups are basically defined by a set of nodes, the model is contoured by using faces. We use this method because it is the only way to contour a surface. These faces roughly represent which nodes of the model are selected by their group Function and type. There are 2 options on how to Contour faces by:
-  >
-  > 1. **One or more nodes:** This option will contour a face if any node of that face is selected in the group.
-  > 2. **All nodes:** This option will contour a face if all nodes of that face are selected in the group.
+    > Even though groups are basically defined by a set of nodes, the model is contoured by using faces. We use this method because it is the only way to contour a surface. These faces roughly represent which nodes of the model are selected by their group Function and type. There are 2 options on how to Contour faces by:
+    >
+    > 1. **One or more nodes:** This option will contour a face if any node of that face is selected in the group.
+    > 2. **All nodes:** This option will contour a face if all nodes of that face are selected in the group.
+
 5. Select the Color of the group by clicking on the Change Contour Color button.
 6. To change more group options, repeat step 1 to 5.
 

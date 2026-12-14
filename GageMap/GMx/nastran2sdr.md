@@ -16,7 +16,7 @@ The "NASTRAN to SDR" converter is a program designed to take native NASTRAN FE (
 3. Click the "OK" button.
 4. The NAS2SDR Conversion Report window should appear with the Summary tab selected. (see Figure below).
 
-  > ![nastran_report](images/nastran2sdr/nastran_report.png)
+    > ![nastran_report](images/nastran2sdr/nastran_report.png)
 
 ## Converter Options
 

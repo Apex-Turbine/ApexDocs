@@ -88,9 +88,8 @@ Adds a sensor to the configuration for optimization.
 **Arguments:**
 
 - type = sensor type, INTEGER
-
-  > - 1 - Strain gage
-  > - 2 - Displacement sensor
+    - 1 - Strain gage
+    - 2 - Displacement sensor
 - quantity = number of this sensor to add, INTEGER
 - length (REQUIRED when type is Strain Gage): sensor length, FLOAT
 - width (REQUIRED when type is Strain Gage): sensor width, FLOAT
@@ -184,12 +183,11 @@ Sets the mode amplitude objective settings.
 - redundant_enabled (OPTIONAL) = enable redundant sensor optimization, (0=false, 1=true), INTEGER
 - apply_to (OPTIONAL) = minimum amplitude ratio applies to, (0=best, 1=average), INTEGER
 - priority (OPTIONAL) = objective priority, INTEGER
-
-  > 1 - Lowest Priority
-  > ...
-  > 5 - Average Priority
-  > ...
-  > 9 - Highest Priority
+    - 1 - Lowest Priority
+    - ...
+    - 5 - Average Priority
+    - ...
+    - 9 - Highest Priority
 
 **Example:**
 
@@ -230,7 +228,7 @@ Optimizer Design Report (HTML).
 >
 > `opt.report("design_report.html")`
 
-## quantity_optimize(Placmentgroup,sensitiveGroup,length,width,min_ratio,**(OPTIONAL)**report_name)
+## quantity_optimize(Placmentgroup,sensitiveGroup,length,width,min_ratio, **(OPTIONAL)** report_name)
 
 **Description:**
 

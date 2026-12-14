@@ -103,12 +103,12 @@ Two distinct regions of the Vibrometry Tool window (see figure 38) exist and are
 #### Vibrometer grid parameters
 
 - **Width** - Define the vibrometry grid width in global units.
-- Height** - Define the vibrometry grid height in global units.
+- **Height** - Define the vibrometry grid height in global units.
 - **# of columns** - Define the number of sampling points in the width direction.
 - **# of rows** - Define the number of sampling points in the width direction.
 - **Angle between coordinate axes** - Specify a non-orthogonal vibrometry grid orientation. 90° is the default value for a rectangular grid.
 
-  > ![g1](images/valid/vibro_grid1.png)
+    > ![g1](images/valid/vibro_grid1.png)
 
 ![g2](images/valid/vibro_grid2.png)                    ![g3](images/valid/vibro_grid3.png)
 

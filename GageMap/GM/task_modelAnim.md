@@ -73,10 +73,11 @@ Models with good element quality will compare well with the FE values.
 5. Select M=2
 6. Set "Mode Amplitude" & select anywhere outside of entry field
 
-  > > [!NOTE]
-  > > Note that any areas of the model that exceeded the upper contour limit is colored red.
-  > > We could either increase the contour range or enable “Autoscale” to automatically reset the range for each mode.
-  > > Regions below/above the minimum/maximum contour value can be defined using a custom color.
+    > > [!NOTE]
+    > > Note that any areas of the model that exceeded the upper contour limit is colored red.
+    > > We could either increase the contour range or enable “Autoscale” to automatically reset the range for each mode.
+    > > Regions below/above the minimum/maximum contour value can be defined using a custom color.
+
 7. Manipulate model so maximum value indicator is shown
 8. Note maximum principals strain
 9. Repeat for remaining modes, noting the maximum principals strain or simply use the “Model Maximums Report” for both results computation methods.

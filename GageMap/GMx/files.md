@@ -115,13 +115,15 @@ GMS Files must contain the following:
 - id - Used internally for the project ID name. Can be a user defined sorting
 - numsensors - Indicates the number of sensors in the file
 - sdr - The SDR file that is associated with the GageMap Project
-- - **sensors - Includes all sensors and sensor information within a file. All sensors are encased in brackets, and each sensor listed after is encased in curly brackets. Sensor information must include:**: - Sensor name
-  - Sensor type -  Binary. 0 for Strain Gage, 1 for located
-  - Sensor lengh, width, angle, and depth
-  - If the sensor is mapped - True/False
-  - - **Center location of the sensor - encase in brackets:**: - X Direction - Values encased in brackets
-    - Y Direction - Values encased in brackets
-    - Sensor Color - Values encased in brackets
+- **sensors - Includes all sensors and sensor information within a file. All sensors are encased in brackets, and each sensor listed after is encased in curly brackets. Sensor information must include**:
+    - Sensor name
+    - Sensor type -  Binary. 0 for Strain Gage, 1 for located
+    - Sensor lengh, width, angle, and depth
+    - If the sensor is mapped - True/False
+    - **Center location of the sensor - encase in brackets**:
+        - X Direction - Values encased in brackets
+        - Y Direction - Values encased in brackets
+        - Sensor Color - Values encased in brackets
 
 > [!NOTE]
 > if no file path for the SDR file is defined, GageMap will find files by filename in the containing directory of the GMS file, and all of it's subdirectories. If the files denoted in the setup are not located in these directories, an exact file path must be specified.

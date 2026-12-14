@@ -34,10 +34,10 @@ See [APEX License Manager](../../License%20Manager/README.md), [Workstation & Se
 - **Required Feature**: `GMSCRIPT` (counted feature in `ApexFeatures.csv` — *GM Scripting feature*).
 - **Operating Modes**: `LOCAL`, `PASSTHROUGH` (with offline **Reserve** tab leases up to 30 days), and `SERVER`.
 - **Default Ports & Admin UI**:
-  - `27884` (`APEXLM_PORT`): Local ApexLM ZeroMQ service port.
-  - `27885` (`APEXLM_SERVER_PORT`): Server service ZeroMQ port.
-  - `27886` (`APEXLM_SERVER_LISTEN`): External listen port for `PASSTHROUGH` services.
-  - `http://127.0.0.1:27887/` (`APEXLM_MANAGEMENT_PORT`): Local loopback Web Admin UI for loading licenses, inspecting active seats, and configuring `PASSTHROUGH` / `LOCAL` modes (`http://127.0.0.1:27888/` on loopback for `SERVER` admin UI).
+    - `27884` (`APEXLM_PORT`): Local ApexLM ZeroMQ service port.
+    - `27885` (`APEXLM_SERVER_PORT`): Server service ZeroMQ port.
+    - `27886` (`APEXLM_SERVER_LISTEN`): External listen port for `PASSTHROUGH` services.
+    - `http://127.0.0.1:27887/` (`APEXLM_MANAGEMENT_PORT`): Local loopback Web Admin UI for loading licenses, inspecting active seats, and configuring `PASSTHROUGH` / `LOCAL` modes (`http://127.0.0.1:27888/` on loopback for `SERVER` admin UI).
 - **Version Enforcement**: The `GmScript` software version must not exceed the `YYYY.MM` version authorized in the ApexLM license file.
 
 ### Legacy FlexNet Publisher *(Discontinued October 2027)*
@@ -68,6 +68,6 @@ GmScript [-h] [--help] [-?] [--doc] [-v] [--version] [--affinity <n>] <filename.
 
 - **Linux Display Server**: On Linux systems, `GmScript` initializes Qt GUI/font components and requires an active X11 `DISPLAY` connection (for headless servers, run under `xvfb-run` or export a valid `DISPLAY`).
 - **FE Converter Runtimes** (when using `GM.ansys()` or `GM.sdrconverter()`):
-  - **ANSYS**: ANSYS 2019 R2 or newer libraries (`CadoeKernel.dll` & `CadoeReader.dll` for 2021 R1+, or `CadoeCore.dll` for 2019 R2–2020 R2) must be present on `PATH` / `LD_LIBRARY_PATH`.
-  - **ABAQUS**: Required Abaqus ODB runtime libraries (`2018`–`2021` or `6.14-1`; see [ABAQUS Converter Guide](../SDR%20Converter/abaqus.md)) must be on `PATH` / `LD_LIBRARY_PATH`.
+    - **ANSYS**: ANSYS 2019 R2 or newer libraries (`CadoeKernel.dll` & `CadoeReader.dll` for 2021 R1+, or `CadoeCore.dll` for 2019 R2–2020 R2) must be present on `PATH` / `LD_LIBRARY_PATH`.
+    - **ABAQUS**: Required Abaqus ODB runtime libraries (`2018`–`2021` or `6.14-1`; see [ABAQUS Converter Guide](../SDR%20Converter/abaqus.md)) must be on `PATH` / `LD_LIBRARY_PATH`.
 - **MATLAB Exports**: Exporting `.mat` files via `GM.export()` requires MATLAB shared libraries (`libmat.dll` on Windows or `libmat.so` on Linux) on the system library path.

@@ -51,7 +51,7 @@ The objectives can be any of the following:
 ### Genetic Algorithm: Mode ID
 
 > - If two or more sensors are used in the presence of closely spaced modes, the relative ratio (and phase) can be utilized to assist with correct mode identification
-> - - **The objective function is the angle between all closely spaced modes (user determines how close)**: - The higher the angle the more orthogonal the modes, the easier to distinguish between closely spaced modes
+> - **The objective function is the angle between all closely spaced modes (user determines how close)**: The higher the angle the more orthogonal the modes, the easier to distinguish between closely spaced modes
 >
 >   ![eqn](images/opt/eqn.PNG)
 >
@@ -67,13 +67,16 @@ Objective is to place sensors in such a location that the change in ratio is min
 
 ### Genetic Algorithm: Considerations
 
-> - - **Generate groups for placement and/or normalization**: - Eliminate boundary condition stress concentrations which can artificially reduce strain gage normalized amplitudes
->   - How well do computed strains match imported?
-> - - **Include only important modes**: - Select modes where you expect a significant response
->   - Do I have other instrumentation, i.e., tip timing?
+> - **Generate groups for placement and/or normalization**:
+>     - Eliminate boundary condition stress concentrations which can artificially reduce strain gage normalized amplitudes
+>     - How well do computed strains match imported?
+>
+> - **Include only important modes**:
+>     - Select modes where you expect a significant response
+>     - Do I have other instrumentation, i.e., tip timing?
 > - Goal is to maximize overall fitness.
 > - Simulations run fast, therefore, the effect of objectives can be evaluated quickly.
-> - - **Multiple “Objectives” are available**: - Decide relative importance if more than 1 objective is enabled
+> - **Multiple “Objectives” are available**: Decide relative importance if more than 1 objective is enabled
 
 ### Genetic Algorithm: Basic vs. Advanced
 
@@ -83,10 +86,11 @@ Objective is to place sensors in such a location that the change in ratio is min
 
 ### Optimization Advice
 
-> - - **What is a good design?**: - Maximized ratios?
->   - Redundancy?
->   - Easy to place?
->   - Applicability to non-optimized modes?
+> - **What is a good design?**:
+>     - Maximized ratios?
+>     - Redundancy?
+>     - Easy to place?
+>     - Applicability to non-optimized modes?
 > - Difficult Designs:  some designs are much more difficult because of the locality and size of the maximum strain -> review your strain contours and you will be able to identify some of the difficult modes
 
 ### Genetic Algorithm: Strategy 1
@@ -144,80 +148,89 @@ For a given ratio (sensitivity) determine the minimum sensor count to cover all 
 1. Launch GageMap and load a .sdr file.
 2. Start the grouping task, load the desired group, and close the grouping task.
 
-  > Before we enter the optimization task we are going to instruct GageMap what strain type to use for the normalization basis. Here, we have chosen the “Max Principals” strain. In addition we’ll also set the normalization basis to the “Airfoil” group. This is not required for the genetic algorithm but is required for the quantity optimizer. The strain threshold is our goal to declare a mode as “covered”. These inputs are also used for sensor reports as we’ll see later.
-  >
-  > It is good practice to increase the strain threshold above the minimum requirement to account for misplacements and averaging.
+    > Before we enter the optimization task we are going to instruct GageMap what strain type to use for the normalization basis. Here, we have chosen the “Max Principals” strain. In addition we’ll also set the normalization basis to the “Airfoil” group. This is not required for the genetic algorithm but is required for the quantity optimizer. The strain threshold is our goal to declare a mode as “covered”. These inputs are also used for sensor reports as we’ll see later.
+    >
+    > It is good practice to increase the strain threshold above the minimum requirement to account for misplacements and averaging.
+
 3. Options -> Preferences
 4. Normalize Strain By:  Choose from the dropdown
 5. Normalize Stress By:  Choose from the dropdown
 6. Normalize to Group: Choose a group to normalize to
 7. Set the "Strain Threshold"
 
-  > ![settings](images/opt/settings.gif)
-  >
-  > The quantity optimizer utilizes very simple settings. You cannot set the gage quantity & the normalization basis was set in Preferences panel. You can, however, restrict where the gage may be placed and the size of the gage. GageMap defaults to a size of 0.063 x 0.063.
+    > ![settings](images/opt/settings.gif)
+    >
+    > The quantity optimizer utilizes very simple settings. You cannot set the gage quantity & the normalization basis was set in Preferences panel. You can, however, restrict where the gage may be placed and the size of the gage. GageMap defaults to a size of 0.063 x 0.063.
+
 8. Start the optimizer; Tasks -> Pre-Test Optimization
 9. Enable the Quantity Optimizer
 10. Select “Add Sensor to Optimize”
 11. Select “Advanced”
 12. Enable “Restrict Placement” and choose a group to restrict sensor placement to. (What group on the part does the sensor need to be on?)
-13. - **“OK”  & “OK” to return to the main optimizer panel**: ![sensor](images/opt/sensor.gif)
+13. **“OK”  & “OK” to return to the main optimizer panel**: ![sensor](images/opt/sensor.gif)
 14. Select "Modes"
 
-  > > [!NOTE]
-  > > By default all modes are enabled and there are no advanced settings.
+    > > [!NOTE]
+    > > By default all modes are enabled and there are no advanced settings.
+
 15. Select "Objectives"
 
-  > > [!NOTE]
-  > > The minimum amplitude ratio is initially set to the same value as specified in the Preferences.  There are no advanced or other objectives availible.
+    > > [!NOTE]
+    > > The minimum amplitude ratio is initially set to the same value as specified in the Preferences.  There are no advanced or other objectives availible.
+
 16. Select "Optimize"
 
-  > > [!NOTE]
-  > > Once the optimization has begun, the following takes place:
-  > >
-  > > > - Determine possible placement locations based on node location, gage size & mapping tolerances.
-  > > > - Narrow population of acceptable nodes and add gages until all modes have adequate ratios.
-  > > > - Tune gage locations off node as needed.
+    > > [!NOTE]
+    > > Once the optimization has begun, the following takes place:
+    > >
+    > > > - Determine possible placement locations based on node location, gage size & mapping tolerances.
+    > > > - Narrow population of acceptable nodes and add gages until all modes have adequate ratios.
+    > > > - Tune gage locations off node as needed.
+
 17. Select "Optimize" to begin the optimization process
 
-  > ![optimize](images/opt/optimize.gif)
-  >
-  > The designs that meet the criteria are listed. They are ordered from “best” to “worse” by average ratio for all enabled modes. Each design is selectable and is displayed on the model upon selection.  In the example case, 4 designs meet the objectives and 2 gages are required to cover all 10 modes.
+    > ![optimize](images/opt/optimize.gif)
+    >
+    > The designs that meet the criteria are listed. They are ordered from “best” to “worse” by average ratio for all enabled modes. Each design is selectable and is displayed on the model upon selection.  In the example case, 4 designs meet the objectives and 2 gages are required to cover all 10 modes.
+
 18. Select each of the designs and review on the model.
 
-  > ![model](images/opt/model.gif)
-  >
-  > > [!NOTE]
-  > > The algorithm operates such that there should be a significant difference between designs.
-  >
-  > The report summarizes all 4 designs by listing what sensors in what designs cover each mode. We can see here that all modes are covered by all designs. Sometimes all modes can be covered by one less gage if adjusting the gage off node results in a mode from being uncovered to covered – as is the case with the first design.
-  >
-  > The design we select is now a matter of additional criteria:  easy to place, redundancy, lead wire runs, etc.
-  >
-  > The design that is shown on the model when exiting the task is the only one retained. Access to the other designs requires re-running the optimizer.
-19. Select "Results"
-20. - **Return to the "Sensors" tab**: ![results](images/opt/results.gif)
+    > ![model](images/opt/model.gif)
+    >
+    > > [!NOTE]
+    > > The algorithm operates such that there should be a significant difference between designs.
+    >
+    > The report summarizes all 4 designs by listing what sensors in what designs cover each mode. We can see here that all modes are covered by all designs. Sometimes all modes can be covered by one less gage if adjusting the gage off node results in a mode from being uncovered to covered – as is the case with the first design.
+    >
+    > The design we select is now a matter of additional criteria:  easy to place, redundancy, lead wire runs, etc.
+    >
+    > The design that is shown on the model when exiting the task is the only one retained. Access to the other designs requires re-running the optimizer.
 
-  After finding the required number of sensors needed to cover all modes, GageMap can now be used to find better locations for the sensors. In some cases, without proper adjustments, the genetic algorithm is incapable of finding an adequate 2-gage design.
+19. Select "Results"
+20. **Return to the "Sensors" tab**: ![results](images/opt/results.gif)
+
+    After finding the required number of sensors needed to cover all modes, GageMap can now be used to find better locations for the sensors. In some cases, without proper adjustments, the genetic algorithm is incapable of finding an adequate 2-gage design.
+
 21. Disable “Optimize Quantity”
 22. Select the sensor definition via double-click
 23. Increase the quantity to the number of gages needed to cover all modes (this was found during the first optimization).
 24. “Advanced”
 25. Enable “Change Sensitivity” and set to the group the gages should be sensitive to.
-26. - **“OK”  & “OK”**: ![sgsettings](images/opt/sgsettings.gif)
+26. **“OK”  & “OK”**: ![sgsettings](images/opt/sgsettings.gif)
 27. Select "Optimize"
-28. - **Select "Optimize"**: ![optimize2](images/opt/optimize2.gif)
+28. **Select "Optimize"**: ![optimize2](images/opt/optimize2.gif)
 29. Select "Stop" after a few minutes or when the graph levels off.
 
-  > > [!NOTE]
-  > > The optimizer will continue to run until the stop button is selected.
-  >
-  > > [!NOTE]
-  > > Recall that the genetic algorithm does not place a premium on “covering” modes. So, in order to force mode coverage we have to penalize the “easy to cover” modes with a maximum amplitude restriction.  We know from running the quantity optimizer that the average ratio to cover the modes was ~0.6 so we’ll set that as a maximum value.
-30. - **View "Results"**: ![results2](images/opt/results2.gif)
+    > > [!NOTE]
+    > > The optimizer will continue to run until the stop button is selected.
+    >
+    > > [!NOTE]
+    > > Recall that the genetic algorithm does not place a premium on “covering” modes. So, in order to force mode coverage we have to penalize the “easy to cover” modes with a maximum amplitude restriction.  We know from running the quantity optimizer that the average ratio to cover the modes was ~0.6 so we’ll set that as a maximum value.
 
-  > [!NOTE]
-  > In the GIF above, the optimizer successfully found all the modes.  However, sometimes the optimizer will fail to cover a mode.  Fortunately, this can be fixed.
+30. **View "Results"**: ![results2](images/opt/results2.gif)
+
+    > [!NOTE]
+    > In the GIF above, the optimizer successfully found all the modes.  However, sometimes the optimizer will fail to cover a mode.  Fortunately, this can be fixed.
 
 ### If your design does NOT cover all modes
 
@@ -229,13 +242,14 @@ For a given ratio (sensitivity) determine the minimum sensor count to cover all 
 > 6. Maximum Ratio Restriction:  Enabled
 > 7. Maximum Ratio:  Set this as the approximate average ratio needed to cover all modes as discovered in the Quantity Optimizer.
 >
->   > > [!NOTE]
->   > > The genetic algorithm does not place a premium on “covering” modes. So, in order to force mode coverage a maximum amplitude restriction must be used to "penalize" the "easy to cover" modes.
->   >
->   > After running the Quantity Optimizer, an average ratio to cover the modes is revealed.  This should be used as the maximum value.
+>     > > [!NOTE]
+>     > > The genetic algorithm does not place a premium on “covering” modes. So, in order to force mode coverage a maximum amplitude restriction must be used to "penalize" the "easy to cover" modes.
+>     >
+>     > After running the Quantity Optimizer, an average ratio to cover the modes is revealed.  This should be used as the maximum value.
+>
 > 8. “OK”
 > 9. Select “Optimize”
-> 10. - **Select “Optimize”**: ![optimize3](images/opt/optimize3.gif)
+> 10. **Select “Optimize”**: ![optimize3](images/opt/optimize3.gif)
 > 11. Select “Stop” after a few minutes.
 > 12. Select "Results"
-> 13. - **Scroll down in the results to the Mode Coverage section.**: ![results3](images/opt/results3.gif)
+> 13. **Scroll down in the results to the Mode Coverage section.**: ![results3](images/opt/results3.gif)

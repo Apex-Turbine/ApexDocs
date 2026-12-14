@@ -6,8 +6,11 @@
 
 Earlier we discussed sensor mapping theory, we will now extend that discussion to creating, modifying and retrieving information about sensors
 
-- **Sensor Mapping Process:**: - - **Create sensor either manually or in the Optimizer**: - Sensors are automatically mapped upon creation
-  - Sensor Properties:  Name, Type, Size
+**Sensor Mapping Process:**
+
+- **Create sensor either manually or in the Optimizer**:
+    - Sensors are automatically mapped upon creation
+    - Sensor Properties:  Name, Type, Size
 - Repeat as necessary
 - Save sensors directly on the model or into a separate file
 
@@ -24,8 +27,9 @@ Strain Gages can be selected by either clicking directly on them with the Select
 ### Strain Gage Mapping Preferences
 
 - File -> Preferences -> Sensor
-- - **Mapping tolerances**: - Increase this tolerance to permit strain gages to be placed in regions of high curvature
-  - Used by optimizer
+- **Mapping tolerances**:
+    - Increase this tolerance to permit strain gages to be placed in regions of high curvature
+    - Used by optimizer
 
 ### Adjusting Sensor Positions
 
@@ -39,11 +43,12 @@ In addition, the sensor can be moved using the "Map and Modify" section of the s
 
 ### If Sensors Do Not Map
 
-> - - **Is there too much curvature between faces?**: - Increase the adjacent face normal tolerance under Options -> Preferences
+> - **Is there too much curvature between faces?**: Increase the adjacent face normal tolerance under Options -> Preferences
 > - Do edges of the gage fall of the edge of the model?
-> - - **Make sure the gage size is in consistent model units.**: - GageMap cannot resolve the natural coordinates of the corner from the underlying element
->   - What is the quality of the underlying element?
->   - ANSYS models:  Were 20 node bricks converted to 10 node sets via the TCHG command?
+> - **Make sure the gage size is in consistent model units.**:
+>     - GageMap cannot resolve the natural coordinates of the corner from the underlying element
+>     - What is the quality of the underlying element?
+>     - ANSYS models:  Were 20 node bricks converted to 10 node sets via the TCHG command?
 
 ### Reports
 
@@ -83,12 +88,15 @@ Cosine of the angle between modes
 
 Misplacement Estimation is found within the detailed sensor report.
 
-> - - **Numerical model that estimates the change in strain ratio due to misplacement**: - - **Internally maps the gage at up to 125 different locations by varying the following:**: - Misplacement along length (X) direction
->     - Misplacement along width (Y) direction
->     - Rotation
->   - Forms a linear least-squares (over determined) problem to estimate coefficients A, B, C, & D
->   - Reports model, unperturbed strain ratio and model fit statistics
-> - - **Strain ratio range due to misplacement**: - Using the same 125 mappings as above reports just the extrema of the strain ratios
+> - **Numerical model that estimates the change in strain ratio due to misplacement**:
+>     - **Internally maps the gage at up to 125 different locations by varying the following**:
+>         - Misplacement along length (X) direction
+>         - Misplacement along width (Y) direction
+>         - Rotation
+>     - Forms a linear least-squares (over determined) problem to estimate coefficients A, B, C, & D
+>     - Reports model, unperturbed strain ratio and model fit statistics
+>
+> - **Strain ratio range due to misplacement**: Using the same 125 mappings as above reports just the extrema of the strain ratios
 
 ## Creating and Modifying Strain Gages
 

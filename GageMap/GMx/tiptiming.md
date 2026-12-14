@@ -22,31 +22,34 @@ Prior to creating and mapping a virtual sensor the “blade tip” must be defin
 > 5. Select the axial direction
 > 6. Select the radial direction
 >
->   > > [!NOTE]
->   > > GageMap must be told the axial and radial directions on the model.  Direction vectors should be entered such that the cross product is in the rotational direction. Right-hand rule applies.
+>     > > [!NOTE]
+>     > > GageMap must be told the axial and radial directions on the model.  Direction vectors should be entered such that the cross product is in the rotational direction. Right-hand rule applies.
+>
 > 7. “OK”
 > 8. “Search for Tip”
 > 9. "OK"
 >
->   > ![tip](images/tiptimingsensors/tip.gif)
->   >
->   > > [!NOTE]
->   > > The Blade Tip as determined by the algorithm is displayed as green element edges. These should define the outermost tip-chord edge of the airfoil. If the airfoil profile contains large radial gradients then the “Radial Tolerance” may be increased. For centrifugal rotors it may be necessary to define the blade tip manually. In this case the automatic blade tip search produced the desired result. The blade tip can be edited or completely defined manually by using the LMB to either enable or disable element edges.
->   >
->   > We will now create a sensor and place it near the leading edge. We should place the sensor sufficiently far back from the LE to compensate for any rotor/case relative motion such that the sensor remains on the tip. It is good practice to verify the sensor location for different load conditions. The “Width” is purely for visualization purposes and reflects the beam diameter in model units. The sensor deflection is derived from the natural coordinates of the underlying element.
+>     > ![tip](images/tiptimingsensors/tip.gif)
+>     >
+>     > > [!NOTE]
+>     > > The Blade Tip as determined by the algorithm is displayed as green element edges. These should define the outermost tip-chord edge of the airfoil. If the airfoil profile contains large radial gradients then the “Radial Tolerance” may be increased. For centrifugal rotors it may be necessary to define the blade tip manually. In this case the automatic blade tip search produced the desired result. The blade tip can be edited or completely defined manually by using the LMB to either enable or disable element edges.
+>     >
+>     > We will now create a sensor and place it near the leading edge. We should place the sensor sufficiently far back from the LE to compensate for any rotor/case relative motion such that the sensor remains on the tip. It is good practice to verify the sensor location for different load conditions. The “Width” is purely for visualization purposes and reflects the beam diameter in model units. The sensor deflection is derived from the natural coordinates of the underlying element.
+>
 > 10. "New"
 > 11. Create a new "NSMS Sensor - Spot Probe" and fill in the width information.
 >
->   > ![sensor](images/tiptimingsensors/sensor.gif)
->   >
->   > ![map](images/tiptimingsensors/map.gif)
->   >
->   > > [!NOTE]
->   > > The “Depth” is not used.  Leave it as zero.
+>     > ![sensor](images/tiptimingsensors/sensor.gif)
+>     >
+>     > ![map](images/tiptimingsensors/map.gif)
+>     >
+>     > > [!NOTE]
+>     > > The “Depth” is not used.  Leave it as zero.
+>
 > 12. Add as many sensors as needed.
 > 13. To view a detailed sensor report, select a sensor in the sensor editor and go to Reports -> Detailed Sensor.
 >
->   > ![report](images/tiptimingsensors/report.gif)
+>     > ![report](images/tiptimingsensors/report.gif)
 
 ## Sensor Reports
 

@@ -10,7 +10,8 @@ Typical modal analysis of cyclic symmetric structures is performed on a single s
 
 1. Each substructure has the same mode shape as its neighbors, i.e.
 
-  > ![eq2](images/css/eq2.png)
+    > ![eq2](images/css/eq2.png)
+
 2. Each substructure has the same mode shape as its neighbors, but is vibrating in anti-phase with them, i.e.
 3. All other possible mode shapes
 

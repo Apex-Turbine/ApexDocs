@@ -13,7 +13,7 @@ Proprietary ABAQUS ODB libraries cannot be bundled with GageMap and must be acce
 - **`SdrConverter` (Current Releases)**: Requires ABAQUS runtime libraries from **Abaqus 2018 or newer** (verified up through **Abaqus 2021**). Earlier Abaqus versions are not supported by current `SdrConverter` builds.
 - **Legacy `ABA2SDR` Builds**: Compiled against **Abaqus 6.14-1** libraries and, on Windows, requires the **Visual Studio 2010 Runtime** and **Microsoft VS 2005 SP1 MFC Security Update**.
 
-<details>
+<details markdown="1">
 <summary>Required Abaqus 6.14-1 Shared Libraries (Linux &amp; Windows Reference)</summary>
 
 ### Linux (`.so`)

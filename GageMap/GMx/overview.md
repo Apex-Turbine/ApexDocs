@@ -70,13 +70,13 @@ Along the top left of the window is the GageMap menu. This is where projects can
 
 ![overview_FileMenu](images2/overview/overview_FileMenu.png)
 
-- - **Open Project**: - brings up the file open dialog for loading a [GMP](#gmp) file
-- - **Save Project**: - Saves any changes made to the current project
-- - **Save As**: - Opens a dialog box to save a copy of the current project as another name
-- - **About**: - Displays information about GageMap including version and license information
-- - **License Product**: - Change the license type, hostname or file in this dialogue. Also includes "Host ID" needed for creating licenses
-- - **License Agreement**: - Opens license Agreement
-- - **Preferences**: - Opens GageMap preferences. These preferences include operational settings for many of the GageMap tasks that are necessary for setting up projects.
-- - **Help Documentation**: - Opens this help document
-- - **Support**: - Includes quick links to Help Documentation, the APEX User Site (prefered method of support), and direct email contact to APEX.
-- - **Close Project**: - Closes the current Project
+- **Open Project**: brings up the file open dialog for loading a [GMP](#gmp) file
+- **Save Project**: Saves any changes made to the current project
+- **Save As**: Opens a dialog box to save a copy of the current project as another name
+- **About**: Displays information about GageMap including version and license information
+- **License Product**: Change the license type, hostname or file in this dialogue. Also includes "Host ID" needed for creating licenses
+- **License Agreement**: Opens license Agreement
+- **Preferences**: Opens GageMap preferences. These preferences include operational settings for many of the GageMap tasks that are necessary for setting up projects.
+- **Help Documentation**: Opens this help document
+- **Support**: Includes quick links to Help Documentation, the APEX User Site (prefered method of support), and direct email contact to APEX.
+- **Close Project**: Closes the current Project

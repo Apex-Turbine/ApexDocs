@@ -9,9 +9,10 @@ The SDR File Manager (SDR-FM) provides the following functionality:
 
 - Information regarding SDR file contents and basic model attributes.
 - Export of reduced SDR files that can contain any subset of the following:
-  * FE geometry via GageMap groups.
-  * Static load cases.
-  * Modes
+    * FE geometry via GageMap groups.
+    * Static load cases.
+    * Modes
+
 - Cyclic symmetric model expansion for arbitrary modes & sectors.
 - Export of cyclic symmetric virtual mode shapes
 - Generation of user defined static load cases via a combination of existing static load cases. Load cases may be pre-multiplied by any real valued scalar prior to summation.
@@ -179,7 +180,8 @@ After preparing the project and opening the SDR File Exporter window, the model 
 4. Verify that the SDR Storage Size does not exceed the space available on the output storage device. If it does exceed the space, select a mode, static load, or sensor and press the Remove button or reduce the amount of geometry that is exported. Continue removing items until the size is reduced to the required level.
 5. Verify that the GageMap Model Size does not exceed the amount of available memory. If it does exceed the requirement, select a mode, static load, or sensor and press the Remove button or reduce the amount of geometry that is exported. Continue removing items until the size is reduced to the required level.
 
-  > ![fm_export_model](images/sdrfm/fm_export_model.png)
+    > ![fm_export_model](images/sdrfm/fm_export_model.png)
+
 6. Select Next to continue.
 7. Enter or browse to a directory/filename to export the file.  Overwriting a loaded SDR files is not permitted.
 8. Select Export to export the file. A prompt is displayed asking if the model is to be exported again. Selecting Yes returns to the SDR File Exporter (step 1), selecting No exits the Exporter and returns to the SDR File Manager.
@@ -228,9 +230,9 @@ This option is used to combine modes from the project for export into a new SDR 
 5. Repeat 1-4 above as often as necessary.
 6. Select "Create"
 
-  > ![fm_shapes_op2_1](images/sdrfm/fm_shapes_op2_1.png)
-  >
-  > ![fm_shapes_op2_2](images/sdrfm/fm_shapes_op2_2.png)
+    > ![fm_shapes_op2_1](images/sdrfm/fm_shapes_op2_1.png)
+    >
+    > ![fm_shapes_op2_2](images/sdrfm/fm_shapes_op2_2.png)
 
 ### Create a Static Load Using Shape Arithmetic
 
@@ -243,7 +245,7 @@ This option is used to combine static load cases from the project for export int
 5. Repeat 1-4 above as often as necessary.
 6. Select "Create"
 
-  > ![fm_shapes_op3_1](images/sdrfm/fm_shapes_op3_1.png)
+    > ![fm_shapes_op3_1](images/sdrfm/fm_shapes_op3_1.png)
 
 ### Create a Virtual Mode Shape from a Cyclic Model
 
@@ -280,17 +282,17 @@ The following variables are available for virtual mode shape expansion:
 > [!NOTE]
 > Strains must be available in the project, therefore, must be imported from the FE results during conversion..
 
-1. Strain invariants (e <sub>eqv</sub> , Max principals)
+4. Strain invariants (e <sub>eqv</sub> , Max principals)
 
 > [!NOTE]
 > Stresses must be available in the project, therefore, must be imported from the FE results during conversion..
 
-1. Stress components *(sx, sy, sz, txy, tyz, tzx)*
+5. Stress components *(sx, sy, sz, txy, tyz, tzx)*
 
 > [!NOTE]
 > Stresses must be available in the project, therefore, must be imported from the FE results during conversion.
 
-1. Stress invariants (VonMises, Max principals)
+6. Stress invariants (VonMises, Max principals)
 
 > [!NOTE]
 > Stresses must be available in the project, therefore, must be imported from the FE results during conversion.
@@ -302,7 +304,7 @@ The virtual mode shape GUI is shown in Figure 7. The panel consists of a mode se
 3. Mass Normalize Output Mode: if yes then all output variables will be multiplied by 1/sqrt(N/2)
 4. Output Additional Information Mode:  if yes then an additional mode at the same frequency is output that contains the maximum value and the corresponding phase angle at which the maximum occurs. Due to limitations within the SDR file format these variables are stored in the Ux and Uy locations respectively. All other variables are zero.
 
-  > ![fm_shapes_op4_1](images/sdrfm/fm_shapes_op4_1.png)
+    > ![fm_shapes_op4_1](images/sdrfm/fm_shapes_op4_1.png)
 
 ### Add a Shape While Preserving Complex Cyclic Relationship
 

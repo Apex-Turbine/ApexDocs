@@ -7,9 +7,9 @@ The **SDR File Manager** (`SDRFM`) is the standalone inspection, model-reduction
 - **Model Inspection & Validation**: View node/element statistics, element-type breakdowns, external surface faces, material properties, shell thickness constants, modes, static load cases, sensors, and groups. Validate geometric compatibility (`1.0e-8` tolerance) before appending shapes from secondary `.sdr` files.
 - **Reduced `.sdr` Export & Trimming**: Export memory-efficient `.sdr` subsets containing selected modes, static load cases, sensors, and geometry trimmed via GageMap group (`.grp`) Boolean filters.
 - **Cyclic Symmetry Operations**:
-  - Expand cyclic-symmetric models to arbitrary sector lists around the rotation axis.
-  - Generate **virtual mode shapes** by searching phase angles (`0°`–`360°`) per node for maximum displacement, strain, or stress responses.
-  - Export phase-shifted and complementary (`90°`) mode pairs while preserving complex cyclic relationships.
+    - Expand cyclic-symmetric models to arbitrary sector lists around the rotation axis.
+    - Generate **virtual mode shapes** by searching phase angles (`0°`–`360°`) per node for maximum displacement, strain, or stress responses.
+    - Export phase-shifted and complementary (`90°`) mode pairs while preserving complex cyclic relationships.
 - **Shape Arithmetic & Scaling**: Combine multiple static load cases (real scalar multipliers) or modal shapes (real or complex scalar multipliers) via linear summation.
 - **User-Defined Shape & Temperature I/O**: Import and export ASCII/GBF user-defined nodal temperatures and static or modal displacements, rotations, engineering strains, and stresses.
 

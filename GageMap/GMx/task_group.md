@@ -30,15 +30,15 @@ Simple Groups can be created in GageMap from the "Grouping" tab. To create a cus
 
 Once multiple groups have been created, they can be edited together to create new groupings. The "Operation" section has a number of simple functions. These operations take existing groups and merge or separate them based on the options selected:
 
-- - **Intersect - This will take the group selected and create a new group that includes all nodes that overlap with the next group selected in the list.**: - Example: "Airfoil" INTERSECT "Disk" will create a group in the small section near the fillet region where the airfoil and disk overlap.
+- **Intersect - This will take the group selected and create a new group that includes all nodes that overlap with the next group selected in the list.**: Example: "Airfoil" INTERSECT "Disk" will create a group in the small section near the fillet region where the airfoil and disk overlap.
 
 ![group_example1](images2/group/group_example1.png)
 
-- - **Union - This will create a group including the groups selected and all of their overlapping nodes.**: - Example: "LeadingEdge" UNION "TrailingEdge" will create a group including both the leading edge and trailing edge of the blade.
+- **Union - This will create a group including the groups selected and all of their overlapping nodes.**: Example: "LeadingEdge" UNION "TrailingEdge" will create a group including both the leading edge and trailing edge of the blade.
 
 ![group_example2](images2/group/group_example2.png)
 
-- - **Except - This will include all nodes in the first selected group, minus the next selected group.**: - Example: "Airfoil" EXCEPT "LeadingEdge" will create a group that includes all of the airfoil minus the nodes on the leading edge.
+- **Except - This will include all nodes in the first selected group, minus the next selected group.**: Example: "Airfoil" EXCEPT "LeadingEdge" will create a group that includes all of the airfoil minus the nodes on the leading edge.
 
 ![group_example3](images2/group/group_example3.png)
 

@@ -266,10 +266,9 @@ The number of static load shapes in the loaded model.
 **Returns:**
 
 - A structure containing information about a node. This structure includes:
-
-  > - id: original index of the node
-  > - pos.x, pos.y, pos.z: geometric coordinates
-  > - normal.i, normal.j, normal.k: Node normals
+    - id: original index of the node
+    - pos.x, pos.y, pos.z: geometric coordinates
+    - normal.i, normal.j, normal.k: Node normals
 
 **Example:**
 
@@ -292,10 +291,9 @@ The number of static load shapes in the loaded model.
 **Returns:**
 
 - A structure containing information about a group. This structure includes:
-
-  > - name: name of the group, STRING
-  > - nnodes: How many nodes belong to the group, INTEGER
-  > - opcode: The and/or opcode of the group, INTEGER
+    - name: name of the group, STRING
+    - nnodes: How many nodes belong to the group, INTEGER
+    - opcode: The and/or opcode of the group, INTEGER
 
 **Example:**
 
@@ -355,50 +353,51 @@ An object containing the following items:
 > - temperature - The gage temperature, FLOAT
 > - modulus - The gage modulus, FLOAT
 > - type - The gage type, INTEGER
->
->   > - 1 - Strain Gage
->   > - 2 - ROS 3x90
->   > - 3 - ROS 3x135
->   > - 4 - Accelerometer
->   > - 5 - NSMS Spot
->   > - 6 - NSMS Cap
->   > - 7 - NSMS Line
->   > - 8 - NSMS Beam
+>     - 1 - Strain Gage
+>     - 2 - ROS 3x90
+>     - 3 - ROS 3x135
+>     - 4 - Accelerometer
+>     - 5 - NSMS Spot
+>     - 6 - NSMS Cap
+>     - 7 - NSMS Line
+>     - 8 - NSMS Beam
 > - pos
->
->   > - x - X coordinate, FLOAT
->   > - y - Y coordinate, FLOAT
->   > - z - Z coordinate, FLOAT
-> - dir
->
->   > - i - Gage sensing direction i, FLOAT
->   > - j - Gage sensing direction j, FLOAT
->   > - k - Gage sensing direction k, FLOAT
-> - dir90
->
->   > - i - Gage lateral direction i, FLOAT
->   > - j - Gage lateral direction j, FLOAT
->   > - k - Gage lateral direction k, FLOAT
-> - normal
->
->   > - i - Gage direction i, FLOAT
->   > - j - Gage direction j, FLOAT
->   > - k - Gage direction k, FLOAT
-> - - **mapping**: - - **center**: - x - X coordinate, FLOAT
+>     - x - X coordinate, FLOAT
 >     - y - Y coordinate, FLOAT
 >     - z - Z coordinate, FLOAT
->   - - **corner1**: - x - sensor corner coordinates X, FLOAT
->     - y - sensor corner coordinates Y, FLOAT
->     - z - sensor corner coordinates Z, FLOAT
->   - - **corner2**: - x - sensor corner coordinates X, FLOAT
->     - y - sensor corner coordinates Y, FLOAT
->     - z - sensor corner coordinates Z, FLOAT
->   - - **corner3**: - x - sensor corner coordinates X, FLOAT
->     - y - sensor corner coordinates Y, FLOAT
->     - z - sensor corner coordinates Z, FLOAT
->   - - **corner4**: - x - sensor corner coordinates X, FLOAT
->     - y - sensor corner coordinates Y, FLOAT
->     - z - sensor corner coordinates Z, FLOAT
+> - dir
+>     - i - Gage sensing direction i, FLOAT
+>     - j - Gage sensing direction j, FLOAT
+>     - k - Gage sensing direction k, FLOAT
+> - dir90
+>     - i - Gage lateral direction i, FLOAT
+>     - j - Gage lateral direction j, FLOAT
+>     - k - Gage lateral direction k, FLOAT
+> - normal
+>     - i - Gage direction i, FLOAT
+>     - j - Gage direction j, FLOAT
+>     - k - Gage direction k, FLOAT
+> - **mapping**:
+>     - **center**:
+>         - x - X coordinate, FLOAT
+>         - y - Y coordinate, FLOAT
+>         - z - Z coordinate, FLOAT
+>     - **corner1**:
+>         - x - sensor corner coordinates X, FLOAT
+>         - y - sensor corner coordinates Y, FLOAT
+>         - z - sensor corner coordinates Z, FLOAT
+>     - **corner2**:
+>         - x - sensor corner coordinates X, FLOAT
+>         - y - sensor corner coordinates Y, FLOAT
+>         - z - sensor corner coordinates Z, FLOAT
+>     - **corner3**:
+>         - x - sensor corner coordinates X, FLOAT
+>         - y - sensor corner coordinates Y, FLOAT
+>         - z - sensor corner coordinates Z, FLOAT
+>     - **corner4**:
+>         - x - sensor corner coordinates X, FLOAT
+>         - y - sensor corner coordinates Y, FLOAT
+>         - z - sensor corner coordinates Z, FLOAT
 
 **Example:**
 
@@ -430,53 +429,53 @@ An object containing the following items:
 - shape_index: Index of the load or mode (relative to type), INTEGER
 - variable: Displacement, strain or stress variable, INTEGER
 
-  > - Displacement/Rotation variables
-  >
-  >   > - 1 - Ux
-  >   > - 2 - Uy
-  >   > - 3 - Uz
-  >   > - 4 - Usum
-  >   > - 5 - Rx
-  >   > - 6 - Ry
-  >   > - 7 - Rz
-  >   > - 8 - Rsum
-  > - Strain/Stress variables
-  >
-  >   > - 11 - eeqv
-  >   > - 12 - ep1
-  >   > - 13 - ep3
-  >   > - 14 - ex
-  >   > - 15 - ey
-  >   > - 16 - ez
-  >   > - 17 - exy
-  >   > - 18 - eyz
-  >   > - 19 - ezx
-  >   > - 21 - seqv
-  >   > - 22 - sp1
-  >   > - 23 - sp3
-  >   > - 24 - sx
-  >   > - 25 - sy
-  >   > - 26 - sz
-  >   > - 27 - sxy
-  >   > - 28 - syz
-  >   > - 29 - szx
-  >   > - 31 - overall max strain, max(Eeqv or abs(E1) or abs(E3) or Ex or Ey or Ez or Yxy or Yyz or Yzx)
-  >   > - 32 - max invariant strain, max(Eeqv or abs(E1) or abs(E3))
-  >   > - 33 - max component strain, max(Ex or Ey or Ez or Yxy or Yyz or Yzx)
-  >   > - 34 - max principals strain, max(abs(E1)or abs(E3)
-  >   > - 41 - overall max stress, max(avm or abs(a1) or abs(a3) or ax or ay or az or Txy or Tyz or Tzx)
-  >   > - 42 - max invariant stress, max(avm or abs(a1) or abs(a3))
-  >   > - 43 - max component stress, max(ax or ay or az or Txy or Tyz or Tzx)
-  >   > - 44 - max principals stress, max(abs(a1) or abs(a3)
+    > - Displacement/Rotation variables
+    >
+    >   > - 1 - Ux
+    >   > - 2 - Uy
+    >   > - 3 - Uz
+    >   > - 4 - Usum
+    >   > - 5 - Rx
+    >   > - 6 - Ry
+    >   > - 7 - Rz
+    >   > - 8 - Rsum
+    > - Strain/Stress variables
+    >
+    >   > - 11 - eeqv
+    >   > - 12 - ep1
+    >   > - 13 - ep3
+    >   > - 14 - ex
+    >   > - 15 - ey
+    >   > - 16 - ez
+    >   > - 17 - exy
+    >   > - 18 - eyz
+    >   > - 19 - ezx
+    >   > - 21 - seqv
+    >   > - 22 - sp1
+    >   > - 23 - sp3
+    >   > - 24 - sx
+    >   > - 25 - sy
+    >   > - 26 - sz
+    >   > - 27 - sxy
+    >   > - 28 - syz
+    >   > - 29 - szx
+    >   > - 31 - overall max strain, max(Eeqv or abs(E1) or abs(E3) or Ex or Ey or Ez or Yxy or Yyz or Yzx)
+    >   > - 32 - max invariant strain, max(Eeqv or abs(E1) or abs(E3))
+    >   > - 33 - max component strain, max(Ex or Ey or Ez or Yxy or Yyz or Yzx)
+    >   > - 34 - max principals strain, max(abs(E1)or abs(E3)
+    >   > - 41 - overall max stress, max(avm or abs(a1) or abs(a3) or ax or ay or az or Txy or Tyz or Tzx)
+    >   > - 42 - max invariant stress, max(avm or abs(a1) or abs(a3))
+    >   > - 43 - max component stress, max(ax or ay or az or Txy or Tyz or Tzx)
+    >   > - 44 - max principals stress, max(abs(a1) or abs(a3)
+
 - min_max (OPTIONAL, default=0): Return maximum or minimum value. Only applies if arg3 is less than 11 (0=maximum 1=minimum) INTEGER
 - node_label (OPTIONAL, default=0): If > 0, the returned value is for the specified node. Otherwise, it will return the maximum shape value in the model. INTEGER
 
 **Returns:**
 
 - A structure containing max value information about the node found or specified. This structure includes:
-
-  > - nodeLabel: Label that was ultimately selected, INTEGER
-  > - nodeValue: Maximum value of the node, FLOAT
+    - nodeLabel: Label that was ultimately selected, INTEGER
+    - nodeValue: Maximum value of the node, FLOAT
 
 **Example:**
 
@@ -809,12 +808,13 @@ Set a particular view setting to true or false.
 
 - Setting = The setting to change, STRING
 
-  > Available settings(NOT case sensitive):
-  >
-  > - FACES - Draw the filled faces. ( Default: 1 )
-  > - LINES - Draw the "wires" outlining each face. ( Default: 1 )
-  > - NODES - Highlight and draw every node on the model. (Default: 0 )
-  > - NODE_LABELS - Whether to label each node with its associated index. ( Default: 0 )
+    > Available settings(NOT case sensitive):
+    >
+    > - FACES - Draw the filled faces. ( Default: 1 )
+    > - LINES - Draw the "wires" outlining each face. ( Default: 1 )
+    > - NODES - Highlight and draw every node on the model. (Default: 0 )
+    > - NODE_LABELS - Whether to label each node with its associated index. ( Default: 0 )
+
 - Value = New value for the setting, (0=off, 1=on), INTEGER
 
 **Example:**

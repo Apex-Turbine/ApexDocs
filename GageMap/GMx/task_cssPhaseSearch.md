@@ -9,6 +9,7 @@ GageMap allows for Strain Gage optimization and cyclic phase search (similar to 
 ## Complex Modes
 
 Two representations:
+
 - Individual modes (default)
 - Complex modes
 
@@ -17,11 +18,14 @@ Two representations:
 > - Both modes have same frequency
 > - Invariants available but computed for each individual mode
 
-- - **Magnitude & phase**: - Single mode, magnitude
-  - Phase available via “Model Export”
-  - Magnitude, 1st mode
-  - Phase, 2nd mode
-  - Invariants of vectors and tensors unavailable
-  - This representation is required for optimization on cyclic modes
-- - **Change format via Options -> Complex Modes**: - Use as complex (magnitude & phase)
-  - Use as individual modes
+- **Magnitude & phase**:
+    - Single mode, magnitude
+    - Phase available via “Model Export”
+    - Magnitude, 1st mode
+    - Phase, 2nd mode
+    - Invariants of vectors and tensors unavailable
+    - This representation is required for optimization on cyclic modes
+
+- **Change format via Options -> Complex Modes**:
+    - Use as complex (magnitude & phase)
+    - Use as individual modes

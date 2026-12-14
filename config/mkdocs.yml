@@ -47,6 +47,7 @@ markdown_extensions:
   - def_list
   - footnotes
   - md_in_html
+  - config.md_ol_start
   - tables
   - toc:
       permalink: true

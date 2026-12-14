@@ -93,14 +93,13 @@ Retrieves a structure containing node information related to fatigue assessment.
 **Returns:**
 
 - A structure containing all the fatigue information for the provided node. This structure includes:
-
-  > - nodeLabel: Node label for limiting or requested node, INTEGER
-  > - limit: Percent limit of the node, FLOAT
-  > - sstress: Percent limit of the node, FLOAT
-  > - vstress: Vibratory stress for limiting or requested node, FLOAT
-  > - temperature: Temperature for limiting or requested node, FLOAT
-  > - material: Fatigue material assigned to the limiting or requested node, STRING
-  > - group: Group limiting or requested node is assigned to, STRING
+    - nodeLabel: Node label for limiting or requested node, INTEGER
+    - limit: Percent limit of the node, FLOAT
+    - sstress: Percent limit of the node, FLOAT
+    - vstress: Vibratory stress for limiting or requested node, FLOAT
+    - temperature: Temperature for limiting or requested node, FLOAT
+    - material: Fatigue material assigned to the limiting or requested node, STRING
+    - group: Group limiting or requested node is assigned to, STRING
 
 **Example:**
 
@@ -144,13 +143,12 @@ MODESUP will make use of any static or dynamic adders set to the model groups. T
 3. For all nodes in each active group (Or, And Boolean) evaluate all superposition combinations. Retain the combination that produces the highest % of limit across all groups. This combination returned is identical to the mode scalars supplied in mode_scales but with the appropriate sign attached to each entry.
 4. Superposition combinations are evaluated using the static and dynamic types supplied in args 1 & 2. The static scale factor (static_scale) is a scalar to be applied to the static stress shape.
 5. Stress types:
-
-  > - Min Principal - the S3 invariant, applies only to static stress
-  > - Max Principal - the S1 invariant, applies only to static stress.
-  > - Max Principals - max(S1, S3), applies only to dynamic stress
-  > - VonMises - applies to both static and dynamic stress.
-  > - Aligned - alignment results in a transformation of the stress tensor. If align is specified as the static type, the static stress tensor is aligned with the dynamic max principal(s) direction. If align is specified as the dynamic type, alignment is either in the static min or max principal direction, depending on the static type. If both static and dynamic are set to aligned, then perform alignment in both directions and retain the alignment that produces the highest % of limit.
-  > - R-ratio - align (transform) either the static into dynamic or dynamic into static based on a comparison of static max or min principal to dynamic max principals. If static max (or abs(min)) principal > dynamic max principals then align dynamic into static otherwise align static into dynamic.
+    - Min Principal - the S3 invariant, applies only to static stress
+    - Max Principal - the S1 invariant, applies only to static stress.
+    - Max Principals - max(S1, S3), applies only to dynamic stress
+    - VonMises - applies to both static and dynamic stress.
+    - Aligned - alignment results in a transformation of the stress tensor. If align is specified as the static type, the static stress tensor is aligned with the dynamic max principal(s) direction. If align is specified as the dynamic type, alignment is either in the static min or max principal direction, depending on the static type. If both static and dynamic are set to aligned, then perform alignment in both directions and retain the alignment that produces the highest % of limit.
+    - R-ratio - align (transform) either the static into dynamic or dynamic into static based on a comparison of static max or min principal to dynamic max principals. If static max (or abs(min)) principal > dynamic max principals then align dynamic into static otherwise align static into dynamic.
 6. If any node in any group returns a dynamic stress limit of zero, MODESUP will exit with an error. A dynamic limit of zero indicates failure of the part due to the static stress. The log file will report the offending node. The user must either change the static load scale, remove the node from assessment and/or change the fatigue material properties assigned to that node.
 
 The results returned from MODESUP are those from the most limiting (highest % limit) node across all active groups. These results can be used to perform a downstream fatigue analysis under certain conditions. Summary of argument possibilities and their inherent limitations:
@@ -187,16 +185,15 @@ write = 1 implications:
 **Returns:**
 
 - Returns an object containing the following members for the most limiting node (highest % of limit):
-
-  > - MSF - Modal scale factors or mode amplitudes. An array of MSF values, float.
-  > - Group - Name of the group containing the limiting node, string.
-  > - Plimit - % Dynamic Limit, float.
-  > - Limit - Dynamic Limit, float.
-  > - Node - Node label, integer.
-  > - StaticStress - The static stress value, float. This is the value used to generate the limiting nodes' dynamic limit.
-  > - DynamicStress -  Dynamic Stress value, float
-  > - StaticType - Type of static stress (1=MAX PRINCIPAL, 2=VON MISES, 3=ALIGNED)
-  > - DynamicType - Type of dynamic stress (1=MAX PRINCIPALS, 2=VON MISES, 3=ALIGNED)
+    - MSF - Modal scale factors or mode amplitudes. An array of MSF values, float.
+    - Group - Name of the group containing the limiting node, string.
+    - Plimit - % Dynamic Limit, float.
+    - Limit - Dynamic Limit, float.
+    - Node - Node label, integer.
+    - StaticStress - The static stress value, float. This is the value used to generate the limiting nodes' dynamic limit.
+    - DynamicStress -  Dynamic Stress value, float
+    - StaticType - Type of static stress (1=MAX PRINCIPAL, 2=VON MISES, 3=ALIGNED)
+    - DynamicType - Type of dynamic stress (1=MAX PRINCIPALS, 2=VON MISES, 3=ALIGNED)
 
 **Example:**
 
