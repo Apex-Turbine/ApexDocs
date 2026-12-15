@@ -200,26 +200,26 @@
 
 - The following functions have been added:
 
-  > - GM.Sensors() function group:
-  >
-  >   > - **gage_perturb**: Perturbs gage at a given dx, dy, and dTheta.
-  >   > - **gage_perturb_X**: Perturbs gage at a specified dx
-  >   > - **gage_perturb_Y**: Perturbs gage at a specified dy
-  >   > - **gage_perturb_Theta**: perturbs gage at a specified dTheta
-  >   > - **gage_strain**: returns eX, eY, and eXY for given gage and mode
-  >   > - **gage_stress**: returns ex, eY, SigmaX, SigmaY, tauXY, vonmises, SigmaMax, SigmaMin, TauMax, and Theta for the given gage and mode
-  >   > - **gage_misplacement_coeffs**: Returns gage misplacement coefficients and fit statistics
-  >   > - **gage_misplacement_maxmins**: Returns the mislacement table seen in the sensor summary report at the specified mode for the given gage
-  >   > - **misplacement_prefs**: Can set or retrieve the gage misplacement bounds
-  > - GM.Fatigue() function group:
-  >
-  >   > - **limit_export**: Exports the scope limits file
-  > - GM.SDRFM() function group:
-  >
-  >   > - **nnodes**: returns the number of nodes in the model
-  >   > - **node**: returns info for the given node
-  >   > - **shape_info**: returns info for the given shape
-  >   > - **list_freq**: returns a list of the mode frequencies
+    > - GM.Sensors() function group:
+    >
+    >   > - **gage_perturb**: Perturbs gage at a given dx, dy, and dTheta.
+    >   > - **gage_perturb_X**: Perturbs gage at a specified dx
+    >   > - **gage_perturb_Y**: Perturbs gage at a specified dy
+    >   > - **gage_perturb_Theta**: perturbs gage at a specified dTheta
+    >   > - **gage_strain**: returns eX, eY, and eXY for given gage and mode
+    >   > - **gage_stress**: returns ex, eY, SigmaX, SigmaY, tauXY, vonmises, SigmaMax, SigmaMin, TauMax, and Theta for the given gage and mode
+    >   > - **gage_misplacement_coeffs**: Returns gage misplacement coefficients and fit statistics
+    >   > - **gage_misplacement_maxmins**: Returns the mislacement table seen in the sensor summary report at the specified mode for the given gage
+    >   > - **misplacement_prefs**: Can set or retrieve the gage misplacement bounds
+    > - GM.Fatigue() function group:
+    >
+    >   > - **limit_export**: Exports the scope limits file
+    > - GM.SDRFM() function group:
+    >
+    >   > - **nnodes**: returns the number of nodes in the model
+    >   > - **node**: returns info for the given node
+    >   > - **shape_info**: returns info for the given shape
+    >   > - **list_freq**: returns a list of the mode frequencies
 
 ## Version 3.6.4
 
@@ -257,44 +257,44 @@
 
 - Under fatigue().report_sensor() the following has been modified:
 
-  > - fatigue_sensor_strain_report
-  >
-  >   > 1. Cell Matrix with Dimension: num_fatigue_modes x num_fatigue_sensors
-  >   > 2. Each Cell contains the following 14 items:
-  >   >
-  >   >   > 1. Nodal Diameter (Integer) – Will always be zero if the model is non-cyclic
-  >   >   > 2. Modal Frequency (Real)
-  >   >   > 3. Amplitude (Real) – The amplitude at which the critical node reaches the fatigue limit
-  >   >   > 4. Nominal Vibratory Ratio (Real)
-  >   >   > 5. Nominal Vibratory Node (Integer)
-  >   >   > 6. Nominal Critical Ratio (Real)
-  >   >   > 7. Nominal Critical Node (Integer)
-  >   >   > 8. Nominal Limit (Real)
-  >   >   > 9. Minimum Vibratory Ratio (Real)
-  >   >   > 10. Minimum Critical Ratio (Real)
-  >   >   > 11. Minimum Limit (Integer)
-  >   >   > 12. Maximum Vibratory Ratio (Real)
-  >   >   > 13. Maximum Critical Ratio (Real)
-  >   >   > 14. Maximum Limit (Real)
-  > - fatigue_sensor_stress_report
-  >
-  >   > 1. Cell Matrix with Dimension: num_fatigue_modes x num_fatigue_sensors
-  >   > 2. Each Cell contains the following 14 items:
-  >   >
-  >   >   > 1. Nodal Diameter (Integer) – Will always be zero if the model is non-cyclic
-  >   >   > 2. Modal Frequency (Real)
-  >   >   > 3. Amplitude (Real) – The amplitude at which the critical node reaches the fatigue limit
-  >   >   > 4. Nominal Vibratory Ratio
-  >   >   > 5. Nominal Vibratory Node
-  >   >   > 6. Nominal Critical Ratio
-  >   >   > 7. Nominal Critical Node
-  >   >   > 8. Nominal Limit
-  >   >   > 9. Minimum Vibratory Ratio
-  >   >   > 10. Minimum Critical Ratio
-  >   >   > 11. Minimum Limit
-  >   >   > 12. Maximum Vibratory Ratio
-  >   >   > 13. Maximum Critical Ratio
-  >   >   > 14. Maximum Limit
+    > - fatigue_sensor_strain_report
+    >
+    >   > 1. Cell Matrix with Dimension: num_fatigue_modes x num_fatigue_sensors
+    >   > 2. Each Cell contains the following 14 items:
+    >   >
+    >   >   > 1. Nodal Diameter (Integer) – Will always be zero if the model is non-cyclic
+    >   >   > 2. Modal Frequency (Real)
+    >   >   > 3. Amplitude (Real) – The amplitude at which the critical node reaches the fatigue limit
+    >   >   > 4. Nominal Vibratory Ratio (Real)
+    >   >   > 5. Nominal Vibratory Node (Integer)
+    >   >   > 6. Nominal Critical Ratio (Real)
+    >   >   > 7. Nominal Critical Node (Integer)
+    >   >   > 8. Nominal Limit (Real)
+    >   >   > 9. Minimum Vibratory Ratio (Real)
+    >   >   > 10. Minimum Critical Ratio (Real)
+    >   >   > 11. Minimum Limit (Integer)
+    >   >   > 12. Maximum Vibratory Ratio (Real)
+    >   >   > 13. Maximum Critical Ratio (Real)
+    >   >   > 14. Maximum Limit (Real)
+    > - fatigue_sensor_stress_report
+    >
+    >   > 1. Cell Matrix with Dimension: num_fatigue_modes x num_fatigue_sensors
+    >   > 2. Each Cell contains the following 14 items:
+    >   >
+    >   >   > 1. Nodal Diameter (Integer) – Will always be zero if the model is non-cyclic
+    >   >   > 2. Modal Frequency (Real)
+    >   >   > 3. Amplitude (Real) – The amplitude at which the critical node reaches the fatigue limit
+    >   >   > 4. Nominal Vibratory Ratio
+    >   >   > 5. Nominal Vibratory Node
+    >   >   > 6. Nominal Critical Ratio
+    >   >   > 7. Nominal Critical Node
+    >   >   > 8. Nominal Limit
+    >   >   > 9. Minimum Vibratory Ratio
+    >   >   > 10. Minimum Critical Ratio
+    >   >   > 11. Minimum Limit
+    >   >   > 12. Maximum Vibratory Ratio
+    >   >   > 13. Maximum Critical Ratio
+    >   >   > 14. Maximum Limit
 
 ### Nastran Converter (NAS2SDR)
 
@@ -329,22 +329,21 @@
 - "gagemap" function group changed to "main" under GM function directive
 - Strain gage validation task added to Scripting as function group "validate()"
 - The following functions are available under the validation task function group:
-
-  > 1. load_ex(filename)
-  > 2. set_modes(modes)
-  > 3. run_validation(useMac,dxTol,dyTol,dthetaTol,shapeWeight)
-  > 4. mac()
-  > 5. mfdp()
-  > 6. mode_pairs()
-  > 7. results()
-  > 8. apply()
-  > 9. save_sga(filename)
-  > 10. ex_strains()
-  > 11. ex_frequencies()
-  > 12. gm_strains()
-  > 13. gm_frequencies()
-  > 14. ex_scaled()
-  > 15. loaded_gages()
+    1. load_ex(filename)
+    2. set_modes(modes)
+    3. run_validation(useMac,dxTol,dyTol,dthetaTol,shapeWeight)
+    4. mac()
+    5. mfdp()
+    6. mode_pairs()
+    7. results()
+    8. apply()
+    9. save_sga(filename)
+    10. ex_strains()
+    11. ex_frequencies()
+    12. gm_strains()
+    13. gm_frequencies()
+    14. ex_scaled()
+    15. loaded_gages()
 
 ### ANSYS Converter (ANSYS2SDR)
 
@@ -375,9 +374,8 @@
 - Corrects issue where the fatigue assessment would not display contours after the animation task had been run.
 - Corrects issue of reading in collections.
 - The following functions have been added to the collections task:
-
-  > 1. nrows()
-  > 2. ncols()
+    1. nrows()
+    2. ncols()
 
 ### ANSYS Converter (ANSYS2SDR)
 
@@ -402,9 +400,8 @@
 - MAT file export variable extended.
 - Note concerning optimization process for cyclic modes added to documentation.
 - File open dialog now only has the following loading options:
-
-  > 1. Load Shapes
-  > 2. Load Gages
+    1. Load Shapes
+    2. Load Gages
 - Issue involving crash for too long of a sensor name has been resolved.
 - Blade tip search now requires input of 2 axis.
 - License splash screen has been updated.
@@ -425,28 +422,26 @@
 - sdrfm.export_vmode issue has been resolved.
 - Scripting documentation has been updated
 - **NEW** features added:
-
-  > - gagemap.list_freq - lists frequencies and nodal diameters for each mode
-  > - sdrfm.group_info - returns group name, number of nodes, and opcode
-  > - sdrfm.ngages - returns number of gages
-  > - sdrfm.ngroups - returns number of groups
-  > - gagemap.gage_info & sdrfm.gage_info - returns sensor name, type, and location
-  > - gagemap.isRPM - returns true if the load case is RPM based
-  > - gagemap.getRPM - returns the RPM for the load case
-  > - optimize.quantity_optimize - sensor quantity optimization routine
-  > - optimize.apply_design - applies a design to the model
-  > - sensors.geom_remap - Hot/Cold geometry remapping of gages
+    - gagemap.list_freq - lists frequencies and nodal diameters for each mode
+    - sdrfm.group_info - returns group name, number of nodes, and opcode
+    - sdrfm.ngages - returns number of gages
+    - sdrfm.ngroups - returns number of groups
+    - gagemap.gage_info & sdrfm.gage_info - returns sensor name, type, and location
+    - gagemap.isRPM - returns true if the load case is RPM based
+    - gagemap.getRPM - returns the RPM for the load case
+    - optimize.quantity_optimize - sensor quantity optimization routine
+    - optimize.apply_design - applies a design to the model
+    - sensors.geom_remap - Hot/Cold geometry remapping of gages
 
 ### Ansys Converter
 
 **IMPORTANT PLEASE READ**
 
 - Cyclic Symmetry Conversion requirements are as follows:
-
-  > 1. A CDB file is required due to the CDB containing information for which the converter relies.
-  > 2. The CDB and RST **MUST** contain both the basic and duplicate sectors.
-  > 3. The RST **MUST** contain the solutions for **ALL** nodes and elements defined in the CDB.
-  > 4. **ALL** Geometry defined within the CDB **MUST** exist in the RST.
+    1. A CDB file is required due to the CDB containing information for which the converter relies.
+    2. The CDB and RST **MUST** contain both the basic and duplicate sectors.
+    3. The RST **MUST** contain the solutions for **ALL** nodes and elements defined in the CDB.
+    4. **ALL** Geometry defined within the CDB **MUST** exist in the RST.
 - Corrects issue found in converting shell elements.
 - Material properties loading issue has been resolved.
 - Issue loading temperture data using commands "BF,ALL" and "BFUNIF" has been resolved.

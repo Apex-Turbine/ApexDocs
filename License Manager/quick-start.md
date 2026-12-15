@@ -12,15 +12,15 @@ Follow one of the two deployment tracks below to activate a single-workstation n
 ### 1. Start the Local APEX LM Daemon
 
 - **Windows**: Confirm `ApexLMService` is running in **Services** (`services.msc`) or install/start it from an **elevated** PowerShell prompt:
-  ```powershell
-  ApexLM_Service.exe --install-service
-  ApexLM_Service.exe --start-service
-  ```
+    ```powershell
+    ApexLM_Service.exe --install-service
+    ApexLM_Service.exe --start-service
+    ```
 - **Linux**: Install and start `apexlm.service`:
-  ```bash
-  sudo ./ApexLM_Service --install-service
-  sudo ./ApexLM_Service --start-service
-  ```
+    ```bash
+    sudo ./ApexLM_Service --install-service
+    sudo ./ApexLM_Service --start-service
+    ```
 
 ### 2. Retrieve Your Host ID / License Request File
 
@@ -66,16 +66,16 @@ Floating pools require **APEX LM Server Daemon (`ApexLM_Server_Service`)** on a 
 
 1. Obtain a server-authorized Format Version 2 license (`"server": true`, bound to the server host MAC address) from **APEX**.
 2. On the license server host (elevated shell / `sudo`):
-   ```powershell
-   # Validate signature & server flag, and stage license for server startup
-   ApexLM_Server_Service.exe install-license "C:\path\to\server-license.json"
+    ```powershell
+    # Validate signature & server flag, and stage license for server startup
+    ApexLM_Server_Service.exe install-license "C:\path\to\server-license.json"
 
-   # Install and start the central OS service (binds TCP 27885)
-   ApexLM_Server_Service.exe install
-   ApexLM_Server_Service.exe start-service
-   ApexLM_Server_Service.exe status
-   ```
-   *(On Linux, run `sudo ./ApexLM_Server_Service install-license ...`, `sudo ./ApexLM_Server_Service install`, and `sudo ./ApexLM_Server_Service start-service`.)*
+    # Install and start the central OS service (binds TCP 27885)
+    ApexLM_Server_Service.exe install
+    ApexLM_Server_Service.exe start-service
+    ApexLM_Server_Service.exe status
+    ```
+    *(On Linux, run `sudo ./ApexLM_Server_Service install-license ...`, `sudo ./ApexLM_Server_Service install`, and `sudo ./ApexLM_Server_Service start-service`.)*
 3. Ensure the server firewall permits inbound TCP traffic on **`27885`** (`APEXLM_SERVER_PORT`, and `27886` if using `APEXLM_SERVER_LISTEN`) from authorized workstation subnets.
 4. Optionally open **`http://127.0.0.1:27888/`** on the server host (or via SSH local port forward) to inspect active **Records**, **Usage**, and **Clients**.
 
@@ -83,10 +83,10 @@ Floating pools require **APEX LM Server Daemon (`ApexLM_Server_Service`)** on a 
 
 1. On the client workstation, open **`http://127.0.0.1:27887/#config`** (via **ApexLM Tray -> Open Configuration**).
 2. Under **Settings**:
-   - **Service mode** (`SERVER_MODE`): Select **Passthrough**.
-   - **License server host** (`PT_HOST`): Enter the server's hostname or IP address (for example `licserver.corp.local`).
-   - **License server port** (`PT_PORT`): Keep **`27885`** (unless customized via `APEXLM_SERVER_PORT`).
-   - *(Optional)* **Proxy address / port** (`PROXY_IP`, `PROXY_PORT`): Complete only if traffic routes through an outbound proxy.
+    - **Service mode** (`SERVER_MODE`): Select **Passthrough**.
+    - **License server host** (`PT_HOST`): Enter the server's hostname or IP address (for example `licserver.corp.local`).
+    - **License server port** (`PT_PORT`): Keep **`27885`** (unless customized via `APEXLM_SERVER_PORT`).
+    - *(Optional)* **Proxy address / port** (`PROXY_IP`, `PROXY_PORT`): Complete only if traffic routes through an outbound proxy.
 
 
     ![ApexLM Administration — Passthrough settings](images/lm-passthrough.jpg)

@@ -17,6 +17,7 @@ Both linear static (`ANTYPE,STATIC`) and modal (`ANTYPE,MODAL`) solutions are su
 3. `C:\Program Files\ANSYS Inc\${ANSYS_VER}\tp\IntelCompiler\2019.3.203\winx64`
 
 Verify that the first directory contains:
+
 - **ANSYS 2021 R1 and above**: `CadoeKernel.dll` and `CadoeReader.dll` (or Linux `.so` equivalents)
 - **ANSYS 2019 R2 to 2020 R2**: `CadoeCore.dll`
 
@@ -109,8 +110,8 @@ Verify that the first directory contains:
 ## Non-Linear & Cyclic Symmetry Notes
 
 - **Non-Linear (`NLGEOM,ON`) Pre-Stressed Models**:
-  - In `SdrConverter`, enable **Apply Non-Linear Geometry** and point **File Index** / **Shape Index** to the non-linear static load step so pre-stressed modal results align with the deformed base geometry.
-  - In legacy `ANSYS2SDR`, supply the undeformed `.cdb`, **one and only one** non-linear static `.rst` (or enable geometry comparison relaxation), followed by pre-stressed modal `.rst` files.
+    - In `SdrConverter`, enable **Apply Non-Linear Geometry** and point **File Index** / **Shape Index** to the non-linear static load step so pre-stressed modal results align with the deformed base geometry.
+    - In legacy `ANSYS2SDR`, supply the undeformed `.cdb`, **one and only one** non-linear static `.rst` (or enable geometry comparison relaxation), followed by pre-stressed modal `.rst` files.
 - **Cyclic Symmetry Models**:
-  - Must contain both basic and duplicate sectors and complete node/element solutions across the sector geometry.
-  - In legacy `ANSYS2SDR`, a `.cdb` file matching all `.rst` nodes and elements is required for cyclic symmetry extraction.
+    - Must contain both basic and duplicate sectors and complete node/element solutions across the sector geometry.
+    - In legacy `ANSYS2SDR`, a `.cdb` file matching all `.rst` nodes and elements is required for cyclic symmetry extraction.

@@ -22,12 +22,12 @@ The `SdrConverter` graphical interface operates as a three-step wizard:
 
 1. **Page 1 — Solver Selection**: Choose `Ansys (.RST)`, `Abaqus (.ODB)`, `MSC Nastran (.OP2)`, or `NX Nastran (.OP2)` and click **Next**.
 2. **Page 2 — Files, Options & Conversion List**:
-   - Specify input result file(s) (`RST` list for ANSYS, `ODB` for ABAQUS, `OP2` for NASTRAN) and the destination `.sdr` output path.
-   - Toggle solver-specific conversion options (stress/strain loading, first-order surface faces, local coordinate systems, cyclic symmetry, custom mode subsets, or non-linear geometry).
-   - Click **Add To Conversion List** to stage one or more jobs (each output `.sdr` path in the queue must be unique). Click **Convert** to launch the queue.
+      - Specify input result file(s) (`RST` list for ANSYS, `ODB` for ABAQUS, `OP2` for NASTRAN) and the destination `.sdr` output path.
+      - Toggle solver-specific conversion options (stress/strain loading, first-order surface faces, local coordinate systems, cyclic symmetry, custom mode subsets, or non-linear geometry).
+      - Click **Add To Conversion List** to stage one or more jobs (each output `.sdr` path in the queue must be unique). Click **Convert** to launch the queue.
 3. **Page 3 — Progress & Output Logs**:
-   - Conversions execute sequentially in the background while tracking per-job progress bars and live log output.
-   - Each job automatically writes a timestamped log file (`<sdr_basename>-dd-MM-yy-hh-mm-ss-zzz.log`) alongside the output `.sdr` file.
+      - Conversions execute sequentially in the background while tracking per-job progress bars and live log output.
+      - Each job automatically writes a timestamped log file (`<sdr_basename>-dd-MM-yy-hh-mm-ss-zzz.log`) alongside the output `.sdr` file.
 
 ---
 
@@ -47,8 +47,8 @@ Automated workflows can invoke the same converter libraries (`AnsysLib`, `Abaqus
 
 - **Required vs. Optional Solution Fields**: Nodal **displacements** are required for every static load case and mode shape. Nodal **strains and stresses** are optional (disabling them produces smaller `.sdr` files and causes GageMap to compute nodal strains/stresses directly from displacements and material properties), though importing solver stresses/strains is strongly recommended for **shell elements**.
 - **Elastic vs. Total Strains**:
-  - **ANSYS** and **ABAQUS** (`EE`) import **elastic** strains.
-  - **NASTRAN** imports **total** strains.
+    - **ANSYS** and **ABAQUS** (`EE`) import **elastic** strains.
+    - **NASTRAN** imports **total** strains.
 - **Coordinate Systems**: By default, element strains and stresses are transformed into the **global Cartesian** coordinate system before nodal averaging. Enable **Maintain Local Coordinate System (Strains / Stresses)** to preserve element material/coordinate orientations (`ESYS` / local CSYS).
 - **First-Order Face Option**: Selecting **Use First Order Types for Elements** forces parabolic solid/shell elements (e.g., 20-node bricks, 10-node tetrahedra) to generate linear (4-node / 3-node) surface faces, eliminating mid-side interpolation artifacts on complex curved faces.
 - **Surface Detection & Shell Thickness**: Free external faces are identified automatically for sensor placement. For ANSYS shells, thickness must be defined via `REAL` constants rather than section (`SECTYPE`) definitions, and both top and bottom surface results (not mid-plane) are required when importing shell stresses/strains.

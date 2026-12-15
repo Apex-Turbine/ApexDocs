@@ -3,16 +3,16 @@
 Tracking Plots display the collected spectral peak responses in one or more
 frequency bands from one or more channels. These plots:
 
-> - Require the selection of the following items on the [plotcreate-link](#plotcreate-link) tab
->   before adding them to the plot grid:
+> - Require the selection of the following items on the [Plot Creation](plotcreate.md) tab
+>     before adding them to the plot grid:
 >
->   > - One or more primary data channels.
->   > - One optional X axis reference parameter or channel stat.
->   > - One phase reference channel or speed parameter.
-> - Do **not** extend the [plotmenu-link](#plotmenu-link) with additional choices.
-> - Add an extra page to the [plotsetup-link](#plotsetup-link) dialog with tracking plot specific settings.
+>     - One or more primary data channels.
+>     - One optional X axis reference parameter or channel stat.
+>     - One phase reference channel or speed parameter.
+> - Do **not** extend the [Plot Menu](plotmenu.md) with additional choices.
+> - Add an extra page to the [Plot Setup](plotsetup.md) dialog with tracking plot specific settings.
 > - Provide **no** additional user interaction mechanisms beyond the 'standard' ones
->   described in the [plotactions-link](#plotactions-link) section.
+>     described in the [Plot Interactions](plotactions.md) section.
 
 ![Example Tracking Plot](../images/plots/images/ptypetracking-f55dae38.png)
 

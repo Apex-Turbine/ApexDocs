@@ -137,31 +137,29 @@ Sets the reporting preferences for use with sensor reports and optimization opti
 **Arguments:**
 
 - strain_type = reporting strain type, INTEGER
-
-  > - 1  - Overall Max (Eoa = max(Eeqv or abs(E1) or abs(E3) or Ex or Ey or Ez or Exy or Eyz or Ezx))
-  > - 2  - Max Invariant (Einv = max(Eeqv or abs(E1) or abs(E3)))
-  > - 3  - Max Component (Ec = max(Ex or Ey or Ez or Exy or Eyz or Ezx))
-  > - 4  - Equivalent (Eeqv)
-  > - 5  - Max Principals (E1,3 = max(abs(E1)or abs(E3))
-  > - 6  - X Component (Ex)
-  > - 7  - Y Component (Ey)
-  > - 8  - Z Component (Ez)
-  > - 9  - XY Shear (Exy)
-  > - 10 - YZ Shear (Eyz)
-  > - 11 - ZX Shear (Ezx)
+    - 1  - Overall Max (Eoa = max(Eeqv or abs(E1) or abs(E3) or Ex or Ey or Ez or Exy or Eyz or Ezx))
+    - 2  - Max Invariant (Einv = max(Eeqv or abs(E1) or abs(E3)))
+    - 3  - Max Component (Ec = max(Ex or Ey or Ez or Exy or Eyz or Ezx))
+    - 4  - Equivalent (Eeqv)
+    - 5  - Max Principals (E1,3 = max(abs(E1)or abs(E3))
+    - 6  - X Component (Ex)
+    - 7  - Y Component (Ey)
+    - 8  - Z Component (Ez)
+    - 9  - XY Shear (Exy)
+    - 10 - YZ Shear (Eyz)
+    - 11 - ZX Shear (Ezx)
 - stress_type = reporting stress type, INTEGER
-
-  > - 1  - Overall Max (Soa = max(Svm or abs(S1) or abs(S3) or Sx or Sy or Sz or Sxy or Syz or Szx))
-  > - 2  - Max Invariant (Sinv = max(Svm or abs(S1) or abs(S3)))
-  > - 3  - Max Component (Sc = max(Sx or Sy or Sz or Sxy or Syz or Szx))
-  > - 4  - Von Mises (Svm)
-  > - 5  - Max Principals (S1,3 = max(abs(S1) or abs(S3))
-  > - 6  - X Component (Sx)
-  > - 7  - Y Component (Sy)
-  > - 8  - Z Component (Sz)
-  > - 9  - XY Shear (Sxy)
-  > - 10 - YZ Shear (Syz)
-  > - 11 - ZX Shear (Szx)
+    - 1  - Overall Max (Soa = max(Svm or abs(S1) or abs(S3) or Sx or Sy or Sz or Sxy or Syz or Szx))
+    - 2  - Max Invariant (Sinv = max(Svm or abs(S1) or abs(S3)))
+    - 3  - Max Component (Sc = max(Sx or Sy or Sz or Sxy or Syz or Szx))
+    - 4  - Von Mises (Svm)
+    - 5  - Max Principals (S1,3 = max(abs(S1) or abs(S3))
+    - 6  - X Component (Sx)
+    - 7  - Y Component (Sy)
+    - 8  - Z Component (Sz)
+    - 9  - XY Shear (Sxy)
+    - 10 - YZ Shear (Syz)
+    - 11 - ZX Shear (Szx)
 - strain_threshold = strain threshold, FLOAT (0.0 - 1.0)
 - report_group (OPTIONAL) = normalize to group name, STRING
 
@@ -184,34 +182,35 @@ Performs a phase sweep of the sensor response. Applies only to complex mode shap
 - phase, phase increment (degrees), FLOAT
 - search_variable, INTEGER
 
-  > - Displacement/Rotation Variables
-  >
-  >   > - 1 - Ux
-  >   > - 2 - Uy
-  >   > - 3 - Uz
-  >   > - 4 - Usum
-  >   > - 5 - Rx
-  >   > - 6 - Ry
-  >   > - 7 - Rz
-  >   > - 8 - Rsum
-  > - Strain/Stress Variables
-  >
-  >   > - 9 - eeqv
-  >   > - 10 - ep1
-  >   > - 11 - ex
-  >   > - 12 - ey
-  >   > - 13 - ez
-  >   > - 14 - exy
-  >   > - 15 - eyz
-  >   > - 16 - ezx
-  >   > - 17 - seqv
-  >   > - 18 - sp1
-  >   > - 19 - sx
-  >   > - 20 - sy
-  >   > - 21 - sz
-  >   > - 22 - sxy
-  >   > - 23 - syz
-  >   > - 24 - szx
+    > - Displacement/Rotation Variables
+    >
+    >   > - 1 - Ux
+    >   > - 2 - Uy
+    >   > - 3 - Uz
+    >   > - 4 - Usum
+    >   > - 5 - Rx
+    >   > - 6 - Ry
+    >   > - 7 - Rz
+    >   > - 8 - Rsum
+    > - Strain/Stress Variables
+    >
+    >   > - 9 - eeqv
+    >   > - 10 - ep1
+    >   > - 11 - ex
+    >   > - 12 - ey
+    >   > - 13 - ez
+    >   > - 14 - exy
+    >   > - 15 - eyz
+    >   > - 16 - ezx
+    >   > - 17 - seqv
+    >   > - 18 - sp1
+    >   > - 19 - sx
+    >   > - 20 - sy
+    >   > - 21 - sz
+    >   > - 22 - sxy
+    >   > - 23 - syz
+    >   > - 24 - szx
+
 - norm = Mass normalization, (1=true, 0=false), INTEGER
 
 **Returns:**
@@ -247,21 +246,19 @@ Determine the isoparametric coordinates for the center & corners of each gage sa
 Limitations/Restrictions/Assumptions:
 
 1. The following (3-D) element types are supported:
-
-  > - Linear tetrahedral - 4 nodes.
-  > - Linear wedge - 6 nodes.
-  > - Linear hexahedral - 8 nodes.
-  > - Quadratic tetrahedral - 10 nodes.
-  > - Quadratic wedge - 15 nodes.
-  > - Quadratic hexahedral - 20 nodes.
+    - Linear tetrahedral - 4 nodes.
+    - Linear wedge - 6 nodes.
+    - Linear hexahedral - 8 nodes.
+    - Quadratic tetrahedral - 10 nodes.
+    - Quadratic wedge - 15 nodes.
+    - Quadratic hexahedral - 20 nodes.
 2. The finite element properties in both models are required to be identical. The following will be verified:
-
-  > - Number of nodes.
-  > - Node indices/labels.
-  > - Number of elements.
-  > - Element indices/labels.
-  > - Element connectivity.
-  > - Number of faces.
+    - Number of nodes.
+    - Node indices/labels.
+    - Number of elements.
+    - Element indices/labels.
+    - Element connectivity.
+    - Number of faces.
 3. The curvature of the geometry between SDR files is not significant such that the new gage positions on the "to_filename" SDR file will not map.
 4. Only strain gage sensors are supported. All other sensor types will be ignored.
 5. All gages resident in the SDR "from_filename" are re-mapped.
@@ -299,8 +296,9 @@ Limitations/Restrictions/Assumptions:
 **Arguments:**
 
 - sensor_index, INTEGER
-- - **mode_type, INTEGER**: - 1  - DYNAMIC
-  - 2  - STATIC
+- **mode_type, INTEGER**:
+    - 1  - DYNAMIC
+    - 2  - STATIC
 - mode_index, INTEGER
 
 **Returns:**
@@ -330,8 +328,9 @@ Any of the above data members may be accessed using the standard C++ method of a
 **Arguments:**
 
 - sensor_index, INTEGER
-- - **mode_type, INTEGER**: - 1  - DYNAMIC
-  - 2  - STATIC
+- **mode_type, INTEGER**:
+    - 1  - DYNAMIC
+    - 2  - STATIC
 - mode_index, INTEGER
 
 **Returns:**
@@ -368,7 +367,7 @@ Any of the above data members may be accessed using the standard C++ method of a
 **Arguments:**
 
 - sensor_index, INTEGER
-- - **mode_type, INTEGER**: - 1  - DYNAMIC
+- **mode_type, INTEGER**: 1  - DYNAMIC
 - mode_index, INTEGER
 
 **Returns:**
@@ -402,7 +401,7 @@ Any of the above data members may be accessed using the standard C++ method of a
 **Arguments:**
 
 - sensor_index, INTEGER
-- - **mode_type, INTEGER**: - 1  - DYNAMIC
+- **mode_type, INTEGER**: 1  - DYNAMIC
 - mode_index, INTEGER
 
 **Returns:**
@@ -410,14 +409,17 @@ Any of the above data members may be accessed using the standard C++ method of a
 Returns an object which can be accessed for 7 data members:
 
 - norm  : Normalized nominal
-- - **max**: - maxNorm : Normalized maximum
-  - maxXoffset : Maximum normalized offset X
-  - maxYoffset : Maximum normalized offset Y
-  - maxToffset : Maximum normalized offset Theta
-- - **min**: - minNorm : Normalized minimum
-  - minXoffset : Minimum normalized offset X
-  - minYoffset : Minimum normalized offset Y
-  - minToffset : Minimum normalized offset Theta
+- **max**:
+    - maxNorm : Normalized maximum
+    - maxXoffset : Maximum normalized offset X
+    - maxYoffset : Maximum normalized offset Y
+    - maxToffset : Maximum normalized offset Theta
+
+- **min**:
+    - minNorm : Normalized minimum
+    - minXoffset : Minimum normalized offset X
+    - minYoffset : Minimum normalized offset Y
+    - minToffset : Minimum normalized offset Theta
 
 Any of the above data members may be accessed using the standard C++ method of a dot (.) followed by the member.
 

@@ -14,7 +14,7 @@ As of version 3.0, this is distributed as a separate application. Installation r
 > [!NOTE]
 > As of January 2015, The previously available link provided by Simulia for the Abaqus library downloads has been removed.
 
-1. **(WINDOWS ONLY) Microsoft's VS 2005 SP1 MFC Security Update:** This can be located [here](http://www.microsoft.com/en-us/download/details.aspx?id=26347).
+2. **(WINDOWS ONLY) Microsoft's VS 2005 SP1 MFC Security Update:** This can be located [here](http://www.microsoft.com/en-us/download/details.aspx?id=26347).
 
 ## ELEMENTS
 
@@ -90,7 +90,8 @@ In order to convert any model using the converter, follow the steps below.
 
 1. The **ABA2SDR Conversion Report** window should appear with the **Summary** tab selected. ( see Figure below )  This is a  display for the entirety of the conversion process.
 
-  > ![aba_report](images/aba2sdr/aba_report.png)
+    > ![aba_report](images/aba2sdr/aba_report.png)
+
 2. Depending on the size of the model, the conversion process may take a considerable amount of time - especially if the database (ODB) needs to be converted for compatibility with the current ABAQUS API. The log file provides the status of the conversion process.
 
 ## Converter Options

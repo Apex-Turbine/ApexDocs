@@ -7,14 +7,14 @@ band will always be the standard 15.625Hz center frequency one (1000Hz/64), the
 available top frequency band will be determined based on the sample rate of the
 channel. These plots:
 
-> - Require the selection of the following items on the [plotcreate-link](#plotcreate-link) tab
->   before adding them to the plot grid:
+> - Require the selection of the following items on the [Plot Creation](plotcreate.md) tab
+>     before adding them to the plot grid:
 >
->   > - One or more primary data channels.
-> - Extend the [plotmenu-link](#plotmenu-link) with an additional sub-menu described below.
-> - Do **not** add extra pages to the [plotsetup-link](#plotsetup-link) dialog.
+>     - One or more primary data channels.
+> - Extend the [Plot Menu](plotmenu.md) with an additional sub-menu described below.
+> - Do **not** add extra pages to the [Plot Setup](plotsetup.md) dialog.
 > - Provide **no** additional user interaction mechanisms beyond the 'standard' ones
->   described in the [plotactions-link](#plotactions-link) section.
+>     described in the [Plot Interactions](plotactions.md) section.
 
 ![Example Octave Plot and Menu](../images/plots/images/ptypeoctave-0f102181.png)
 

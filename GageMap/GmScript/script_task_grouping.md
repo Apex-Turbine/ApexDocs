@@ -55,11 +55,10 @@ Changes the group function Boolean type.
 
 - group_name = group name, STRING (case-insensitive)
 - function = group Boolean function, INTEGER
-
-  > - 0 - Disabled
-  > - 1 - AND
-  > - 2 - OR
-  > - 3 - NOT
+    - 0 - Disabled
+    - 1 - AND
+    - 2 - OR
+    - 3 - NOT
 - filename: Filename (without path) that should be saved out.
 
 **Example:**

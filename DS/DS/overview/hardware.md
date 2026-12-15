@@ -28,39 +28,39 @@ Different types of ADCs (Analog to Digital Converters) are supported in
 this mode, below is a comparison of their features:
 
 - **Multiplexed ADCs**: These are devices that have a single analog to
-  digital converter and a switching circuitry that multiplexes the
-  input of this converter between multiple channels. Typical features:
-  - Least expensive, but also the lowest quality input option.
-  - Up to 128 channels per device, 14 or 16 bit precision, up to a few
-    million samples per second aggregate sample rate.
-  - Channel count vs. bandwidth trade-offs are possible as the
-    available bandwidth is distributed between channels.
-  - Not suitable for phase measurements as each channel is sampled at
-    a different time.
-  - No anti-aliasing.
+    digital converter and a switching circuitry that multiplexes the
+    input of this converter between multiple channels. Typical features:
+    - Least expensive, but also the lowest quality input option.
+    - Up to 128 channels per device, 14 or 16 bit precision, up to a few
+        million samples per second aggregate sample rate.
+    - Channel count vs. bandwidth trade-offs are possible as the
+        available bandwidth is distributed between channels.
+    - Not suitable for phase measurements as each channel is sampled at
+        a different time.
+    - No anti-aliasing.
 - **Simultaneous sampling ADCs**: These devices have an independent
-  analog to digital converter for each channel. Typical features:
-  - Moderately expensive.
-  - Up to 64 channels per device, typically 16 bit precision, up to
-    500kHz sample rate.
-  - Highest quality data input (less noise, better linearity, etc.).
-  - Suitable for phase measurements as each channel is sampled at the
-    same time.
-  - No anti-aliasing.
+    analog to digital converter for each channel. Typical features:
+    - Moderately expensive.
+    - Up to 64 channels per device, typically 16 bit precision, up to
+        500kHz sample rate.
+    - Highest quality data input (less noise, better linearity, etc.).
+    - Suitable for phase measurements as each channel is sampled at the
+        same time.
+    - No anti-aliasing.
 - **Sigma-delta ADCs**: These devices have an independent high speed but low
-  bit count (typically 12 or less) analog to digital converter for each
-  channel. The input signal is sampled at some multiple of the final sample
-  rate and digitally filtered to provide a more accurate (higher bit count) but
-  lower frequency output. Features:
-  - Most expensive.
-  - Up to 32 channels per device, 16..24 bit precision, up to 200kHz
-    sample rate.
-  - Typically more noisy than simultaneous sampling ADCs.
-  - Suitable for phase measurements as each channel is sampled at the
-    same time.
-  - Provides anti-aliasing.
-  - The effect of the anti-aliasing filter is typically visible near
-    the Nyquist rate (starting between 80..95% of Nyquist).
+    bit count (typically 12 or less) analog to digital converter for each
+    channel. The input signal is sampled at some multiple of the final sample
+    rate and digitally filtered to provide a more accurate (higher bit count) but
+    lower frequency output. Features:
+    - Most expensive.
+    - Up to 32 channels per device, 16..24 bit precision, up to 200kHz
+        sample rate.
+    - Typically more noisy than simultaneous sampling ADCs.
+    - Suitable for phase measurements as each channel is sampled at the
+        same time.
+    - Provides anti-aliasing.
+    - The effect of the anti-aliasing filter is typically visible near
+        the Nyquist rate (starting between 80..95% of Nyquist).
 
 The input circuitry of some analog to digital converters is not suitable
 for interfacing them directly to common dynamic sensor types (strain

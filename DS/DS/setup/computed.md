@@ -8,7 +8,7 @@ parameters whose data is computed by evaluating an arithmetic expression.
 *Setup Editor Computed tab*
 
 The computed channel and parameter counts are editable in the
-[setupcommon-link](#setupcommon-link) area of the editor. The expression evaluator supports:
+[Common Settings](common.md) area of the editor. The expression evaluator supports:
 
 > - The usual arithmetic operators (add, subtract, multiply, divide, power).
 > - Channel, parameter and channel stat operands.
@@ -51,4 +51,4 @@ be enclosed in curly braces ({}).
 > - The sample ratio of computed channels is not directly settable. It will be
 >   set to the highest sample ratio of all expression operands.
 > - The type of all computed channels is "DC Signal".
-> - The type of computed parameters is settable on the [setupparams-link](#setupparams-link).
+> - The type of computed parameters is settable on the [Parameters Tab](parameters.md).

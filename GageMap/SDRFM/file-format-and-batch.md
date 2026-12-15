@@ -28,9 +28,9 @@ Whenever shapes are loaded from a secondary `.sdr` file (**Shapes > Load from SD
 
 1. **Entity Counts**: `nnodes`, `nelems`, `nfaces`, `nmatprop`, and `nreals` must match exactly.
 2. **Nodal Geometry**: Every node is compared index-by-index for:
-   - `origidx` (original FE node ID)
-   - Coordinates ($|x_1 - x_2| \le 1.0\times 10^{-8}$, $|y_1 - y_2| \le 1.0\times 10^{-8}$, $|z_1 - z_2| \le 1.0\times 10^{-8}$)
-   - `temperature` and `nstress` (stress layer count)
+      - `origidx` (original FE node ID)
+      - Coordinates ($|x_1 - x_2| \le 1.0\times 10^{-8}$, $|y_1 - y_2| \le 1.0\times 10^{-8}$, $|z_1 - z_2| \le 1.0\times 10^{-8}$)
+      - `temperature` and `nstress` (stress layer count)
 3. **Elements**: Matching original element ID (`origeidx`), corner count, material index (`matnum`), and real-constant/thickness index (`realnum`).
 4. **Materials & Real Constants**: Matching `aniflag`, temperature count, temperature points, elastic/shear/Poisson constants (within `1.0e-8`), and thickness values.
 
@@ -59,6 +59,7 @@ end
 ```
 
 Key `GM.sdrfm()` methods include:
+
 - **Load & Inspect**: `open`, `save`, `load_shapes`, `load_sensors_sga`, `load_sensors_sdr`, `load_groups`, `nshapes`, `nmodes`, `nloads`, `ngages`, `ngroups`, `nnodes`, `node`, `mshape_info`, `mlist_freq`, `max_phase`.
 - **Shape Export & Manipulation**: `export_shape`, `export_nshapes`, `export_vmode`, `export_cssmode`, `export_arithadd`, `export_arithdone`, `export_removeshape`.
 - **Geometry Reduction & Cyclic Expansion**: `export_trim`, `export_expand`, `export_expand_clr`, `export_expand_opt`, `export_model`.
@@ -69,10 +70,10 @@ Key `GM.sdrfm()` methods include:
 `SDRDump` (`SDRDump.exe` / `SDRDump`) is a dedicated companion utility for extracting raw numerical arrays from any `.sdr` file into external analysis formats:
 
 - **Export Formats**:
-  - **CSV (`.csv`)** — Comma-separated tables
-  - **Text (`.txt`)** — Formatted ASCII report
-  - **MATLAB Script (`.m`)** — MATLAB ASCII array definitions
-  - **MATLAB Binary (`.mat`)** — Native MATLAB binary file (requires MATLAB `libmat` on `PATH` / `LD_LIBRARY_PATH`)
+    - **CSV (`.csv`)** — Comma-separated tables
+    - **Text (`.txt`)** — Formatted ASCII report
+    - **MATLAB Script (`.m`)** — MATLAB ASCII array definitions
+    - **MATLAB Binary (`.mat`)** — Native MATLAB binary file (requires MATLAB `libmat` on `PATH` / `LD_LIBRARY_PATH`)
 - **Selectable Data Blocks**: Node indices/normals/temperatures, face indices/normals/center strains, element node/face connectivity, sensor definitions, material properties, mode eigenvalues/eigenvectors/strains/stresses, static load eigenvalues/eigenvectors/strains/stresses, mean-stress aligned tensors, node-subset filtering (e.g., `1-100, 250`), double precision (`2X`), and complex magnitude/phase representation.
 
 Inside GageMap Classic (`GM`), this same capability is integrated under **Options > Model Export** (see [Working With SDR Models](../GM/usingSDR.md#exporting-a-model)).

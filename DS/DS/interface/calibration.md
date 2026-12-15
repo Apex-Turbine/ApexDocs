@@ -15,7 +15,9 @@ General overview of calibration theory can be viewed here [Calibration Theory](#
 
 *Example Voltage Calibration Panel*
 
-- **The table header contains Buttons that perform various functions, these buttons are coded in blue text. They are:**: - Scale - Perform auto adjust for selected channels of scale based on input voltage and cal target.
+**The table header contains Buttons that perform various functions, these buttons are coded in blue text. They are:**
+
+- Scale - Perform auto adjust for selected channels of scale based on input voltage and cal target.
 - Offset - Perform auto adjust for selected channels of offset based on input voltage and cal target.
 - Check - Determine if the selected channel(s) % errors are less than the channels %error.
 
@@ -101,7 +103,9 @@ Column descriptions
 
 *Example Eu Calibration Panel*
 
-- **The table header contains Buttons that perform various functions, these buttons are coded in blue text. They are:**: - EU A - Perform auto adjust for selected channels of EU A scale based on input Eu's and cal target.
+**The table header contains Buttons that perform various functions, these buttons are coded in blue text. They are:**
+
+- EU A - Perform auto adjust for selected channels of EU A scale based on input Eu's and cal target.
 - EU B - Perform auto adjust for selected channels of EU B offset based on input Eu's and cal target.
 - Check - Determine if the selected channel(s) % errors are less than the channels %error.
 

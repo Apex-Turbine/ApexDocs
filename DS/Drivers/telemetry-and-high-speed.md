@@ -20,10 +20,10 @@ These drivers integrate slip-ring/rotor telemetry, distributed Ethernet/PTP test
 - **OS Support:** Windows 64-bit and Linux 64-bit.
 - **Hardware & Protocol:** Interfaces over Ethernet LAN with **Datatel `dt8060`** (WebGUI control via **HTTP port `80`**) and **`dt6090`** Digital Output (DO) receivers.
 - **Capabilities:**
-  - Up to **`32` dynamic channels** plus **`82` low-speed telemetry parameters**
-  - Selectable hardware decimation (`decimate=1..16`)
-  - Rack selection (`rack=`) and **IRIG** timing support (`irig`)
-  - Supports offline playback of saved telemetry captures via `datadir=`
+    - Up to **`32` dynamic channels** plus **`82` low-speed telemetry parameters**
+    - Selectable hardware decimation (`decimate=1..16`)
+    - Rack selection (`rack=`) and **IRIG** timing support (`irig`)
+    - Supports offline playback of saved telemetry captures via `datadir=`
 
 ---
 
@@ -33,9 +33,9 @@ These drivers integrate slip-ring/rotor telemetry, distributed Ethernet/PTP test
 - **OS Support:** Windows 64-bit and Linux 64-bit.
 - **Hardware:** HGL **Dragonfly V2–V5B** and **Hummingbird** Ethernet dynamic systems (`FE-1410-DYN`, `FE-1408-DFY+PSU`, `FE-1408-DFY+PSU-B`, `FE-1418-DFY+PSU`), registered as combo acquisition hardware (`PLUGINDEV_TYPE_COMBO`).
 - **Network Protocol Ports:**
-  - UDP device discovery: port **`19999`**
-  - TCP control/command: port **`30000`** *(driver configuration option defaults to `14002` when overriding)*
-  - Data stream: port **`11770`**
+    - UDP device discovery: port **`19999`**
+    - TCP control/command: port **`30000`** *(driver configuration option defaults to `14002` when overriding)*
+    - Data stream: port **`11770`**
 - **Rates & Sync:** Supports **16-bit** and **24-bit** payloads (both big-endian and little-endian), per-module power-of-two sample rate scaling (**`1/16x` through `16x`** relative to chassis base clock), and **`1` synchronization parameter**.
 
 ---
@@ -46,8 +46,8 @@ These drivers integrate slip-ring/rotor telemetry, distributed Ethernet/PTP test
 - **OS Support:** Windows 64-bit and Linux 64-bit.
 - **Transport:** Connects over TCP/IP (`device=<HOST>:<PORT>`) to an **IMC Studio Data Streaming** forwarder pushing live IMC Cronos measurements.
 - **Multi-Rate Handling:** Automatically imports IMC channel setup metadata:
-  - Channels sampled at **`>= 1/16`** of the chassis maximum rate are interpolated automatically to match the DS primary sample rate as dynamic channels.
-  - Slower channels are mapped automatically as **1-per-block low-speed DS parameters**.
+    - Channels sampled at **`>= 1/16`** of the chassis maximum rate are interpolated automatically to match the DS primary sample rate as dynamic channels.
+    - Slower channels are mapped automatically as **1-per-block low-speed DS parameters**.
 - **Capture/Replay:** Supports `datafile=` option for saving and replaying raw IMC stream captures.
 
 ---
@@ -76,10 +76,10 @@ These drivers integrate slip-ring/rotor telemetry, distributed Ethernet/PTP test
 - **OS Support:** Windows 64-bit and Linux 64-bit.
 - **Supported Card Targets:** `pi7218`, `pi7318`, `pi7418`, `pi7220`, `pi7320`, `pi7420`.
 - **Specifications:**
-  - Ethernet IP networked chassis (`4` channels per plug-in card)
-  - Analog voltage, IEPE, and bridge transducer conditioning
-  - Integrated **IRIG A / B / G** timecode synchronization
-  - Maximum sample rates: **`25.6 kHz`** (`72xx`), **`102.4 kHz`** (`73xx`), **`204.8 kHz`** (`74xx`) depending on installed card family
+    - Ethernet IP networked chassis (`4` channels per plug-in card)
+    - Analog voltage, IEPE, and bridge transducer conditioning
+    - Integrated **IRIG A / B / G** timecode synchronization
+    - Maximum sample rates: **`25.6 kHz`** (`72xx`), **`102.4 kHz`** (`73xx`), **`204.8 kHz`** (`74xx`) depending on installed card family
 
 ---
 
@@ -88,9 +88,9 @@ These drivers integrate slip-ring/rotor telemetry, distributed Ethernet/PTP test
 - **License Class:** `TEAC_CHANNELS` (`ANY_CHANNELS` fallback)
 - **OS Support:** **Windows only** (`drv-wx7000.dll` links against TEAC `Wx00.dll` / `Wx00.lib`; *note: older vendor SDK distributions documented 32-bit DLL constraints, whereas current DS Windows builds compile against 64-bit `mingw64/Wx00.lib`*).
 - **Capabilities:**
-  - Ethernet LAN connection to TEAC **WX-7000** chassis (up to **`128` channels** across `8` expansion modules)
-  - Sample rates: **`1 kHz` to `204.8 kHz`**
-  - Programmable **`24 V` / `28 V` IEPE** sensor compliance
-  - **Network Throughput Ceiling:** Sustains approximately **`1.6 MB/s`** aggregate LAN streaming throughput; balance active channel count and sample rate accordingly during continuous acquisition.
+    - Ethernet LAN connection to TEAC **WX-7000** chassis (up to **`128` channels** across `8` expansion modules)
+    - Sample rates: **`1 kHz` to `204.8 kHz`**
+    - Programmable **`24 V` / `28 V` IEPE** sensor compliance
+    - **Network Throughput Ceiling:** Sustains approximately **`1.6 MB/s`** aggregate LAN streaming throughput; balance active channel count and sample rate accordingly during continuous acquisition.
 
 See also: [Driver Matrix Overview](README.md) · [Architecture & Licensing](architecture-and-licensing.md)

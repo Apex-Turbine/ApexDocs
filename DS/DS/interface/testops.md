@@ -21,8 +21,10 @@ The area above the plots provides system indicators and controls:
 > - Write Rate: Indicates the write rate in MB/sec to the data disk. This includes any and all disk write activity.
 > - Time Avail: Time left assuming continuous record at the same rate.
 
-- **Log Area:**: - Log Entry: Text indicating change in recording state, setup change and event note.
-- - **Log Time: Time log entry occurred, tagged with the local system clock, adjusted for local time.**: - Detail: Depending on log type indicated additional information regarding the event per table below.
+**Log Area:**
+
+- Log Entry: Text indicating change in recording state, setup change and event note.
+- **Log Time: Time log entry occurred, tagged with the local system clock, adjusted for local time.**: Detail: Depending on log type indicated additional information regarding the event per table below.
 
 | Log Entry Text | Detail |
 | --- | --- |

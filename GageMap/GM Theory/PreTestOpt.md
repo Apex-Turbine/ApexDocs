@@ -69,7 +69,7 @@ Two methods are available for computing the maximum gradient measure:
 - The largest value of gradient for any selected mode. This ensures that the worst mode meets at least a basic standard.
 - Root-mean-square measure for all modes selected to satisfy the requirement in an average sense.
 
-  > ![integrityrms](images/pto/integrityrms.png)
+    > ![integrityrms](images/pto/integrityrms.png)
 
 ## Geometry
 

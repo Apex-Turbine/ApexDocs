@@ -13,19 +13,19 @@ DS hardware drivers are compiled as shared libraries implementing the **EDAS/DS 
 Every driver library exports a plugin descriptor table via `EDASpluginTable()` or the convenience macro `PLUGINDEV_MODULE(NAME, ...)`:
 
 - **Magic & Versions**:
-  - Plugin identifier: `PLUGIN_DEVICE = 0xEDA5A2DC`
-  - Core plugin ABI: `PLUGIN_VERSION = 0x02000000`
-  - Device driver ABI: `PLUGINDEV_VERSION = 0x0300`
+    - Plugin identifier: `PLUGIN_DEVICE = 0xEDA5A2DC`
+    - Core plugin ABI: `PLUGIN_VERSION = 0x02000000`
+    - Device driver ABI: `PLUGINDEV_VERSION = 0x0300`
 - **Supported Device Types (`PluginDev`)**:
-  - `PLUGINDEV_TYPE_ADC` — Analog/digital waveform capture device
-  - `PLUGINDEV_TYPE_AMP` — Programmable signal conditioner / amplifier
-  - `PLUGINDEV_TYPE_COMBO` — Combined ADC + amplifier hardware
-  - `PLUGINDEV_TYPE_PARAM` — Asynchronous or polled external parameter source
+    - `PLUGINDEV_TYPE_ADC` — Analog/digital waveform capture device
+    - `PLUGINDEV_TYPE_AMP` — Programmable signal conditioner / amplifier
+    - `PLUGINDEV_TYPE_COMBO` — Combined ADC + amplifier hardware
+    - `PLUGINDEV_TYPE_PARAM` — Asynchronous or polled external parameter source
 - **Supported Sample Formats**:
-  - `PLUGINDEV_DATA_INT16` (`2`) — 16-bit signed integer PCM
-  - `PLUGINDEV_DATA_INT32` — 32-bit signed integer PCM
-  - `PLUGINDEV_DATA_FLOAT32` — 32-bit IEEE float PCM
-  - `PLUGINDEV_DATA_TACH` (`64`) — Tachometer / speed pulse events
+    - `PLUGINDEV_DATA_INT16` (`2`) — 16-bit signed integer PCM
+    - `PLUGINDEV_DATA_INT32` — 32-bit signed integer PCM
+    - `PLUGINDEV_DATA_FLOAT32` — 32-bit IEEE float PCM
+    - `PLUGINDEV_DATA_TACH` (`64`) — Tachometer / speed pulse events
 
 ### Driver Lifecycle Callbacks & Runtime Helpers
 
@@ -44,6 +44,7 @@ Register function pointers on `PluginDev` to participate in DS hardware discover
 | `control` | Handle runtime control messages, asynchronous events (`PluginDevEvent`), options (`PluginOption`, `PluginAttribute`, `PluginKeyword`) |
 
 Use the FIFO helper macros inside `run` to write acquired samples safely without dynamic allocation:
+
 - Data push helpers: `PluginDevFifoPutW` (16-bit word), `PluginDevFifoPutL` (32-bit long), `PluginDevFifoPutF` (32-bit float), `PluginDevFifoPutE` (event)
 - Flow control checks: `PluginDevFifoFull`, `PluginDevFifoEmpty`, `PluginDevFifoSkip`
 
@@ -99,8 +100,8 @@ flowchart LR
 #### Step 1: Stream Header (sent once per TCP connection)
 
 - `MAGIC` (`int32`): Protocol magic identifier:
-  - `MAGIC_NOTIME` = `0x15260826`: Data frames omit timestamps; DS assigns arrival time.
-  - `MAGIC_TIME` = `0x18480315`: Every data frame begins with a `(sec, usec)` timestamp pair.
+    - `MAGIC_NOTIME` = `0x15260826`: Data frames omit timestamps; DS assigns arrival time.
+    - `MAGIC_TIME` = `0x18480315`: Every data frame begins with a `(sec, usec)` timestamp pair.
 - `npars` (`int32`): Number of scalar parameters transmitted per frame.
 - `Parameter Names` (`× npars`): Each entry encodes `[len (int32)][char name[len]]`.
 - **Byte Order**: DS automatically detects host vs. network endianness from the 32-bit `MAGIC` header!

@@ -24,6 +24,7 @@ The SDK includes `tdf/tdf2dspro.py` alongside sample Excel workbooks (`ADD_TDF_T
 
 ### Important Status Note
 `tdf/tdf2dspro.py` uses **`openpyxl`** to open `ADD_TDF_TEMPLATE_PFI_TESTMODES.xlsx` and prints out structured workbook sections:
+
 - **`File Header`**
 - **`System Variables`**
 - **`Channel Dynamic`**

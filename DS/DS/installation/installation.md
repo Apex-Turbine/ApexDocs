@@ -68,21 +68,21 @@ further details.
 
 > [!NOTE]
 > - If DS was installed using the ".exe" installer then -- unless overridden
->   during installation -- the installation folder will be located under:
+>     during installation -- the installation folder will be located under:
 >
->   ```
->   C:\Program Files\APEX
->   ```
+>     ```
+>     C:\Program Files\APEX
+>     ```
 > - If a 32 bit package was installed on a 64 bit system then this will change
->   to:
+>     to:
 >
->   ```
->   C:\Program Files (x86)\APEX
->   ```
+>     ```
+>     C:\Program Files (x86)\APEX
+>     ```
 > - If a ".zip" file was used then the installation folder is the location
->   where the contents of the archive was extracted.
+>     where the contents of the archive was extracted.
 > - If DS was installed using the ".exe" installer then adding plugin packages
->   will also require administrator privileges.
+>     will also require administrator privileges.
 
 ## Installation under Linux
 

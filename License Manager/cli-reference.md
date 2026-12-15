@@ -14,16 +14,16 @@ Manage the local **APEX LM Daemon** (`ApexLM_Service`, prompt `ApexLM> `, defaul
 ### Execution Modes
 
 - **Interactive Shell**: Run with no arguments to enter the `ApexLM> ` prompt *(single-instance guarded across workstation managers)*:
-  ```powershell
-  ApexLM_CLI.exe
-  ```
+    ```powershell
+    ApexLM_CLI.exe
+    ```
 - **Non-Interactive One-Shot Execution**: Pass any CLI command directly on the command line for batch scripts and Ansible/PowerShell automation:
-  ```powershell
-  ApexLM_CLI.exe status
-  ApexLM_CLI.exe counts
-  ApexLM_CLI.exe setsrvmode PASSTHROUGH
-  ApexLM_CLI.exe loadlic "C:\Licenses\workstation.json"
-  ```
+    ```powershell
+    ApexLM_CLI.exe status
+    ApexLM_CLI.exe counts
+    ApexLM_CLI.exe setsrvmode PASSTHROUGH
+    ApexLM_CLI.exe loadlic "C:\Licenses\workstation.json"
+    ```
 
 ### Command Reference
 
@@ -60,6 +60,7 @@ Manage the central **APEX LM Server Daemon** (`ApexLM_Server_Service`, prompt `A
 ### Supported Commands
 
 All inspection, licensing, monitoring, crash-dump, and service lifecycle commands match `ApexLM_CLI`:
+
 - **Interactive or One-Shot**: `connect`, `disconnect`, `status`, `features`, `counts`, `clients`, `licenses`, `records`, `config`, `loadlic <filepath>`, `display <target>`, `setport <port>`, `service <install|uninstall|start|stop|restart|status>`, `monitor <on|off>`, `refresh <seconds>`, `crash-dump`, `clear`, `help`, `quit`/`exit`.
 - **Mode Lock Enforcement**: Mode-changing commands (`setmode` and `setsrvmode`) are **disabled** in `ApexLM_Server_CLI` because the central server daemon is locked exclusively to `SERVER` mode.
 
@@ -126,11 +127,11 @@ Command-line controller and daemon entrypoint for central floating license serve
 `ApexLM_Tray` runs a lightweight tray icon (**A**) in the desktop notification area and discovers the local daemon's `management.endpoint`:
 
 - **Context Menu Actions**:
-  - **Service running (Open Configuration)** / **Open Configuration** — Opens **`http://127.0.0.1:27887/`** in your default browser *(also triggered by double-clicking the tray icon)*.
-  - **Start Service** / **Restart Service** — Starts or restarts `ApexLMService` asynchronously and polls health status.
-  - **Exit** — Closes the tray icon *(leaves the background `ApexLMService` daemon running)*.
+    - **Service running (Open Configuration)** / **Open Configuration** — Opens **`http://127.0.0.1:27887/`** in your default browser *(also triggered by double-clicking the tray icon)*.
+    - **Start Service** / **Restart Service** — Starts or restarts `ApexLMService` asynchronously and polls health status.
+    - **Exit** — Closes the tray icon *(leaves the background `ApexLMService` daemon running)*.
 - **Command-Line Flags**:
-  - `-b`, `--open-browser` — Immediately open the Web Admin UI in the default browser (launches tray icon if not already running).
-  - `-v`, `--version` — Print version and exit.
+    - `-b`, `--open-browser` — Immediately open the Web Admin UI in the default browser (launches tray icon if not already running).
+    - `-v`, `--version` — Print version and exit.
 
 See also: [Workstation & Server Setup](setup-and-server.md) · [Web Admin UI, Configuration & Reservations](web-ui-and-reservations.md)

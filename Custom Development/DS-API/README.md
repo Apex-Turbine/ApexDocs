@@ -69,12 +69,12 @@ When the session shuts down, the static `Licenser` instance is released (`licens
 Depending on how the native libraries were built (`-DAPEX_USE_LEGACY_LICENSING` vs `-DAPEX_ALM_LICENSING`):
 
 - **FlexNet Publisher (legacy `ApexLicenser`, default in `DS/API/dsapinet.cxx`)**:
-  On session creation, `dsapinet.cxx` configures `"DSAPI"` and searches for a license file via `LIC_USERPATH` in this exact order:
-  1. `<executable_dir>/<executable_stem>.lic`
-  2. `<dsapi_lib_dir>/<dsapi_stem>.lic` (checking `dsapi` and `libdsapi`)
-  3. Empty user path `""`, falling back to standard FlexNet resolution such as the `LM_LICENSE_FILE` environment variable and default vendor paths (runtime depends on `libfnp64` / `libfnpts64`).
+    On session creation, `dsapinet.cxx` configures `"DSAPI"` and searches for a license file via `LIC_USERPATH` in this exact order:
+    1. `<executable_dir>/<executable_stem>.lic`
+    2. `<dsapi_lib_dir>/<dsapi_stem>.lic` (checking `dsapi` and `libdsapi`)
+    3. Empty user path `""`, falling back to standard FlexNet resolution such as the `LM_LICENSE_FILE` environment variable and default vendor paths (runtime depends on `libfnp64` / `libfnpts64`).
 - **APEX License Manager (`ApexLM` / `CoreApexLm`, modern builds)**:
-  When DS core is built with `-DAPEX_ALM_LICENSING`, licenses are served as Ed25519-signed JSON under application `DSAPI` in `ApexApps.csv` / `ApexFeatures.csv` (`Token Types=NULL`, `Token Cost=NULL`). Clients connect over ZeroMQ CurveZMQ to port `27884` (`APEXLM_PORT`) or a floating license server (`27885` `APEXLM_SERVER_PORT` / `27886` `APEXLM_SERVER_LISTEN`), and local license status can be inspected at `http://127.0.0.1:27887/` (`APEXLM_MANAGEMENT_PORT`).
+    When DS core is built with `-DAPEX_ALM_LICENSING`, licenses are served as Ed25519-signed JSON under application `DSAPI` in `ApexApps.csv` / `ApexFeatures.csv` (`Token Types=NULL`, `Token Cost=NULL`). Clients connect over ZeroMQ CurveZMQ to port `27884` (`APEXLM_PORT`) or a floating license server (`27885` `APEXLM_SERVER_PORT` / `27886` `APEXLM_SERVER_LISTEN`), and local license status can be inspected at `http://127.0.0.1:27887/` (`APEXLM_MANAGEMENT_PORT`).
 
 ## Language Guides
 

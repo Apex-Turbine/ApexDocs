@@ -5,15 +5,15 @@ of the primary channel(s) and  the reference channel. The computed cross
 spectrum can be displayed in various forms with or without averaging. These
 plots:
 
-> - Require the selection of the following items on the [plotcreate-link](#plotcreate-link) tab
->   before adding them to the plot grid:
+> - Require the selection of the following items on the [Plot Creation](plotcreate.md) tab
+>     before adding them to the plot grid:
 >
->   > - One or more primary data channels.
->   > - One reference data channel.
-> - Extend the [plotmenu-link](#plotmenu-link) with an additional sub-menu described below.
-> - Do **not** add extra pages to the [plotsetup-link](#plotsetup-link) dialog.
+>     - One or more primary data channels.
+>     - One reference data channel.
+> - Extend the [Plot Menu](plotmenu.md) with an additional sub-menu described below.
+> - Do **not** add extra pages to the [Plot Setup](plotsetup.md) dialog.
 > - Provide **no** additional user interaction mechanisms beyond the 'standard' ones
->   described in the [plotactions-link](#plotactions-link) section.
+>     described in the [Plot Interactions](plotactions.md) section.
 
 ![Example Cross Spectrum Plot and Menu](../images/plots/images/ptypecrossfft-04b4315a.png)
 

@@ -21,6 +21,7 @@
 
 ### `N:M` Distributed Cluster Topologies
 For high-channel-count test cells spanning multiple PXI/LXI or rackmount hosts, DS servers can operate as a synchronized **cluster**:
+
 1. **Hardware Requirements:** At least **2** and up to **32** DS acquisition systems running **identical hardware configurations** and sharing a **common reference/sample clock** (such as NI-SYNC `PXI_Clk10` / IRIG / IEEE 1588 PTP).
 2. **Cluster Addressing (`N:M` Syntax):** Within `DM-cmd`, targets can be addressed globally by node index (`1`, `2`), by `host[:port]` or `host[:configuration]`, or explicitly as `N:M` cluster-node coordinates (for example `1:1`, `1:2`) when managing parallel cluster groups.
 3. **Coordinated Operations:** Once clustered (`connect HOST1 HOST2 ...` or `DSAPI_net_cluster`), a single manager session controls unified `configure`, `start`, `stop`, block/DP recording (`record` / `finish`, `brecord` / `bfinish`), buffer management (`bufdisable`), and consolidated data inspection (`tabulate`).
@@ -46,14 +47,14 @@ DM and `DSAPI` automation workflows involve licenses on both the controlled **DS
 
 ### Modern Licensing ([APEX License Manager / `ApexLM`](../../License%20Manager/README.md))
 - **DM Application & Server Flag:**
-  - `DM` is registered as application `DM` in **[`ApexLM`](../../License%20Manager/README.md)** (`http://127.0.0.1:27887/`, client IPC port TCP `27884`, **APEX LM Server Daemon** ports `27885`–`27886`).
-  - Each non-simulator **APEX DS** node accepting remote manager connections checks out the **`DS_MANAGER`** boolean license flag (`ds_manager`).
-  - **Simulator Mode Exception:** When a DS server runs in simulated input mode (`simul`), `DS_MANAGER` checkout is waived for evaluation and script testing.
+    - `DM` is registered as application `DM` in **[`ApexLM`](../../License%20Manager/README.md)** (`http://127.0.0.1:27887/`, client IPC port TCP `27884`, **APEX LM Server Daemon** ports `27885`–`27886`).
+    - Each non-simulator **APEX DS** node accepting remote manager connections checks out the **`DS_MANAGER`** boolean license flag (`ds_manager`).
+    - **Simulator Mode Exception:** When a DS server runs in simulated input mode (`simul`), `DS_MANAGER` checkout is waived for evaluation and script testing.
 - **Standalone `DSAPI` Clients (`dsdiscoverapp`, `dscalapp`, `dsrecordapp`, `dscontrolapp`, custom apps):**
-  - Standalone binaries registering as application `DSAPI` check out:
-    - `APEXAPI_NET_STREAM` — network data streaming subscriptions
-    - `APEXAPI_NET_RECORD` — remote `DP` recording control
-    - `APEXAPI_NET_CONFIG` — remote configuration read/write and calibration control
+    - Standalone binaries registering as application `DSAPI` check out:
+        - `APEXAPI_NET_STREAM` — network data streaming subscriptions
+        - `APEXAPI_NET_RECORD` — remote `DP` recording control
+        - `APEXAPI_NET_CONFIG` — remote configuration read/write and calibration control
 - **DX Integration:** Running Data Manager orchestration workflows from **APEX DX** requires **`DXDM-INTEGRATION`** (`5` tokens from the `ANALYSIS` pool).
 
 ### Legacy FlexNet Licensing (`27000@host`) *(Discontinued October 2027)*

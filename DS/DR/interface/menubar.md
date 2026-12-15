@@ -34,46 +34,46 @@ The entries under this sub-menu perform various project and project
 file component related operations.
 
 > - **New Project**: Clear out the current project and create a new project with
->   16 channels and a simulated data source. User will be prompted for the new
->   project name. The new project will inherit the current project's storage
->   "data root" settings. All other project items are reset to their default
->   values.
+>     16 channels and a simulated data source. User will be prompted for the new
+>     project name. The new project will inherit the current project's storage
+>     "data root" settings. All other project items are reset to their default
+>     values.
 > - **Open Project**: Select a previously saved project file and attempt to load
->   it into the DS application.
+>     it into the DS application.
 > - **Save Project**: Save all project components using the last selected
->   project file name.
+>     project file name.
 > - **Save As**: Save all project components using a newly selected project
->   file name.
+>     file name.
 > - **Import** sub-menu:
->   - **Plot Setup**: Import plot setup from a .csv file. The plot setup can be
->     from any previous DS (3.x or later) or EDAS-ds (2.x) version.
->   - **Limit Setup**: Import limit setup from a .csv file. The limit setup can
->     be from any previous APEX DS (3.x or later), EDAS-ds (2.x),  APEX DX,
->     WorkFlow or Limit Utility version. The .csv format reader used for this
->     task is fairly flexible, it can recognize and convert almost all
->     "historical" EDAS and APEX limit file formats.
->   - **Remove Limits**: Unloads a previously loaded limit file, thereby removes
->     any limit indicators from data plots and other displays.
->   - **Unit Table**: Import table of integration units from a .csv file.
+>     - **Plot Setup**: Import plot setup from a .csv file. The plot setup can be
+>         from any previous DS (3.x or later) or EDAS-ds (2.x) version.
+>     - **Limit Setup**: Import limit setup from a .csv file. The limit setup can
+>         be from any previous APEX DS (3.x or later), EDAS-ds (2.x),  APEX DX,
+>         WorkFlow or Limit Utility version. The .csv format reader used for this
+>         task is fairly flexible, it can recognize and convert almost all
+>         "historical" EDAS and APEX limit file formats.
+>     - **Remove Limits**: Unloads a previously loaded limit file, thereby removes
+>         any limit indicators from data plots and other displays.
+>     - **Unit Table**: Import table of integration units from a .csv file.
 > - **Export** sub-menu:
->   - **Plot Setup**: Export current plot layout to a .csv file.
->   - **Limit Setup**: Export limit setup to a .csv file.
->   - **Plot Data**: Export plots to png images, text or pptx. Export panel
->     provides option to export for selected plots, current page or all plots.
->   - **Unit Table**: Export the table of the integration units to a .csv file.
->     This will create an example integration table if a table has not already
->     been loaded.
->   - **Channels**: Export setup channels to a .csv file. The matching “export”
->     functionality is under the "Setup" sub-menu.
->   - **Parameters**: Export setup parameters to a .csv file. The matching
->     “export” functionality is under the "Setup" sub-menu.
+>     - **Plot Setup**: Export current plot layout to a .csv file.
+>     - **Limit Setup**: Export limit setup to a .csv file.
+>     - **Plot Data**: Export plots to png images, text or pptx. Export panel
+>         provides option to export for selected plots, current page or all plots.
+>     - **Unit Table**: Export the table of the integration units to a .csv file.
+>         This will create an example integration table if a table has not already
+>         been loaded.
+>     - **Channels**: Export setup channels to a .csv file. The matching “export”
+>         functionality is under the "Setup" sub-menu.
+>     - **Parameters**: Export setup parameters to a .csv file. The matching
+>         “export” functionality is under the "Setup" sub-menu.
 > - **APEX Utilities** sub-menu:
->   - **Limits Utility**: Attempts to launch the APEX Limits Utility
->     (limit file editor) if it is installed.
->   - **DV**: Attempts to launch the APEX DV utility if it is installed.
+>     - **Limits Utility**: Attempts to launch the APEX Limits Utility
+>         (limit file editor) if it is installed.
+>     - **DV**: Attempts to launch the APEX DV utility if it is installed.
 > - **Exit**: Terminates the APEX DR application. Will prompt the user to save
->   any pending changes to the current project. This choice is grayed out while
->   the application is in the "running" state.
+>     any pending changes to the current project. This choice is grayed out while
+>     the application is in the "running" state.
 
 ## View Menu
 
@@ -130,24 +130,24 @@ The editor is always shown in *read-only* mode, meaning that it only allows
 inspecting the configuration data, but not editing it. Choices are:
 
 > - **Options**: Displays a dialog (shown below) that allows the user to
->   configure  a limited number of local data acquisition options for the DR
->   application that may  be different from the configuration provided by the
->   connected DS data servers.
+>     configure  a limited number of local data acquisition options for the DR
+>     application that may  be different from the configuration provided by the
+>     connected DS data servers.
 >
->   Locally configurable options include:
+>     Locally configurable options include:
 >
->   > - DS server connection priority and password (if needed).
->   > - Local data recording options.
->   > - The time limit for history data buffers,
->   > - Source of the limit setup data,
+>     - DS server connection priority and password (if needed).
+>     - Local data recording options.
+>     - The time limit for history data buffers,
+>     - Source of the limit setup data,
 >
->   ![Example APEX DR local option configuration dialog.](../images/interface/images/menusetup-dr-aa8c451d.png)
+>     ![Example APEX DR local option configuration dialog.](../images/interface/images/menusetup-dr-aa8c451d.png)
 >
->   *Example APEX DR local option configuration dialog.*
+>     *Example APEX DR local option configuration dialog.*
 > - **Host:Project**: These choices are dynamically added to the menu based on
->   the  discovered DS data servers available on the local network. Selecting
->   any of these choices Will didplay the Setup Editor dialog for the given data
->   server.
+>     the  discovered DS data servers available on the local network. Selecting
+>     any of these choices Will didplay the Setup Editor dialog for the given data
+>     server.
 
 ## Help Menu
 

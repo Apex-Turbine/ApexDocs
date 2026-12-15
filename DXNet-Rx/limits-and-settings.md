@@ -8,13 +8,13 @@
 
 - **Automatic Subscription**: Connects to `aggregate_limit_status` and `modal_limit_status` publisher streams, reads per-packet 2-byte limit header flags, and evaluates configured stream range limits (`min`, `max`, `warn`, `alert`).
 - **Color Coding**:
-  - **Green (`OK` / `GOOD`)**: Within nominal bounds.
-  - **Amber (`WARN`)**: Warning threshold exceeded.
-  - **Red (`ALERT`)**: Critical alert threshold exceeded.
+    - **Green (`OK` / `GOOD`)**: Within nominal bounds.
+    - **Amber (`WARN`)**: Warning threshold exceeded.
+    - **Red (`ALERT`)**: Critical alert threshold exceeded.
 - **Where Limits Appear**:
-  - Top-bar **Global Limits Summary Pill** (`LIMITS: OK`, `WARN (N ch)`, `ALERT (N ch)`),
-  - Left status bars in the **Stream Channels** browser,
-  - Plot tile borders and dashed threshold bands / gauge arc zones.
+    - Top-bar **Global Limits Summary Pill** (`LIMITS: OK`, `WARN (N ch)`, `ALERT (N ch)`),
+    - Left status bars in the **Stream Channels** browser,
+    - Plot tile borders and dashed threshold bands / gauge arc zones.
 - **3-Second Peak-Hold Decay**: Transient `WARN` and `ALERT` spikes hold visibly for **3,000 ms** before decaying back to nominal so brief excursions are never missed.
 - **Limits Inspector**: Click or tap the top-bar **Global Limits Summary Pill** at any time to inspect a live breakdown of every warned or alerted channel (`RangeState`, `ModalState`, `OverallState`, and active `Modes`).
 
@@ -24,6 +24,7 @@
 
 ### Built-In Themes
 Click the theme button in the top-right bar to cycle between **5 built-in palettes**:
+
 1. **`DX+ Dark`** *(default)*
 2. **`Midnight OLED`**
 3. **`Slate`**
@@ -32,6 +33,7 @@ Click the theme button in the top-right bar to cycle between **5 built-in palett
 
 ### Automatic Workspace Persistence
 DXNet-Rx automatically saves your dashboard configuration across restarts (`dxnet-rx-workspace.json` in local application data):
+
 - Active theme,
 - Dashboard pages, custom page names, and layout presets,
 - Tile configurations (plot types, streams, strip windows, decimation limits, FFT settings, custom ranges, colors),

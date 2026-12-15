@@ -10,12 +10,12 @@ The main `SDRFM` window consists of three coordinated regions:
 
 1. **Model Browser (`FM_Model_Browser`)**: Hierarchical tree displaying the loaded `SDR Model` root and four expandable branches (`Modes`, `Static Loads`, `Groups`, and `Sensors`). Clicking `+`/`-` expands or collapses each source file and individual item. Multi-selection is supported for batch inspection.
 2. **Information Panel (`reportDisplay`)**: Context-sensitive report view displaying detailed attributes for the currently highlighted tree item:
-   - **SDR Model Root**: Node count, element count, element-type breakdown, external surface face count, material count, and shell thickness/real-constant count.
-   - **Modes**: Source file, natural frequency, complex vs. real flag, nodal diameter (if cyclic symmetric), strain/stress availability, and node count in solution. When cyclic phase-search data is present, lists peak phase angles (`1.0°` increments) for displacements (`Ux`, `Uy`, `Uz`, `Usum`), engineering strains, and stresses.
-   - **Static Loads**: Source file, rotational case indicator and rotational velocity (`RPM`), complex vs. real flag, strain/stress availability, and node count.
-   - **Materials & Shell Constants**: Anisotropic/orthotropic flag, temperature points, directional elastic moduli (`Ex`, `Ey`, `Ez`), shear moduli (`Gxy`, `Gyz`, `Gzx`), Poisson's ratios (`Prxy`, `Pryz`, `Prxz`), and shell thickness properties.
-   - **Groups**: Source `.grp` file, group name, member node count, group type (`Node Group`, `Element Group`, or `Face Group`), contour draw rule (`All nodes` vs. `One or more nodes`), RGB color, Boolean opcode, and node index list.
-   - **Sensors**: Source `.sdr`/`.sga` file and raw sensor definition fields.
+      - **SDR Model Root**: Node count, element count, element-type breakdown, external surface face count, material count, and shell thickness/real-constant count.
+      - **Modes**: Source file, natural frequency, complex vs. real flag, nodal diameter (if cyclic symmetric), strain/stress availability, and node count in solution. When cyclic phase-search data is present, lists peak phase angles (`1.0°` increments) for displacements (`Ux`, `Uy`, `Uz`, `Usum`), engineering strains, and stresses.
+      - **Static Loads**: Source file, rotational case indicator and rotational velocity (`RPM`), complex vs. real flag, strain/stress availability, and node count.
+      - **Materials & Shell Constants**: Anisotropic/orthotropic flag, temperature points, directional elastic moduli (`Ex`, `Ey`, `Ez`), shear moduli (`Gxy`, `Gyz`, `Gzx`), Poisson's ratios (`Prxy`, `Pryz`, `Prxz`), and shell thickness properties.
+      - **Groups**: Source `.grp` file, group name, member node count, group type (`Node Group`, `Element Group`, or `Face Group`), contour draw rule (`All nodes` vs. `One or more nodes`), RGB color, Boolean opcode, and node index list.
+      - **Sensors**: Source `.sdr`/`.sga` file and raw sensor definition fields.
 3. **History Browser (`FM_History_Browser`)**: Timestamped operational log on the right/bottom panel. Entries display a **green** dot icon on success or a **red** dot icon on validation or I/O failure, with expandable multi-line diagnostic details.
 
 Additional specialized tree browsers appear inside the **SDR File Exporter** (`SDR Editor`) workflow:
@@ -80,9 +80,9 @@ After geometry is loaded, additional shapes can be appended from any compatible 
 1. Select **Shapes > Load from SDR File**.
 2. Choose the secondary `.sdr` file.
 3. `SDRFM` validates strict mesh equivalence before importing:
-   - Identical node, element, face, material, and real-constant counts.
-   - Matching original node IDs, nodal coordinates (within `1.0e-8` in model units), nodal temperatures, and stress layer counts.
-   - Matching original element IDs, material assignments, thickness assignments, material property curves, and real constants.
+      - Identical node, element, face, material, and real-constant counts.
+      - Matching original node IDs, nodal coordinates (within `1.0e-8` in model units), nodal temperatures, and stress layer counts.
+      - Matching original element IDs, material assignments, thickness assignments, material property curves, and real constants.
 4. If validation passes, shapes are appended to the model tree without overwriting existing shapes.
 
 ### Loading Sensors
@@ -187,16 +187,19 @@ A **virtual mode shape (VMS)** performs a node-by-node phase search across $[0^\
 ![fm_shape_equation](images/fm_shape_equation.png)
 
 where:
+
 - $i$ = node index, $j = 1$ (sector 1), $k$ = harmonic index / nodal diameter, $\alpha$ = sector angle, $\phi$ = phase angle ($0^\circ \dots 360^\circ$)
 - $U^A$ = real (cosine / basic sector) shape, $U^B$ = imaginary (sine / duplicate sector) shape
 
 Available phase-search variables:
+
 - **Displacements**: `Ux`, `Uy`, `Uz`, `Usum`
 - **Rotations**: `Rx`, `Ry`, `Rz`, `Rsum`
 - **Strains** *(requires imported strains in SDR)*: `Eeqv`, Max Principals, `ex`, `ey`, `ez`, `gxy`, `gyz`, `gzx`
 - **Stresses** *(requires imported stresses in SDR)*: `VonMises`, Max Principals, `sx`, `sy`, `sz`, `txy`, `tyz`, `tzx`
 
 Wizard options:
+
 - **Compute Max Phase by**: Target variable and identification criterion (*Absolute Value First Found*, *Absolute Value Last Found*, *Maximum Value*, or *Minimum Value*).
 - **Phase angle increment (degrees)**: Search step size (`0.1` to `15.0` degrees).
 - **Mass Normalize Output Mode**: Multiplies all nodal output quantities by $1 / \sqrt{N/2}$ (where $N$ is the sector count).
@@ -215,10 +218,10 @@ Expand cyclic-symmetric mode pairs across arbitrary sectors and phase angles $\p
 ![fm_shapes_op5_2](images/fm_shapes_op5_2.png)
 
 2. Click **Expand Geometry** to launch the 4-step expansion wizard:
-   - **Step 1**: Review expansion start screen.
-   - **Step 2**: Toggle target sectors On/Off.
-   - **Step 3**: Specify the axis of rotational symmetry.
-   - **Step 4**: Review summary and click **Finish**.
+      - **Step 1**: Review expansion start screen.
+      - **Step 2**: Toggle target sectors On/Off.
+      - **Step 3**: Specify the axis of rotational symmetry.
+      - **Step 4**: Review summary and click **Finish**.
 
 ![fm_shapes_op5_3](images/fm_shapes_op5_3.png)
 
@@ -272,7 +275,7 @@ Click **Trim Geometry** (enabled when `.grp` groups are loaded) to open the 3-st
 ## Normalization and Unit Handling
 
 - **Eigenvalue / Eigenvector Scaling**:
-  - Direct shape export and shape arithmetic allow multiplying displacements, rotations, strains, and stresses by arbitrary real or complex scalars (for unit-system scale conversions or modal participation weighting).
-  - Cyclic virtual-mode and cyclic-expansion exports provide built-in **Mass Normalization** ($1 / \sqrt{N/2}$ scaling across all output nodal fields).
-  - For NASTRAN `.op2` conversions, eigenvector normalization can also be specified directly during conversion (see [NASTRAN Converter Guide](../SDR%20Converter/nastran.md)).
+    - Direct shape export and shape arithmetic allow multiplying displacements, rotations, strains, and stresses by arbitrary real or complex scalars (for unit-system scale conversions or modal participation weighting).
+    - Cyclic virtual-mode and cyclic-expansion exports provide built-in **Mass Normalization** ($1 / \sqrt{N/2}$ scaling across all output nodal fields).
+    - For NASTRAN `.op2` conversions, eigenvector normalization can also be specified directly during conversion (see [NASTRAN Converter Guide](../SDR%20Converter/nastran.md)).
 - **Consistent Model Units**: `.sdr` files store coordinates, temperatures, elastic moduli, strains, and stresses in the exact unit system produced by the upstream FE solver (e.g., `in`/`lbf`/`psi`/`°F` or `m`/`N`/`Pa`/`°C`). `SDRFM` does not perform automatic unit-tag rewriting; when merging shapes from multiple `.sdr` files or loading `.sga`/`.gmf` files, ensure all inputs share consistent length, force, stress, and temperature units.

@@ -12,7 +12,7 @@ multiple sources:
 
 > - **Device Parameters** are produced by some acquisition devices that have both low speed and high speed outputs.
 > - **Decoded Parameters** are generated as the output of processing some channels as parameter inputs.
-> - **Computed Parameters** are defined as the result of an arithmetic expression on the [setupcomputed-link](#setupcomputed-link).
+> - **Computed Parameters** are defined as the result of an arithmetic expression on the [Computed Tab](computed.md).
 
 The editor is based on a table of displayed parameters. One or more lines can be
 selected in the table. Column values can be changed for all selected table lines
@@ -85,4 +85,4 @@ for this panel:
 
 Single line plugin specifications can be entered directly on the table header controls.
 For more complex or multi-plugin cases the bottom half of the panel also
-provides an *assisted editor*. See the [setupadvanced-link](#setupadvanced-link) for more details.
+provides an *assisted editor*. See the [Advanced Tab](advanced.md) for more details.

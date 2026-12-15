@@ -7,9 +7,9 @@ This section defines **APEX Testing Technologies, Inc.** (**APEX**) software dis
 ## 1. Official Software Distribution Policy
 
 - **Exclusive Official Sources**: All **APEX** installers, portable archives, hardware drivers, firmware utilities, runtime packages, developer SDKs (`DS-API`, `Phoenix API`), and license manager packages (`ApexLM`) are distributed **exclusively through official APEX channels** and downloadable from official **APEX** websites:
-  - Main Website: **[https://apexturbine.com/](https://apexturbine.com/)**
-  - Authenticated Customer & Maintenance Portal: **[https://users.apexturbine.com/](https://users.apexturbine.com/)**
-  - Official Documentation Portal: **`https://docs.apexturbine.com/`**
+    - Main Website: **[https://apexturbine.com/](https://apexturbine.com/)**
+    - Authenticated Customer & Maintenance Portal: **[https://users.apexturbine.com/](https://users.apexturbine.com/)**
+    - Official Documentation Portal: **`https://docs.apexturbine.com/`**
 - **Prohibition of Unofficial Redistribution**: Third-party download mirrors, unverified file-sharing portals, and unauthorized redistribution of APEX software installers, shared libraries, or license manager binaries are strictly prohibited and not covered by APEX warranty or support.
 - **Package Authenticity & Integrity**: Official APEX Windows installers and binaries are digitally signed; APEX Format Version 2 license documents are cryptographically verified via Ed25519 signatures.
 
@@ -33,8 +33,8 @@ flowchart LR
 2. **Mandatory 18-Month Update Period**: End-user organizations must upgrade production workstations, test-cell acquisition chassis, and central license servers to a current APEX release at least once every **18 months**.
 3. **No Legacy Backports**: Defect resolutions (`CRITICAL`, `SEVERE`, or `IMPORTANT`), operating-system compatibility updates, and security patches are delivered exclusively in current releases within their 18-month window — patches are never backported to versions older than 18 months.
 4. **Alignment with Software Maintenance & `ApexLM` Version Ceilings**:
-   - Maintaining an uninterrupted **Software Maintenance Agreement** entitles your organization to download every official release and maintenance update issued during your coverage period.
-   - Because **APEX License Manager (`ApexLM`)** licenses validate software versions (`YYYY.MM` ceiling), renewing Maintenance ensures updated Format v2 license keys are issued so upgraded software within the 18-month update cycle launches seamlessly. See [Software Maintenance & Support Policy](maintenance-and-support.md).
+    - Maintaining an uninterrupted **Software Maintenance Agreement** entitles your organization to download every official release and maintenance update issued during your coverage period.
+    - Because **APEX License Manager (`ApexLM`)** licenses validate software versions (`YYYY.MM` ceiling), renewing Maintenance ensures updated Format v2 license keys are issued so upgraded software within the 18-month update cycle launches seamlessly. See [Software Maintenance & Support Policy](maintenance-and-support.md).
 
 ---
 

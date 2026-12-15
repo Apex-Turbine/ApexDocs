@@ -19,6 +19,7 @@ DS-API organizes acquisition metadata, network state, and time/frequency blocks 
 A `DspSetup` describes the global sample rate, FFT/processing block size, and channel/parameter/resource tables (from a file header via `DSAPI_file_setup` or from a live host via `DSAPI_net_peer_setup`).
 
 Key `DspSetup` members (demonstrated in `samples/showsetup.c`):
+
 - `sampleFrequency` — Base acquisition rate in Hz
 - `blockSizeLog2` — Block size exponent; samples per block = `1 << s->blockSizeLog2`
 - `channels` — Array of `DspSetupChannel*` (`DspChannel`) descriptors (`channels.size`, `channels.at[i]`)

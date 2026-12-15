@@ -91,7 +91,8 @@ To perform the conversion, follow the steps below:
 
 1. The ANSYS2SDR Conversion Report window should appear with the Summary tab selected. (see Figure below).
 
-  > ![ansys_report](images/ansys2sdr/ansys_report.png)
+    > ![ansys_report](images/ansys2sdr/ansys_report.png)
+
 2. Depending on the size of the model, the conversion process may take a considerable amount of time. The log file provides the status of the conversion process.
 
 ## Converter Options
@@ -114,7 +115,7 @@ In order to produce a SDR model using non-linear results, the following process 
 > [!NOTE]
 > One and only one static load case is permitted. This is required to verify geometry between the CDB file and the pre-stressed modal results file. To utlize more nonlinear static results files enable the relaxation of geometry comparison as described above.
 
-1. One or more pre-stress modal results file resulting from updating the coordinates after the static solution. (Optional)
+3. One or more pre-stress modal results file resulting from updating the coordinates after the static solution. (Optional)
 
 ## Cyclic Symmetry Solutions
 

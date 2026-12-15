@@ -238,10 +238,9 @@ Query the SDR file manager for information on a particular group. Name, number o
 **Returns:**
 
 - A structure containing information about a group. This structure includes:
-
-  > - name: name of the group, STRING
-  > - nnodes: How many nodes belong to the group, INTEGER
-  > - opcode: The and/or opcode of the group, INTEGER
+    - name: name of the group, STRING
+    - nnodes: How many nodes belong to the group, INTEGER
+    - opcode: The and/or opcode of the group, INTEGER
 
 **Example:**
 
@@ -271,20 +270,18 @@ An object containing the following items:
 
 > - name - The name of the gage, STRING
 > - type - The gage type, INTEGER
->
->   > - 1 - Strain Gage
->   > - 2 - ROS 3x90
->   > - 3 - ROS 3x135
->   > - 4 - Accelerometer
->   > - 5 - NSMS Spot
->   > - 6 - NSMS Cap
->   > - 7 - NSMS Line
->   > - 8 - NSMS Beam
+>     - 1 - Strain Gage
+>     - 2 - ROS 3x90
+>     - 3 - ROS 3x135
+>     - 4 - Accelerometer
+>     - 5 - NSMS Spot
+>     - 6 - NSMS Cap
+>     - 7 - NSMS Line
+>     - 8 - NSMS Beam
 > - pos
->
->   > - x - X coordinate, FLOAT
->   > - y - Y coordinate, FLOAT
->   > - z - Z coordinate, FLOAT
+>     - x - X coordinate, FLOAT
+>     - y - Y coordinate, FLOAT
+>     - z - Z coordinate, FLOAT
 
 **Example:**
 
@@ -327,10 +324,9 @@ The number of nodes in the loaded model.
 **Returns:**
 
 - A structure containing information about a node. This structure includes:
-
-  > - id: original index of the node
-  > - pos.x, pos.y, pos.z: geometric coordinates
-  > - normal.i, normal.j, normal.k: Node normals
+    - id: original index of the node
+    - pos.x, pos.y, pos.z: geometric coordinates
+    - normal.i, normal.j, normal.k: Node normals
 
 **Example:**
 
@@ -354,12 +350,11 @@ The number of nodes in the loaded model.
 **Returns:**
 
 - A structure containing information of the shape. This structure includes:
-
-  > - sdrnum: Shape SDR number
-  > - nNodes: number of nodes within the shape
-  > - amp: mode amplitude
-  > - freq: mode frequency
-  > - iscomplex: Is this a complex shape?
+    - sdrnum: Shape SDR number
+    - nNodes: number of nodes within the shape
+    - amp: mode amplitude
+    - freq: mode frequency
+    - iscomplex: Is this a complex shape?
 
 **Example:**
 
@@ -416,34 +411,34 @@ Perform a phase sweep at the user desired phase angle to determine when a desire
 - phase: phase increment in degrees, FLOAT
 - search_type: variable to search, INTEGER
 
-  > - Displacement/Rotation Variables
-  >
-  >   > - 1 - Ux
-  >   > - 2 - Uy
-  >   > - 3 - Uz
-  >   > - 4 - Usum
-  >   > - 5 - Rx
-  >   > - 6 - Ry
-  >   > - 7 - Rz
-  >   > - 8 - Rsum
-  > - Strain/Stress Variables
-  >
-  >   > - 9 - eeqv
-  >   > - 10 - MaxPrinStrain
-  >   > - 11 - ex
-  >   > - 12 - ey
-  >   > - 13 - ez
-  >   > - 14 - exy
-  >   > - 15 - eyz
-  >   > - 16 - ezx
-  >   > - 17 - seqv
-  >   > - 18 - MaxPrinStress
-  >   > - 19 - sx
-  >   > - 20 - sy
-  >   > - 21 - sz
-  >   > - 22 - sxy
-  >   > - 23 - syz
-  >   > - 24 - szx
+    > - Displacement/Rotation Variables
+    >
+    >   > - 1 - Ux
+    >   > - 2 - Uy
+    >   > - 3 - Uz
+    >   > - 4 - Usum
+    >   > - 5 - Rx
+    >   > - 6 - Ry
+    >   > - 7 - Rz
+    >   > - 8 - Rsum
+    > - Strain/Stress Variables
+    >
+    >   > - 9 - eeqv
+    >   > - 10 - MaxPrinStrain
+    >   > - 11 - ex
+    >   > - 12 - ey
+    >   > - 13 - ez
+    >   > - 14 - exy
+    >   > - 15 - eyz
+    >   > - 16 - ezx
+    >   > - 17 - seqv
+    >   > - 18 - MaxPrinStress
+    >   > - 19 - sx
+    >   > - 20 - sy
+    >   > - 21 - sz
+    >   > - 22 - sxy
+    >   > - 23 - syz
+    >   > - 24 - szx
 
 **Example:**
 
@@ -497,41 +492,41 @@ Create a virtual mode shape for export. A virtual mode shape is one in which eac
 - shape_index: INTEGER
 - search_type: INTEGER
 
-  > - Displacement/Rotation variables
-  >
-  >   > - 1 - Ux
-  >   > - 2 - Uy
-  >   > - 3 - Uz
-  >   > - 4 - Usum
-  >   > - 5 - Rx
-  >   > - 6 - Ry
-  >   > - 7 - Rz
-  >   > - 8 - Rsum
-  > - Strain/Stress variables
-  >
-  >   > - 9 - eeqv
-  >   > - 10 - MaxPrinStrain
-  >   > - 11 - ex
-  >   > - 12 - ey
-  >   > - 13 - ez
-  >   > - 14 - exy
-  >   > - 15 - eyz
-  >   > - 16 - ezx
-  >   > - 17 - seqv
-  >   > - 18 - MaxPrinStress
-  >   > - 19 - sx
-  >   > - 20 - sy
-  >   > - 21 - sz
-  >   > - 22 - sxy
-  >   > - 23 - syz
-  >   > - 24 - szx
+    > - Displacement/Rotation variables
+    >
+    >   > - 1 - Ux
+    >   > - 2 - Uy
+    >   > - 3 - Uz
+    >   > - 4 - Usum
+    >   > - 5 - Rx
+    >   > - 6 - Ry
+    >   > - 7 - Rz
+    >   > - 8 - Rsum
+    > - Strain/Stress variables
+    >
+    >   > - 9 - eeqv
+    >   > - 10 - MaxPrinStrain
+    >   > - 11 - ex
+    >   > - 12 - ey
+    >   > - 13 - ez
+    >   > - 14 - exy
+    >   > - 15 - eyz
+    >   > - 16 - ezx
+    >   > - 17 - seqv
+    >   > - 18 - MaxPrinStress
+    >   > - 19 - sx
+    >   > - 20 - sy
+    >   > - 21 - sz
+    >   > - 22 - sxy
+    >   > - 23 - syz
+    >   > - 24 - szx
+
 - phase: phase angle increment in degrees, FLOAT
 - phase_id: phase identification option, INTEGER
-
-  > - 1 - Absolute value (first found)
-  > - 2 - Absolute value (last found)
-  > - 3 - Maximum value
-  > - 4 - Minimum value
+    - 1 - Absolute value (first found)
+    - 2 - Absolute value (last found)
+    - 3 - Maximum value
+    - 4 - Minimum value
 - mass_norm: mass normalization, (0=no, 1=yes), INTEGER
 - info_mode: storage of additional information mode, (0=no, 1=yes), INTEGER
 
@@ -624,11 +619,10 @@ Sets the groups function type to be used for trimming the model during export.
 
 - group: Name of selected group, STRING
 - function: group Boolean function, INTEGER
-
-  > - 0 - Disabled
-  > - 1 - AND
-  > - 2 - OR
-  > - 3 - NOT
+    - 0 - Disabled
+    - 1 - AND
+    - 2 - OR
+    - 3 - NOT
 
 **Example:**
 

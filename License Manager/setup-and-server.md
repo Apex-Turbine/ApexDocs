@@ -113,10 +113,10 @@ sudo ./ApexLM_Server_Service service-status
 - **Environment & Storage**: Generated units export `APEXLM_DB_PATH` inside `/var/lib/apexlm/apexlm.db` (or `/var/lib/apexlm-server/apexlm_server.db`), ensuring system-wide state persists across reboots and headless 24/7 operation.
 - **Kernel/FS Sandboxing**: Units enable `NoNewPrivileges=true`, `PrivateTmp=true`, `ProtectSystem=strict`, `ProtectHome=true`, `ReadWritePaths=<state_dir>`, `ProtectKernelTunables=true`, `ProtectKernelModules=true`, `ProtectControlGroups=true`, `RestrictRealtime=true`, and `LockPersonality=true`.
 - **Inspecting Service Logs**:
-  ```bash
-  sudo systemctl status apexlm apexlm-server
-  sudo journalctl -u apexlm -u apexlm-server -f
-  ```
+    ```bash
+    sudo systemctl status apexlm apexlm-server
+    sudo journalctl -u apexlm -u apexlm-server -f
+    ```
 
 ---
 
@@ -125,6 +125,7 @@ sudo ./ApexLM_Server_Service service-status
 ### Startup Validation (`SERVER` Mode)
 
 Before `ApexLM_Server_Service` starts:
+
 1. It parses the license JSON cleanly through Format Version 2 structural checks.
 2. It verifies the whole-document **Ed25519** cryptographic signature.
 3. It verifies `"server": true` is present in the signed document *(tampering with `"server": true` invalidates the Ed25519 signature immediately and is rejected)*.

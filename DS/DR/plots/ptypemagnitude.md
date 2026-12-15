@@ -3,16 +3,16 @@
 Spectrum Plots display the FFT computed from the current data block's samples
 for one or more channels. These plots:
 
-> - Require the selection of the following items on the [plotcreate-link](#plotcreate-link) tab
->   before adding them to the plot grid:
+> - Require the selection of the following items on the [Plot Creation](plotcreate.md) tab
+>     before adding them to the plot grid:
 >
->   > - One or more primary data channels.
->   > - Optional order based cursor specification(s) on the Trigger/Phase input.
-> - Extend the [plotmenu-link](#plotmenu-link) with an additional sub-menu described below.
-> - Do **not** add extra pages to the [plotsetup-link](#plotsetup-link) dialog.
+>     - One or more primary data channels.
+>     - Optional order based cursor specification(s) on the Trigger/Phase input.
+> - Extend the [Plot Menu](plotmenu.md) with an additional sub-menu described below.
+> - Do **not** add extra pages to the [Plot Setup](plotsetup.md) dialog.
 > - Provide an additional user interaction mechanisms beyond the 'standard' ones
->   described in the [plotactions-link](#plotactions-link) section. This allows users to place
->   fixed frequency cursors on the X axis as described below.
+>     described in the [Plot Interactions](plotactions.md) section. This allows users to place
+>     fixed frequency cursors on the X axis as described below.
 
 ![Example Spectrum Plot and Menu](../images/plots/images/ptypemagnitude-439bbec4.png)
 
@@ -58,20 +58,20 @@ The Plot Menu extension displayed for spectrum plots provides the following func
 
 - **Max Cursor:** Toggles display of the X axis cursor drawn at the maximum spectrum peak location.
 - **Default:** Resets all the options configurable on this menu to their default values.
-- Domain conversion options. These are performed on a per plot basis and require a properly configured [integrationtable-link](#integrationtable-link).
-  - **Differentiate:** Display the plot's data curves in the differentiated domain. (Example: displacement to speed.)
-  - **Normal:** Display the plot's data curves without any domain change.
-  - **Integrate:** Display the plot's curves in the integrated domain. (Example: speed to displacement.)
-  - **Double Integrate:** Display the plot's curves in the double integrated domain. (Example: acceleration to displacement.)
+- Domain conversion options. These are performed on a per plot basis and require a properly configured [Integration Table](../setup/unittable.md).
+    - **Differentiate:** Display the plot's data curves in the differentiated domain. (Example: displacement to speed.)
+    - **Normal:** Display the plot's data curves without any domain change.
+    - **Integrate:** Display the plot's curves in the integrated domain. (Example: speed to displacement.)
+    - **Double Integrate:** Display the plot's curves in the double integrated domain. (Example: acceleration to displacement.)
 - Scaling options. These allow the spectrum to be displayed using scaling options different from the channel's default configuration.
-  - **Peak:** Display the plot's FFT data scaled as peak amplitude.
-  - **Peak to Peak:** Display the plot's FFT data scaled as peak to peak amplitude.
-  - **RMS:** Display the plot's FFT data scaled as mean square average amplitude.
-  - **Average:** Display the plot's FFT data scaled as linear average amplitude.
-  - **Hertz:** Scale the plot's X axis in Hertz units.
-  - **CPM:** Scale the plot's X axis in CPM (Cycles Per Minute) units.
-  - **Display as dB:** Scale the plot's Y axis in decibel units.
-  - **Display as PSD:** Scale the plot's Y axis in PSD (Power Spectral Density) units.
+    - **Peak:** Display the plot's FFT data scaled as peak amplitude.
+    - **Peak to Peak:** Display the plot's FFT data scaled as peak to peak amplitude.
+    - **RMS:** Display the plot's FFT data scaled as mean square average amplitude.
+    - **Average:** Display the plot's FFT data scaled as linear average amplitude.
+    - **Hertz:** Scale the plot's X axis in Hertz units.
+    - **CPM:** Scale the plot's X axis in CPM (Cycles Per Minute) units.
+    - **Display as dB:** Scale the plot's Y axis in decibel units.
+    - **Display as PSD:** Scale the plot's Y axis in PSD (Power Spectral Density) units.
 - **Set Nominal Level:** Available in dB scaled mode only. Sets the data level that corresponds to 0 dB.
 
 > [!NOTE]

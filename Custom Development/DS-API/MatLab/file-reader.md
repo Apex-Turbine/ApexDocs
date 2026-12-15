@@ -42,8 +42,8 @@ The SDK's `examples/matdataviewer.m` script illustrates the end-to-end offline M
 2. **Open Recording**: Invoke file open (`mxapi_file_*`), verify `isinteger(file)` succeeds, and enable decompression if reading compressed `.rwx` / `.rwz` data.
 3. **Inspect Setup**: Query `mxapi_setup_info` to obtain block count, sample rate, and channel/parameter counts, then loop `1..N` using `mxapi_setup_channel`, `mxapi_setup_param`, `mxapi_setup_resource`, and `mxapi_setup_stat_info`.
 4. **Iterate Blocks**: Advance block-by-block through the recording, calling:
-   - `mxapi_raw_data` / `mxapi_raw_scaled` or `mxapi_time_data` for time waveforms
-   - `mxapi_mag_data` for spectrum magnitude/envelope plots
-   - `mxapi_peak_*` for block statistics, peak frequency tracking, or tachometer triggers
-   - `mxapi_param_*` for auxiliary scalar parameters
+    - `mxapi_raw_data` / `mxapi_raw_scaled` or `mxapi_time_data` for time waveforms
+    - `mxapi_mag_data` for spectrum magnitude/envelope plots
+    - `mxapi_peak_*` for block statistics, peak frequency tracking, or tachometer triggers
+    - `mxapi_param_*` for auxiliary scalar parameters
 5. **Cleanup**: Close the file handle cleanly via `mxapi_file_*` close and unload `mxapi` when the script terminates (`unloadlibrary`).

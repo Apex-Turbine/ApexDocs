@@ -7,12 +7,12 @@ Before installing **APEX** desktop suites, data acquisition servers, finite-elem
 ## 1. CPU Architecture & Mandatory `AVX2` Instruction Set
 
 - **64-Bit `x86-64` Architecture Only**: All current **APEX** applications, processing pipelines, acquisition daemons, and SDK binaries require a **64-bit `x86-64` (`AMD64` / Intel 64)** processor.
-  - Native 32-bit operating systems (`x86`) and non-`x86-64` processors (including ARM64 CPUs lacking hardware `AVX2`) are **not supported**.
-  - *(Note: On 64-bit **APEX DS** acquisition workstations using legacy 32-bit hardware vendor DLLs, 64-bit DS communicates out-of-process with helper `ProxyDev` servers rather than running the main suite in 32-bit mode.)*
+    - Native 32-bit operating systems (`x86`) and non-`x86-64` processors (including ARM64 CPUs lacking hardware `AVX2`) are **not supported**.
+    - *(Note: On 64-bit **APEX DS** acquisition workstations using legacy 32-bit hardware vendor DLLs, 64-bit DS communicates out-of-process with helper `ProxyDev` servers rather than running the main suite in 32-bit mode.)*
 - **Mandatory `AVX2` (Advanced Vector Extensions 2) & FMA3**:
-  - Modern **APEX** signal processing, FFT/order-domain resampling, vectorized math, 32,768-bin waveform envelope decimation, and GageMap FEA solver kernels are compiled for **`AVX2`** execution.
-  - Compatible processors include **Intel 4th Generation Core (Haswell) / Xeon E5 v3 (2016+ recommended)** or newer, and **AMD Ryzen / Threadripper / EPYC (Zen architecture)** or newer.
-  - Executing APEX software on CPUs lacking `AVX2` — or inside virtual machines (VMware, Hyper-V, KVM/QEMU) whose vCPU profile masks `AVX2` flags — is unsupported and causes application termination (`STATUS_ILLEGAL_INSTRUCTION` / `SIGILL`).
+    - Modern **APEX** signal processing, FFT/order-domain resampling, vectorized math, 32,768-bin waveform envelope decimation, and GageMap FEA solver kernels are compiled for **`AVX2`** execution.
+    - Compatible processors include **Intel 4th Generation Core (Haswell) / Xeon E5 v3 (2016+ recommended)** or newer, and **AMD Ryzen / Threadripper / EPYC (Zen architecture)** or newer.
+    - Executing APEX software on CPUs lacking `AVX2` — or inside virtual machines (VMware, Hyper-V, KVM/QEMU) whose vCPU profile masks `AVX2` flags — is unsupported and causes application termination (`STATUS_ILLEGAL_INSTRUCTION` / `SIGILL`).
 - **Graphics Requirement (OpenGL)**: Interactive visualization applications (`DX+`, `GMx`, `GM`, `SDRFM`, `SdrConverter`, `DX`) require a hardware-accelerated OpenGL-capable GPU (discrete **NVIDIA** / **AMD** workstation graphics strongly recommended for 3D FE models and 60 Hz spectral waterfalls). Virtualized remote desktop sessions must pass through hardware OpenGL acceleration.
 
 ### Verifying `AVX2` Support Before Deployment
@@ -83,6 +83,7 @@ Selected **APEX** products, acquisition daemons, licensing services, FE converte
 ## 4. Network & Firewall Prerequisites
 
 Refer to your deployment suite for full port tables:
+
 - **APEX License Manager**: TCP **`27884`** (local loopback), TCP **`27885`** / **`27886`** (`SERVER` incoming from `PASSTHROUGH` hosts), HTTP **`27887`** / **`27888`** (loopback admin UIs only). See [License Manager Ports](../License%20Manager/README.md#network-ports-environment-variables-state-paths).
 - **APEX DS / DR / DM**: UDP/TCP **`10995`–`11004`** (discovery & streaming), TCP **`18400`** (`ProxyDev` `daqproxy`).
 - **APEX DX+ & Bridges**: TCP **`27026`** / **`27100`–`27176`** (ZeroMQ telemetry & remote management), UDP **`5353`** (`_dxnet._tcp.local` mDNS), TCP **`4840`/`4850`** (`OPC UA`), TCP/UDP **`44818`** (`EtherNet/IP CIP`), TCP **`5432`** (`PostgreSQL`).

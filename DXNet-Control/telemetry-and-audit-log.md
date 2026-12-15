@@ -39,9 +39,9 @@ DXNet Control records a timestamped audit trail of every remote control action, 
 - **Category Filter Pills**: Narrow entries to `All`, `System`, `Recording`, `Event`, `Connection`, `Approval`, `StateChange`, or `Error`.
 - **Live Search & `Errors Only`**: Filter by action name, instance name, or operator notes, or toggle **`Errors Only`** to isolate faults.
 - **Export & Maintenance**:
-  - **`Export CSV`**: Exports filtered or complete audit entries as a spreadsheet-ready `.csv` file.
-  - **`Export Report`**: Exports a human-readable plain-text session report.
-  - **`Clear`**: Clears stored audit log entries.
+    - **`Export CSV`**: Exports filtered or complete audit entries as a spreadsheet-ready `.csv` file.
+    - **`Export Report`**: Exports a human-readable plain-text session report.
+    - **`Clear`**: Clears stored audit log entries.
 
 ---
 
