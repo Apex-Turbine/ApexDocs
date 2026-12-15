@@ -54,6 +54,6 @@ DXNet Control records a timestamped audit trail of every remote control action, 
 | Service | Protocol / Port | Purpose |
 | :--- | :--- | :--- |
 | **mDNS Discovery** | UDP `5353` multicast `224.0.0.251` | Auto-discovery of `_dxcontrol._tcp.local` and `_dxnet._tcp.local` |
-| **DX+ Remote Control** | TCP `27100+` | ZeroMQ `REQ/REP` control commands & state polling |
+| **DX+ Remote Control** | TCP `27100+` | DXNet Remote Manager control commands & state polling |
 | **DXNet Telemetry Control** | TCP `27126` *(default)* | Stream catalog & `PUB_INFO` discovery |
-| **DXNet Telemetry Streaming** | TCP `27126–27176` | ZeroMQ `PUB/SUB` live channel telemetry |
+| **DXNet Telemetry Streaming** | TCP `27126–27176` | DXNet Transmit live channel telemetry |

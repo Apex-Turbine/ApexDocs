@@ -43,7 +43,7 @@ flowchart LR
 
     subgraph Storage["Files & Databases"]
         FILES[".rwx / .pkx / .datx / .h5"]
-        DB["SQLite (.dxdb) / PostgreSQL"]
+        DB["DXDB (.dxdb) / PostgreSQL"]
     end
 
     subgraph Engineering["Visualization, Companion Apps & FE Post-Processing"]
@@ -96,7 +96,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 ## DX+ — Modern Acquisition, Streaming & Analytics Platform
 
-**APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open SQLite (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges. *(Maintained via the `dxplus-doc` Git submodule on `main`.)*
+**APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open DXDB (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges. *(Maintained via the `dxplus-doc` Git submodule on `main`.)*
 
 - **[DX+ Quick Start Guide](DX+/quick-start.md)** · **[DX+ Master Documentation](DX+/README.md)** · **[DX+ PDF Manual](pdf/DX-Plus.pdf)**
 - **Applications**: [DX+DAQ](DX+/DX+DAQ/README.md) · [DX+OnlineAnalysis](DX+/DX+OnlineAnalysis/README.md) · [DX+OfflineAnalysis](DX+/DX+OfflineAnalysis/README.md) · [DX+Viewer](DX+/DX+Viewer/README.md) ([Remote Viewer](DX+/DX+Viewer/DX+RemoteViewer/README.md) · [Data Viewer](DX+/DX+Viewer/DX+DataViewer/README.md))

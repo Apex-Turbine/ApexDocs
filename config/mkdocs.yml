@@ -543,7 +543,7 @@ nav:
         - Custom Development/Phoenix API/Components/Inputs/PS9016Device.md
         - Custom Development/Phoenix API/Components/Inputs/PacificDevice.md
         - Custom Development/Phoenix API/Components/Inputs/RWXDevice.md
-        - Custom Development/Phoenix API/Components/Inputs/SQLiteInput.md
+        - DXDB Input: Custom Development/Phoenix API/Components/Inputs/SQLiteInput.md
         - Custom Development/Phoenix API/Components/Inputs/ScanivalveDevice.md
         - Custom Development/Phoenix API/Components/Inputs/SoundDevice.md
         - Custom Development/Phoenix API/Components/Inputs/SweepSimulator.md
@@ -559,7 +559,7 @@ nav:
         - Custom Development/Phoenix API/Components/Outputs/ModelViewer.md
         - Custom Development/Phoenix API/Components/Outputs/PostgreSQLOutput.md
         - Custom Development/Phoenix API/Components/Outputs/RWXFileWriter.md
-        - Custom Development/Phoenix API/Components/Outputs/SQLiteOutput.md
+        - DXDB Output: Custom Development/Phoenix API/Components/Outputs/SQLiteOutput.md
         - Custom Development/Phoenix API/Components/Outputs/SoundOutput.md
         - Custom Development/Phoenix API/Components/Outputs/Viewer.md
       - Processors:

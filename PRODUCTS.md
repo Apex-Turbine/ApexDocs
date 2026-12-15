@@ -45,7 +45,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 ---
 
 ### APEX DX+ — Modern Acquisition, Streaming & Analytics Platform
-**APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open SQLite (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges.
+**APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open DXDB (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges.
 
 - **[DX+ Master Documentation](DX+/README.md)** · **[DX+ Quick Start](DX+/quick-start.md)** · **[DX+ PDF Manual](pdf/DX-Plus.pdf)**
 - **Applications & Services**: [DX+DAQ](DX+/DX+DAQ/README.md) · [DX+OnlineAnalysis](DX+/DX+OnlineAnalysis/README.md) · [DX+OfflineAnalysis](DX+/DX+OfflineAnalysis/README.md) · [DX+Viewer](DX+/DX+Viewer/README.md) ([Remote Viewer](DX+/DX+Viewer/DX+RemoteViewer/README.md) · [Data Viewer](DX+/DX+Viewer/DX+DataViewer/README.md)) · [DB Manager](DX+/Tools/DB%20Manager/README.md) · [DXNet Bridge (OPC UA)](DX+/Services/DXNet%20Bridge%20%28OPCUA%29/README.md) · [DXNet Bridge (PLC)](DX+/Services/DXNet%20Bridge%20%28PLC%29/README.md)

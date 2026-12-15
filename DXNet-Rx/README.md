@@ -24,7 +24,7 @@ flowchart LR
     end
 
     MDNS -->|"Auto-Discovery"| SCAN
-    DAQ <-->|"ZeroMQ Control & Binary SUB"| SCAN
+    DAQ <-->|"DXNet Control & Binary Streaming"| SCAN
     SCAN --> CAT
     SCAN --> LIMITS
     CAT --> PLOTS

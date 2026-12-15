@@ -25,9 +25,9 @@ flowchart LR
     end
 
     APPROVE --> CTRL
-    CTRL <-->|"ZeroMQ Control & State"| FLEET
+    CTRL <-->|"DXNet Remote Manager Control & State"| FLEET
     CTRL <-->|"Fleet Commands"| DOCK
-    DXNET -->|"ZeroMQ Telemetry SUB"| DATA
+    DXNET -->|"DXNet Telemetry Streaming"| DATA
     FLEET --> LOG
     DOCK --> LOG
 ```
