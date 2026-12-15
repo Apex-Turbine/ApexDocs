@@ -101,11 +101,11 @@ All `ApexLM` deployments require **Format Version 2** (`.json` / `.lic`) license
 - **Server Authorization (`"server": true`)**: Required for any license loaded into **APEX LM Server Daemon**. Installing a non-server workstation license onto `ApexLM_Server_Service` is rejected.
 - **Version Ceilings (`version`)**: Each application block enforces a `YYYY.MM` maximum version ceiling. Running a newer software build than permitted by your license requires renewing Software Maintenance (see [Software Release Policies & 18-Month Lifecycle](../Release%20Policies/README.md)).
 - **Feature Accounting Types**:
-  - **Counted**: Fixed seat pool decremented while checked out.
-  - **Uncounted (`-1`)**: Unlimited usage (`uncounted` / `Unlimited` in tables).
-  - **Included**: Automatically granted locally without consuming floating seats.
-  - **Accrual (`accrual: true`)**: Repeated checkouts from the same process accumulate counts (for example, `10` + `20` hardware channels), whereas non-accrual (`accrual: false`) deduplicates per process instance using `max(existing, requested)`.
-  - **Token Pools (`type: "token"`)**: Shared credit balance (such as the `ANALYSIS` pool) consumed according to each governed feature's token `cost` and `accrual` rule.
+    - **Counted**: Fixed seat pool decremented while checked out.
+    - **Uncounted (`-1`)**: Unlimited usage (`uncounted` / `Unlimited` in tables).
+    - **Included**: Automatically granted locally without consuming floating seats.
+    - **Accrual (`accrual: true`)**: Repeated checkouts from the same process accumulate counts (for example, `10` + `20` hardware channels), whereas non-accrual (`accrual: false`) deduplicates per process instance using `max(existing, requested)`.
+    - **Token Pools (`type: "token"`)**: Shared credit balance (such as the `ANALYSIS` pool) consumed according to each governed feature's token `cost` and `accrual` rule.
 - **Hardware Entitlements (`hardware`)**: Authorizes physical acquisition chassis/devices by `vendor` (`mecalc`, `ni`, `vti`, `scanivalve`, `datatel`, `pacific`, `hgl`, `dewesoft`, `ps9016`, etc.) using permitted serial numbers (or `"*"` wildcard) and optional counted hardware pools.
 
 ### Sanitized Format Version 2 Example

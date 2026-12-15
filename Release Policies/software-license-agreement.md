@@ -26,32 +26,32 @@ This **Software License Agreement ("Agreement" / "SLA")** governs end-user and d
 - **2.2. Official Distribution Channels**: APEX delivers Software and Licensed Materials exclusively through official APEX websites (**`https://apexturbine.com/`**, **`https://users.apexturbine.com/`**) or authorized physical distribution media. CUSTOMER is responsible for ensuring target machines meet published **64-bit `x86-64` + `AVX2`**, RAM, OS, and GPU requirements ([System Requirements](system-requirements.md)).
 - **2.3. Payment Terms**: Unless otherwise agreed in writing, payment is **NET 30** in **U.S. Dollars**. CUSTOMER is solely responsible for applicable duties, value-added or sales taxes, import/export fees, and currency exchange charges.
 - **2.4. License Keys & Activation Mechanisms**: APEX issues software license keys matching CUSTOMER's purchase (temporary acceptance keys may be issued prior to final payment at APEX's discretion):
-  - **2.4.1. Node-Locked (`LOCAL`) Licenses**: Authorize Software on a single designated host identified by physical MAC address (`host`), configured either as Perpetual or Temporary (expiring on the stated `expires` date). Re-hosting node-locked keys to replacement hardware is included under an active Maintenance Agreement and may incur an administrative fee otherwise.
-  - **2.4.2. Floating Network (`SERVER` / `PASSTHROUGH`) Licenses**: Managed centrally via an APEX-configured license server (`ApexLM_Server_Service`) accessible over local network/VPN by local workstation **APEX LM Daemons** (`PASSTHROUGH` mode). Concurrent active usage is capped at licensed seat/token counts.
-  - **2.4.3. Offline Reservations (`Reserve`)**: Where supported by the floating **APEX LM Server Daemon**, a workstation in `PASSTHROUGH` mode may reserve eligible features, token pools, and hardware entitlements for disconnected operation up to **30 days**. Reserved seats are deducted from the server pool until returned manually online or automatically reclaimed upon reservation expiration.
-  - **2.4.4. Legacy FLEXlm Discontinuation**: Licensing methods using **FLEXlm / FlexNet Publisher (`lmgrd`, `.lic` files, OpenCode Trusted Storage)** are **discontinued as of October 2027**. All product releases going forward exclusively use **[APEX License Manager (`ApexLM`)](../License%20Manager/README.md)**.
+    - **2.4.1. Node-Locked (`LOCAL`) Licenses**: Authorize Software on a single designated host identified by physical MAC address (`host`), configured either as Perpetual or Temporary (expiring on the stated `expires` date). Re-hosting node-locked keys to replacement hardware is included under an active Maintenance Agreement and may incur an administrative fee otherwise.
+    - **2.4.2. Floating Network (`SERVER` / `PASSTHROUGH`) Licenses**: Managed centrally via an APEX-configured license server (`ApexLM_Server_Service`) accessible over local network/VPN by local workstation **APEX LM Daemons** (`PASSTHROUGH` mode). Concurrent active usage is capped at licensed seat/token counts.
+    - **2.4.3. Offline Reservations (`Reserve`)**: Where supported by the floating **APEX LM Server Daemon**, a workstation in `PASSTHROUGH` mode may reserve eligible features, token pools, and hardware entitlements for disconnected operation up to **30 days**. Reserved seats are deducted from the server pool until returned manually online or automatically reclaimed upon reservation expiration.
+    - **2.4.4. Legacy FLEXlm Discontinuation**: Licensing methods using **FLEXlm / FlexNet Publisher (`lmgrd`, `.lic` files, OpenCode Trusted Storage)** are **discontinued as of October 2027**. All product releases going forward exclusively use **[APEX License Manager (`ApexLM`)](../License%20Manager/README.md)**.
 - **2.5. 18-Month Release Lifecycle**: Every released Software version is maintained for **no more than 18 months** from initial release. CUSTOMER acknowledges that an **18-month update cycle** (upgrading to a supported release within 18 months) is required to maintain technical support, driver compatibility, and defect maintenance ([Release Policies](README.md)).
 - **2.6. Internal Business Use & Affiliate Scope**: CUSTOMER may permit its Affiliates, leased employees, or on-site outsourced contractors to use the Software **solely for CUSTOMER's direct internal benefit**, provided CUSTOMER ensures such personnel comply with all terms herein and bind them to confidentiality obligations at least as protective as this Agreement.
 - **2.7. Prohibited Software Uses**: CUSTOMER shall NOT:
-  1. Use the Software in a service bureau, hosting, SaaS, time-sharing, or outsourced testing capacity for the benefit of third parties (other than explicitly licensed Affiliates);
-  2. Rent, lease, lend, resell, distribute, or sublicense the Software or license keys;
-  3. Circumvent, bypass, forge, share credentials/app identities across, or tamper with `ApexLM`, Ed25519 signatures, hardware serial checks, or version limits.
+    1. Use the Software in a service bureau, hosting, SaaS, time-sharing, or outsourced testing capacity for the benefit of third parties (other than explicitly licensed Affiliates);
+    2. Rent, lease, lend, resell, distribute, or sublicense the Software or license keys;
+    3. Circumvent, bypass, forge, share credentials/app identities across, or tamper with `ApexLM`, Ed25519 signatures, hardware serial checks, or version limits.
 
 ---
 
 ## 3. End-User License Terms for Developer APIs, SDKs & Plugins
 
 - **3.1. End-User Internal Scope Only**: Access to **APEX APIs and SDKs** (including `DS-API`, `Phoenix API`, `GmScript`, custom device driver SDKs, and custom DSP/component plugin interfaces) is granted **exclusively to properly licensed end-user CUSTOMERs** solely to:
-  1. Integrate APEX acquisition hardware and software into CUSTOMER's own internal test stands and internal laboratory workflows;
-  2. Read, convert, or analyze CUSTOMER's own internal test telemetry; and
-  3. Author custom internal device drivers, internal DSP statistics/components, or internal automation scripts for use on CUSTOMER's licensed APEX installations.
+    1. Integrate APEX acquisition hardware and software into CUSTOMER's own internal test stands and internal laboratory workflows;
+    2. Read, convert, or analyze CUSTOMER's own internal test telemetry; and
+    3. Author custom internal device drivers, internal DSP statistics/components, or internal automation scripts for use on CUSTOMER's licensed APEX installations.
 - **3.2. Strict Prohibition on Commercial Use Without Formal Written Agreement**:
-  - **Any commercial use of APEX APIs, SDKs, headers, binaries, wrappers, or documentation is strictly prohibited unless explicitly authorized in advance by APEX Testing Technologies, Inc. through a separate, duly executed formal written commercial/OEM agreement.**
-  - Prohibited unapproved commercial activities include, without limitation:
-    - Incorporating APEX APIs, DLLs/shared libraries, or SDK code into commercial software products or commercial hardware bundles distributed or sold to third parties;
-    - Offering commercial cloud, SaaS, subscription, or consulting software built upon `DS-API` or `Phoenix API`;
-    - Using APEX APIs or automation scripts to operate a commercial testing or data-conversion service bureau for unaffiliated third parties; or
-    - Distributing modified or standalone wrappers/bindings exposing APEX libraries without a formal written OEM/ISV license from APEX.
+    - **Any commercial use of APEX APIs, SDKs, headers, binaries, wrappers, or documentation is strictly prohibited unless explicitly authorized in advance by APEX Testing Technologies, Inc. through a separate, duly executed formal written commercial/OEM agreement.**
+    - Prohibited unapproved commercial activities include, without limitation:
+        - Incorporating APEX APIs, DLLs/shared libraries, or SDK code into commercial software products or commercial hardware bundles distributed or sold to third parties;
+        - Offering commercial cloud, SaaS, subscription, or consulting software built upon `DS-API` or `Phoenix API`;
+        - Using APEX APIs or automation scripts to operate a commercial testing or data-conversion service bureau for unaffiliated third parties; or
+        - Distributing modified or standalone wrappers/bindings exposing APEX libraries without a formal written OEM/ISV license from APEX.
 - **3.3. Mandatory Runtime Licensing Compliance**: Custom applications using `DS-API` network sessions or `Phoenix API` (`PhoenixLic`) must connect legitimately to an authorized **APEX License Manager** service using their assigned end-user client identity and valid CUSTOMER license seats. Any attempt to spoof internal APEX application identities or bypass feature/hardware licensing checks constitutes a material breach of this Agreement.
 
 ---
@@ -60,8 +60,8 @@ This **Software License Agreement ("Agreement" / "SLA")** governs end-user and d
 
 - **4.1. Proprietary Rights & End-User Purpose**: Technical documentation describing **APEX Formats and Protocols** (including binary container structures, database tables/columns, project JSON schemas, and ZeroMQ/TCP streaming packet layouts) is published solely to assist licensed end-user CUSTOMERs in interoperability, archiving, internal validation, and custom end-user post-processing of **their own data**.
 - **4.2. Strict Prohibition on Commercial Format Exploitation**:
-  - **Any use of APEX-provided file formats, database schemas, or network protocol specifications for commercial means is strictly prohibited unless explicitly authorized in advance by APEX Testing Technologies, Inc. through a formal written agreement.**
-  - Specifically, CUSTOMER and any third party reviewing public or customer documentation shall **not**, without formal written authorization from APEX, develop, market, sell, license, or distribute commercial software products, commercial data converters/parsers, commercial database ingestors, or paid third-party data-translation services that read, write, emulate, or bridge APEX proprietary formats or protocols.
+    - **Any use of APEX-provided file formats, database schemas, or network protocol specifications for commercial means is strictly prohibited unless explicitly authorized in advance by APEX Testing Technologies, Inc. through a formal written agreement.**
+    - Specifically, CUSTOMER and any third party reviewing public or customer documentation shall **not**, without formal written authorization from APEX, develop, market, sell, license, or distribute commercial software products, commercial data converters/parsers, commercial database ingestors, or paid third-party data-translation services that read, write, emulate, or bridge APEX proprietary formats or protocols.
 
 ---
 

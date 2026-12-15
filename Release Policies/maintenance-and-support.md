@@ -7,18 +7,18 @@ This policy establishes eligibility, renewal procedures, support access channels
 ## 1. Software Maintenance Coverage & Lifecycle Terms
 
 1. **Initial Coverage Period (`New Purchases`)**:
-   - Unless expressly excluded in the purchase agreement, Software Maintenance is provided for **one (1) year** from the date **Software License Keys** were originally issued in fulfillment of a purchase order or transaction.
+    - Unless expressly excluded in the purchase agreement, Software Maintenance is provided for **one (1) year** from the date **Software License Keys** were originally issued in fulfillment of a purchase order or transaction.
 2. **Maintenance Renewal & Grace Window**:
-   - **Renewal Quotation**: APEX automatically issues a Software Maintenance renewal quote within **90 days** prior to expiration of an active maintenance period.
-   - **On-Time Renewal (`<= 30 Days`)**: Customers choosing to renew must complete renewal no later than **30 days after expiration** of the current maintenance period to avoid lapse penalties.
-   - **Continuous Term**: Renewed coverage starts on the day immediately following expiration of the prior term and extends for a **one-year minimum** period.
+    - **Renewal Quotation**: APEX automatically issues a Software Maintenance renewal quote within **90 days** prior to expiration of an active maintenance period.
+    - **On-Time Renewal (`<= 30 Days`)**: Customers choosing to renew must complete renewal no later than **30 days after expiration** of the current maintenance period to avoid lapse penalties.
+    - **Continuous Term**: Renewed coverage starts on the day immediately following expiration of the prior term and extends for a **one-year minimum** period.
 3. **Reinstating Lapsed Maintenance (`Back-Maintenance`)**:
-   - Customers wishing to reinstate expired Software Maintenance must purchase **back-maintenance** covering every lapsed month plus **at least one (1) additional forward year** at APEX's then-current standard maintenance rates and calculation methodology. Advance quotes are provided upon request.
+    - Customers wishing to reinstate expired Software Maintenance must purchase **back-maintenance** covering every lapsed month plus **at least one (1) additional forward year** at APEX's then-current standard maintenance rates and calculation methodology. Advance quotes are provided upon request.
 4. **Alignment with the 18-Month Release Maintenance Policy**:
-   - As governed by the **[Software Release Policy](README.md#2-18-month-release-lifecycle-update-requirement)**, **every APEX software version is maintained for no more than 18 months** from its release date.
-   - Active Maintenance customers are entitled to download all minor/major updates and receive updated `ApexLM` Format Version 2 license files (`YYYY.MM` ceiling bumps) to stay within the mandatory **18-month update cycle**. Backported fixes for versions older than 18 months are not available.
+    - As governed by the **[Software Release Policy](README.md#2-18-month-release-lifecycle-update-requirement)**, **every APEX software version is maintained for no more than 18 months** from its release date.
+    - Active Maintenance customers are entitled to download all minor/major updates and receive updated `ApexLM` Format Version 2 license files (`YYYY.MM` ceiling bumps) to stay within the mandatory **18-month update cycle**. Backported fixes for versions older than 18 months are not available.
 5. **Maintenance Status Records**:
-   - Customers can view maintenance coverage dates, registered products, and active licenses online through the **[APEX User Portal](https://users.apexturbine.com/)**.
+    - Customers can view maintenance coverage dates, registered products, and active licenses online through the **[APEX User Portal](https://users.apexturbine.com/)**.
 
 ---
 
@@ -44,11 +44,12 @@ During an active **Software Maintenance Agreement**, customers receive:
 ### Preparing Diagnostic Packages Before Contacting Support
 
 To accelerate root-cause analysis when submitting a ticket or calling support:
+
 1. Confirm your software version is within the **18-month maintenance window** and verify your workstation passes **`AVX2`** and **RAM** requirements ([System Requirements](system-requirements.md)).
 2. Attach relevant diagnostic artifacts:
-   - **DX+ Applications**: Generated `CrashReporter.exe` forensic `.rpt` bundle and minidump.
-   - **APEX License Manager (`ApexLM`)**: Downloaded `apexlm-log.txt` and `apexlm.crash.dmp` (from the **Log** tab or `ApexLM_CLI crash-dump`) plus `ApexLM_CLI status` output.
-   - **Exact Reproduction Steps**: Product name/version, setup files (`.dspro`, `.dxt`, `.dpd`, `.gmp`), and screenshot/error text.
+    - **DX+ Applications**: Generated `CrashReporter.exe` forensic `.rpt` bundle and minidump.
+    - **APEX License Manager (`ApexLM`)**: Downloaded `apexlm-log.txt` and `apexlm.crash.dmp` (from the **Log** tab or `ApexLM_CLI crash-dump`) plus `ApexLM_CLI status` output.
+    - **Exact Reproduction Steps**: Product name/version, setup files (`.dspro`, `.dxt`, `.dpd`, `.gmp`), and screenshot/error text.
 
 ---
 
@@ -59,21 +60,21 @@ Reported defects in supported software versions (within 18 months of release) ar
 ### `CRITICAL` *(Real-Time Acquisition & Monitoring Software Only)*
 - **Scope**: Applies strictly to real-time test-cell acquisition and monitoring applications (for example `APEX DS`, `APEX DR`, `DX+ DAQ`, `DX+ Online Analysis`). Does **not** apply to pre-test (`GageMap`, `SdrConverter`, `SDRFM`) or post-test (`APEX DX`, `DX+ Offline Analysis`, `DX+ Data Viewer`, `DX+ DB Manager`) applications.
 - **Definition**: Errors preventing test work from continuing — including:
-  - System aborts preventing data acquisition,
-  - Uncommanded overwrite or loss of already-recorded test data, or
-  - Failure of real-time monitoring, recording control, or signal-health limit functionality.
+    - System aborts preventing data acquisition,
+    - Uncommanded overwrite or loss of already-recorded test data, or
+    - Failure of real-time monitoring, recording control, or signal-health limit functionality.
 - **Customer Action**: Call **+1 (931) 486-0082** immediately and identify the issue as **CRITICAL**.
 - **APEX Response & Resolution Procedure**:
-  1. Immediate interactive triage with APEX engineers to rule out hardware faults (failed disk drives, digitizers, cables — hardware repairs use customer spares).
-  2. Work interactively to identify an immediate operational workaround avoiding the defect.
-  3. Apply reasonable commercial effort to supply an urgent software relief build as rapidly as possible if no workaround exists (customer may be asked to run an interim diagnostic/relief build).
-  4. Issue a formal verified **maintenance release** correcting the defect within **1 week (7 calendar days)**.
+    1. Immediate interactive triage with APEX engineers to rule out hardware faults (failed disk drives, digitizers, cables — hardware repairs use customer spares).
+    2. Work interactively to identify an immediate operational workaround avoiding the defect.
+    3. Apply reasonable commercial effort to supply an urgent software relief build as rapidly as possible if no workaround exists (customer may be asked to run an interim diagnostic/relief build).
+    4. Issue a formal verified **maintenance release** correcting the defect within **1 week (7 calendar days)**.
 
 ### `SEVERE`
 - **Definition**: Errors causing the operating system to lock up or abort, repeatable application crashes, or major functional impairments that prevent using the software for its intended as-designed purpose without a viable workaround.
 - **APEX Response & Resolution Schedule**:
-  - Diagnosed and corrected within **48 hours** of defect confirmation *(an interim non-release build may be provided for immediate operational relief and joint validation)*.
-  - Incorporated into a formal **maintenance release** within **2 weeks (14 calendar days)**.
+    - Diagnosed and corrected within **48 hours** of defect confirmation *(an interim non-release build may be provided for immediate operational relief and joint validation)*.
+    - Incorporated into a formal **maintenance release** within **2 weeks (14 calendar days)**.
 
 ### `IMPORTANT`
 - **Definition**: Functional defects or operator nuisances for which a practical operational workaround exists, allowing continued use of the software as designed.
@@ -84,6 +85,7 @@ Reported defects in supported software versions (within 18 months of release) ar
 ## 5. Exclusions from Maintenance Obligations
 
 APEX has no obligation to provide Maintenance benefits, updates, or defect corrections if a defect results from:
+
 1. Using APEX software outside published specifications, system requirements (including non-`AVX2` hardware or unsupported OS versions), or operating software beyond the **18-month version maintenance window** without APEX's written authorization;
 2. Customer altering, modifying, reverse engineering, decompiling, or converting APEX software, libraries, or license files inconsistent with official documentation without written permission from APEX;
 3. Malfunction of customer computer hardware, storage media, network infrastructure, third-party acquisition chassis/drivers, or customer OS misconfiguration; or
