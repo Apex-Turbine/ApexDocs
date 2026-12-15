@@ -7,6 +7,7 @@
 | --- | --- | --- | --- |
 | [APEX Data Acquisition](#apex-data-acquisition) | *.pkx, *.rwx | Yes | Yes |
 | [DATX Data Acquisition](#datx-data-acquisition) | *.datx_index,*.datx_* | Yes | Yes |
+| [DX+ Datastore](#dx-datastore) | *.dxdb | Yes | No |
 | [Pacific Instruments](#pacific-instruments) | *.raw | Yes | No |
 | [National Instruments](#national-instruments) | *.tdms, *.tdm | Yes | No |
 | [MATLAB Binary](#matlab-binary) | *.mat | Yes | Yes |
@@ -35,21 +36,21 @@
 
 ## APEX Data Acquisition
 
-**Peak Domain (*.pkx, *.pks)**
+**Peak Domain (\*.pkx, \*.pks)**
 
 Time domain data may or may not be available. If time domain data is available it is on a decimated basis. PKX files support channel dependent sample rates.
 
-**Time Domain (*.rwx, *.raw)**
+**Time Domain (\*.rwx, \*.raw)**
 
 RWX files support channel dependent sample rates
 
 ## DATX Data Acquisition
 
-**CATS (*.cats_index, *.c*) Time Domain**
+**CATS (\*.cats_index, \*.c\*) Time Domain**
 
 All associated individual channel files are supported directly through the index file. Individual channel files are also supported by selecting the channel file(s) desired.
 
-**DATX (*.datx_index, *.datx_*) Time Domain**
+**DATX (\*.datx_index, \*.datx_\*) Time Domain**
 
 All associated A/D brick files are supported directly through the index file. Individual A/D brick files are also supported by selecting the A/D brick file(s) desired.
 
@@ -171,15 +172,21 @@ Channels in CATS/DATX files are assigned the following processing options by def
   </tbody>
 </table>
 
+## DX+ Datastore
+
+**DX+ SQLite Datastore (\*.dxdb)**
+
+DX reads SQLite datastores recorded by DX+. When a datastore contains more than one record or index, the record or index to process can be selected. Channels with different sample rates are supported.
+
 ## Pacific Instruments
 
-**RAW (*.RAW) Time Domain**
+**RAW (\*.RAW) Time Domain**
 
 ## National Instruments
 
 The NI TDMS File Format
 
-**TDM (*.tdms, *.tdm) Time Domain**
+**TDM (\*.tdms, \*.tdm) Time Domain**
 
 > [!NOTE]
 > DX does not support multi sample rate tdms files and the 'wf_increment' property is required for processing
@@ -192,7 +199,7 @@ The NI TDMS File Format
 > [!NOTE]
 > Multiple sample rates are supported however they must be power of two multiple of each other.
 
-**MAT (*.mat) Time Domain**
+**MAT (\*.mat) Time Domain**
 
 Binary MATLAB files are supported, however, the format defined below is required. MAT signal files are not required to have all channels sampled at the same rate.
 
@@ -339,7 +346,7 @@ Signal(3).Data = data(:,3);
 
 ## Universal File Format
 
-**UFF (*.uff, *.unv, *.bin)**
+**UFF (\*.uff, \*.unv, \*.bin)**
 
 Only files of type 58 and 58b.
 
@@ -348,23 +355,23 @@ Only files of type 58 and 58b.
 
 ## Sony Data Acquisition
 
-**Binary (*.BIN) Time Domain**
+**Binary (\*.BIN) Time Domain**
 
 ## TEAC Data Acquisition
 
-**Binary (*.DAT) Time Domain**
+**Binary (\*.DAT) Time Domain**
 
 ## CDF Data Format
 
-**Binary (*.cdf) Common Data Format**
+**Binary (\*.cdf) Common Data Format**
 
 ## ATFX Data Format
 
-**ASAM Transport Format in XML (*.atfx)**
+**ASAM Transport Format in XML (\*.atfx)**
 
 ## APEX RAW CSV Format
 
-**APEX Raw CSV Format (*.csv)**
+**APEX Raw CSV Format (\*.csv)**
 
 > [!NOTE]
 > The example csv and those exported by DX contain the columns IRIG, Time and Block. These are created as a convenience for the exported CSV. Upon re-import these columns are not used in any way to determine the time stamp or time delta between samples. The initial time is set by the Test Date field and the subsequent samples are calculated based on the Sample Frequency and number of samples.
@@ -404,7 +411,7 @@ The Raw CSV format defines the file meta data at the begining of the file using 
 | Channel Type | String Option List | DC,DC | List must match Channel count length, must be "AC" or "DC" |
 | Channel Window | String Option List | flattop, flattop | List must match Channel count length, must be "flattop" or "rectangular" or "gaussian" or "hamming" or "blackman harris" |
 
-** EXAMPLE **
+**EXAMPLE**
 
 ```
 # APEX CSV Format
@@ -451,7 +458,7 @@ The Raw CSV format defines the file meta data at the begining of the file using 
 
 ## Simple CSV Format
 
-**Simple CSV Format (*.csv)**
+**Simple CSV Format (\*.csv)**
 
 A simplified CSV reader, first line is the header which the first column must be "Time" followed by channel names.
 
@@ -478,12 +485,12 @@ Time,Chan1,Chan2,Chan3
 
 ## Dewesoft Data Acquisition
 
-**d7d (*.d7d) Time Domain**
-**dxd (*.dxd) Time Domain**
+**d7d (\*.d7d) Time Domain**
+**dxd (\*.dxd) Time Domain**
 
 ## DEWETRON DMD Format
 
-**dmd (*.dmd) Time Domain**
+**dmd (\*.dmd) Time Domain**
 
 DEWETRON OXYGEN DMD data format
 
@@ -500,7 +507,7 @@ DEWETRON OXYGEN DMD data format
 
 ## Hierarchical Data Format 5
 
-**HDF5 (*.h5) Time Domain**
+**HDF5 (\*.h5) Time Domain**
 
 File Metadata:
 

@@ -24,30 +24,35 @@ The main goal of the 2 workspace process is to create a workflow that is easy to
 
 ### Designer
 
-1. - **23 Design Elements**: 1. Signals - list specific channels to process
-  2. Signals* - include channels whose names match a wildcard or regular expression
-  3. Parameters - list specific parameters to process
-  4. Parameters* - include parameters whose names match a wildcard or regular expression
-  5. Parameter Math - perform basic math on parameter data to create new virtual and altered parameters
-  6. Auto / Manual Split - split a file into virtual files to view subsets of data by time or block ranges
-  7. Filters - specify specialized filters
-  8. Digital Filter - 4 available
-  9. Noise Filter - 14 available
-2. - **Automatic Response Detection - identify important responses**: 1. Largest Peak Based Response Detection
-  2. Grid Based Response Detection
-  3. EO Based Response Detection
-3. - **Exports - export data in a variety of powerful ways**: 1. Export Raw data files
-  2. Export Peaks data
-  3. Export CSV in a variety of formats
-  4. Export Advanced response detection as .csv or binary
-  5. Batch Export multiple files using the same plot setup
+1. **23 Design Elements**:
+    1. Signals - list specific channels to process
+    2. Signals* - include channels whose names match a wildcard or regular expression
+    3. Parameters - list specific parameters to process
+    4. Parameters* - include parameters whose names match a wildcard or regular expression
+    5. Parameter Math - perform basic math on parameter data to create new virtual and altered parameters
+    6. Auto / Manual Split - split a file into virtual files to view subsets of data by time or block ranges
+    7. Filters - specify specialized filters
+    8. Digital Filter - 4 available
+    9. Noise Filter - 14 available
+2. **Automatic Response Detection - identify important responses**:
+    1. Largest Peak Based Response Detection
+    2. Grid Based Response Detection
+    3. EO Based Response Detection
+    4. Filter Based Response Detection
+3. **Exports - export data in a variety of powerful ways**:
+    1. Export Raw data files
+    2. Export Peaks data
+    3. Export CSV in a variety of formats
+    4. Export Advanced response detection as .csv or binary
+    5. Batch Export multiple files using the same plot setup
 4. FFT - change the scaling, FFT size, FFT overlap, and windowing
 5. Advanced Digital Signal Processor - find exact peak data using apex proprietary calculations
 6. Group - link signal and group elements
 7. Viewer - Output process chain to the Viewer
-8. - **Designs are a graphical representation of how raw data is processed. They can be created in the following ways**: 1. Manually - the user can start with an empty design or load and modify an existing design.
-  2. From a data file - groups signals by common settings. Signals with the same FFT settings will be routed to the same FFT processor. Different processors will be created as needed.
-  3. From a Limits file - preserves the component, parts, and signal grouping in the limits file
+8. **Designs are a graphical representation of how raw data is processed. They can be created in the following ways**:
+    1. Manually - the user can start with an empty design or load and modify an existing design.
+    2. From a data file - groups signals by common settings. Signals with the same FFT settings will be routed to the same FFT processor. Different processors will be created as needed.
+    3. From a Limits file - preserves the component, parts, and signal grouping in the limits file
 9. Designs can be saved and later reloaded.
 10. The user can change any or all settings of each element - each defaults to "File Default" which means to use the value from the file.
 11. The user can send data in multiple directions to compare processing results
@@ -56,21 +61,22 @@ The main goal of the 2 workspace process is to create a workflow that is easy to
 
 ### Viewer
 
-1. - **15 Fully Interactive Plots**: 1. Time
-  2. History
-  3. Magnitude
-  4. Envelope
-  5. Mag+Env
-  6. Tracking
-  7. Campbell
-  8. Response Table
-  9. Z-Mod
-  10. Order Z-mod
-  11. Collection
-  12. Bode
-  13. Waterfall
-  14. Strip
-  15. Orbit
+1. **15 Plot Types**:
+    1. Time
+    2. History
+    3. Magnitude
+    4. Envelope
+    5. Mag+Env
+    6. Tracking
+    7. Campbell
+    8. Response Table
+    9. Z-Mod
+    10. Order Z-mod
+    11. Collection
+    12. Bode
+    13. Waterfall
+    14. Strip
+    15. Orbit
 2. Drag and drop plot creation
 3. Plot signals versus any low-speed parameter
 4. Overlay any number of signals or parameters
