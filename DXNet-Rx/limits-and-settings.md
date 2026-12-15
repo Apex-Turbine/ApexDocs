@@ -40,7 +40,7 @@ DXNet-Rx automatically saves your dashboard configuration across restarts (`dxne
 - Saved manual connection hosts/ports/aliases.
 
 > [!NOTE]
-> For security, **connection passwords are never written to disk**, and Android cloud auto-backup is disabled (`android:allowBackup="false"`).
+> For security, **connection passwords are never written to disk**, and Android cloud auto-backup is disabled (`android:allowBackup="false"`). See the **[Privacy Policy](../Release%20Policies/privacy-policy.md)** for full details.
 
 ---
 

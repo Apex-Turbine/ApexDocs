@@ -56,7 +56,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 **DXNet-Rx** is the cross-platform Windows and Android live telemetry companion for **APEX DX+**. It discovers `_dxnet._tcp.local` publishers automatically over LAN mDNS, collapses 1,000+ multi-stage channels under shared physical origins, monitors Global Limits with 3-second peak-hold decay, and renders up to 16 live plots per page across 9 chart and gauge types (`Strip`, `Scope`, `Spectral / FFT`, `Session History`, `Digital`, `Dial`, `Thermometer`, `Bar`, `LED`).
 
 - **[DXNet-Rx Master Documentation](DXNet-Rx/README.md)** · **[DXNet-Rx Quick Start](DXNet-Rx/quick-start.md)** · **[DXNet-Rx PDF Manual](pdf/DXNet-Rx.pdf)**
-- **User Guides**: [Connecting & Browsing Streams](DXNet-Rx/connecting-and-streams.md) · [Plots & Multi-Page Dashboards](DXNet-Rx/plots-and-dashboards.md) · [Limits, Themes & Settings](DXNet-Rx/limits-and-settings.md)
+- **User Guides**: [Connecting & Browsing Streams](DXNet-Rx/connecting-and-streams.md) · [Plots & Multi-Page Dashboards](DXNet-Rx/plots-and-dashboards.md) · [Limits, Themes & Settings](DXNet-Rx/limits-and-settings.md) · [Privacy Policy](Release%20Policies/privacy-policy.md)
 
 ---
 
@@ -64,7 +64,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 **DXNet Control** is the cross-platform Windows and Android remote test-cell control companion for **APEX DX+**. It discovers `_dxcontrol._tcp.local` hosts, performs operator-approved remote handshakes, provides an always-visible **Persistent DAQ Control Dock** (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), displays 5 live scalar telemetry widget types from `_dxnet._tcp.local`, and maintains a filterable, exportable Operator Audit Log.
 
 - **[DXNet Control Master Documentation](DXNet-Control/README.md)** · **[DXNet Control Quick Start](DXNet-Control/quick-start.md)** · **[DXNet Control PDF Manual](pdf/DXNet-Control.pdf)**
-- **User Guides**: [Fleet Control, Recording & Events](DXNet-Control/fleet-control-and-events.md) · [Live Telemetry & Operator Audit Log](DXNet-Control/telemetry-and-audit-log.md)
+- **User Guides**: [Fleet Control, Recording & Events](DXNet-Control/fleet-control-and-events.md) · [Live Telemetry & Operator Audit Log](DXNet-Control/telemetry-and-audit-log.md) · [Privacy Policy](Release%20Policies/privacy-policy.md)
 
 ---
 
@@ -79,5 +79,5 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 ## Additional Resources
 
 - **[Custom Development & APIs](Custom%20Development/README.md)** — `DS-API` (`C++`, `MATLAB`, `Python`) and `Phoenix API` (`C++20`, `Python`) SDKs.
-- **[Software Release Policies & SLA](Release%20Policies/README.md)** — Distribution policy, 18-month version lifecycle, system requirements, and Software License Agreement.
+- **[Software Release Policies & SLA](Release%20Policies/README.md)** — Distribution policy, 18-month version lifecycle, system requirements, Software License Agreement, and [Privacy Policy (DXNet Apps)](Release%20Policies/privacy-policy.md).
 - **[Complete Documentation Index](DOC_INDEX.md)** — Full page-by-page navigation tree across every portal section.

@@ -109,7 +109,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 **DXNet-Rx** is the cross-platform Windows and Android live telemetry companion for **APEX DX+**. Connect to one or more `DXPNet` publishers over LAN mDNS (`_dxnet._tcp.local`) or manual `tcp://`/`ws://`, collapse 1,000+ multi-stage channels under shared physical origins, monitor Global Limits with 3-second peak-hold decay, and arrange up to 16 live plots per page across 9 visualization types.
 
 - **[DXNet-Rx Quick Start Guide](DXNet-Rx/quick-start.md)** · **[DXNet-Rx Master Documentation](DXNet-Rx/README.md)** · **[DXNet-Rx PDF Manual](pdf/DXNet-Rx.pdf)**
-- **User Guides**: [Connecting & Browsing Streams](DXNet-Rx/connecting-and-streams.md) · [Plots & Multi-Page Dashboards](DXNet-Rx/plots-and-dashboards.md) · [Limits, Themes & Settings](DXNet-Rx/limits-and-settings.md)
+- **User Guides**: [Connecting & Browsing Streams](DXNet-Rx/connecting-and-streams.md) · [Plots & Multi-Page Dashboards](DXNet-Rx/plots-and-dashboards.md) · [Limits, Themes & Settings](DXNet-Rx/limits-and-settings.md) · [Privacy Policy](Release%20Policies/privacy-policy.md)
 
 ---
 
@@ -118,7 +118,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 **DXNet Control** is the cross-platform Windows and Android remote test-cell controller for **APEX DX+**. Discover `_dxcontrol._tcp.local` hosts, perform operator-approved handshakes, control one or more DAQ hosts from the Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), display live scalar telemetry widgets over `_dxnet._tcp.local`, and export filterable Operator Audit Logs.
 
 - **[DXNet Control Quick Start Guide](DXNet-Control/quick-start.md)** · **[DXNet Control Master Documentation](DXNet-Control/README.md)** · **[DXNet Control PDF Manual](pdf/DXNet-Control.pdf)**
-- **User Guides**: [Fleet Control, Recording & Events](DXNet-Control/fleet-control-and-events.md) · [Live Telemetry & Operator Audit Log](DXNet-Control/telemetry-and-audit-log.md)
+- **User Guides**: [Fleet Control, Recording & Events](DXNet-Control/fleet-control-and-events.md) · [Live Telemetry & Operator Audit Log](DXNet-Control/telemetry-and-audit-log.md) · [Privacy Policy](Release%20Policies/privacy-policy.md)
 
 ---
 
@@ -145,7 +145,7 @@ Build custom file converters, live acquisition clients, automated test-stand con
 Official **APEX** software distribution policy, **18-month version maintenance lifecycle** and update mandate, **64-bit `x86-64` / mandatory `AVX2`** hardware and RAM sizing guidelines, Windows primary OS & Linux support matrix, Software Maintenance & ticket/telephone support SLAs, and the exhaustive **Software License Agreement** governing end-user software, developer APIs, and APEX data formats.
 
 - **[Release Policies & 18-Month Lifecycle](Release%20Policies/README.md)** · **[Software License Agreement (`SLA`)](Release%20Policies/software-license-agreement.md)** · **[Release Policies PDF Manual](pdf/Release-Policies.pdf)**
-- **Policies & Requirements**: [System Requirements (`AVX2`, RAM & OS)](Release%20Policies/system-requirements.md) · [Maintenance & Support Policy](Release%20Policies/maintenance-and-support.md)
+- **Policies & Requirements**: [System Requirements (`AVX2`, RAM & OS)](Release%20Policies/system-requirements.md) · [Maintenance & Support Policy](Release%20Policies/maintenance-and-support.md) · [Privacy Policy (DXNet Apps)](Release%20Policies/privacy-policy.md)
 
 <!-- maintainer-only-start -->
 ---

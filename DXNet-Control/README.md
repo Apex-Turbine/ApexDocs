@@ -52,3 +52,4 @@ flowchart LR
 | **[Quick Start Guide](quick-start.md)** | Installing DXNet Control, launching the offline Demo Test Cell, connecting to a live DX+ host with approval, running acquisition/events, and adding telemetry widgets |
 | **[Fleet Control, Recording & Events](fleet-control-and-events.md)** | LAN mDNS discovery (`_dxcontrol._tcp.local`), manual connections, host approval, fleet targeting, Persistent DAQ Dock, Continuous vs Event-Only modes, Event Metadata, and component health |
 | **[Live Telemetry & Operator Audit Log](telemetry-and-audit-log.md)** | Connecting `_dxnet._tcp.local` and linked transmitters, channel picking, all 5 scalar widgets, custom limits, `Reset Min/Max` & `Clear`, Audit Log filtering/export, themes, and network ports |
+| **[Privacy Policy](../Release%20Policies/privacy-policy.md)** | Local-only LAN control & telemetry, zero cloud tracking, local audit log & workspace storage, Android/Windows permissions, and data deletion |

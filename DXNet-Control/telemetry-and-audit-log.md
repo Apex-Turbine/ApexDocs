@@ -48,7 +48,7 @@ DXNet Control records a timestamped audit trail of every remote control action, 
 ## 3. Themes, Persistence & Network Ports
 
 - **Themes**: Cycle between **`DX+ Dark`** *(default)*, **`Midnight OLED`**, **`Slate`**, **`DX+ Blue`**, and **`Engineer Light`** using the top-right theme button.
-- **Automatic Persistence**: Theme, operator username, controller hostname, default event metadata, saved endpoint lists, and configured telemetry widgets save automatically (`dxnet-control-workspace.json`). **Passwords are never stored on disk**, and Android cloud auto-backup is disabled (`android:allowBackup="false"`).
+- **Automatic Persistence**: Theme, operator username, controller hostname, default event metadata, saved endpoint lists, and configured telemetry widgets save automatically (`dxnet-control-workspace.json`). **Passwords are never stored on disk**, and Android cloud auto-backup is disabled (`android:allowBackup="false"`). See the **[Privacy Policy](../Release%20Policies/privacy-policy.md)** for full details.
 - **Required Network Ports**:
 
 | Service | Protocol / Port | Purpose |
