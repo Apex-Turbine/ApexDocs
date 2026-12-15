@@ -17,12 +17,14 @@ Open the **DXNet Publisher Connections** overlay via **`Connect`** in the top ba
 
 ### Manual Connection (`tcp://` or `ws://`)
 Use manual connections across routed subnets, VPNs, or port-forwarded links:
+
 1. Enter **Host / IP** and **Control Port** (default `27126`).
 2. Optionally set a friendly **Alias**, enter a **Password**, or enable **Use WebSocket (`ws://`)**.
 3. Click **`Connect Host`**. Saved manual connections (host, port, alias, transport) reconnect automatically on subsequent app launches.
 
 ### Monitoring & Disconnecting Active Sessions
 Active connections appear at the bottom of the connections modal with:
+
 - Live **status indicator** (connected / reconnecting),
 - **Channel count**,
 - Live **packet rate (`msg/s`)** and **bandwidth (`KB/s` or `MB/s`)**.
@@ -55,6 +57,6 @@ When a DX+ pipeline publishes raw sensor channels, engineering-unit scaled signa
 
 - **Single-variant channels**: Tap the row or **`+`** to plot immediately using your selected **Add As** type.
 - **Multi-variant channels (`Src (N)` badge)**: Tap the row, **`+`**, or **`Src (N)`** to open **Select Plot & Data Source**:
-  1. Select the desired **Plot Representation**.
-  2. Pick the exact source variant—such as **Raw (`V`)**, **Scaled (`mil` / `g`)**, **`SERVER FFT`**, or **`ON-DEVICE FFT`** (when computing an FFT locally on a time-domain waveform; an amber notice clearly indicates local FFT computation).
-  3. Click **`Plot New Tile`**.
+    1. Select the desired **Plot Representation**.
+    2. Pick the exact source variant—such as **Raw (`V`)**, **Scaled (`mil` / `g`)**, **`SERVER FFT`**, or **`ON-DEVICE FFT`** (when computing an FFT locally on a time-domain waveform; an amber notice clearly indicates local FFT computation).
+    3. Click **`Plot New Tile`**.

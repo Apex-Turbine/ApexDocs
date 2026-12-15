@@ -27,8 +27,8 @@ No acquisition hardware is needed to try every visualization and dashboard contr
 2. Ensure your Windows PC or Android device is on the same LAN / Wi-Fi subnet as the DX+ host.
 3. In **DXNet-Rx**, click **`Connect`** in the top bar (or **`Connect / Scan LAN`** on the welcome card).
 4. Discovered publishers appear automatically under **LAN DISCOVERY (`_dxnet._tcp.local`)**.
-   - If the publisher displays **`Auth Required`**, enter the password in **Password (Optional)** first.
-   - Click **`Connect`** beside the publisher.
+    - If the publisher displays **`Auth Required`**, enter the password in **Password (Optional)** first.
+    - Click **`Connect`** beside the publisher.
 5. *(For routed subnets or VPNs where multicast mDNS is blocked)*: Enter the **Host / IP** and **Control Port** (default `27126`) manually and click **`Connect Host`**.
 
 ---
@@ -39,12 +39,12 @@ No acquisition hardware is needed to try every visualization and dashboard contr
 2. **Choose Default Plot Type**: Pick a representation in **Add As** (e.g., `Strip`, `Scope`, `FFT`, `Digital`, `Dial`).
 3. **Add a Plot**: Tap any channel row or **`+`**. For multi-variant channels (`Src (N)`), pick the exact source variant (e.g., **Raw**, **Scaled**, **`SERVER FFT`**, or **`ON-DEVICE FFT`**) and click **`Plot New Tile`**.
 4. **Inspect Live Data**:
-   - Drag horizontally across Cartesian plots (`Strip`, `Scope`, `History`, `FFT`) for a live `(X, Y)` crosshair readout.
-   - Double-tap any plot to dismiss the crosshair and reset Spectral Peak Hold & Min/Max stats.
-   - Click **`Pause`** in the top bar to freeze redraws while background buffers continue recording, and click **`Resume`** when done.
+    - Drag horizontally across Cartesian plots (`Strip`, `Scope`, `History`, `FFT`) for a live `(X, Y)` crosshair readout.
+    - Double-tap any plot to dismiss the crosshair and reset Spectral Peak Hold & Min/Max stats.
+    - Click **`Pause`** in the top bar to freeze redraws while background buffers continue recording, and click **`Resume`** when done.
 5. **Switch Pages or Clear All Plots**:
-   - Click **`+ Page`** to organize up to 16 plots per page (background pages stay subscribed automatically).
-   - Click **`Clear`** in the top bar to remove all currently added plots across all pages and release their subscriptions cleanly.
+    - Click **`+ Page`** to organize up to 16 plots per page (background pages stay subscribed automatically).
+    - Click **`Clear`** in the top bar to remove all currently added plots across all pages and release their subscriptions cleanly.
 
 ---
 
