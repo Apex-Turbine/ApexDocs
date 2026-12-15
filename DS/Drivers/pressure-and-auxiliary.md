@@ -10,9 +10,9 @@ These plugins provide steady-state pneumatic pressure scanning, external network
 - **OS Support:** Windows 64-bit and Linux 64-bit.
 - **Interface:** Ethernet TCP/IP using the **Optomux** protocol (`port=9000` default).
 - **Mapping & Behavior:**
-  - **Parameter-only driver** (`numChannels = 0`, `numParameters = 16` per unit).
-  - Polls scanner pressures at configurable intervals (`period=100` ms default), supports subset selection (`channels=1-16`), and block-averages values into DS parameter frames.
-  - Does **not** support IEEE 1588 PTP timestamp synchronization.
+    - **Parameter-only driver** (`numChannels = 0`, `numParameters = 16` per unit).
+    - Polls scanner pressures at configurable intervals (`period=100` ms default), supports subset selection (`channels=1-16`), and block-averages values into DS parameter frames.
+    - Does **not** support IEEE 1588 PTP timestamp synchronization.
 
 ---
 
@@ -36,8 +36,8 @@ These plugins provide steady-state pneumatic pressure scanning, external network
 - **OS Support:** Windows 64-bit and Linux 64-bit.
 - **Mapping:** Parameter-only (`numChannels = 0`, default `numParameters = 10`, configurable via `map=PARAMLIST`).
 - **Two Connection Protocols:**
-  - **`param` (`drv-param`):** Connects to a legacy EDAS/DS 2.x TCP parameter socket (`localhost:6600` default).
-  - **`paramds` (`drv-paramds`):** Subscribes to parameters emitted by another running **APEX DS** server using the DS-to-DR protocol (`server=<HOST>:<CONFIG>`).
+    - **`param` (`drv-param`):** Connects to a legacy EDAS/DS 2.x TCP parameter socket (`localhost:6600` default).
+    - **`paramds` (`drv-paramds`):** Subscribes to parameters emitted by another running **APEX DS** server using the DS-to-DR protocol (`server=<HOST>:<CONFIG>`).
 
 ---
 
@@ -57,10 +57,10 @@ Offline replay drivers expose recorded data files as virtual acquisition hardwar
 
 - **License Requirement:** Selecting simulated input (`INPUT_SIMULATOR` / `simul`) in **APEX DS** runs in **evaluation mode**, waiving hardware channel and optional DS feature checkouts (`AEROPLOTS`, `PARAMETER_SERVER`, `RWX_COMPRESSION`, `DS_MANAGER`).
 - **Capabilities:**
-  - Generates **`32` dynamic channels** and **`4` low-speed parameters** using continuous swept-sine waveforms.
-  - Configurable output types (`I16`, `I32`, `F32`), effective bit depth (`bits=8..24`), and multi-card skew testing (`diverge`).
-  - Supports amplifier UI mimic modes emulating NI `449x`, `446x`, and `4331` configuration panels.
-  - **`nsimul` (`drv-nsimul` + `srv-nsimul`):** Proxy-wrapped variant used for validating `ProxyDev` IPC transport without physical cards.
+    - Generates **`32` dynamic channels** and **`4` low-speed parameters** using continuous swept-sine waveforms.
+    - Configurable output types (`I16`, `I32`, `F32`), effective bit depth (`bits=8..24`), and multi-card skew testing (`diverge`).
+    - Supports amplifier UI mimic modes emulating NI `449x`, `446x`, and `4331` configuration panels.
+    - **`nsimul` (`drv-nsimul` + `srv-nsimul`):** Proxy-wrapped variant used for validating `ProxyDev` IPC transport without physical cards.
 
 ---
 

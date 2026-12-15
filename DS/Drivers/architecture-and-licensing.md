@@ -6,14 +6,15 @@
 
 - **Binary Naming & ABI:** Each hardware plugin compiles as a shared library named `drv-<name>.dll` (Windows) or `drv-<name>.so` (Linux) exporting `EDASpluginTable()`.
 - **Plugin Headers & Versioning (`PluginDev.h`):**
-  - Magic identifier: `PLUGIN_DEVICE = 0xEDA5A2DC`
-  - Interface version: `PLUGIN_VERSION | PLUGINDEV_VERSION` (`0x02000300`)
-  - Hardware class tags (`PluginDevType`): `ADC`, `AMP`, `COMB` (combo ADC+AMP), and `PARM` (parameter-only scanner/bridge).
-  - Emitted sample formats: `INT16`, `INT32`, `FLOAT32`, and `TACH`.
+    - Magic identifier: `PLUGIN_DEVICE = 0xEDA5A2DC`
+    - Interface version: `PLUGIN_VERSION | PLUGINDEV_VERSION` (`0x02000300`)
+    - Hardware class tags (`PluginDevType`): `ADC`, `AMP`, `COMB` (combo ADC+AMP), and `PARM` (parameter-only scanner/bridge).
+    - Emitted sample formats: `INT16`, `INT32`, `FLOAT32`, and `TACH`.
 - **Two Acquisition Load Paths:** `DsDevice` (`DsDeviceLoader.cxx` / `DsDevice.cxx`) handles UI setup, device options, and channel/calibration inspection, while `DspStageDaq::createShared()` instantiates the real-time acquisition pipeline stage. *(Note: Signal processing plugins under `DS/dsp/plugins/` separately use `DspPlugin` / `getPlugin(int)` and are not hardware device drivers.)*
 
 ### Plugin Search Order
 DS searches for `drv-*` libraries in the following directories:
+
 1. Application executable directory
 2. `plugins/` and `../plugins/` relative to the executable
 3. `EDASPLUGINS` environment variable path
@@ -55,6 +56,7 @@ Individual `drv-*` shared libraries are not licensed standalone. Instead, licens
 
 ### 1. Per-Vendor Channel Pools (`<VENDOR>_CHANNELS` -> `ANY_CHANNELS`)
 Every active plugin reports its vendor class via `PLUGINDEV_ATTRIB_DEVCLASS`. During acquisition startup on real hardware (`INPUT_ADCDEVICE`):
+
 1. DS sums requested channel counts per vendor class (`<vendor>`) and requests **`<VENDOR>_CHANNELS`** from ApexLM (or `APEXDS_CHANNELS_<vendor>` in legacy FlexNet).
 2. If any vendor-specific pool returns fewer seats than needed, DS immediately releases those vendor checkouts and attempts to check out the total active channel count from **`ANY_CHANNELS`** (legacy `APEXDS_CHANNELS_ANY`).
 3. If both vendor-specific and `ANY_CHANNELS` pools lack sufficient seats, acquisition fails to arm and DS alerts the operator.

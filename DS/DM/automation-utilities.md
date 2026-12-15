@@ -10,12 +10,12 @@ In addition to **`DM-cmd`**, the APEX DS suite ships **`DM-api`** and lightweigh
 
 ### Capabilities & Workflow
 - Runs interactively from standard input or executes batch files via:
-  - `h` — run `DSAPI` LAN discovery and list active DS servers
-  - `l <filename>` — load and execute nested batch command scripts
-  - `w <seconds>` — sleep for `seconds` between control transitions
-  - `# <comment>` — ignored comment lines
-  - `?` — display supported commands
-  - `q` — exit cleanly (`0`)
+    - `h` — run `DSAPI` LAN discovery and list active DS servers
+    - `l <filename>` — load and execute nested batch command scripts
+    - `w <seconds>` — sleep for `seconds` between control transitions
+    - `# <comment>` — ignored comment lines
+    - `?` — display supported commands
+    - `q` — exit cleanly (`0`)
 - Suitable as a minimal template or scripted wrapper when integrating custom `DSAPI` builds alongside `DM-cmd`.
 
 ---
@@ -28,6 +28,7 @@ In addition to **`DM-cmd`**, the APEX DS suite ships **`DM-api`** and lightweigh
 ```text
 dsdiscoverapp [host_or_ip]
 ```
+
 - **`host_or_ip`** *(optional)*: Target IP address or hostname to probe directly. When omitted, defaults to `"localhost"` and broadcasts LAN discovery over UDP port `10995`.
 
 ### Behavior & Output Format
@@ -36,9 +37,10 @@ dsdiscoverapp [host_or_ip]
   ```text
   DS host <index>, port <port>, state <state>: '<hostname>' -- '<ip>' -- '<configuration>'
   ```
+
 - **Typical Use Cases:**
-  - Verifying firewall/subnet reachability (UDP `10995` / TCP `10995`–`11004`) before running `DM-cmd` scripts.
-  - Identifying exact `<hostname>` and `<configuration>` names required by `DM-cmd connect`, `dscalapp`, or `dsrecordapp`.
+    - Verifying firewall/subnet reachability (UDP `10995` / TCP `10995`–`11004`) before running `DM-cmd` scripts.
+    - Identifying exact `<hostname>` and `<configuration>` names required by `DM-cmd connect`, `dscalapp`, or `dsrecordapp`.
 
 ---
 

@@ -10,8 +10,8 @@ recorded in the raw format data files.
 *Example Setup Editor Channels tab*
 
 In the simulated input mode the channel count is editable in the
-[setupcommon-link](#setupcommon-link) area of the editor. Otherwise the channel count  is
-determined on the [setupdevices-link](#setupdevices-link) as the sum of all configured device
+[Common Settings](common.md) area of the editor. Otherwise the channel count  is
+determined on the [Devices Tab](devices.md) as the sum of all configured device
 channels.
 
 The editor is based on a table of displayed channels. One or more lines can be

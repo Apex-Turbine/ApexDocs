@@ -34,49 +34,49 @@ The entries under this sub-menu perform various project and project
 file component related operations.
 
 > - **New Project**: Clear out the current project and create a new project with
->   16 channels and a simulated data source. User will be prompted for the new
->   project name. The new project will inherit the current project's storage
->   "data root" settings. All other project items are reset to their default
->   values.
+>     16 channels and a simulated data source. User will be prompted for the new
+>     project name. The new project will inherit the current project's storage
+>     "data root" settings. All other project items are reset to their default
+>     values.
 > - **Open Project**: Select a previously saved project file and attempt to load
->   it into the DS application.
+>     it into the DS application.
 > - **Save Project**: Save all project components using the last selected
->   project file name.
+>     project file name.
 > - **Save As**: Save all project components using a newly selected project
->   file name.
+>     file name.
 > - **Import** sub-menu:
->   - **Plot Setup**: Import plot setup from a .csv file. The plot setup can be
->     from any previous DS (3.x or later) or EDAS-ds (2.x) version.
->   - **Limit Setup**: Import limit setup from a .csv file. The limit setup can
->     be from any previous APEX DS (3.x or later), EDAS-ds (2.x),  APEX DX,
->     WorkFlow or Limit Utility version. The .csv format reader used for this
->     task is fairly flexible, it can recognize and convert almost all
->     "historical" EDAS and APEX limit file formats.
->   - **Remove Limits**: Unloads a previously loaded limit file, thereby removes
->     any limit indicators from data plots and other displays.
->   - **Unit Table**: Import table of integration units from a .csv file.
->   - **DATX Template**: Import DATX template file. The keyword and value pairs
->     from this template will be merged with the internally generated fields
->     when writing the header section of recorded DATX format data files.
+>     - **Plot Setup**: Import plot setup from a .csv file. The plot setup can be
+>         from any previous DS (3.x or later) or EDAS-ds (2.x) version.
+>     - **Limit Setup**: Import limit setup from a .csv file. The limit setup can
+>         be from any previous APEX DS (3.x or later), EDAS-ds (2.x),  APEX DX,
+>         WorkFlow or Limit Utility version. The .csv format reader used for this
+>         task is fairly flexible, it can recognize and convert almost all
+>         "historical" EDAS and APEX limit file formats.
+>     - **Remove Limits**: Unloads a previously loaded limit file, thereby removes
+>         any limit indicators from data plots and other displays.
+>     - **Unit Table**: Import table of integration units from a .csv file.
+>     - **DATX Template**: Import DATX template file. The keyword and value pairs
+>         from this template will be merged with the internally generated fields
+>         when writing the header section of recorded DATX format data files.
 > - **Export** sub-menu:
->   - **Plot Setup**: Export current plot layout to a .csv file.
->   - **Limit Setup**: Export limit setup to a .csv file.
->   - **Plot Data**: Export plots to png images, text or pptx. Export panel
->     provides option to export for selected plots, current page or all plots.
->   - **Unit Table**: Export the table of the integration units to a .csv file.
->     This will create an example integration table if a table has not already
->     been loaded.
->   - **Channels**: Export setup channels to a .csv file. The matching “export”
->     functionality is under the "Setup" sub-menu.
->   - **Parameters**: Export setup parameters to a .csv file. The matching
->     “export” functionality is under the "Setup" sub-menu.
+>     - **Plot Setup**: Export current plot layout to a .csv file.
+>     - **Limit Setup**: Export limit setup to a .csv file.
+>     - **Plot Data**: Export plots to png images, text or pptx. Export panel
+>         provides option to export for selected plots, current page or all plots.
+>     - **Unit Table**: Export the table of the integration units to a .csv file.
+>         This will create an example integration table if a table has not already
+>         been loaded.
+>     - **Channels**: Export setup channels to a .csv file. The matching “export”
+>         functionality is under the "Setup" sub-menu.
+>     - **Parameters**: Export setup parameters to a .csv file. The matching
+>         “export” functionality is under the "Setup" sub-menu.
 > - **APEX Utilities** sub-menu:
->   - **Limits Utility**: Attempts to launch the APEX Limits Utility
->     (limit file editor) if it is installed.
->   - **DV**: Attempts to launch the APEX DV utility if it is installed.
+>     - **Limits Utility**: Attempts to launch the APEX Limits Utility
+>         (limit file editor) if it is installed.
+>     - **DV**: Attempts to launch the APEX DV utility if it is installed.
 > - **Exit**: Terminates the APEX DS application. Will prompt the user to save
->   any pending changes to the current project. This choice is grayed out while
->   the application is in the "running" state.
+>     any pending changes to the current project. This choice is grayed out while
+>     the application is in the "running" state.
 
 ## View Menu
 
@@ -145,28 +145,28 @@ corresponding editor tab. Choices are:
 > - **Devices**: Launch setup editor focused on its device configuration tab.
 > - **Channels**: Launch setup editor focused on its channel configuration tab.
 > - **Processing**: Launch setup editor focused on its data processing
->   configuration tab.
+>     configuration tab.
 > - **Parameters**: Launch setup editor focused on its parameter configuration
->   tab.
+>     tab.
 > - **Storage**: Launch setup editor focused on its data storage configuration
->   tab.
+>     tab.
 > - **Import** sub-menu: All menu choices below will import configuration
->   data from the selected data file into the current acquisition setup, then
->   invoke the editor to allew the user to review the changes.
->   - **Parameters**: Import parameter configuration from a .csv file, then
->     launch the setup editor to review the result. The matching “export”
->     functionality is under the File Menu.
->   - **Channels**: Import channel configuration from a .csv file, then launch
->     the setup editor to review the result. The matching “export”
->     functionality is under the File Menu.
->   - **Data File [APEX]**: Imports the setup information from the selected APEX
->     format data file. Both legacy (DS 2.x) and current (DS 3.x or 20xx.yy)
->     versions are supported, but import is limited to channels and parameters
->     from legacy files.
->   - **Data File [DATX]**: Imports the setup information from the selected DATX
->     format data (or index) file. Import is limited to channels and
->     parameters, a matching acquisition configuration will have to be
->     established  by the user.
+>     data from the selected data file into the current acquisition setup, then
+>     invoke the editor to allew the user to review the changes.
+>     - **Parameters**: Import parameter configuration from a .csv file, then
+>         launch the setup editor to review the result. The matching “export”
+>         functionality is under the File Menu.
+>     - **Channels**: Import channel configuration from a .csv file, then launch
+>         the setup editor to review the result. The matching “export”
+>         functionality is under the File Menu.
+>     - **Data File [APEX]**: Imports the setup information from the selected APEX
+>         format data file. Both legacy (DS 2.x) and current (DS 3.x or 20xx.yy)
+>         versions are supported, but import is limited to channels and parameters
+>         from legacy files.
+>     - **Data File [DATX]**: Imports the setup information from the selected DATX
+>         format data (or index) file. Import is limited to channels and
+>         parameters, a matching acquisition configuration will have to be
+>         established  by the user.
 
 > [!NOTE]
 > The Setup Menu choices (except for import) are always available, regardless

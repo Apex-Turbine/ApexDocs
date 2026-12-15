@@ -26,12 +26,12 @@ The **`drv-vtitc`** plugin connects to VTI **EX1048A** and **EX10xxA** Ethernet 
 
 ### Specifications & Transport
 - **Channel & Parameter Mapping:**
-  - **48** analog voltage / thermocouple measurement channels (`INT16` / `FLOAT32` scaled engineering units)
-  - **12** Cold-Junction Compensation (CJC) readings (configurable as channels or DS low-speed parameters)
-  - Embedded **IEEE 1588** timecode parameter support
+    - **48** analog voltage / thermocouple measurement channels (`INT16` / `FLOAT32` scaled engineering units)
+    - **12** Cold-Junction Compensation (CJC) readings (configurable as channels or DS low-speed parameters)
+    - Embedded **IEEE 1588** timecode parameter support
 - **Sample Rate:** Standard configuration scan range **`1`–`1000 Hz`** (`vtitc.info` specification; internal driver attribute supports `0.01`–`16000` Hz for custom rate alignment).
 - **OS Transport Libraries:**
-  - **Windows:** Uses `oncrpc.dll` for VXI-11 RPC communication.
-  - **Linux:** Uses system `libtirpc` (`TI-RPC`) for VXI-11 RPC communication.
+    - **Windows:** Uses `oncrpc.dll` for VXI-11 RPC communication.
+    - **Linux:** Uses system `libtirpc` (`TI-RPC`) for VXI-11 RPC communication.
 
 See also: [Driver Matrix Overview](README.md) · [Architecture & Licensing](architecture-and-licensing.md)

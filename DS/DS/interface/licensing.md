@@ -14,10 +14,10 @@ On builds using **[APEX License Manager (`ApexLM`)](../../../License%20Manager/R
 
 - Clicking **Configure** on the Splash/About dialog (or choosing **Open Configuration** in **ApexLM Tray**) launches the **ApexLM Web Administration UI** at **`http://127.0.0.1:27887/`** in your system web browser (communicating with the local **APEX LM Daemon** on TCP port `27884`).
 - Within the Web UI you can:
-  - View **Overview** (host MAC Host ID, download `license-request.json`, active operating mode `LOCAL` / `PASSTHROUGH`, and installed license details).
-  - Under **Configuration**, upload/install a Format v2 JSON license file or configure **`Passthrough`** forwarding to a central **APEX LM Server Daemon** (`TCP 27885`/`27886`).
-  - Inspect **Records** (version ceilings, channel pools `<VENDOR>_CHANNELS` / `ANY_CHANNELS`, `AEROPLOTS`, and boolean flags `PARAMETER_SERVER`, `RWX_COMPRESSION`, `DS_MANAGER`), live **Usage**, connected **Clients**, **Log**, and **Audit** trails.
-  - Request durable **Offline Reservations** (up to **30 days**) under the **Reserve** tab ([Web Admin UI & Reservations](../../../License%20Manager/web-ui-and-reservations.md)), or administer headlessly with **[`ApexLM_CLI`](../../../License%20Manager/cli-reference.md)**.
+    - View **Overview** (host MAC Host ID, download `license-request.json`, active operating mode `LOCAL` / `PASSTHROUGH`, and installed license details).
+    - Under **Configuration**, upload/install a Format v2 JSON license file or configure **`Passthrough`** forwarding to a central **APEX LM Server Daemon** (`TCP 27885`/`27886`).
+    - Inspect **Records** (version ceilings, channel pools `<VENDOR>_CHANNELS` / `ANY_CHANNELS`, `AEROPLOTS`, and boolean flags `PARAMETER_SERVER`, `RWX_COMPRESSION`, `DS_MANAGER`), live **Usage**, connected **Clients**, **Log**, and **Audit** trails.
+    - Request durable **Offline Reservations** (up to **30 days**) under the **Reserve** tab ([Web Admin UI & Reservations](../../../License%20Manager/web-ui-and-reservations.md)), or administer headlessly with **[`ApexLM_CLI`](../../../License%20Manager/cli-reference.md)**.
 - Running **APEX DS** in simulated input mode (`simul`) permits evaluation without checking out hardware channel or DS feature licenses.
 
 ---
@@ -49,8 +49,8 @@ Node-locked license files can be installed using one of two methods:
 > - **Default**: The file must be copied to the `../licenses` directory relative to the main application executable. Keep only the active license file in this folder and remove expired files when updating.
 > - **Custom**: The file can be placed in an arbitrary directory on the host OS file system. Its path must be entered in the license configuration dialog.
 >
->   > [!NOTE]
->   > The two methods above may behave differently when multiple users share a workstation. **Default** generally works best across user accounts; when using **Custom**, select a directory accessible to all intended users.
+>     > [!NOTE]
+>     > The two methods above may behave differently when multiple users share a workstation. **Default** generally works best across user accounts; when using **Custom**, select a directory accessible to all intended users.
 
 ### Server Based Licensing
 

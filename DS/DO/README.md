@@ -78,11 +78,11 @@ Once all configuration steps described above have been completed, the data repla
 
 - **Slot Addressing (`Card(s):`):** Defaults to `"2-9"` and parses comma-separated slot indices or hyphenated ranges (for example `"2,4,6-9"`).
 - **Voltage Scaling (`Scaling`):** Defaults to `10.0` V/EU per channel:
-  - For integer formats (`I16`, `I32`, `RawZ`, `RawPI32`): `Voltage = Scaling[ch] * combinedEuA() * sample`
-  - For floating-point formats (`F32`, `RawPF32`): `Voltage = Scaling[ch] * euA() * sample`
+    - For integer formats (`I16`, `I32`, `RawZ`, `RawPI32`): `Voltage = Scaling[ch] * combinedEuA() * sample`
+    - For floating-point formats (`F32`, `RawPF32`): `Voltage = Scaling[ch] * euA() * sample`
 - **FIFO Buffer Sizing (`Buffer:`):** Configurable from **`1.0 s` to `20.0 s`** in **`0.1 s`** steps (default **`5.0 s`**).
-  - **File Mode:** Pre-fills 100% of the FIFO before DAC start; when **Loop** is enabled, seeks seamlessly back to file start upon EOF.
-  - **Live DS Mode:** Pre-fills to **50%** before DAC start and resets back to **50%** whenever clock skew causes the FIFO to exceed `100%` (overflow) or drain to empty (underflow).
+    - **File Mode:** Pre-fills 100% of the FIFO before DAC start; when **Loop** is enabled, seeks seamlessly back to file start upon EOF.
+    - **Live DS Mode:** Pre-fills to **50%** before DAC start and resets back to **50%** whenever clock skew causes the FIFO to exceed `100%` (overflow) or drain to empty (underflow).
 
 ### Licensing
 

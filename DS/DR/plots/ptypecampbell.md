@@ -3,17 +3,17 @@
 Campbell Plots display collected spectral peak responses from one or more
 channels over a two dimensional grid. These plots:
 
-> - Require the selection of the following items on the [plotcreate-link](#plotcreate-link) tab
->   before adding them to the plot grid:
+> - Require the selection of the following items on the [Plot Creation](plotcreate.md) tab
+>     before adding them to the plot grid:
 >
->   > - One or more primary data channels. Some display modes are only supported for a single channel plots.
->   > - One optional X axis reference parameter or channel stat.
->   > - One phase reference channel or speed parameter.
-> - Extend the [plotmenu-link](#plotmenu-link) with an additional sub-menu. This menu contains shortcuts to settings
->   also available on the Campbell specific Plot Setup dialog page. See descriptions there.
-> - Add an extra page to the [plotsetup-link](#plotsetup-link) dialog with Campbell plot specific settings.
+>     - One or more primary data channels. Some display modes are only supported for a single channel plots.
+>     - One optional X axis reference parameter or channel stat.
+>     - One phase reference channel or speed parameter.
+> - Extend the [Plot Menu](plotmenu.md) with an additional sub-menu. This menu contains shortcuts to settings
+>     also available on the Campbell specific Plot Setup dialog page. See descriptions there.
+> - Add an extra page to the [Plot Setup](plotsetup.md) dialog with Campbell plot specific settings.
 > - Provide additional per axis user interaction mechanisms beyond the 'standard' ones
->   described in the [plotactions-link](#plotactions-link) section.
+>     described in the [Plot Interactions](plotactions.md) section.
 
 ![Example Campbell Plot and Menu](../images/plots/images/ptypecampbell-2b515990.png)
 
@@ -22,7 +22,7 @@ channels over a two dimensional grid. These plots:
 Campbell plots display spectral peak responses collected over a two dimensional
 data grid. The X axis coordinate of the collected data can be time or a user
 selected parameter. If the X axis data  is time  then the plot will scroll right
-to left the same way as the  [historyplots-link](#historyplots-link).  The left Y axis always
+to left the same way as the  [History Plots](ptypehistory.md).  The left Y axis always
 shows frequency units. If the assigned X axis variable is a speed parameter then
 the  plot will have a second Y axis on the right that displays orders. If an
 order axis is shown its range settings will be locked to those of the X and left
@@ -75,18 +75,18 @@ The bottom half of the panel configures plot display options. Changing these
 does not clear the plot.
 
 - **Display Mode:** Controls how the plot is drawn.
-  - **Standard:** Two sided tic marks with a horizontal line at the center. The center point corresponds the parameter and frequency location of the response.
-  - **Lines:** Same as above except no horizontal line at the center.
-  - **One Sided Tics:** Entire tic mark is drawn above the response coordinates.
-  - **Circles:** Markers are circles drawn centered at the response coordinates. Diameter represents magnitude.
-  - **Squares:** Markers are square boxes drawn centered at the response coordinates. Length of sides represents magnitude.
-  - **Phase:** Markers are uniform length, their direction represents the phase of the response.
-  - **Z-Mod:** No markers are drawn. Instead a continuous color image is shown with a color key painted in the top left corner of the plot. This mode is **not** available for multi channel plots.
+    - **Standard:** Two sided tic marks with a horizontal line at the center. The center point corresponds the parameter and frequency location of the response.
+    - **Lines:** Same as above except no horizontal line at the center.
+    - **One Sided Tics:** Entire tic mark is drawn above the response coordinates.
+    - **Circles:** Markers are circles drawn centered at the response coordinates. Diameter represents magnitude.
+    - **Squares:** Markers are square boxes drawn centered at the response coordinates. Length of sides represents magnitude.
+    - **Phase:** Markers are uniform length, their direction represents the phase of the response.
+    - **Z-Mod:** No markers are drawn. Instead a continuous color image is shown with a color key painted in the top left corner of the plot. This mode is **not** available for multi channel plots.
 - **Tic Coloring:** Controls the use of colors when drawing the plot (except for the ZMOD display mode).
-  - **Single:** All markers are drawn with the same color. This is the **only** mode supported for multi channel plots.
-  - **Noise:** Colors are used to indicate which responses are marked noisy during data processing.
-  - **Phase:** Colors are used to encode the phase of the displayed responses. A color key "wheel" is also displayed on the plot.
-  - **% Limit:** Colors are used to represent whether responses are within limits or not. This requires a loaded limit file.
+    - **Single:** All markers are drawn with the same color. This is the **only** mode supported for multi channel plots.
+    - **Noise:** Colors are used to indicate which responses are marked noisy during data processing.
+    - **Phase:** Colors are used to encode the phase of the displayed responses. A color key "wheel" is also displayed on the plot.
+    - **% Limit:** Colors are used to represent whether responses are within limits or not. This requires a loaded limit file.
 - **Tic Angle:** The angle at which line mode tics are drawn. 90 degrees (vertical) is the default.
 - **Tic Width:** The width of the horizontal marker placed on line tics as a percentage of the X axis size.
 - **Z Axis Size:** The length of the plot's Z axis (used to scale responses) as a percentage of the Y axis size.

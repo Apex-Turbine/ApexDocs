@@ -18,13 +18,13 @@ as signals are shown, unused, parameter or IRIG channels are excluded from this 
 provides two views of the channel processing options:
 
 > - The **EU Conversion** view controls settings that are mostly related to the time domain processing
->   of signal channels:
+>     of signal channels:
 >
->   > - The default **parameter** assigned to the channel. This is a convenience setting that aids in creating data plots.
->   > - Additional scaling settings that are used when channels are processed in a **domain** different from their measured one.
->   > - Switches that **enable or disable** various stages of the data processing.
+>     - The default **parameter** assigned to the channel. This is a convenience setting that aids in creating data plots.
+>     - Additional scaling settings that are used when channels are processed in a **domain** different from their measured one.
+>     - Switches that **enable or disable** various stages of the data processing.
 > - The **FFT Settings** view controls settings relevant to the frequency domain processing
->   of signal channels.
+>     of signal channels.
 
 The editor is based on a table of displayed channels. One or more lines can be
 selected in the table. Column values can be changed for all selected table lines
@@ -139,7 +139,7 @@ for this panel:
     <tr>
       <td rowspan="5">FFT Overlap</td>
       <td>None</td>
-      <td>Use baseline blocks size from [setupcommon-link](#setupcommon-link)</td>
+      <td>Use baseline blocks size from <a href="common.html">Common Settings</a></td>
     </tr>
     <tr>
       <td>2x Overlap</td>
@@ -213,4 +213,4 @@ for this panel:
 > ```
 >
 > The **Display Unit** and **Scale** columns will be filled automatically if there is a
-> suitable [integrationtable-link](#integrationtable-link) loaded into the application.
+> suitable [Integration Table](../appendix/unittable.md) loaded into the application.

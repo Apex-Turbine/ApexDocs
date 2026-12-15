@@ -5,7 +5,7 @@
 The Control Tab is the second possible view of the left side control area.
 
 The tab is provided as a convenience, it allows quick access to all plot axis
-scaling on the selected plot(s) without having to invoke the full [plotsetup-link](#plotsetup-link)
+scaling on the selected plot(s) without having to invoke the full [Plot Setup](plotsetup.md)
 dialog. It provides the following controls for each active axis of the selected
 plot(s):
 

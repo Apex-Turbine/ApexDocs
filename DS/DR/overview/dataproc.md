@@ -40,26 +40,26 @@ mode of operation means that there is a fixed relationship between
 various update rates in the system as explained below:
 
 - **Sample rate** is the frequency at which APEX DS samples its input
-  data, or at which the already digitized input data was originally
-  sampled (when using digital inputs).
+    data, or at which the already digitized input data was originally
+    sampled (when using digital inputs).
 - **Block size** is the number of input *signal* samples collected by
-  APEX DS into a data block for time and frequency domain processing. A
-  block of data always contains a number of samples that is a power of
-  2. A single value of the *parameter* inputs accompanies the signal
-  data blocks.
+    APEX DS into a data block for time and frequency domain processing. A
+    block of data always contains a number of samples that is a power of 2.
+    A single value of the *parameter* inputs accompanies the signal
+    data blocks.
 - **Block rate** is the rate at which APEX DS processes the data
-  blocks. This is equal to the sample rate divided by the block size.
+    blocks. This is equal to the sample rate divided by the block size.
 - **FFT size** is the number of samples on which the FFT (Fast Fourier
-  Transform) processing is done. This can be equal to the block size or
-  a multiple of it (by a power of 2). If the FFT size is larger than
-  the block size, APEX DS performs *overlapped* FFT-s on each input
-  data block by joining it with the necessary number of adjacent blocks
-  to collect the required number of samples. This means that in
-  overlapped mode each data sample is processed multiple times.
+    Transform) processing is done. This can be equal to the block size or
+    a multiple of it (by a power of 2). If the FFT size is larger than
+    the block size, APEX DS performs *overlapped* FFT-s on each input
+    data block by joining it with the necessary number of adjacent blocks
+    to collect the required number of samples. This means that in
+    overlapped mode each data sample is processed multiple times.
 - **Plot refresh rate** is the rate at which the plots are redrawn on
-  the APEX DS graphical user interface. This can be as high as the
-  block rate, but the user interface may perform redraws slower if the
-  performance of the graphics hardware is insufficient.
+    the APEX DS graphical user interface. This can be as high as the
+    block rate, but the user interface may perform redraws slower if the
+    performance of the graphics hardware is insufficient.
 
 ## Multiple Sample Rates
 

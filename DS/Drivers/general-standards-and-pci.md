@@ -7,6 +7,7 @@ This group covers high-density General Standards (`gsdaq`) PMC/PCI/PCIe boards a
 ## General Standards (`gsdaq` ProxyDev Family)
 
 General Standards cards map to **`GS_CHANNELS`** (with fallback to `ANY_CHANNELS`). Because General Standards' legacy Windows drivers are **32-bit**, `gsdaq` runs every hardware session through **`ProxyDev`** (`srv-<card>`):
+
 - **Windows (64-bit DS):** 64-bit `drv-<card>.dll` launches `bin32/srv-<card>.exe` in local transient mode (`-t <port>`) using vendor MSI-installed 32-bit kernel drivers.
 - **Linux (64-bit DS):** 64-bit `drv-<card>.so` communicates with 64-bit `srv-<card>` backed by the Linux GS kernel module.
 
@@ -27,8 +28,8 @@ General Standards cards map to **`GS_CHANNELS`** (with fallback to `ANY_CHANNELS
 - **License Class:** `ADVTECH_CHANNELS` (`ANY_CHANNELS` fallback)
 - **OS Support:** **Linux 64-bit only** via vendor character device nodes `/dev/pci1714u0`, `/dev/pci1714ul0`, and `/dev/pci1744e0`.
 - **Supported Cards:**
-  - **`PCI-1714UL`:** 4 channels, 12-bit ADC (packed to 16-bit output), max **`10 MHz`**.
-  - **`PCI-1714U` & `PCIe-1744E`:** 4 channels, 12-bit ADC (packed to 16-bit output), max **`30 MHz`**.
+    - **`PCI-1714UL`:** 4 channels, 12-bit ADC (packed to 16-bit output), max **`10 MHz`**.
+    - **`PCI-1714U` & `PCIe-1744E`:** 4 channels, 12-bit ADC (packed to 16-bit output), max **`30 MHz`**.
 - **Clocking:** Supports integer clock division up to **`128`** from the card's base sample clock (select rates that divide cleanly into `10 MHz` or `30 MHz`).
 
 ---
@@ -38,8 +39,8 @@ General Standards cards map to **`GS_CHANNELS`** (with fallback to `ANY_CHANNELS
 - **License Class:** `CC_CHANNELS` (`ANY_CHANNELS` fallback)
 - **OS Support:** **Linux 64-bit only** (RedHawk / Linux kernel driver).
 - **Hardware:** Concurrent Computer DSCC PCIe boards:
-  - **Rev 1:** `5 V` full-scale input range
-  - **Rev 2:** `10 V` full-scale input range
+    - **Rev 1:** `5 V` full-scale input range
+    - **Rev 2:** `10 V` full-scale input range
 - **Specifications:** **32 simultaneous** 24-bit sigma-delta channels spanning **`2 kHz` to `216 kHz`**.
 
 ---

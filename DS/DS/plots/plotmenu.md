@@ -68,10 +68,10 @@ that are always present include:
 
 **Export Plots**
 
-> Displays the [plotexports-link](#plotexports-link) dialog that allows saving the contents of
+> Displays the [Plot Export](plotexport.md) dialog that allows saving the contents of
 > selected plots to PNG images, text files or PPTX format presentations. The
 > dialog provides choices to export from the selected plots, current page or all
-> plots. Full details are in the [plotexports-link](#plotexports-link) section.
+> plots. Full details are in the [Plot Export](plotexport.md) section.
 
 **Tabulate**
 

@@ -52,6 +52,7 @@ To connect Windows or Linux **APEX DS** servers to remote NI chassis or LabVIEW 
 ## Synchronization (`NI-SYNC` & `ni6674T`)
 
 Multi-card and multi-chassis setups coordinate sample clocks, start triggers, and IRIG/GPS/PTP timestamps through **NI-SYNC (`>= 3.3.5`)**:
+
 - Supports **NI PXIe-6674T** timing & synchronization modules.
 - Device options support `sync` timing-source selection and `drop=` trigger/sample alignment controls to phase-lock acquisition across PXIe slots and external clusters.
 

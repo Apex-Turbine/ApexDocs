@@ -17,7 +17,7 @@ eval expression
 ```
 
 The supported expression format is identical to the one described on the
-[setupcomputed-link](#setupcomputed-link) with one exception: In this context self referencing
+[Computed Tab](computed.md) with one exception: In this context self referencing
 expressions (i.e. ones that contain  the owner as an operand) are allowed.
 
 ## FIR Filter Plugin
@@ -35,21 +35,19 @@ firfilter Type File
 *Where:*
 
 > - Type: L, H, N, B.
->
->   > - L = Low pass
->   > - H = High pass
->   > - N = Notch
->   > - B = Band pass
+>     - L = Low pass
+>     - H = High pass
+>     - N = Notch
+>     - B = Band pass
 > - Proto: PM, HN, HM, NU, BL, BH, BN, GA.
->
->   > - PM = Parks-McClellan optimal filter design (recommended).
->   > - HN = DFT generated filter with Hanning Window.
->   > - HM = DFT generated filter with Hamming Window.
->   > - NU = DFT generated filter with Nuttall Window.
->   > - BL = DFT generated filter with Blackman Window.
->   > - BH = DFT generated filter with Blackman-Harris Window.
->   > - BN = DFT generated filter with Blackman-Nuttall Window.
->   > - GA = DFT generated filter with Gaussian Window.
+>     - PM = Parks-McClellan optimal filter design (recommended).
+>     - HN = DFT generated filter with Hanning Window.
+>     - HM = DFT generated filter with Hamming Window.
+>     - NU = DFT generated filter with Nuttall Window.
+>     - BL = DFT generated filter with Blackman Window.
+>     - BH = DFT generated filter with Blackman-Harris Window.
+>     - BN = DFT generated filter with Blackman-Nuttall Window.
+>     - GA = DFT generated filter with Gaussian Window.
 > - Order: Filter order (number of 'taps').
 > - Fmin: Filter frequency (Low end value for notch and band pass).
 > - Fmax: High end frequency value for notch and band pass.
@@ -141,18 +139,16 @@ iirfilter File
 *Where:*
 
 > - Type: L, H, N, B.
->
->   > - L = Low pass
->   > - H = High pass
->   > - N = Notch
->   > - B = Band pass
+>     - L = Low pass
+>     - H = High pass
+>     - N = Notch
+>     - B = Band pass
 > - Proto: BU, BE, CH, IC, EL.
->
->   > - BU = Butterworth Filter.
->   > - BE = Bessel Filter.
->   > - CH = Chebyshev Filter.
->   > - IC = Inverse Chebyshev Filter.
->   > - EL = Elliptical Filter.
+>     - BU = Butterworth Filter.
+>     - BE = Bessel Filter.
+>     - CH = Chebyshev Filter.
+>     - IC = Inverse Chebyshev Filter.
+>     - EL = Elliptical Filter.
 > - Order: Filter order (number of 'poles' and 'zeros').
 > - Fmin: Filter frequency (Low end value for notch and band pass).
 > - Fmax: High end frequency value for notch and band pass.

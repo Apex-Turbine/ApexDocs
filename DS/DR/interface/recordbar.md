@@ -28,22 +28,20 @@ displayed variant and the enabled or disabled status of the button depends on
 the current state of the data acquisition.
 
 > - **Monitor|Stop**:
->
->   > - **Monitor**: Starts data acquisition. This button is disabled if the
->   >   acquisition or monitoring setup is invalid.
->   > - **Stop**: Stops data acquisition. This button is disabled if there is an
->   >   ongoing recording. That recording has to be stopped first, before the
->   >   data monitoring can be stopped.
+>     - **Monitor**: Starts data acquisition. This button is disabled if the
+>       acquisition or monitoring setup is invalid.
+>     - **Stop**: Stops data acquisition. This button is disabled if there is an
+>       ongoing recording. That recording has to be stopped first, before the
+>       data monitoring can be stopped.
 > - **Record|Stop**:
->
->   > - **Record**: Starts recording a data point.
->   > - **Stop**: Stops the current recording.
+>     - **Record**: Starts recording a data point.
+>     - **Stop**: Stops the current recording.
 > - **Rec++**: Start or restart recording with the next reading number. This
->   button can be used both with recording on or off. If recording is active then
->   using this button will switch over to the next data file *without any gaps*
->   between the two files. This button will *increment* the displayed data point
->   number *before* starting the recording unless the user *changed* either of
->   the text entry fields since any recording control button was last used.
+>     button can be used both with recording on or off. If recording is active then
+>     using this button will switch over to the next data file *without any gaps*
+>     between the two files. This button will *increment* the displayed data point
+>     number *before* starting the recording unless the user *changed* either of
+>     the text entry fields since any recording control button was last used.
 
 ## Data Point Controls
 

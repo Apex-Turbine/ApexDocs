@@ -9,9 +9,9 @@ format data files.
 
 *Example Setup Editor Duplicated tab*
 
-The count of duplicated channels is editable in the [setupcommon-link](#setupcommon-link)
+The count of duplicated channels is editable in the [Common Settings](common.md)
 area of the editor. The Duplicated tab itself is an almost exact copy of the
-[setupchannels-link](#setupchannels-link) tab. See table column definitions there. The
+[Channels](channels.md) tab. See table column definitions there. The
 difference is that the **Sample Ratio** column of that tab has been replaced
 with a column that allows the selection of the source channel and the processing
 stage where the duplication occurs. The possible duplication stages are:

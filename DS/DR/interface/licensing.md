@@ -14,9 +14,9 @@ On builds using **[APEX License Manager (`ApexLM`)](../../../License%20Manager/R
 
 - Clicking **Configure** on the Splash/About dialog (or **Open Configuration** in **ApexLM Tray**) opens the **ApexLM Web Administration UI** at **`http://127.0.0.1:27887/`** in your system web browser (communicating with the local **APEX LM Daemon** on TCP port `27884`).
 - Within the Web UI you can:
-  - Inspect host MAC identification, active mode (`LOCAL` or `PASSTHROUGH`), and installed **`AEROPLOTS`** shared display seats.
-  - Monitor live **Usage**, connected **Clients**, **Records**, **Log**, and **Audit** trails.
-  - Configure upstream floating **APEX LM Server Daemon** endpoints (`TCP 27885`/`27886`) under **Configuration** and request offline reservations (up to **30 days**) under **Reserve** ([Web UI & Reservations](../../../License%20Manager/web-ui-and-reservations.md)), or manage via [`ApexLM_CLI`](../../../License%20Manager/cli-reference.md).
+    - Inspect host MAC identification, active mode (`LOCAL` or `PASSTHROUGH`), and installed **`AEROPLOTS`** shared display seats.
+    - Monitor live **Usage**, connected **Clients**, **Records**, **Log**, and **Audit** trails.
+    - Configure upstream floating **APEX LM Server Daemon** endpoints (`TCP 27885`/`27886`) under **Configuration** and request offline reservations (up to **30 days**) under **Reserve** ([Web UI & Reservations](../../../License%20Manager/web-ui-and-reservations.md)), or manage via [`ApexLM_CLI`](../../../License%20Manager/cli-reference.md).
 - **APEX DR** requires an active **`AEROPLOTS`** seat on startup; if no shared seat is available from the local or floating ApexLM pool, DR notifies the user and exits.
 
 ---
@@ -46,8 +46,8 @@ Node-locked license files can be installed using one of two methods:
 > - **Default**: The file must be copied to the `../licenses` directory relative to the main application executable. Keep only the active license file in this folder and remove expired files when updating.
 > - **Custom**: The file can be placed in an arbitrary directory on the host OS file system. Its path must be entered in the license configuration dialog.
 >
->   > [!NOTE]
->   > The two methods above may behave differently when multiple users share a workstation. **Default** generally works best across user accounts; when using **Custom**, select a directory accessible to all intended users.
+>     > [!NOTE]
+>     > The two methods above may behave differently when multiple users share a workstation. **Default** generally works best across user accounts; when using **Custom**, select a directory accessible to all intended users.
 
 ### Server Based Licensing
 

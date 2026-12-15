@@ -11,7 +11,7 @@ This panel displays all channels regardless of their source (input, duplicated o
 and allows editing plugins and some documentation-only text fields. Only channels processed
 as signals are shown, unused, parameter or IRIG channels are excluded from this panel.
 
-The plugins that can be added on this panel are defined in the [setupplugins-link](#setupplugins-link) Section.
+The plugins that can be added on this panel are defined in the [Processing Plugins](plugins.md) Section.
 
 The editor is based on a table of displayed channels. One or more lines can be
 selected in the table. Column values can be changed for all selected table lines

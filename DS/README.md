@@ -58,13 +58,14 @@ flowchart LR
 All current and future releases of the **APEX** suite use **[APEX License Manager (`ApexLM`)](../License%20Manager/README.md)** (**APEX LM Daemon** & **APEX LM Server Daemon**). Legacy **FLEXlm / FlexNet (`lmgrd`, `27000@host`)** licensing will be **discontinued as of October 2027**.
 
 - **[APEX License Manager (`ApexLM`)](../License%20Manager/README.md):**
-  - Runs as a local or floating ZeroMQ CurveZMQ service (`ApexLMService` / `apexlm.service`), exposing client registration on TCP port `27884` (`27885`/`27886` for **APEX LM Server Daemon**) and a loopback Web Admin UI at **`http://127.0.0.1:27887/`**.
-  - Supports **`LOCAL`** (node-locked Ed25519 JSON license), **`PASSTHROUGH`** (forwards to a central `ApexLM` Server with offline reservations up to **30 days**), and **`SERVER`** (floating pool) modes.
-  - Licenses cover applications (`DS`, `DR`, `DM`, `DSAPI`, `DV`, `DX`, `DX+`), per-vendor counted channel pools (`<VENDOR>_CHANNELS` with fallback to `ANY_CHANNELS`), shared `AEROPLOTS` display tokens, feature flags (`PARAMETER_SERVER`, `RWX_COMPRESSION`, `DS_MANAGER`), and `ANALYSIS` analysis tokens.
-  - **Simulator Mode:** Running **APEX DS** in simulated input mode (`simul`) waives device channel and feature checkouts for evaluation and configuration testing.
+    - Runs as a local or floating ZeroMQ CurveZMQ service (`ApexLMService` / `apexlm.service`), exposing client registration on TCP port `27884` (`27885`/`27886` for **APEX LM Server Daemon**) and a loopback Web Admin UI at **`http://127.0.0.1:27887/`**.
+    - Supports **`LOCAL`** (node-locked Ed25519 JSON license), **`PASSTHROUGH`** (forwards to a central `ApexLM` Server with offline reservations up to **30 days**), and **`SERVER`** (floating pool) modes.
+    - Licenses cover applications (`DS`, `DR`, `DM`, `DSAPI`, `DV`, `DX`, `DX+`), per-vendor counted channel pools (`<VENDOR>_CHANNELS` with fallback to `ANY_CHANNELS`), shared `AEROPLOTS` display tokens, feature flags (`PARAMETER_SERVER`, `RWX_COMPRESSION`, `DS_MANAGER`), and `ANALYSIS` analysis tokens.
+    - **Simulator Mode:** Running **APEX DS** in simulated input mode (`simul`) waives device channel and feature checkouts for evaluation and configuration testing.
 - **Legacy FlexNet *(Discontinued October 2027)*:** Older builds use `lmgrd` / vendor daemon on port `27000@host`, node-locked `.lic` files, or APEX OpenCode trusted storage.
 
 For step-by-step installation, policy, and licensing details, see:
+
 - **[APEX License Manager Guide](../License%20Manager/README.md)** · **[Workstation & Server Setup](../License%20Manager/setup-and-server.md)** · **[CLI Reference](../License%20Manager/cli-reference.md)** · **[Web UI & Reservations](../License%20Manager/web-ui-and-reservations.md)**
 - **[Software Release Policies, 18-Month Lifecycle & SLA](../Release%20Policies/README.md)**
 - [APEX DS Installation Licensing](DS/installation/licensing.md) & [APEX DS Licensing Dialog](DS/interface/licensing.md)
