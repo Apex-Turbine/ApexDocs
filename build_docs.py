@@ -79,6 +79,20 @@ TARGETS: Dict[str, TargetSpec] = {
         title="APEX DX+ Platform Documentation",
         subtitle="DX+DAQ, Online & Offline Analysis, Viewers, DB Manager & DXNet Bridges",
     ),
+    "DXNet-Rx": TargetSpec(
+        key="DXNet-Rx",
+        folder="DXNet-Rx",
+        slug="DXNet-Rx",
+        title="DXNet-Rx Live Telemetry Viewer Documentation",
+        subtitle="Cross-Platform Windows & Android Live DXNet Telemetry, 9 Plot Types, Multi-Page Dashboards & Global Limits",
+    ),
+    "DXNet Control": TargetSpec(
+        key="DXNet Control",
+        folder="DXNet-Control",
+        slug="DXNet-Control",
+        title="DXNet Control Documentation",
+        subtitle="Cross-Platform Windows & Android Remote DX+ Fleet Control, Event Recording, Scalar Telemetry & Audit Logging",
+    ),
     "Custom Development": TargetSpec(
         key="Custom Development",
         folder="Custom Development",
@@ -177,7 +191,7 @@ def _resolved_path_to_site_url(resolved: Path, frag: str = "") -> str | None:
         html_rel = "index.html"
     elif low.startswith("pdf/"):
         html_rel = posix_rel
-    elif low == "doc_index.md" or (rel_path.parts and rel_path.parts[0] in TARGET_FOLDER_NAMES):
+    elif low in {"doc_index.md", "products.md"} or (rel_path.parts and rel_path.parts[0] in TARGET_FOLDER_NAMES):
         if low.endswith("/readme.md"):
             html_rel = "pages/" + posix_rel[: -len("README.md")] + "index.html"
         elif rel_path.suffix.lower() == ".md":
@@ -297,7 +311,7 @@ def _rewrite_root_readme_links_for_pages(md_text: str) -> str:
         raw_path = href.split("#", 1)[0]
         unquoted = urllib.parse.unquote(raw_path.strip()).lstrip("./")
         first_seg = unquoted.split("/", 1)[0]
-        if unquoted in {"DOC_INDEX.md", "PDF_MANUALS.md"} or first_seg in TARGET_FOLDER_NAMES:
+        if unquoted in {"DOC_INDEX.md", "PRODUCTS.md", "PDF_MANUALS.md"} or first_seg in TARGET_FOLDER_NAMES:
             cleaned = href[2:] if href.startswith("./") else href
             return f"[{label}](pages/{cleaned}{rest})"
         return None
@@ -326,6 +340,13 @@ def _rewrite_pages_root_backlinks(md_text: str, src_md: Path, pages_root: Path) 
         if resolved == (ROOT_DIR / "DOC_INDEX.md").resolve():
             prefix = "../" * (depth_in_pages - 1)
             return f"[{label}]({prefix}DOC_INDEX.md{frag}{rest})"
+        if resolved == (ROOT_DIR / "PRODUCTS.md").resolve():
+            prefix = "../" * (depth_in_pages - 1)
+            return f"[{label}]({prefix}PRODUCTS.md{frag}{rest})"
+        if raw_path.startswith("pdf/") or raw_path.startswith("./pdf/"):
+            cleaned_pdf = raw_path[2:] if raw_path.startswith("./") else raw_path
+            prefix = "../" * depth_in_pages
+            return f"[{label}]({prefix}{cleaned_pdf}{frag}{rest})"
         return None
 
     return _transform_markdown_links_outside_code(md_text, _transform)
@@ -492,7 +513,7 @@ def stage_tree(src_dirs: Sequence[Path], dst_docs_dir: Path, strip_prefix: Optio
                 fp = root_p / fn
                 if fp.suffix.lower() in SKIP_EXTS:
                     continue
-                if root_p == ROOT_DIR and fn not in {"README.md", "DOC_INDEX.md"}:
+                if root_p == ROOT_DIR and fn not in {"README.md", "DOC_INDEX.md", "PRODUCTS.md"}:
                     continue
                 rel = fp.relative_to(strip_prefix or ROOT_DIR)
                 copy_item(fp, rel)
@@ -653,9 +674,15 @@ def build_github_pages_site(pdf_dir: Path, strict: bool = True) -> None:
     root_clean = _rewrite_root_readme_links_for_pages(root_clean)
     (docs_dir / "index.md").write_text(convert_github_alerts_for_mkdocs(root_clean), encoding="utf-8")
 
-    # 4. Pages directory (`DOC_INDEX.md`, `PDF_MANUALS.md`, and all 7 product folders)
+    # 4. Pages directory (`PRODUCTS.md`, `DOC_INDEX.md`, `PDF_MANUALS.md`, and all product folders)
     pages_dir = docs_dir / "pages"
     pages_dir.mkdir(parents=True, exist_ok=True)
+
+    products_src = ROOT_DIR / "PRODUCTS.md"
+    if products_src.exists():
+        products_raw = products_src.read_text(encoding="utf-8", errors="replace")
+        products_raw = _rewrite_pages_root_backlinks(products_raw, products_src, pages_dir)
+        (pages_dir / "PRODUCTS.md").write_text(convert_github_alerts_for_mkdocs(products_raw), encoding="utf-8")
 
     doc_index_raw = (ROOT_DIR / "DOC_INDEX.md").read_text(encoding="utf-8", errors="replace")
     (pages_dir / "DOC_INDEX.md").write_text(convert_github_alerts_for_mkdocs(doc_index_raw), encoding="utf-8")

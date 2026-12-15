@@ -1,6 +1,6 @@
 # Index
 
-Complete navigation index for all **APEX** user documentation, Quick Start guides, and developer API SDKs.
+Complete navigation index for all **APEX** user documentation, Quick Start guides, and developer API SDKs. See also the **[Products Overview](PRODUCTS.md)** catalog page.
 
 ---
 
@@ -92,7 +92,38 @@ Modern Phoenix-powered desktop and service ecosystem providing hardware DAQ (`DX
 
 ---
 
-## 5. Custom Development — Developer APIs & SDKs
+## 5. DXNet-Rx — Live Telemetry Viewer (Windows & Android)
+
+Cross-platform Windows and Android live telemetry companion for **APEX DX+** (`DXPNet` publishers), supporting LAN mDNS discovery (`_dxnet._tcp.local`), origin-collapsed 1,000+ channel catalogs, 9 live plot & gauge types, persistent multi-page dashboards, one-click Clear, and Global Limits monitoring.
+
+- **Primary Links**: **[DXNet-Rx Quick Start Guide](DXNet-Rx/quick-start.md)** · **[DXNet-Rx Master Documentation](DXNet-Rx/README.md)**
+
+### Guides
+
+- [Overview & System Capabilities](DXNet-Rx/README.md)
+- [Quick Start Guide (Demo Rig & Live LAN)](DXNet-Rx/quick-start.md)
+- [Connecting & Browsing Streams (`_dxnet._tcp.local` & Data Source Selector)](DXNet-Rx/connecting-and-streams.md)
+- [Plots & Multi-Page Dashboards (9 Visualizations, Layouts & Clear)](DXNet-Rx/plots-and-dashboards.md)
+- [Limits, Themes, Persistence & Network Checklist](DXNet-Rx/limits-and-settings.md)
+
+---
+
+## 6. DXNet Control — Remote DAQ Control & Telemetry Monitor (Windows & Android)
+
+Cross-platform Windows and Android remote fleet controller for **APEX DX+** (`_dxcontrol._tcp.local`), featuring operator-approved host handshakes, a Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), 5 live scalar telemetry widgets over `_dxnet._tcp.local`, and an exportable Operator Audit Log.
+
+- **Primary Links**: **[DXNet Control Quick Start Guide](DXNet-Control/quick-start.md)** · **[DXNet Control Master Documentation](DXNet-Control/README.md)**
+
+### Guides
+
+- [Overview & System Capabilities](DXNet-Control/README.md)
+- [Quick Start Guide (Demo Test Cell & Live Fleet)](DXNet-Control/quick-start.md)
+- [Fleet Control, Recording, Events & Metadata](DXNet-Control/fleet-control-and-events.md)
+- [Live Scalar Telemetry (`Data` Tab) & Operator Audit Log (`Log` Tab)](DXNet-Control/telemetry-and-audit-log.md)
+
+---
+
+## 7. Custom Development — Developer APIs & SDKs
 
 Developer-facing API references, data models, network protocols, plugin SDKs, and **ApexLM / FlexNet** licensing specifications for building custom applications on **DS-API** and **Phoenix API** *(Phoenix API maintained via the `phoenix-doc` Git submodule)*.
 
@@ -113,7 +144,7 @@ Developer-facing API references, data models, network protocols, plugin SDKs, an
 
 ---
 
-## 6. APEX License Manager (`ApexLM`)
+## 8. APEX License Manager (`ApexLM`)
 
 Unified Ed25519 + CurveZMQ licensing runtime (**APEX LM Daemon** & **APEX LM Server Daemon**), replacing legacy FLEXlm / `lmgrd` (which is **discontinued as of October 2027**).
 
@@ -129,7 +160,7 @@ Unified Ed25519 + CurveZMQ licensing runtime (**APEX LM Daemon** & **APEX LM Ser
 
 ---
 
-## 7. Software Release Policies, System Requirements & Legal (`SLA`)
+## 9. Software Release Policies, System Requirements & Legal (`SLA`)
 
 Official **APEX** software distribution rules, **18-month version maintenance lifecycle**, mandatory `AVX2` / RAM / OS requirements, Software Maintenance procedures, and the end-user / API / proprietary-format **Software License Agreement**.
 
