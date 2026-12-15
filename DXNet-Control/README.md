@@ -36,7 +36,7 @@ flowchart LR
 
 ## Key Capabilities
 
-- **Windows & Android Distribution**: Available via **Microsoft Store** (`APEXTesting.DXNet-Ctrl`) and **Google Play** (`com.apexturbine.dxnetcontrol`), plus optional unpackaged Windows portable builds for offline test-cell workstations.
+- **Windows & Android Distribution**: Available via **Microsoft Store** (`APEXTesting.DXNet-Ctrl`) and **Google Play** (`com.apextesting.dxnetcontrol`), plus optional unpackaged Windows portable builds for offline test-cell workstations.
 - **Operator-Approved Remote Control**: Connects to DX+ hosts over `_dxcontrol._tcp.local`, triggers a desktop approval prompt on the DX+ host showing the remote operator's username and device, and automatically releases control on disconnect.
 - **Persistent DAQ Control Dock**: Always-visible top bar across **`Control`**, **`Data`**, and **`Log`** tabs with deterministic state-gated **Start/Stop**, **Record/Stop**, **Event/Next**, 4-digit **Event #** spinner, quick **Event Flags** (`S`, `R`, `P`, `C`, `E`, `B`, `T`, `F`, `X`), and full **Test Cell Event Metadata**.
 - **Multi-System Fleet Dashboard**: Target all or selected systems simultaneously, monitor per-host event numbers, live write rates (`MB/s`), available storage bars, component statuses, and jump directly into linked DXNet telemetry streams.

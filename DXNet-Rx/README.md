@@ -35,7 +35,7 @@ flowchart LR
 
 ## Key Capabilities
 
-- **Windows & Android Distribution**: Available via **Microsoft Store** (`APEXTesting.DXNet-Rx`) and **Google Play** (`com.apexturbine.dxnetrx`). No separate client license is required on viewing devices—connect directly to licensed DX+ publishers or evaluate offline using the built-in **Demo Rig**.
+- **Windows & Android Distribution**: Available via **Microsoft Store** (`APEXTesting.DXNet-Rx`) and **Google Play** (`com.apextesting.dxnetrx`). No separate client license is required on viewing devices—connect directly to licensed DX+ publishers or evaluate offline using the built-in **Demo Rig**.
 - **Automatic LAN Discovery & Manual Connections**: Discovers `_dxnet._tcp.local` publishers across active Wi-Fi and Ethernet adapters, supports `tcp://` and `ws://` transports with optional authentication, and automatically reconnects if a publisher restarts on a new port.
 - **Origin-Collapsed Stream Catalog**: Groups Raw, EU Scaled, Server FFT, and nested `Statistics` / `Modal Limits` containers under shared physical origin channels with live search, origin filtering, quick filter pills (`All`, `Plot`, `Alert`, `FFT`, `Stats`), and a **Data Source Selector**.
 - **9 Live Visualizations**: `Strip Chart (Full / Decimated)`, `Scope (Single Message)`, `Spectral / FFT` (streamed Server FFT or on-device Hann-windowed FFT), `Session History`, `Digital Readout`, `Speedometer Dial`, `Thermometer Gauge`, `Bar Meter`, and `LED Bar / Status Lamp`.
