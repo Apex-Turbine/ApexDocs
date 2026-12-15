@@ -19,12 +19,14 @@ Include the main umbrella header for both C and C++ callers, or add the C++ head
 ```
 
 `dsapi.h` automatically defines the shared linkage preprocessor flags before importing core headers:
+
 - `CORE_API_SHARED`
 - `CORE_DSP_SHARED`
 - `CORE_IPC_SHARED`
 - `DSAPI` (`extern "C" CORE_API_IMPORT` for consumers, `CORE_API_EXPORT` when building the SDK)
 
 Link against the **`dsapi`** shared library (`dsapi.dll` + import library on Windows, `libdsapi.so` on Linux). At runtime, the dynamic loader also requires DS-API's companion core libraries (installed under `bin/` in CMake installs or `lib/` / `lib64/` in SDK archives):
+
 - `ApexDsp*`, `ApexFile`, `ApexIpc`, `ApexLicenser`, `ApexUtils`
 - Legacy FlexNet runtime libraries `libfnp64` / `libfnpts64` when built with `-DAPEX_USE_LEGACY_LICENSING` (or ApexLM runtime when built with `-DAPEX_ALM_LICENSING`)
 
@@ -61,6 +63,7 @@ Many core structures (`UtilString`, `DspSetup`, `FileDataPoint`, `DspSetupStrLis
 | `FileDataPoint` | `DSAPI_datapoint_init(&dp)` | `DSAPI_datapoint_dispose(&dp)` | Constructor / Destructor (macros are no-ops) |
 
 Additional cross-language C helper utilities in `dsapi.h`:
+
 - `DSAPI_info()` — returns SDK version/build info string
 - `DSAPI_setup_copy(...)`, `DSAPI_setup_size(...)`, `DSAPI_setup_stats(...)`
 - `DSAPI_datapoint_copy(...)`
@@ -121,9 +124,9 @@ if ((file = DSAPI_file_open(name, &errors))) {
 | `NET_ERR_TIMEOUT` | `-4` | Request or handshake timed out |
 
 - **Node Roles & Connection States (`DspNetwork.h`)**:
-  - Port range: `NET_DSP_BASE_PORT = 10995`, `NET_DSP_MAX_PORTS = 10`
-  - Roles: `NET_DSP_ROLE_SERVER = 70`, `NET_DSP_ROLE_CLIENT = 71`
-  - States: `NET_DSP_STATE_IDLE = 60`, `NET_DSP_STATE_RUNNING = 61`, `NET_DSP_STATE_FAILED = 62`, `NET_DSP_STATE_STOPPED = 63`
+    - Port range: `NET_DSP_BASE_PORT = 10995`, `NET_DSP_MAX_PORTS = 10`
+    - Roles: `NET_DSP_ROLE_SERVER = 70`, `NET_DSP_ROLE_CLIENT = 71`
+    - States: `NET_DSP_STATE_IDLE = 60`, `NET_DSP_STATE_RUNNING = 61`, `NET_DSP_STATE_FAILED = 62`, `NET_DSP_STATE_STOPPED = 63`
 
 ## Next Steps
 

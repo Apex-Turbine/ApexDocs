@@ -23,6 +23,7 @@ Once a `DspBlockData` block is obtained either from an offline recording (`dsapi
 Reading files via `dsapi_file_*` supports `.rwx`, `.rwz`, `.pkx`, `.raw`, `.pks`, `.datx` (`.datx_index*`), and `.cats_index` recordings and **does not consume a network license**.
 
 Typical flow in Python:
+
 1. Ensure SDK shared libraries (`dsapiscript`, `dsapi`, `Apex*`) are loadable (`os.add_dll_directory` on Windows, `LD_LIBRARY_PATH` on Linux) and `import dsapi`.
 2. Open the target file through the `dsapi_file_*` wrappers exposed on `dsapi`.
 3. Inspect setup metadata via `dsapi_setup_*`, `dsapi_chan_*`, `dsapi_param_*`, and `dsapi_stat_*`.

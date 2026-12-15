@@ -8,6 +8,7 @@ Modern builds of `mxapi` support **both** live TCP packet streaming from DS 3.x 
 ## Capabilities Overview (`mxapi_net_*`)
 
 Using `mxapi.h` with MATLAB `calllib`, scripts can:
+
 1. Initialize and tear down a network session (`mxapi_net_startup`, shutdown/cleanup)
 2. Discover and connect to DS 3.x servers on the network (1-based host indices)
 3. Inspect live remote `DspSetup` channels, parameters, and statistics

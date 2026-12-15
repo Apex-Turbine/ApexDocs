@@ -25,6 +25,7 @@ int cluster_id = DSAPI_net_cluster(net, 2, host_ids);
 ```
 
 Verified cluster rules (`dsapinet.cxx`):
+
 - **Minimum members**: Requires **`>= 2`** active manager connections (`count >= 2`).
 - **Cluster ID range**: Allocates and returns a valid cluster ID between **`0` and `31`** (up to 32 active clusters).
 - Once grouped, configuration updates, monitor start/stop/idle, and recording transitions apply across the synchronized cluster.
@@ -55,8 +56,8 @@ Verified cluster rules (`dsapinet.cxx`):
 3. **Configure**: Push updated channel rates, ranges, and parameters via `DSAPI_net_configure`.
 4. **Verify Storage & Datapoint Uniqueness**: Check available disk space via `DSAPI_net_record_space` and check name collisions via `DSAPI_net_record_exists`.
 5. **Run Test Sequence**:
-   - Call `DSAPI_net_monitor_start(net, &dpoint, toutms)` to verify live levels/health.
-   - Transition to recording with `DSAPI_net_record_start` and poll `DSAPI_net_record_state`.
-   - Annotate milestones during the test with `DSAPI_net_record_event`.
-   - Finish cleanly with `DSAPI_net_record_stop`, then `DSAPI_net_monitor_stop`.
+    - Call `DSAPI_net_monitor_start(net, &dpoint, toutms)` to verify live levels/health.
+    - Transition to recording with `DSAPI_net_record_start` and poll `DSAPI_net_record_state`.
+    - Annotate milestones during the test with `DSAPI_net_record_event`.
+    - Finish cleanly with `DSAPI_net_record_stop`, then `DSAPI_net_monitor_stop`.
 6. **Release & Shutdown**: Relinquish manager lock with `DSAPI_net_release` before calling `DSAPI_net_shutdown`.
