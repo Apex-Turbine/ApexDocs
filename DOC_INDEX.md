@@ -1,6 +1,6 @@
 # Index
 
-Complete navigation index for all **APEX** user documentation, Quick Start guides, and developer API SDKs.
+Complete navigation index for all **APEX** user documentation, Quick Start guides, and developer API SDKs. See also the **[Products Overview](PRODUCTS.md)** catalog page.
 
 ---
 
@@ -81,18 +81,47 @@ Modern Phoenix-powered desktop and service ecosystem providing hardware DAQ (`DX
 - **Getting Started ([`DX+/introduction/`](DX+/introduction/README.md))**: [Introduction](DX+/introduction/introduction.md) · [Features](DX+/introduction/features-overview.md) · [System Requirements](DX+/introduction/system-requirements.md) · [Installation & `ApexLM` Licensing](DX+/introduction/installing-and-licensing.md) · [Quick Start: Datatel](DX+/introduction/quick-start-datatel.md) · [Quick Start: VTI](DX+/introduction/quick-start-vti.md) · [Data Formats & DB Schema](DX+/introduction/data-formats.md)
 - **DX+DAQ ([`DX+/DX+DAQ/`](DX+/DX+DAQ/README.md))**: [General](DX+/DX+DAQ/general/README.md) · [Devices](DX+/DX+DAQ/devices/README.md) · [Processors](DX+/DX+DAQ/processors/README.md) · [Outputs](DX+/DX+DAQ/outputs/README.md)
 - **DX+OnlineAnalysis ([`DX+/DX+OnlineAnalysis/`](DX+/DX+OnlineAnalysis/README.md))**: [Designer Workspace](DX+/DX+OnlineAnalysis/designer-workspace.md) · [Inputs & Streams](DX+/DX+OnlineAnalysis/inputs-and-streams.md) · [Processors](DX+/DX+OnlineAnalysis/processors.md) · [Outputs](DX+/DX+OnlineAnalysis/outputs.md) · [Live Monitoring](DX+/DX+OnlineAnalysis/live-monitoring.md)
-- **DX+OfflineAnalysis ([`DX+/DX+OfflineAnalysis/`](DX+/DX+OfflineAnalysis/README.md))**: [Designer & Streams](DX+/DX+OfflineAnalysis/designer-and-stream-select.md) · [Record Selection](DX+/DX+OfflineAnalysis/record-selection-and-disambiguation.md) · [Processors & Outputs](DX+/DX+OfflineAnalysis/processors-and-outputs.md)
-- **DX+Viewer ([`DX+/DX+Viewer/`](DX+/DX+Viewer/README.md))**:
-  - **[General](DX+/DX+Viewer/General/README.md)**: [Workspace & Ribbons](DX+/DX+Viewer/General/workspace-and-ribbons.md) · [Building Plots](DX+/DX+Viewer/General/building-plots.md) · [Time-Based Plots](DX+/DX+Viewer/General/time-based-plots.md) · [Frequency-Based Plots](DX+/DX+Viewer/General/frequency-based-plots.md) · [DAQ Control & Limits](DX+/DX+Viewer/General/daq-control-and-limits.md)
-  - **[DX+RemoteViewer](DX+/DX+Viewer/DX+RemoteViewer/README.md)**: [Connecting & Streams (`DXNet-Rx`)](DX+/DX+Viewer/DX+RemoteViewer/connecting-and-streams.md)
-  - **[DX+DataViewer](DX+/DX+Viewer/DX+DataViewer/README.md)**: [Loading & Playback](DX+/DX+Viewer/DX+DataViewer/loading-and-playback.md)
+- **DX+OfflineAnalysis ([`DX+/DX+OfflineAnalysis/`](DX+/DX+OfflineAnalysis/README.md))**: [Designer & Streams](DX+/DX+OfflineAnalysis/designer-and-stream-select.md) · [Record Selection](DX+/DX+OfflineAnalysis/record-selection-and-disambiguation.md) · [Processors & Outputs](DX+/DX+OfflineAnalysis/processors-and-outputs.md) · [Offline Query CLI](DX+/DX+OfflineAnalysis/offline-query-cli.md)
+- **DX+RemoteViewer ([`DX+/DX+RemoteViewer/`](DX+/DX+RemoteViewer/README.md))**: [Workspace](DX+/DX+RemoteViewer/viewer-workspace.md) · [Connecting & Streams (`DXNet-Rx`)](DX+/DX+RemoteViewer/connecting-and-streams.md) · [Live Plots](DX+/DX+RemoteViewer/live-plots.md) · [DAQ Control & Limits](DX+/DX+RemoteViewer/daq-control-and-limits.md)
+- **DX+DataViewer ([`DX+/DX+DataViewer/`](DX+/DX+DataViewer/README.md))**: [Loading & Playback](DX+/DX+DataViewer/loading-and-playback.md) · [Ribbon & Options](DX+/DX+DataViewer/ribbon-and-options.md) · [Time-Based Plots](DX+/DX+DataViewer/time-based-plots.md) · [Frequency-Based Plots](DX+/DX+DataViewer/frequency-based-plots.md)
 - **Tools**: [DX+ DB Manager (`dx+dbmanager.exe`)](DX+/Tools/DB%20Manager/README.md)
 - **Services**: [DXNet Bridge (OPC UA)](DX+/Services/DXNet%20Bridge%20%28OPCUA%29/README.md) · [DXNet Bridge (PLC)](DX+/Services/DXNet%20Bridge%20%28PLC%29/README.md)
 - **Release & Legal**: [Release Notes](DX+/release-notes/README.md) · [Legal & SLA](DX+/legal/README.md)
 
 ---
 
-## 5. Custom Development — Developer APIs & SDKs
+## 5. DXNet-Rx — Live Telemetry Viewer (Windows & Android)
+
+Cross-platform Windows and Android live telemetry companion for **APEX DX+** (`DXPNet` publishers), supporting LAN mDNS discovery (`_dxnet._tcp.local`), origin-collapsed 1,000+ channel catalogs, 9 live plot & gauge types, persistent multi-page dashboards, one-click Clear, and Global Limits monitoring.
+
+- **Primary Links**: **[DXNet-Rx Quick Start Guide](DXNet-Rx/quick-start.md)** · **[DXNet-Rx Master Documentation](DXNet-Rx/README.md)**
+
+### Guides
+
+- [Overview & System Capabilities](DXNet-Rx/README.md)
+- [Quick Start Guide (Demo Rig & Live LAN)](DXNet-Rx/quick-start.md)
+- [Connecting & Browsing Streams (`_dxnet._tcp.local` & Data Source Selector)](DXNet-Rx/connecting-and-streams.md)
+- [Plots & Multi-Page Dashboards (9 Visualizations, Layouts & Clear)](DXNet-Rx/plots-and-dashboards.md)
+- [Limits, Themes, Persistence & Network Checklist](DXNet-Rx/limits-and-settings.md)
+
+---
+
+## 6. DXNet Control — Remote DAQ Control & Telemetry Monitor (Windows & Android)
+
+Cross-platform Windows and Android remote fleet controller for **APEX DX+** (`_dxcontrol._tcp.local`), featuring operator-approved host handshakes, a Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), 5 live scalar telemetry widgets over `_dxnet._tcp.local`, and an exportable Operator Audit Log.
+
+- **Primary Links**: **[DXNet Control Quick Start Guide](DXNet-Control/quick-start.md)** · **[DXNet Control Master Documentation](DXNet-Control/README.md)**
+
+### Guides
+
+- [Overview & System Capabilities](DXNet-Control/README.md)
+- [Quick Start Guide (Demo Test Cell & Live Fleet)](DXNet-Control/quick-start.md)
+- [Fleet Control, Recording, Events & Metadata](DXNet-Control/fleet-control-and-events.md)
+- [Live Scalar Telemetry (`Data` Tab) & Operator Audit Log (`Log` Tab)](DXNet-Control/telemetry-and-audit-log.md)
+
+---
+
+## 7. Custom Development — Developer APIs & SDKs
 
 Developer-facing API references, data models, network protocols, plugin SDKs, and **ApexLM / FlexNet** licensing specifications for building custom applications on **DS-API** and **Phoenix API** *(Phoenix API maintained via the `phoenix-doc` Git submodule)*.
 
@@ -113,7 +142,7 @@ Developer-facing API references, data models, network protocols, plugin SDKs, an
 
 ---
 
-## 6. APEX License Manager (`ApexLM`)
+## 8. APEX License Manager (`ApexLM`)
 
 Unified Ed25519 + CurveZMQ licensing runtime (**APEX LM Daemon** & **APEX LM Server Daemon**), replacing legacy FLEXlm / `lmgrd` (which is **discontinued as of October 2027**).
 
@@ -129,7 +158,7 @@ Unified Ed25519 + CurveZMQ licensing runtime (**APEX LM Daemon** & **APEX LM Ser
 
 ---
 
-## 7. Software Release Policies, System Requirements & Legal (`SLA`)
+## 9. Software Release Policies, System Requirements & Legal (`SLA`)
 
 Official **APEX** software distribution rules, **18-month version maintenance lifecycle**, mandatory `AVX2` / RAM / OS requirements, Software Maintenance procedures, and the end-user / API / proprietary-format **Software License Agreement**.
 

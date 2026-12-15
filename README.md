@@ -4,7 +4,7 @@
 
 Welcome to the unified user and developer documentation portal for **APEX** (`APEX Testing Technologies`) acquisition systems, dynamic signal analysis suites, finite-element sensor optimization tools, and software developer kits.
 
-Browse the full documentation tree in the **[Index](DOC_INDEX.md)**, jump directly to any product Quick Start Guide and Master Documentation below, or download compiled offline PDF manuals.
+Browse all suites and companion apps on the **[Products](PRODUCTS.md)** page, explore the full documentation tree in the **[Index](DOC_INDEX.md)**, jump directly to any Quick Start Guide below, or download compiled offline PDF manuals.
 
 ---
 
@@ -18,6 +18,8 @@ Every product suite is compiled into a printable, self-contained PDF manual host
 | **APEX DX** | Post-Test Data Visualization, Processing, Filtering & Limits Analysis | **[DX.pdf](pdf/DX.pdf)** |
 | **APEX GageMap Suite** | GageMap Classic (`GM`), `GMx`, `GmScript`, `GM Theory`, `SDRFM` & `SDR Converter` | **[GageMap.pdf](pdf/GageMap.pdf)** |
 | **APEX DX+ Platform** | `DX+DAQ`, Online & Offline Analysis, Viewers, `DB Manager` & `DXNet` Bridges | **[DX-Plus.pdf](pdf/DX-Plus.pdf)** |
+| **DXNet-Rx** | Cross-Platform Windows & Android Live Telemetry Viewer (`9` Plot Types, Multi-Page Dashboards & Global Limits) | **[DXNet-Rx.pdf](pdf/DXNet-Rx.pdf)** |
+| **DXNet Control** | Cross-Platform Windows & Android Remote `DX+` Fleet Control, Event Recording, Scalar Telemetry & Audit Logging | **[DXNet-Control.pdf](pdf/DXNet-Control.pdf)** |
 | **Custom Development & APIs** | `DS-API` (`C++`, `MATLAB`, `Python`) & `Phoenix API` (`C++`, `Python`) | **[Custom-Development.pdf](pdf/Custom-Development.pdf)** |
 | **APEX License Manager (`ApexLM`)** | Workstation & Floating Server Daemons, CLI Tools, Web Admin UI & Reservations | **[License-Manager.pdf](pdf/License-Manager.pdf)** |
 | **Software Release Policies & SLA** | Distribution, 18-Month Lifecycle, System Requirements, Maintenance & End-User SLA | **[Release-Policies.pdf](pdf/Release-Policies.pdf)** |
@@ -44,9 +46,9 @@ flowchart LR
         DB["SQLite (.dxdb) / PostgreSQL"]
     end
 
-    subgraph Engineering["Visualization & FE Post-Processing"]
+    subgraph Engineering["Visualization, Companion Apps & FE Post-Processing"]
         DX["APEX DX"]
-        VIEW["DX+ Offline, Remote & Data Viewers"]
+        VIEW["DX+ Viewers, DXNet-Rx & DXNet Control<br/>(Desktop, Windows Store & Android)"]
         GM["GageMap Suite<br/>(GM / GMx / GmScript / SDRFM / SDR Converter)"]
     end
 
@@ -97,8 +99,26 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 **APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open SQLite (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges. *(Maintained via the `dxplus-doc` Git submodule on `main`.)*
 
 - **[DX+ Quick Start Guide](DX+/quick-start.md)** · **[DX+ Master Documentation](DX+/README.md)** · **[DX+ PDF Manual](pdf/DX-Plus.pdf)**
-- **Applications**: [DX+DAQ](DX+/DX+DAQ/README.md) · [DX+OnlineAnalysis](DX+/DX+OnlineAnalysis/README.md) · [DX+OfflineAnalysis](DX+/DX+OfflineAnalysis/README.md) · [DX+Viewer](DX+/DX+Viewer/README.md) ([Remote Viewer](DX+/DX+Viewer/DX+RemoteViewer/README.md) · [Data Viewer](DX+/DX+Viewer/DX+DataViewer/README.md))
+- **Applications**: [DX+DAQ](DX+/DX+DAQ/README.md) · [DX+OnlineAnalysis](DX+/DX+OnlineAnalysis/README.md) · [DX+OfflineAnalysis](DX+/DX+OfflineAnalysis/README.md) · [DX+RemoteViewer](DX+/DX+RemoteViewer/README.md) · [DX+DataViewer](DX+/DX+DataViewer/README.md)
 - **Tools & Services**: [DB Manager](DX+/Tools/DB%20Manager/README.md) · [DXNet Bridge (OPCUA)](DX+/Services/DXNet%20Bridge%20%28OPCUA%29/README.md) · [DXNet Bridge (PLC)](DX+/Services/DXNet%20Bridge%20%28PLC%29/README.md) · [Installation & Licensing](DX+/introduction/installing-and-licensing.md)
+
+---
+
+## DXNet-Rx — Cross-Platform Live Telemetry Viewer (Windows & Android)
+
+**DXNet-Rx** is the cross-platform Windows and Android live telemetry companion for **APEX DX+**. Connect to one or more `DXPNet` publishers over LAN mDNS (`_dxnet._tcp.local`) or manual `tcp://`/`ws://`, collapse 1,000+ multi-stage channels under shared physical origins, monitor Global Limits with 3-second peak-hold decay, and arrange up to 16 live plots per page across 9 visualization types.
+
+- **[DXNet-Rx Quick Start Guide](DXNet-Rx/quick-start.md)** · **[DXNet-Rx Master Documentation](DXNet-Rx/README.md)** · **[DXNet-Rx PDF Manual](pdf/DXNet-Rx.pdf)**
+- **User Guides**: [Connecting & Browsing Streams](DXNet-Rx/connecting-and-streams.md) · [Plots & Multi-Page Dashboards](DXNet-Rx/plots-and-dashboards.md) · [Limits, Themes & Settings](DXNet-Rx/limits-and-settings.md)
+
+---
+
+## DXNet Control — Cross-Platform Remote DAQ Control & Monitor (Windows & Android)
+
+**DXNet Control** is the cross-platform Windows and Android remote test-cell controller for **APEX DX+**. Discover `_dxcontrol._tcp.local` hosts, perform operator-approved handshakes, control one or more DAQ hosts from the Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), display live scalar telemetry widgets over `_dxnet._tcp.local`, and export filterable Operator Audit Logs.
+
+- **[DXNet Control Quick Start Guide](DXNet-Control/quick-start.md)** · **[DXNet Control Master Documentation](DXNet-Control/README.md)** · **[DXNet Control PDF Manual](pdf/DXNet-Control.pdf)**
+- **User Guides**: [Fleet Control, Recording & Events](DXNet-Control/fleet-control-and-events.md) · [Live Telemetry & Operator Audit Log](DXNet-Control/telemetry-and-audit-log.md)
 
 ---
 
