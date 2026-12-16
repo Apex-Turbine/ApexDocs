@@ -384,14 +384,12 @@ nav:
   - DX+:
     - DX+ Overview: DX+/README.md
     - Quick Start: DX+/quick-start.md
-    - Getting Started & Licensing:
+    - Overview & Installation:
       - DX+/introduction/README.md
       - DX+/introduction/introduction.md
       - DX+/introduction/features-overview.md
       - DX+/introduction/system-requirements.md
       - DX+/introduction/installing-and-licensing.md
-      - DX+/introduction/quick-start-datatel.md
-      - DX+/introduction/quick-start-vti.md
       - DX+/introduction/data-formats.md
     - DX+DAQ:
       - DX+/DX+DAQ/README.md
