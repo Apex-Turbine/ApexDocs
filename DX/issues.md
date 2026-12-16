@@ -22,7 +22,7 @@
 
 For limitations in data formats see the [Data Formats](formats.md) page in this documentation
 
-- DX may only load the Tach channel from large SQLite .db files created by DX+; the full channel set will load correctly in DX+ and DX+ File Viewer.
+- DX may only load the Tach channel from large DXDB (`.dxdb` / `.db`) files created by DX+; the full channel set will load correctly in DX+ and DX+ File Viewer.
 - Parameters in CSV exports may appear in a different order between Linux and Windows builds. A previous fix that sorted parameters early caused indexing issues and was reverted for this version.
 - Time Tabulation CSV can contain inconsistent unit casing (for example ksi vs Ksi).
 

@@ -17,6 +17,8 @@ Click **`+ Connect System`** in the top navigation bar to open the control conne
 
 ## 2. Connected Fleet Cards (`Control` Tab)
 
+![Connected DX+ Fleet Cards in Ready State](images/dxnetcontrol-control.png)
+
 Each connected DX+ host displays an interactive card containing:
 
 - **Target Checkbox**: Includes or excludes the host from **Persistent DAQ Control Dock** fleet commands. Use **`Select All`** and **`Clear`** above the grid to manage multi-host targeting quickly.
@@ -35,6 +37,8 @@ Each connected DX+ host displays an interactive card containing:
 
 The **Persistent DAQ Control Dock** stays pinned directly under the top navigation bar across **`Control`**, **`Data`**, and **`Log`** views:
 
+![Persistent DAQ Control Dock During Active Event Recording](images/dxnetcontrol-recording.png)
+
 | Control | Function | Visibility / Gating |
 | :--- | :--- | :--- |
 | **Start / Stop** | Starts or stops acquisition across all targeted hosts | Always visible; enabled when at least one targeted host is ready/running |
@@ -50,7 +54,7 @@ The **Persistent DAQ Control Dock** stays pinned directly under the top navigati
 
 Open the **Test Cell Event Metadata** overlay from the dock to pre-populate metadata attached to `event_start` and `event_next` database writer commands and audit log entries:
 
-- **Event Number & Quick Flags**: Pick standard test-cell flags (**`S`**, **`R`**, **`P`**, **`C`**, **`E`**, **`B`**, **`T`**, **`F`**, **`X`**) or enter custom comma-separated flags.
+- **Event Number & Quick Flags**: Pick default synchronized test-cell flags (**`A`** Accel, **`D`** Decel, **`T`** Transient, **`S`** Steady State) or add/combine custom comma-separated flags.
 - **Test-Cell Context Fields**:
     - **Test Cell / Rig**, **Test Stand**, **Test ID**, **Operator**
     - **Installation**, **Build**, **Article**

@@ -9,7 +9,7 @@ Build custom acquisition, streaming, post-processing, and automation software on
 > New to the SDKs? Follow the **[Custom Development Quick Start Guide](quick-start.md)** for minimal working examples in C++, Python, and MATLAB.
 
 > [!IMPORTANT]
-> Choose **DS-API** when integrating with existing **APEX DS (DS 3.x)** servers, DS acquisition clusters, or legacy `.rwx` / `.pkx` / `.raw` / `.pks` / `.datx` / `.cats` workflows. Choose **Phoenix API** for modern **C++20 / Python (`phoenixpy`)** composable DAG pipelines (`Component` / `GraphJson`), direct hardware device drivers (`DeviceLibrary`), ZeroMQ streaming (`DXPNet`), and **SQLite / PostgreSQL** storage.
+> Choose **DS-API** when integrating with existing **APEX DS (DS 3.x)** servers, DS acquisition clusters, or legacy `.rwx` / `.pkx` / `.raw` / `.pks` / `.datx` / `.cats` workflows. Choose **Phoenix API** for modern **C++20 / Python (`phoenixpy`)** composable DAG pipelines (`Component` / `GraphJson`), direct hardware device drivers (`DeviceLibrary`), **DXNet** streaming (`DXPNet`), and **DXDB / PostgreSQL** storage.
 
 ## Platform Comparison
 
@@ -19,11 +19,11 @@ Build custom acquisition, streaming, post-processing, and automation software on
 | **C / C++ SDK** | C & C++ shared library (`dsapi.h` / `dsapi.hpp`, `dsapi`) | C++20 (`PhoenixCore`, `PhoenixLic`, modular plugin libs) |
 | **Python Bindings** | `dsapi.py` (`ctypes` over `dsapiscript.dll` / `libdsapiscript.so`) | `phoenixpy` SWIG (`abi3`, Python `>=3.12`, strict `bytes`/`str`) |
 | **MATLAB Bindings** | 64-bit MATLAB (`loadlibrary`/`calllib` via `mxapi.h` & `mxapi`) | Not provided |
-| **Live Streaming** | DS 3.x UDP discovery & TCP packet streaming (base port `10995`, 10 ports) | ZeroMQ (`DXPNetReceiver` / `DXPNetTransmitter`) + DS 3.x bridge (`DSNetReceiver`) |
+| **Live Streaming** | DS 3.x UDP discovery & TCP packet streaming (base port `10995`, 10 ports) | DXNet (`DXPNetReceiver` / `DXPNetTransmitter`) + DS 3.x bridge (`DSNetReceiver`) |
 | **Remote System Control** | Single-host `DSAPI_net_manage` & synchronized `N:M` clusters (`DSAPI_net_cluster`) | `ComponentManager` / `OnlineComponentManager`, `Apps/` (`PhoenixEngine`, `PhoenixFoundry`, `PhoenixOPCUA`, `PhoenixPLC`) |
 | **File Reading** | `.rwx`, `.rwz`, `.pkx`, `.raw`, `.pks`, `.datx`, `.cats_index` (all languages) | `.rwx`, `.datx` (`FileLibrary`), plus offline `OfflineQueryComponentManager` |
 | **File Writing** | `.rwx`, `.pkx`, `.datx` (`DSAPI_file_create_*` in C/C++) | `.rwx`, `.datx` (`FileLibrary`), plus `APEX-H5` output components |
-| **Database I/O** | None built in | `SQLite` & `PostgreSQL` (`PhoenixDBConnection`, `PhoenixDBReader`, `PhoenixDBWriter`, `DBQuery`) |
+| **Database I/O** | None built in | `DXDB` & `PostgreSQL` (`PhoenixDBConnection`, `PhoenixDBReader`, `PhoenixDBWriter`, `DBQuery`) |
 | **Custom Plugins** | C/C++ Device Driver (`EDASpluginTable`/`PluginDev`) & DSP Stat (`DspPlugin`) | C++20 `Component` (`ComponentLibrary`) & `Device` (`DeviceLibrary`) shared libraries |
 | **External Telemetry Ingest** | TCP Parameter Server (`MAGIC_NOTIME=0x15260826`, `MAGIC_TIME=0x18480315`) | `StreamReceiver`, OPC UA (`PhoenixOPCUA`), PLC (`PhoenixPLC`), virtual sensors |
 
@@ -31,11 +31,11 @@ Build custom acquisition, streaming, post-processing, and automation software on
 
 ### 1. Offline Data Extraction & Conversion
 - **DS-API**: Ideal for sequential or random-block extraction from DS/EDAS files in [C/C++](DS-API/C++/file-io.md), [MATLAB](DS-API/MatLab/file-reader.md), or [Python](DS-API/Python/file-and-network-api.md). Calling `DSAPI_file_*` functions does not consume network licenses.
-- **Phoenix API**: Use [File & Database I/O (C++)](Phoenix%20API/C++/devices-streams-and-io.md) or [Python Data I/O](Phoenix%20API/Python/data-io-and-databases.md) when combining `.rwx` / `.datx` files with SQLite/PostgreSQL storage, virtual channels (`VirtualSensorManager`), or offline DAG processing (`OfflineQueryComponentManager`).
+- **Phoenix API**: Use [File & Database I/O (C++)](Phoenix%20API/C++/devices-streams-and-io.md) or [Python Data I/O](Phoenix%20API/Python/data-io-and-databases.md) when combining `.rwx` / `.datx` files with DXDB/PostgreSQL storage, virtual channels (`VirtualSensorManager`), or offline DAG processing (`OfflineQueryComponentManager`).
 
 ### 2. Real-Time Monitoring & Automated Test Control
 - **DS-API**: Use [Streaming Client](DS-API/C++/streaming-client.md) and [System Manager & Clusters](DS-API/C++/system-manager-and-clusters.md) (or MATLAB `mxapi_net_*` / Python `dsapi.py`) to discover DS 3.x chassis, push `.dspro` setups, arm calibration, synchronize `N:M` clusters, and trigger recording.
-- **Phoenix API**: Build or load `GraphJson` topologies with [Pipelines & Components (C++)](Phoenix%20API/C++/pipeline-and-components.md) or [Python Pipelines](Phoenix%20API/Python/pipelines-and-graphs.md) to process live hardware/ZMQ streams directly inside your own process or via [Phoenix Apps](Phoenix%20API/Apps/README.md).
+- **Phoenix API**: Build or load `GraphJson` topologies with [Pipelines & Components (C++)](Phoenix%20API/C++/pipeline-and-components.md) or [Python Pipelines](Phoenix%20API/Python/pipelines-and-graphs.md) to process live hardware/DXNet streams directly inside your own process or via [Phoenix Apps](Phoenix%20API/Apps/README.md).
 
 ### 3. Hardware & Custom Processing Extensions
 - **DS-API**: Implement [Driver Plugins & Parameter Server](DS-API/C++/driver-plugins-and-param-server.md) to add custom hardware drivers (`PluginDev`) or custom DSP statistics (`DspPlugin`) to DS 3.x, or stream external scalar telemetry over the TCP Parameter Server protocol.

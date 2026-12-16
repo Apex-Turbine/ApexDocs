@@ -384,14 +384,12 @@ nav:
   - DX+:
     - DX+ Overview: DX+/README.md
     - Quick Start: DX+/quick-start.md
-    - Getting Started & Licensing:
+    - Overview & Installation:
       - DX+/introduction/README.md
       - DX+/introduction/introduction.md
       - DX+/introduction/features-overview.md
       - DX+/introduction/system-requirements.md
       - DX+/introduction/installing-and-licensing.md
-      - DX+/introduction/quick-start-datatel.md
-      - DX+/introduction/quick-start-vti.md
       - DX+/introduction/data-formats.md
     - DX+DAQ:
       - DX+/DX+DAQ/README.md
@@ -543,7 +541,7 @@ nav:
         - Custom Development/Phoenix API/Components/Inputs/PS9016Device.md
         - Custom Development/Phoenix API/Components/Inputs/PacificDevice.md
         - Custom Development/Phoenix API/Components/Inputs/RWXDevice.md
-        - Custom Development/Phoenix API/Components/Inputs/SQLiteInput.md
+        - DXDB Input: Custom Development/Phoenix API/Components/Inputs/SQLiteInput.md
         - Custom Development/Phoenix API/Components/Inputs/ScanivalveDevice.md
         - Custom Development/Phoenix API/Components/Inputs/SoundDevice.md
         - Custom Development/Phoenix API/Components/Inputs/SweepSimulator.md
@@ -559,7 +557,7 @@ nav:
         - Custom Development/Phoenix API/Components/Outputs/ModelViewer.md
         - Custom Development/Phoenix API/Components/Outputs/PostgreSQLOutput.md
         - Custom Development/Phoenix API/Components/Outputs/RWXFileWriter.md
-        - Custom Development/Phoenix API/Components/Outputs/SQLiteOutput.md
+        - DXDB Output: Custom Development/Phoenix API/Components/Outputs/SQLiteOutput.md
         - Custom Development/Phoenix API/Components/Outputs/SoundOutput.md
         - Custom Development/Phoenix API/Components/Outputs/Viewer.md
       - Processors:
@@ -599,4 +597,5 @@ nav:
   - System Requirements (AVX2 & OS): Release Policies/system-requirements.md
   - Maintenance & Support Policy: Release Policies/maintenance-and-support.md
   - Software License Agreement (SLA): Release Policies/software-license-agreement.md
+  - Privacy Policy (DXNet Apps): Release Policies/privacy-policy.md
 - Index: DOC_INDEX.md

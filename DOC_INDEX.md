@@ -78,7 +78,7 @@ Modern Phoenix-powered desktop and service ecosystem providing hardware DAQ (`DX
 
 ### Applications, Tools & Services
 
-- **Getting Started ([`DX+/introduction/`](DX+/introduction/README.md))**: [Introduction](DX+/introduction/introduction.md) · [Features](DX+/introduction/features-overview.md) · [System Requirements](DX+/introduction/system-requirements.md) · [Installation & `ApexLM` Licensing](DX+/introduction/installing-and-licensing.md) · [Quick Start: Datatel](DX+/introduction/quick-start-datatel.md) · [Quick Start: VTI](DX+/introduction/quick-start-vti.md) · [Data Formats & DB Schema](DX+/introduction/data-formats.md)
+- **Overview & Installation ([`DX+/introduction/`](DX+/introduction/README.md))**: [Introduction](DX+/introduction/introduction.md) · [Features](DX+/introduction/features-overview.md) · [System Requirements](DX+/introduction/system-requirements.md) · [Installation & `ApexLM` Licensing](DX+/introduction/installing-and-licensing.md) · [Data Formats & DB Schema](DX+/introduction/data-formats.md)
 - **DX+DAQ ([`DX+/DX+DAQ/`](DX+/DX+DAQ/README.md))**: [General](DX+/DX+DAQ/general/README.md) · [Devices](DX+/DX+DAQ/devices/README.md) · [Processors](DX+/DX+DAQ/processors/README.md) · [Outputs](DX+/DX+DAQ/outputs/README.md)
 - **DX+OnlineAnalysis ([`DX+/DX+OnlineAnalysis/`](DX+/DX+OnlineAnalysis/README.md))**: [Designer Workspace](DX+/DX+OnlineAnalysis/designer-workspace.md) · [Inputs & Streams](DX+/DX+OnlineAnalysis/inputs-and-streams.md) · [Processors](DX+/DX+OnlineAnalysis/processors.md) · [Outputs](DX+/DX+OnlineAnalysis/outputs.md) · [Live Monitoring](DX+/DX+OnlineAnalysis/live-monitoring.md)
 - **DX+OfflineAnalysis ([`DX+/DX+OfflineAnalysis/`](DX+/DX+OfflineAnalysis/README.md))**: [Designer & Streams](DX+/DX+OfflineAnalysis/designer-and-stream-select.md) · [Record Selection](DX+/DX+OfflineAnalysis/record-selection-and-disambiguation.md) · [Processors & Outputs](DX+/DX+OfflineAnalysis/processors-and-outputs.md)
@@ -105,6 +105,7 @@ Cross-platform Windows and Android live telemetry companion for **APEX DX+** (`D
 - [Connecting & Browsing Streams (`_dxnet._tcp.local` & Data Source Selector)](DXNet-Rx/connecting-and-streams.md)
 - [Plots & Multi-Page Dashboards (9 Visualizations, Layouts & Clear)](DXNet-Rx/plots-and-dashboards.md)
 - [Limits, Themes, Persistence & Network Checklist](DXNet-Rx/limits-and-settings.md)
+- [Privacy Policy (DXNet Apps)](Release%20Policies/privacy-policy.md)
 
 ---
 
@@ -120,6 +121,7 @@ Cross-platform Windows and Android remote fleet controller for **APEX DX+** (`_d
 - [Quick Start Guide (Demo Test Cell & Live Fleet)](DXNet-Control/quick-start.md)
 - [Fleet Control, Recording, Events & Metadata](DXNet-Control/fleet-control-and-events.md)
 - [Live Scalar Telemetry (`Data` Tab) & Operator Audit Log (`Log` Tab)](DXNet-Control/telemetry-and-audit-log.md)
+- [Privacy Policy (DXNet Apps)](Release%20Policies/privacy-policy.md)
 
 ---
 
@@ -172,3 +174,4 @@ Official **APEX** software distribution rules, **18-month version maintenance li
 - [System Requirements (`x86-64`, `AVX2`, RAM Sizing, Windows Primary & Linux Matrix)](Release%20Policies/system-requirements.md)
 - [Software Maintenance & Technical Support Policy](Release%20Policies/maintenance-and-support.md)
 - [Software License Agreement (`SLA`: Software, APIs & Proprietary Formats)](Release%20Policies/software-license-agreement.md)
+- [Privacy Policy (DXNet-Rx & DXNet Control)](Release%20Policies/privacy-policy.md)

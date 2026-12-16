@@ -37,6 +37,8 @@ If a DX+ publisher restarts on a new streaming port, DXNet-Rx automatically re-q
 
 When a DX+ pipeline publishes raw sensor channels, engineering-unit scaled signals, server-computed FFT spectra, `Statistics`, and `Modal Limits` derived from the same physical sensor, DXNet-Rx collapses all variants under a single shared **Origin Source** group and channel name:
 
+![DXNet-Rx Origin-Collapsed Stream Channels Browser](images/dxnetrx-page.png)
+
 - **Expand / Collapse**: Tap an Origin Group header or nested container node (for example, `Statistics -> Max / Min / Avg / Peak / P2P / RMS` or `Modal Limits -> 1X Synchronous -> Limit Percent / Peak Amplitude / Peak Frequency`), or use the header **Expand All** / **Collapse All** buttons.
 - **Search Box**: Filter instantaneously by origin name, channel name, processor stage, or engineering unit.
 - **Origin Picker**: Scope the tree to a single Origin Source (`All Origins` by default).

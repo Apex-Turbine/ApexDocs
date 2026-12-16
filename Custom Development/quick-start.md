@@ -89,7 +89,7 @@ mgr = px.ComponentManager()
 print("Loaded Phoenix ComponentManager")
 ```
 
-For full `GraphJson` pipeline examples, database queries (`PhoenixDBReader` / `DBQuery`), and live ZeroMQ streams (`StreamReceiver`), see:
+For full `GraphJson` pipeline examples, database queries (`PhoenixDBReader` / `DBQuery`), and live DXNet streams (`StreamReceiver`), see:
 
 - [Licensing from Python](Phoenix%20API/Python/licensing.md)
 - [Building & Running Pipelines](Phoenix%20API/Python/pipelines-and-graphs.md)

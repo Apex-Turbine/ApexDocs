@@ -6,6 +6,8 @@
 
 The **`Data`** tab lets operators monitor critical time-domain measurements while keeping the **Persistent DAQ Control Dock** accessible at the top of the screen.
 
+![DXNet Control Data Tab — Live Scalar Telemetry Widgets](images/dxnetcontrol-data.png)
+
 ### Connecting Telemetry Streams
 - Click **`+ Connect Data`** to scan the LAN for `_dxnet._tcp.local` transmitters or connect manually by Host/IP and Control Port (default `27126`), **or**
 - Click a **Linked DXNet Transmitter** shortcut on any connected DX+ system card in the **`Control`** tab.
@@ -36,6 +38,8 @@ Active telemetry connections appear as compact status chips below the toolbar sh
 
 DXNet Control records a timestamped audit trail of every remote control action, approval outcome, state transition, event transition, and error:
 
+![DXNet Control Log Tab — Operator Audit and Event Log](images/dxnetcontrol-log.png)
+
 - **Category Filter Pills**: Narrow entries to `All`, `System`, `Recording`, `Event`, `Connection`, `Approval`, `StateChange`, or `Error`.
 - **Live Search & `Errors Only`**: Filter by action name, instance name, or operator notes, or toggle **`Errors Only`** to isolate faults.
 - **Export & Maintenance**:
@@ -48,12 +52,12 @@ DXNet Control records a timestamped audit trail of every remote control action, 
 ## 3. Themes, Persistence & Network Ports
 
 - **Themes**: Cycle between **`DX+ Dark`** *(default)*, **`Midnight OLED`**, **`Slate`**, **`DX+ Blue`**, and **`Engineer Light`** using the top-right theme button.
-- **Automatic Persistence**: Theme, operator username, controller hostname, default event metadata, saved endpoint lists, and configured telemetry widgets save automatically (`dxnet-control-workspace.json`). **Passwords are never stored on disk**, and Android cloud auto-backup is disabled (`android:allowBackup="false"`).
+- **Automatic Persistence**: Theme, operator username, controller hostname, default event metadata, saved endpoint lists, and configured telemetry widgets save automatically (`dxnet-control-workspace.json`). **Passwords are never stored on disk**, and Android cloud auto-backup is disabled (`android:allowBackup="false"`). See the **[Privacy Policy](../Release%20Policies/privacy-policy.md)** for full details.
 - **Required Network Ports**:
 
 | Service | Protocol / Port | Purpose |
 | :--- | :--- | :--- |
 | **mDNS Discovery** | UDP `5353` multicast `224.0.0.251` | Auto-discovery of `_dxcontrol._tcp.local` and `_dxnet._tcp.local` |
-| **DX+ Remote Control** | TCP `27100+` | ZeroMQ `REQ/REP` control commands & state polling |
+| **DX+ Remote Control** | TCP `27100+` | DXNet Remote Manager control commands & state polling |
 | **DXNet Telemetry Control** | TCP `27126` *(default)* | Stream catalog & `PUB_INFO` discovery |
-| **DXNet Telemetry Streaming** | TCP `27126–27176` | ZeroMQ `PUB/SUB` live channel telemetry |
+| **DXNet Telemetry Streaming** | TCP `27126–27176` | DXNet Transmit live channel telemetry |

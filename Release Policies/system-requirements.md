@@ -51,7 +51,7 @@ Select hardware matching your highest-demand operational tier:
 
 ### Storage Bandwidth Rule of Thumb for Live Acquisition
 
-Always size sustained sequential disk write throughput at **at least `3x`** your aggregate peak telemetry rate to absorb OS filesystem flushes and SQLite/RWX chunk commits without FIFO overruns. For example, `32` simultaneous channels at `200 kHz` (`~13 MB/s` raw + peak) require **`>= 39 MB/s`** sustained sequential write bandwidth; `256` channels require **`>= 315+ MB/s`**, making NVMe SSDs mandatory for modern high-channel-count rigs.
+Always size sustained sequential disk write throughput at **at least `3x`** your aggregate peak telemetry rate to absorb OS filesystem flushes and DXDB/RWX chunk commits without FIFO overruns. For example, `32` simultaneous channels at `200 kHz` (`~13 MB/s` raw + peak) require **`>= 39 MB/s`** sustained sequential write bandwidth; `256` channels require **`>= 315+ MB/s`**, making NVMe SSDs mandatory for modern high-channel-count rigs.
 
 ---
 
@@ -86,6 +86,6 @@ Refer to your deployment suite for full port tables:
 
 - **APEX License Manager**: TCP **`27884`** (local loopback), TCP **`27885`** / **`27886`** (`SERVER` incoming from `PASSTHROUGH` hosts), HTTP **`27887`** / **`27888`** (loopback admin UIs only). See [License Manager Ports](../License%20Manager/README.md#network-ports-environment-variables-state-paths).
 - **APEX DS / DR / DM**: UDP/TCP **`10995`–`11004`** (discovery & streaming), TCP **`18400`** (`ProxyDev` `daqproxy`).
-- **APEX DX+ & Bridges**: TCP **`27026`** / **`27100`–`27176`** (ZeroMQ telemetry & remote management), UDP **`5353`** (`_dxnet._tcp.local` mDNS), TCP **`4840`/`4850`** (`OPC UA`), TCP/UDP **`44818`** (`EtherNet/IP CIP`), TCP **`5432`** (`PostgreSQL`).
+- **APEX DX+ & Bridges**: TCP **`27026`** / **`27100`–`27176`** (DXNet telemetry & DXNet Remote Manager), UDP **`5353`** (`_dxnet._tcp.local` mDNS), TCP **`4840`/`4850`** (`OPC UA`), TCP/UDP **`44818`** (`EtherNet/IP CIP`), TCP **`5432`** (`PostgreSQL`).
 
 See also: [18-Month Release Lifecycle Policy](README.md) · [Software Maintenance & Support](maintenance-and-support.md)

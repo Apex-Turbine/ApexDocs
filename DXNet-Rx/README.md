@@ -24,12 +24,14 @@ flowchart LR
     end
 
     MDNS -->|"Auto-Discovery"| SCAN
-    DAQ <-->|"ZeroMQ Control & Binary SUB"| SCAN
+    DAQ <-->|"DXNet Control & Binary Streaming"| SCAN
     SCAN --> CAT
     SCAN --> LIMITS
     CAT --> PLOTS
     LIMITS --> PLOTS
 ```
+
+![DXNet-Rx Multi-Widget Live Telemetry Dashboard](images/dxnetrx-page.png)
 
 ---
 
@@ -52,3 +54,4 @@ flowchart LR
 | **[Connecting & Browsing Streams](connecting-and-streams.md)** | LAN mDNS auto-discovery, manual `tcp://`/`ws://` setup, authentication, searching 1,000+ channels, quick filters, and Data Source Selection |
 | **[Plots & Multi-Page Dashboards](plots-and-dashboards.md)** | All 9 plot & widget types, crosshair inspection, tile configuration, layout presets, persistent multi-page subscriptions, Pause/Resume, and Clear |
 | **[Limits, Themes & Settings](limits-and-settings.md)** | Global Limits Cache, 3-second peak-hold decay, Limits Inspector, 5 visual themes, automatic workspace persistence, and network/firewall checklist |
+| **[Privacy Policy](../Release%20Policies/privacy-policy.md)** | Local-only LAN telemetry, zero cloud tracking, local workspace persistence, Android/Windows permissions, and data deletion |

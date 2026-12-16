@@ -6,6 +6,8 @@
 
 ## 1. All 9 Plot & Widget Types
 
+![DXNet-Rx Live Plots, FFT Spectra, Gauges, and LED Widgets](images/dxnetrx-page.png)
+
 | Representation | Best For | Key Capabilities |
 | :--- | :--- | :--- |
 | **`Strip Chart (Full / Decimated)`** | Session trends & transients | Defaults to **full / infinite session duration** with 4,096-point min/max envelope decimation so peaks are never lost; optional rolling time windows (`30s`, `300s`, custom) |
