@@ -6,6 +6,8 @@
 
 The **`Data`** tab lets operators monitor critical time-domain measurements while keeping the **Persistent DAQ Control Dock** accessible at the top of the screen.
 
+![DXNet Control Data Tab — Live Scalar Telemetry Widgets](images/dxnetcontrol-data.png)
+
 ### Connecting Telemetry Streams
 - Click **`+ Connect Data`** to scan the LAN for `_dxnet._tcp.local` transmitters or connect manually by Host/IP and Control Port (default `27126`), **or**
 - Click a **Linked DXNet Transmitter** shortcut on any connected DX+ system card in the **`Control`** tab.
@@ -35,6 +37,8 @@ Active telemetry connections appear as compact status chips below the toolbar sh
 ## 2. Operator Audit & Event Log (`Log` Tab)
 
 DXNet Control records a timestamped audit trail of every remote control action, approval outcome, state transition, event transition, and error:
+
+![DXNet Control Log Tab — Operator Audit and Event Log](images/dxnetcontrol-log.png)
 
 - **Category Filter Pills**: Narrow entries to `All`, `System`, `Recording`, `Event`, `Connection`, `Approval`, `StateChange`, or `Error`.
 - **Live Search & `Errors Only`**: Filter by action name, instance name, or operator notes, or toggle **`Errors Only`** to isolate faults.

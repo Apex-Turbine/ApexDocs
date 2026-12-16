@@ -19,6 +19,8 @@ No acquisition hardware is needed to try every visualization and dashboard contr
 2. Click **`Launch Demo`** on the welcome card (or open **`Connect`** in the top bar and click **`Launch Demo`**, or click **`Demo`** at the bottom of the Stream Channels panel).
 3. DXNet-Rx starts an in-process simulated turbine publisher and populates a starter multi-widget dashboard with live waveforms, spectra, trends, and limit transitions.
 
+![DXNet-Rx Demo Rig Live Dashboard](images/dxnetrx-page.png)
+
 ---
 
 ## 3. Option B — Connect to a Live DX+ Publisher on Your LAN

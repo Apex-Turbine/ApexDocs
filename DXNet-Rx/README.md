@@ -31,6 +31,8 @@ flowchart LR
     LIMITS --> PLOTS
 ```
 
+![DXNet-Rx Multi-Widget Live Telemetry Dashboard](images/dxnetrx-page.png)
+
 ---
 
 ## Key Capabilities

@@ -6,6 +6,8 @@
 
 **DXNet-Rx** automatically monitors channel and modal limits published by **APEX DX+** systems:
 
+![DXNet-Rx Global Limits Cache Inspector Modal](images/dxnetrx-limits.png)
+
 - **Automatic Subscription**: Connects to `aggregate_limit_status` and `modal_limit_status` publisher streams, reads per-packet 2-byte limit header flags, and evaluates configured stream range limits (`min`, `max`, `warn`, `alert`).
 - **Color Coding**:
     - **Green (`OK` / `GOOD`)**: Within nominal bounds.

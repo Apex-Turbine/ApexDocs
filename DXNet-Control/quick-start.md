@@ -17,6 +17,8 @@ Start operating **APEX DX+** acquisition systems from Windows or Android in unde
 2. Click **`Demo`** in the top-right bar (or **`Launch Demo Test Cell`** on the welcome card).
 3. DXNet Control spins up two simulated DX+ DAQ controllers and a live DXNet telemetry publisher so you can test every control, event, telemetry, and audit-log workflow without hardware.
 
+![DXNet Control Demo Test Cell Ready State](images/dxnetcontrol-control.png)
+
 ---
 
 ## 3. Option B — Connect to Live DX+ Hosts on Your LAN
@@ -35,8 +37,10 @@ Start operating **APEX DX+** acquisition systems from Windows or Android in unde
 2. Use the **Persistent DAQ Control Dock** at the top of the window:
     - Click **Start** to begin live acquisition across all targeted hosts.
     - Click **Record** *(available when continuous database writers are configured)* or **Event** to begin recording data.
-    - Adjust the **4-digit Event #** spinner and **Flag** (`S`, `R`, `P`, `C`, `E`, `B`, `T`, `F`, `X`), or click **Next** to increment and mark the next test-cell event.
+    - Adjust the **4-digit Event #** spinner and **Flag** (`A` Accel, `D` Decel, `T` Transient, `S` Steady State, or custom/comma-separated flags), or click **Next** to increment and mark the next test-cell event.
     - Click **Stop** to halt acquisition cleanly.
+
+![DXNet Control Active Event Recording](images/dxnetcontrol-recording.png)
 
 ---
 
