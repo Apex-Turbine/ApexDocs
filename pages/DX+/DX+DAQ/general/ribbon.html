@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -9821,6 +9761,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Freq Limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#freq-limits-csv-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freq Limits CSV Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -10400,7 +10357,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../outputs/sqlite.html" class="md-nav__link">
+      <a href="../outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11689,7 +11646,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16477,6 +16434,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Freq Limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#freq-limits-csv-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freq Limits CSV Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -16551,6 +16525,16 @@
 <p class="admonition-title">Note</p>
 <p>Frequency limits need a Spectral processor. If a limits file is assigned but no stream has Spectral enabled, DX+ warns that the limits can't be applied and submits the setup without them.</p>
 </div>
+<h4 id="freq-limits-csv-format">Freq Limits CSV Format<a class="headerlink" href="#freq-limits-csv-format" title="Permanent link">&para;</a></h4>
+<p>Use a standard APEX DX keyword-row CSV (<code>.csv</code>) limits file — see the full field specification in <strong><a href="../../../DX/limits.html">APEX DX Scope Limits</a></strong>. Each part block defines:</p>
+<ul>
+<li><strong><code>part</code></strong> — starts a new component/part section (optional part name, reference parameter name such as <code>speed</code>, and interpolation method).</li>
+<li><strong><code>modenames</code></strong> — comma-separated list of mode labels (for example, <code>1B,1T,2B,2T</code>).</li>
+<li><strong><code>ftol</code></strong> <em>(optional)</em> — per-mode frequency tolerance band (Hz) following <code>modenames</code>.</li>
+<li><strong><code>param</code></strong> <em>(optional, for speed-dependent limits)</em> and <strong><code>freq</code></strong> — reference parameter rows and corresponding modal frequencies aligned with <code>modenames</code>.</li>
+<li><strong><code>signal</code></strong>, <strong><code>scopelimit</code></strong>, <strong><code>reducedlimit</code></strong>, and <strong><code>strainratio</code></strong> — signal name (must match the <strong>Logical Name</strong> column in the DX+ DAQ table) followed by its per-mode limit and strain-ratio rows.</li>
+</ul>
+<p>Rows beginning with <code>#</code> and blank lines are ignored.</p>
 <h2 id="control">Control<a class="headerlink" href="#control" title="Permanent link">&para;</a></h2>
 <p><img alt="Control ribbon group" src="../images/daq-ribbon-submit.png" />
 <em>Control ribbon group</em></p>

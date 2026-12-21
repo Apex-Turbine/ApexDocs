@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -10638,6 +10578,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Database &amp; Binary File Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-postgresql-insert-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a PostgreSQL Insert Method
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -11715,7 +11672,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16542,6 +16499,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Database &amp; Binary File Outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-postgresql-insert-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a PostgreSQL Insert Method
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -16580,17 +16554,22 @@
 <li>Unchecking a stream here hides it from the Viewer Signal Tree without stopping upstream processing or database recording.</li>
 </ul>
 <h3 id="transmit-dxnet">Transmit (DX+Net)<a class="headerlink" href="#transmit-dxnet" title="Permanent link">&para;</a></h3>
-<p>Publishes selected streams over the network, discoverable on the local network as <code>_dxnet._tcp.local</code>, for <a href="../DX%2BViewer/DX%2BRemoteViewer/index.html">DX+ Remote Viewer</a>, <a href="../DX%2BViewer/DX%2BRemoteViewer/connecting-and-streams.html#dxnet-rx-companion-viewer-windows-android">DXNet-Rx</a>, other <strong>DX+ Online Analysis</strong> systems, <a href="../Services/DXNet%20Bridge%20%28OPCUA%29/index.html">DXNet Bridge (OPC UA)</a>, or <a href="../Services/DXNet%20Bridge%20%28PLC%29/index.html">DXNet Bridge (PLC)</a>.</p>
+<p>Publishes selected streams over the network with automatic LAN discovery for <a href="../DX%2BViewer/DX%2BRemoteViewer/index.html">DX+ Remote Viewer</a>, <a href="../../DXNet-Rx/index.html">DXNet-Rx</a>, other <strong>DX+ Online Analysis</strong> systems, <a href="../Services/DXNet%20Bridge%20%28OPCUA%29/index.html">DXNet Bridge (OPC UA)</a>, or <a href="../Services/DXNet%20Bridge%20%28PLC%29/index.html">DXNet Bridge (PLC)</a>.</p>
 <ul>
 <li><strong>Port</strong>: Filled in automatically with a free port when you add the output. Enter a fixed port if your subscribers expect one.</li>
 <li><strong>License Feature</strong>: <code>DXNET-TX</code>.</li>
 </ul>
 <h3 id="idds">iDDS<a class="headerlink" href="#idds" title="Permanent link">&para;</a></h3>
-<p>Publishes formatted telemetry packets to an <strong>iDDS</strong> network, with a node ID <em>(default <code>ApexDX+00001</code>)</em> and a maximum transaction count <em>(default <code>20</code>)</em>. Requires <code>IDDS-TX</code>.</p>
+<p>Publishes formatted telemetry packets to an <strong>iDDS</strong> data-distribution network for integration with external test-cell consumers and telemetry receivers.</p>
+<ul>
+<li><strong>Node ID</strong>: Unique identifier for this DX+ publisher on the iDDS network <em>(default <code>ApexDX+00001</code> — assign a distinct ID per host/instance)</em>.</li>
+<li><strong>Max Transaction Count</strong>: Maximum number of concurrent queued transactions <em>(default <code>20</code>; increase cautiously for bursty high-channel setups on high-latency links)</em>.</li>
+<li><strong>License Feature</strong>: <code>IDDS-TX</code>.</li>
+</ul>
 <h3 id="model-viewer-model-publisher">Model Viewer &amp; Model Publisher<a class="headerlink" href="#model-viewer-model-publisher" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Model Viewer</strong>: Renders real-time structural/modal analysis outputs alongside 3D FEA geometry in the embedded Model tab (requires <code>VIRTUAL-MODELS</code>).</li>
-<li><strong>Model Publisher</strong>: Broadcasts computed model analysis and solution-fit results over the network to remote model viewers.</li>
+<li><strong>Model Viewer</strong>: Renders live structural, static-fit, or modal analysis results directly on top of a 3D FEA geometry model in the embedded <strong>Model</strong> tab (ideal for visualizing animated mode shapes or stress/strain distributions during a test run). Wait for large FEA models to finish loading before clicking <strong>Submit Design</strong>. Requires <code>VIRTUAL-MODELS</code>.</li>
+<li><strong>Model Publisher</strong>: Broadcasts computed model-analysis and solution-fit results over the network so remote workstations running a compatible model viewer can display synchronized 3D geometry without duplicating the solver calculations locally.</li>
 </ul>
 <hr />
 <h2 id="database-binary-file-outputs">Database &amp; Binary File Outputs<a class="headerlink" href="#database-binary-file-outputs" title="Permanent link">&para;</a></h2>
@@ -16611,7 +16590,7 @@
 <tr>
 <td style="text-align: left;"><strong>PSQL Database</strong></td>
 <td style="text-align: left;">PostgreSQL server</td>
-<td style="text-align: left;"><strong>Host</strong> (<code>localhost</code>), <strong>Port</strong> (<code>5432</code>), <strong>Username</strong>, <strong>Password</strong>, <strong>Database</strong>, <strong>Data Table</strong> (<code>APEX_DATA</code>), <strong>Insert Method</strong> (<code>Standard</code>, <code>Pipeline</code>, <code>Copy</code>), <strong>Connections</strong>, <strong>Update Rate</strong> (<code>1.0 s</code>), <strong>All Data</strong>. <em>License: <code>DBMS</code></em></td>
+<td style="text-align: left;"><strong>Host</strong> (<code>localhost</code>), <strong>Port</strong> (<code>5432</code>), <strong>Username</strong>, <strong>Password</strong>, <strong>Database</strong>, <strong>Data Table</strong>, <strong>Insert Method</strong> (<code>Standard</code>, <code>Pipeline</code>, <code>Copy</code>), <strong>Connections</strong>, <strong>Update Rate</strong> (<code>1.0 s</code>), <strong>All Data</strong>. <em>License: <code>DBMS</code></em></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>APEX-H5</strong></td>
@@ -16621,15 +16600,21 @@
 <tr>
 <td style="text-align: left;"><strong>DATX File Writer</strong></td>
 <td style="text-align: left;"><code>.datx</code> / <code>.datx_index</code></td>
-<td style="text-align: left;"><strong>Monitor Directory</strong> (<code>/data/monitor</code>), <strong>Event Directory</strong> (<code>/data/event</code>), <strong>Events Only</strong>, <strong>Group by Sample Rate</strong>, <strong>FileParts</strong> (<code>Single File</code>, <code>Sample Rate</code>, <code>Channels</code>), <strong>FileSplitCondition</strong> (<code>None</code>, <code>Time</code>, <code>Size</code>, <code>Event</code>), <strong>FileSplitValue</strong>. <em>(<code>Single File</code> requires identical sample rates on all streams in the file.)</em></td>
+<td style="text-align: left;"><strong>Monitor Directory</strong> (<code>/data/monitor</code>), <strong>Event Directory</strong> (<code>/data/event</code>), <strong>Events Only</strong>, <strong>Group by Sample Rate</strong>, <strong>File Parts</strong> (<code>Single File</code>, <code>Sample Rate</code>, <code>Channels</code>), <strong>Split Condition</strong> (<code>None</code>, <code>Time</code>, <code>Size</code>, <code>Event</code>), <strong>Split Value</strong>. <em>(<code>Single File</code> requires identical sample rates on all streams in the file.)</em></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>RWX File Writer</strong></td>
 <td style="text-align: left;"><code>.rwx</code></td>
-<td style="text-align: left;"><strong>Monitor Directory</strong>, <strong>Event Directory</strong>, <strong>Events Only</strong>, <strong>Group by Sample Rate</strong>, <strong>FileParts</strong> (<code>Single File</code>, <code>Sample Rate</code>, <code>Channels</code>), <strong>FileSplitCondition</strong>, <strong>FileSplitValue</strong>. <em>(Combined streams in one <code>.rwx</code> must share a sample rate or differ by an exact power of 2.)</em></td>
+<td style="text-align: left;"><strong>Monitor Directory</strong>, <strong>Event Directory</strong>, <strong>Events Only</strong>, <strong>Group by Sample Rate</strong>, <strong>File Parts</strong> (<code>Single File</code>, <code>Sample Rate</code>, <code>Channels</code>), <strong>Split Condition</strong>, <strong>Split Value</strong>. <em>(Combined streams in one <code>.rwx</code> must share a sample rate or differ by an exact power of 2.)</em></td>
 </tr>
 </tbody>
 </table>
+<h3 id="choosing-a-postgresql-insert-method">Choosing a PostgreSQL Insert Method<a class="headerlink" href="#choosing-a-postgresql-insert-method" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>Standard</code></strong>: Sends rows using regular database inserts. Best for low channel counts, slow updates, or troubleshooting connectivity with maximum compatibility.</li>
+<li><strong><code>Pipeline</code></strong>: Batches multiple insert statements over the connection without waiting for each individual round-trip. Well-suited for moderate channel counts over higher-latency LAN links.</li>
+<li><strong><code>Copy</code></strong>: Streams bulk data directly using PostgreSQL's high-speed bulk-copy path. <strong>Recommended for high-channel-count or high-sample-rate live recording</strong> to minimize CPU and network overhead.</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Database and file outputs only write telemetry while acquisition is <strong>RECORDING</strong> (or <strong>EVENT REC</strong> for outputs set to events only — <strong>All Data</strong> unchecked, or <strong>Event Mode</strong> / <strong>Events Only</strong> checked). Running acquisition (<strong>Start</strong>) without <strong>Record</strong> or <strong>Event</strong> streams live plots without writing to disk.</p>

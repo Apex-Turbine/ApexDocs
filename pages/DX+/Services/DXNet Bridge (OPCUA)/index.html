@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11763,7 +11703,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16677,18 +16617,18 @@
         MIRROR["Embedded Read-Only Mirror Server&lt;br/&gt;(opc.tcp :4850)"]
     end
 
-    DXP["APEX DX+ / DXNet&lt;br/&gt;(DXNet Streams &amp; mDNS)"]
+    DXP["APEX DX+ / DXNet&lt;br/&gt;(DXNet Streams &amp; Auto-Discovery)"]
 
     OPC &lt;--&gt;|"opc.tcp"| CONN
     CONN --&gt; READ
-    READ --&gt;|"PUB :27126/:27127"| DXP
-    DXP --&gt;|"SUB Streams"| WRITE
+    READ --&gt;|"Transmit :27126/:27127"| DXP
+    DXP --&gt;|"Live Streams"| WRITE
     WRITE --&gt;|"Direct Node Write"| CONN
     WRITE --&gt; MIRROR
     CLIENTS --&gt;|"opc.tcp Subscribe"| MIRROR</code></pre>
 <ol>
-<li><strong>Read Mode (<code>OPC UA -&gt; DX+</code>)</strong>: Subscribes to selected OPC UA variable nodes using Monitored Items and broadcasts them as Phoenix binary telemetry streams over <strong>DXPNet</strong> (<code>tcp://127.0.0.1:27126</code> default, announced via mDNS <code>_dxnet._tcp.local</code>) for consumption by <a href="../../DX%2BOnlineAnalysis/index.html">DX+ Online Analysis</a> or <a href="../../DX%2BViewer/DX%2BRemoteViewer/index.html">DX+ Remote Viewer</a>.</li>
-<li><strong>Write Mode (<code>DX+ -&gt; OPC UA</code>)</strong>: Subscribes to live <strong>DX+Net</strong> streams (including unrolling hierarchical <code>DATA_MESSAGES</code> containers such as <code>Statistics</code> <code>Max</code>/<code>Min</code>/<code>RMS</code>) and publishes them either:<ul>
+<li><strong>Read Mode (<code>OPC UA -&gt; DX+</code>)</strong>: Subscribes to selected OPC UA variable nodes using Monitored Items and broadcasts them as live telemetry streams over <strong>DXNet</strong> (<code>tcp://127.0.0.1:27126</code> default, with automatic LAN discovery) for consumption by <a href="../../DX%2BOnlineAnalysis/index.html">DX+ Online Analysis</a> or <a href="../../DX%2BViewer/DX%2BRemoteViewer/index.html">DX+ Remote Viewer</a>.</li>
+<li><strong>Write Mode (<code>DX+ -&gt; OPC UA</code>)</strong>: Subscribes to live <strong>DX+Net</strong> streams (including individual child fields inside grouped outputs such as <code>Statistics</code> <code>Max</code>/<code>Min</code>/<code>RMS</code>) and publishes them either:<ul>
 <li>Directly into writable nodes on external OPC UA servers (<strong><code>write</code> mode</strong>), or</li>
 <li>Into the built-in <strong>Embedded Read-Only Mirror Server</strong> (<strong><code>mirror</code> mode</strong>, default <code>opc.tcp://0.0.0.0:4850/opcua/bridge/mirror/</code> under <code>Objects/BridgeMirror</code>) so external SCADA/DCS historians can subscribe without exposing writable tags on plant controllers.</li>
 </ul>
@@ -16713,14 +16653,14 @@
 <td style="text-align: left;"><code>27126</code></td>
 <td style="text-align: left;"><code>27126</code> – <code>27176</code></td>
 <td style="text-align: left;">DXNet Transmit</td>
-<td style="text-align: left;">Control responder (<code>27126</code>) and high-rate data publisher (<code>27127</code>).</td>
+<td style="text-align: left;">Control port (<code>27126</code>) and high-rate streaming data port (<code>27127</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet Receive Target (<code>DX+ -&gt; OPC UA</code>)</strong></td>
 <td style="text-align: left;"><code>27126</code></td>
 <td style="text-align: left;"><code>27126</code> – <code>27176</code></td>
 <td style="text-align: left;">DXNet Receiver</td>
-<td style="text-align: left;">Queries <code>get_streams</code> / <code>PUB_INFO</code> on DX+ transmitters <em>(note: <code>DX+Daq</code> defaults to <code>27026</code>)</em>.</td>
+<td style="text-align: left;">Connects to DX+ transmitters <em>(note: <code>DX+Daq</code> defaults to <code>27026</code>)</em>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Embedded Mirror OPC UA Server</strong></td>
@@ -16734,20 +16674,20 @@
 <td style="text-align: left;"><code>4840</code></td>
 <td style="text-align: left;"><code>1024</code> – <code>65535</code></td>
 <td style="text-align: left;"><code>opc.tcp</code></td>
-<td style="text-align: left;">Default external server and <code>--test-server</code> endpoint (<code>opc.tcp://127.0.0.1:4840/freeopcua/server/</code>).</td>
+<td style="text-align: left;">Default external server and <code>--test-server</code> endpoint (<code>opc.tcp://127.0.0.1:4840/</code>).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>mDNS Discovery</strong></td>
+<td style="text-align: left;"><strong>Automatic LAN Discovery</strong></td>
 <td style="text-align: left;"><code>5353</code></td>
 <td style="text-align: left;">Fixed</td>
 <td style="text-align: left;">UDP Multicast</td>
-<td style="text-align: left;">Advertises <code>_dxnet._tcp.local</code> on <code>224.0.0.251:5353</code>.</td>
+<td style="text-align: left;">Automatic LAN publisher discovery on <code>224.0.0.251:5353</code>.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="licensing">Licensing<a class="headerlink" href="#licensing" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>ApexLM Entitlement</strong>: Requires application token <strong><code>OPCUA</code></strong> and feature token <strong><code>OPCUA-BRIDGE-APP</code></strong> (<code>app_name = "opcua"</code>, <code>primary_feature = "opcua-bridge-app"</code>). See <a href="../../introduction/installing-and-licensing.html">Installing &amp; Licensing</a> and <strong><a href="../../../License%20Manager/index.html">APEX License Manager</a></strong> (legacy FLEXlm discontinued <strong>October 2027</strong>).</li>
+<li><strong>ApexLM Entitlement</strong>: Requires the <strong><code>OPCUA</code></strong> application license entitlement. See <a href="../../introduction/installing-and-licensing.html">Installing &amp; Licensing</a> and <strong><a href="../../../License%20Manager/index.html">APEX License Manager</a></strong> (legacy FLEXlm discontinued <strong>October 2027</strong>).</li>
 </ul>
 <hr />
 <h2 id="launching-command-line-flags-tray-deployment">Launching, Command-Line Flags &amp; Tray Deployment<a class="headerlink" href="#launching-command-line-flags-tray-deployment" title="Permanent link">&para;</a></h2>
@@ -16757,13 +16697,13 @@
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Flag / Environment Variable</th>
+<th style="text-align: left;">Flag</th>
 <th style="text-align: left;">Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>--tray</code> / <code>--minimized</code> / <code>--hidden</code> <em>(or <code>PHOENIX_OPCUA_START_IN_TRAY=1</code>)</em></td>
+<td style="text-align: left;"><code>--tray</code> / <code>--minimized</code> / <code>--hidden</code></td>
 <td style="text-align: left;">Starts hidden/minimized in the Windows system tray for background operation (e.g., Windows Startup / Task Scheduler autostart).</td>
 </tr>
 <tr>
@@ -16771,8 +16711,8 @@
 <td style="text-align: left;">Skips the startup splash screen.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>--single-instance</code> <em>(or <code>PHOENIX_OPCUA_SINGLE_INSTANCE=1</code>)</em></td>
-<td style="text-align: left;">Enforces single-instance lock (<code>phoenix_opcua.lock</code>).</td>
+<td style="text-align: left;"><code>--single-instance</code></td>
+<td style="text-align: left;">Prevents multiple copies of the bridge from running simultaneously.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--force</code> / <code>--ignore-lock</code> / <code>--allow-multiple</code></td>
@@ -16780,7 +16720,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--test-server</code> <em>(or <code>--server-test</code>)</em></td>
-<td style="text-align: left;">Launches the standalone <strong>OPC UA Test Server</strong> GUI on <code>opc.tcp://127.0.0.1:4840/freeopcua/server/</code>.</td>
+<td style="text-align: left;">Launches the standalone <strong>OPC UA Test Server</strong> GUI on <code>opc.tcp://127.0.0.1:4840/</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--test-client</code> <em>(or <code>--client-test</code>)</em></td>
@@ -16806,8 +16746,8 @@
 <ol>
 <li>Toggle the header switch to <strong>Read (OPC UA -&gt; DX+)</strong>.</li>
 <li>Browse the 6-column <strong>Readable OPC UA Channels</strong> table (<code>Source</code>, <code>Channel Name</code>, <code>Node ID</code>, <code>Type</code>, <code>Units</code>, <code>Live Value</code>). Diagnostic system nodes (<code>ServerStatus</code>, <code>NamespaceArray</code>, etc.) are filtered out by default (<code>Show System Nodes</code> unchecked) and never streamed over DX+.</li>
-<li>Use <strong>Search</strong>, <strong>OPC UA Connection Filter</strong>, or <strong>Subscribed Only</strong> to locate tags, select rows (<code>Ctrl+Click</code>, <code>Shift+Click</code>, or <strong>Select All</strong>), and click <strong>Subscribe Selected</strong> <em>(active subscriptions highlight in amber <code>#3d2b0d</code>)</em>.</li>
-<li>Confirm responder <strong>Port</strong> <em>(default <code>27126</code>)</em> in <strong>DXNet Transmit Settings (OPC UA -&gt; DX+)</strong> and click <strong>Start DX+ Transmit</strong> (<code>Primary URI</code>: <code>dxnet://127.0.0.1:27126</code>).</li>
+<li>Use <strong>Search</strong>, <strong>OPC UA Connection Filter</strong>, or <strong>Subscribed Only</strong> to locate tags, select rows (<code>Ctrl+Click</code>, <code>Shift+Click</code>, or <strong>Select All</strong>), and click <strong>Subscribe Selected</strong> <em>(active subscriptions highlight in amber)</em>.</li>
+<li>Confirm control <strong>Port</strong> <em>(default <code>27126</code>)</em> in <strong>DXNet Transmit Settings (OPC UA -&gt; DX+)</strong> and click <strong>Start DX+ Transmit</strong> (<code>Primary URI</code>: <code>dxnet://127.0.0.1:27126</code>).</li>
 </ol>
 <h3 id="3-write-mirror-mode-dx-opc-ua">3. Write &amp; Mirror Mode (<code>DX+ -&gt; OPC UA</code>)<a class="headerlink" href="#3-write-mirror-mode-dx-opc-ua" title="Permanent link">&para;</a></h3>
 <ol>
@@ -16819,7 +16759,7 @@
 </ul>
 </li>
 <li>Configure <strong>Channel Mapping &amp; Transformation</strong>:<ul>
-<li>Select <strong>DXNet Connection</strong>, <strong>Source Logical Name</strong>, and <strong>Stream Logical Name</strong> <em>(including child fields of <code>DATA_MESSAGES</code> containers)</em>.</li>
+<li>Select <strong>DXNet Connection</strong>, <strong>Source Logical Name</strong>, and <strong>Stream Logical Name</strong> <em>(including child fields of grouped outputs such as <code>Statistics</code>)</em>.</li>
 <li>Pick <strong>Vector / Array Reduction</strong>: <code>Pass-Through</code>, <code>Max</code>, <code>Min</code>, <code>Average</code>, <code>RMS</code>, <code>Peak-to-Peak</code>, <code>Std Dev</code>, <code>Median</code>, <code>Sum</code>, <code>First [0]</code>, <code>Last [-1]</code>, or <code>Element at Index [i]</code>.</li>
 <li>Pick <strong>Value Transformation</strong>: <strong>Direct Value</strong>, <strong>Linear Scale / Clamp</strong> (<code>y = m*x + b</code> + min/max bounds), or <strong>Boolean Condition</strong> (<code>Value &gt; X &amp;&amp; Value &lt; Y</code> / <code>||</code> with hysteresis &amp; <code>!</code> invert).</li>
 <li>Set <strong>Max Write Rate (Hz)</strong> with trailing-edge flush and optional <strong>Write on value change only</strong>.</li>
@@ -16838,7 +16778,7 @@
 <ul>
 <li><strong>TX/RX Counters Not Incrementing</strong>: Verify <strong>Start DX+ Transmit</strong> <em>(Read)</em> or <strong>Start Inbound Bridge</strong> <em>(Write)</em> has been toggled on (green indicator dot in header switch).</li>
 <li><strong>Certificate / <code>Basic256Sha256</code> Failures</strong>: Verify server trust-store acceptance of your client <code>.der</code>/<code>.pem</code> certificate and matching private key permissions.</li>
-<li><strong>No Streams Discovered</strong>: Confirm target DX+ transmitter port matches (<code>27026</code> vs <code>27126</code>–<code>27176</code>) and Windows Firewall allows DXNet TCP connections and UDP <code>5353</code> mDNS.</li>
+<li><strong>No Streams Discovered</strong>: Confirm target DX+ transmitter port matches (<code>27026</code> vs <code>27126</code>–<code>27176</code>) and Windows Firewall allows DXNet TCP connections and UDP <code>5353</code> for automatic LAN discovery.</li>
 </ul>
 
 

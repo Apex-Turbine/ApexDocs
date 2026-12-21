@@ -5077,7 +5077,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6460,7 +6460,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6488,7 +6488,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7259,7 +7259,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8092,7 +8092,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9319,10 +9319,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9494,62 +9490,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9557,7 +9497,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10307,7 +10247,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11596,7 +11536,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16491,7 +16431,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>dscalapp</code></strong></td>
-<td style="text-align: left;">Headless calibration utility that updates channel <code>adcCalScale</code> values on a running DS server.</td>
+<td style="text-align: left;">Headless calibration utility that updates channel calibration scale factors on a running DS server.</td>
 <td style="text-align: left;"><a href="automation-utilities.html#dscalapp">Automation &amp; CLI Utilities</a></td>
 </tr>
 <tr>
@@ -16509,7 +16449,7 @@
 <h2 id="network-nm-cluster-architecture">Network &amp; <code>N:M</code> Cluster Architecture<a class="headerlink" href="#network-nm-cluster-architecture" title="Permanent link">&para;</a></h2>
 <h3 id="discovery-and-control-ports">Discovery and Control Ports<a class="headerlink" href="#discovery-and-control-ports" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>LAN Discovery (UDP <code>10995</code>):</strong> <code>DM</code> tools and <code>DSAPI</code> broadcast discovery probes on UDP port <code>10995</code> (with a <code>1000 ms</code> discovery timeout in <code>DSAPI_net_discover_tout</code>) or target a specific unicast host/IP.</li>
+<li><strong>LAN Discovery (UDP <code>10995</code>):</strong> <code>DM</code> tools and <code>DSAPI</code> broadcast discovery probes on UDP port <code>10995</code> (with a <code>1000 ms</code> discovery timeout) or target a specific unicast host/IP.</li>
 <li><strong>Control &amp; Data Streams (TCP <code>10995</code>–<code>11004</code>):</strong> After discovery, managers establish persistent TCP sessions to control acquisition state, push configurations, subscribe to <code>"PR"</code> (Peak/Raw) telemetry, and initiate synchronized <code>DP</code> recordings. Handshake timeout defaults to <code>60 s</code>.</li>
 </ul>
 <h3 id="nm-distributed-cluster-topologies"><code>N:M</code> Distributed Cluster Topologies<a class="headerlink" href="#nm-distributed-cluster-topologies" title="Permanent link">&para;</a></h3>
@@ -16517,7 +16457,7 @@
 <ol>
 <li><strong>Hardware Requirements:</strong> At least <strong>2</strong> and up to <strong>32</strong> DS acquisition systems running <strong>identical hardware configurations</strong> and sharing a <strong>common reference/sample clock</strong> (such as NI-SYNC <code>PXI_Clk10</code> / IRIG / IEEE 1588 PTP).</li>
 <li><strong>Cluster Addressing (<code>N:M</code> Syntax):</strong> Within <code>DM-cmd</code>, targets can be addressed globally by node index (<code>1</code>, <code>2</code>), by <code>host[:port]</code> or <code>host[:configuration]</code>, or explicitly as <code>N:M</code> cluster-node coordinates (for example <code>1:1</code>, <code>1:2</code>) when managing parallel cluster groups.</li>
-<li><strong>Coordinated Operations:</strong> Once clustered (<code>connect HOST1 HOST2 ...</code> or <code>DSAPI_net_cluster</code>), a single manager session controls unified <code>configure</code>, <code>start</code>, <code>stop</code>, block/DP recording (<code>record</code> / <code>finish</code>, <code>brecord</code> / <code>bfinish</code>), buffer management (<code>bufdisable</code>), and consolidated data inspection (<code>tabulate</code>).</li>
+<li><strong>Coordinated Operations:</strong> Once clustered (<code>connect HOST1 HOST2 ...</code>), a single manager session controls unified <code>configure</code>, <code>start</code>, <code>stop</code>, block/DP recording (<code>record</code> / <code>finish</code>, <code>brecord</code> / <code>bfinish</code>), buffer management (<code>bufdisable</code>), and consolidated data inspection (<code>tabulate</code>).</li>
 </ol>
 <pre class="mermaid"><code>flowchart LR
     MGR["APEX DM (DM-cmd / DM-api / DSAPI Client)"]
@@ -16536,7 +16476,7 @@
 <h3 id="modern-licensing-apex-license-manager-apexlm">Modern Licensing (<a href="../../License%20Manager/index.html">APEX License Manager / <code>ApexLM</code></a>)<a class="headerlink" href="#modern-licensing-apex-license-manager-apexlm" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>DM Application &amp; Server Flag:</strong><ul>
-<li><code>DM</code> is registered as application <code>DM</code> in <strong><a href="../../License%20Manager/index.html"><code>ApexLM</code></a></strong> (<code>http://127.0.0.1:27887/</code>, client IPC port TCP <code>27884</code>, <strong>APEX LM Server Daemon</strong> ports <code>27885</code>–<code>27886</code>).</li>
+<li><code>DM</code> is registered as application <code>DM</code> in <strong><a href="../../License%20Manager/index.html"><code>ApexLM</code></a></strong> (<code>http://127.0.0.1:27887/</code>, local client port TCP <code>27884</code>, <strong>APEX LM Server Daemon</strong> ports <code>27885</code>–<code>27886</code>).</li>
 <li>Each non-simulator <strong>APEX DS</strong> node accepting remote manager connections checks out the <strong><code>DS_MANAGER</code></strong> boolean license flag (<code>ds_manager</code>).</li>
 <li><strong>Simulator Mode Exception:</strong> When a DS server runs in simulated input mode (<code>simul</code>), <code>DS_MANAGER</code> checkout is waived for evaluation and script testing.</li>
 </ul>

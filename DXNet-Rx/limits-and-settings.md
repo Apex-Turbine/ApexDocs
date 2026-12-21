@@ -8,7 +8,7 @@
 
 ![DXNet-Rx Global Limits Cache Inspector Modal](images/dxnetrx-limits.png)
 
-- **Automatic Subscription**: Connects to `aggregate_limit_status` and `modal_limit_status` publisher streams, reads per-packet 2-byte limit header flags, and evaluates configured stream range limits (`min`, `max`, `warn`, `alert`).
+- **Automatic Monitoring**: Automatically tracks channel and modal limit status updates published by **APEX DX+** and evaluates configured stream range limits (`min`, `max`, `warn`, `alert`).
 - **Color Coding**:
     - **Green (`OK` / `GOOD`)**: Within nominal bounds.
     - **Amber (`WARN`)**: Warning threshold exceeded.
@@ -18,7 +18,7 @@
     - Left status bars in the **Stream Channels** browser,
     - Plot tile borders and dashed threshold bands / gauge arc zones.
 - **3-Second Peak-Hold Decay**: Transient `WARN` and `ALERT` spikes hold visibly for **3,000 ms** before decaying back to nominal so brief excursions are never missed.
-- **Limits Inspector**: Click or tap the top-bar **Global Limits Summary Pill** at any time to inspect a live breakdown of every warned or alerted channel (`RangeState`, `ModalState`, `OverallState`, and active `Modes`).
+- **Limits Inspector**: Click or tap the top-bar **Global Limits Summary Pill** at any time to inspect a live breakdown of every warned or alerted channel (range status, modal status, overall status, and active modes).
 
 ---
 
@@ -42,7 +42,7 @@ DXNet-Rx automatically saves your dashboard configuration across restarts (`dxne
 - Saved manual connection hosts/ports/aliases.
 
 > [!NOTE]
-> For security, **connection passwords are never written to disk**, and Android cloud auto-backup is disabled (`android:allowBackup="false"`). See the **[Privacy Policy](../Release%20Policies/privacy-policy.md)** for full details.
+> For security, **connection passwords are never written to disk**, and Android cloud auto-backup is disabled. See the **[Privacy Policy](../Release%20Policies/privacy-policy.md)** for full details.
 
 ---
 
@@ -52,7 +52,7 @@ If LAN auto-discovery does not list your DX+ publisher:
 
 | Requirement | Protocol / Port | Notes |
 | :--- | :--- | :--- |
-| **mDNS Service Discovery** | UDP `5353` multicast `224.0.0.251` | Ensure Windows Firewall allows UDP `5353` and Wi-Fi access points do **not** enable AP/client isolation or multicast filtering |
+| **mDNS Service Discovery** | UDP `5353` multicast `224.0.0.251` (`_dxnet._tcp.local`) | Ensure Windows Firewall allows UDP `5353` and Wi-Fi access points do **not** enable AP/client isolation or multicast filtering |
 | **DXNet Control Port** | TCP `27126` *(default)* | Must be reachable from the client device to the DX+ host |
-| **DXNet Streaming (`PUB`) Port** | TCP `27126–27176` *(advertised by `PUB_INFO`)* | Ensure inbound TCP rules on the DX+ host permit the transmitter's `PUB` port |
+| **DXNet Streaming (`PUB`) Port** | TCP `27126–27176` *(dynamically advertised by host)* | Ensure inbound TCP rules on the DX+ host permit the transmitter's streaming port |
 | **Routed / VPN Subnets** | Manual Host/IP + Port | Multicast mDNS does not traverse routers/VPNs—use **Manual Connection** with the DX+ host IP and control port |

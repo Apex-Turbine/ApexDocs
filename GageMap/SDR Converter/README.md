@@ -12,7 +12,7 @@ The **SDR Converter** (`SdrConverter`) is the unified finite-element-to-SDR tran
 | **NX Nastran** | `NX Nastran (.OP2)` | `.op2` (NX Nastran / Simcenter Nastran binary output2) | [NASTRAN Converter Guide](nastran.md) |
 
 > [!NOTE]
-> Earlier GageMap releases shipped separate standalone converter binaries (`ansys2sdr`, `aba2sdr`, `nas2sdr`). Current releases unify all four solver pipelines inside the single **SdrConverter** Qt Wizard application.
+> Earlier GageMap releases shipped separate standalone converter utilities (`ansys2sdr`, `aba2sdr`, `nas2sdr`). Current releases unify all four solver pipelines inside the single **SdrConverter** wizard application.
 
 ---
 
@@ -33,7 +33,7 @@ The `SdrConverter` graphical interface operates as a three-step wizard:
 
 ## Programmatic & Batch Conversion (`GmScript`)
 
-Automated workflows can invoke the same converter libraries (`AnsysLib`, `AbaqusLib`, `NastranLib`) directly from Lua scripts in [GmScript](../GmScript/README.md) via `GM.sdrconverter()` (or the legacy `GM.ansys()` helper; see [Ansys Functions for Scripting](../GmScript/script_ansys.md)):
+Automated workflows can invoke the same conversion pipelines directly from Lua scripts in [GmScript](../GmScript/README.md) via `GM.sdrconverter()` (or the legacy `GM.ansys()` helper; see [Ansys Functions for Scripting](../GmScript/script_ansys.md)):
 
 - `sdrconverter.ansys(rst_list, outfile)` — Converts one or more ANSYS `.rst` files to `.sdr`.
 - `sdrconverter.abaqus(odb_file, outfile)` — Converts an ABAQUS `.odb` file to `.sdr`.

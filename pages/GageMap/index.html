@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7229,7 +7229,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7257,7 +7257,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8090,7 +8090,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11594,7 +11534,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16437,12 +16377,12 @@
 <tbody>
 <tr>
 <td><strong>GageMap Classic (<code>GM</code>)</strong></td>
-<td>Production FLTK/Qt hybrid GageMap desktop application for model animation, grouping, strain-gage &amp; tip-timing sensor placement, pre-test optimization, cyclic symmetry phase search, mean stress alignment, HCF fatigue assessment, and model validation.</td>
+<td>Production GageMap desktop application for model animation, grouping, strain-gage &amp; tip-timing sensor placement, pre-test optimization, cyclic symmetry phase search, mean stress alignment, HCF fatigue assessment, and model validation.</td>
 <td><a href="GM/index.html">GM Documentation</a></td>
 </tr>
 <tr>
 <td><strong>GageMap Next Gen (<code>GMx</code>)</strong></td>
-<td>Modern Qt 3D ribbon-based GageMap desktop application featuring <code>.gmp</code> JSON project libraries, updated 3D viewport navigation, genetic/quantity optimization, custom fatigue DLL/SO plugin support, and ApexLM integration.</td>
+<td>Next-generation ribbon-based GageMap desktop application featuring <code>.gmp</code> JSON project libraries, updated 3D viewport navigation, genetic/quantity optimization, custom fatigue plugin support, and ApexLM integration.</td>
 <td><a href="GMx/index.html">GMx Documentation</a></td>
 </tr>
 <tr>
@@ -16515,7 +16455,7 @@
 <tr>
 <td><code>.mat</code></td>
 <td>MATLAB Binary</td>
-<td>Binary data export generated via Model Export / <code>SDRDump</code> containing node coordinates, normals, mode frequencies, static RPMs, eigenvectors, strains, and stresses for MATLAB post-processing (requires MATLAB <code>libmat</code>).</td>
+<td>Binary data export generated via Model Export / <code>SDRDump</code> containing node coordinates, normals, mode frequencies, static RPMs, eigenvectors, strains, and stresses for MATLAB post-processing (requires a local MATLAB installation).</td>
 </tr>
 <tr>
 <td><code>.csv</code></td>
@@ -16533,9 +16473,9 @@ Legacy licensing using <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>, <c
 </div>
 <p>APEX GageMap supports a dual-licensing architecture across modern <strong>APEX License Manager (ApexLM)</strong> and legacy <strong>FlexNet Publisher</strong> deployments:</p>
 <ul>
-<li><strong>APEX License Manager (ApexLM)</strong>: ZeroMQ (<code>CurveZMQ</code>) local/network licensing service with Ed25519-signed JSON license files. Supports <code>LOCAL</code>, <code>PASSTHROUGH</code> (with offline borrowing up to 30 days), and <code>SERVER</code> modes.<ul>
-<li><strong>Standard Ports</strong>: <code>27884</code> (<code>APEXLM_PORT</code>, local ZMQ), <code>27885</code> (<code>APEXLM_SERVER_PORT</code>), <code>27886</code> (<code>APEXLM_SERVER_LISTEN</code>, external passthrough), <code>27887</code> (<code>http://127.0.0.1:27887/</code> Local Web Admin UI), <code>27888</code> (Server Web Admin UI).</li>
-<li><strong>Registered Suite Applications &amp; Features</strong>: <code>GM</code>, <code>GMx</code>, <code>GMSCRIPT</code>, <code>SDRFM</code>, <code>SDRDUMP</code> (with counted features <code>VIRTUAL-MODELS</code> and <code>GMSCRIPT</code>, plus legacy/modular feature gates <code>GM_BASE</code>, <code>GM_OPTIMIZER</code>, <code>GM_FATIGUE</code>, <code>GM_CSS</code>, <code>GM_TIP_TIMING</code>, <code>GM_SCRIPTING</code>, and converter seats).</li>
+<li><strong>APEX License Manager (ApexLM)</strong>: Local or central floating licensing service managed with your <strong>APEX license file</strong>. Supports <code>LOCAL</code> (node-locked), <code>PASSTHROUGH</code> (floating client with offline reservations up to 30 days), and <code>SERVER</code> (floating pool) modes.<ul>
+<li><strong>Standard Ports</strong>: <code>27884</code> (<code>APEXLM_PORT</code>, local client port), <code>27885</code> (<code>APEXLM_SERVER_PORT</code>), <code>27886</code> (<code>APEXLM_SERVER_LISTEN</code>, external passthrough), <code>27887</code> (<code>http://127.0.0.1:27887/</code> Local Web Admin UI), <code>27888</code> (Server Web Admin UI).</li>
+<li><strong>Registered Suite Applications &amp; Features</strong>: <code>GM</code>, <code>GMx</code>, <code>GMSCRIPT</code>, <code>SDRFM</code>, and <code>SDRDUMP</code>. Both <code>GM</code> and <code>GMx</code> use the shared <strong><code>ANALYSIS</code></strong> token pool (for example, <code>VIRTUAL-MODELS</code> base seats) or per-module licenses (<code>GM_BASE</code>, <code>GM_OPTIMIZER</code>, <code>GM_FATIGUE</code>, <code>GM_CSS</code>, <code>GM_TIP_TIMING</code>, <code>GM_SCRIPTING</code>, and converter seats). Request or download your APEX license file through the <strong>APEX User Portal</strong> (<a href="https://users.apexturbine.com/">https://users.apexturbine.com/</a>).</li>
 </ul>
 </li>
 <li><strong>Legacy FlexNet Publisher</strong>: Uses <code>lmgrd</code> / <code>lmutil</code> / <code>lmtools</code> (FLEXnet v11.4) with <code>27000@host</code> or <code>.lic</code> paths configured via <code>LM_LICENSE_FILE</code>, <code>GM_FLEX_SERVER</code>, <code>GAGEMAP_FLEX_SERVER</code>, or <code>GMSCRIPT_FLEX_SERVER</code>.</li>

@@ -13,7 +13,7 @@ APEX DX uses token- and feature-based licensing to enable post-processing toolki
 **[APEX License Manager (ApexLM)](../License%20Manager/README.md)** manages node-locked (`LOCAL`), central floating (`SERVER`), and client forwarding/reservation (`PASSTHROUGH`) entitlements through an authenticated license service. For complete setup, CLI usage, and server administration, see the [APEX License Manager Documentation](../License%20Manager/README.md).
 
 - **Web Administration UI:** Manage license installation, view live token consumption, audit client sessions, and reserve floating tokens locally on loopback at **`http://127.0.0.1:27887/`** (or **`http://127.0.0.1:27888/`** on a dedicated ApexLM Server host via local console or SSH tunnel) — see [Web UI & Offline Reservations](../License%20Manager/web-ui-and-reservations.md).
-- **Network Ports:** Local client IPC uses TCP port `27884` (`127.0.0.1`), while remote `PASSTHROUGH` forwarding communicates with floating `SERVER` nodes over CurveZMQ on TCP `27885` (or `27886`). See [Workstation & Server Setup](../License%20Manager/setup-and-server.md) and the [CLI Reference](../License%20Manager/cli-reference.md).
+- **Network Ports:** Local client communication uses TCP port `27884` (`127.0.0.1`), while remote `PASSTHROUGH` workstations communicate with central floating license servers on TCP port `27885` (or `27886`). See [Workstation & Server Setup](../License%20Manager/setup-and-server.md) and the [CLI Reference](../License%20Manager/cli-reference.md).
 - **Offline Reservations:** When connected to a floating ApexLM Server in `PASSTHROUGH` mode, users can reserve licenses for offline field use for up to **30 days** from the **Reserve** tab in the Web UI.
 
 ### Shared `ANALYSIS` Token Pool & Applications

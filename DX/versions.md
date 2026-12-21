@@ -8,9 +8,9 @@ see also: [Issues & Limitations](issues.md)
 
 > - Added an ARD filter element that filters collections by available criteria, including Mode ID, with validation of the filter settings.
 
-**SQLite (DX+) Datastore Support:**
+**DX+ Datastore (`.dxdb`) Support:**
 
-> - Added support for reading DX+ SQLite datastores, including selecting records and indexes and handling multi-rate data.
+> - Added support for reading DX+ Datastore (`.dxdb`) files, including selecting records and indexes and handling multi-rate data.
 
 **Filtered and Unfiltered Trace Alignment:**
 
@@ -142,7 +142,7 @@ see also: [Issues & Limitations](issues.md)
 
 **PWMIP.dll Version Confirmation:**
 
-> - We now append a -${VERSION} to the PWMIP.dll name to confirm the version. The version should match the version of DS/DX for which it was built. Support Ticket #102800
+> - We now append the release version number to the `PWMIP.dll` filename to confirm it matches the version of DS/DX for which it was built. Support Ticket #102800
 
 **Absolute Time Setting for Tracking Plots:**
 
@@ -474,7 +474,7 @@ Large feature and quality of life update.
 - Fixed issue where plot scaling would reset when add a signal to existing plot (DX#679)
 - Fixed issue where campbell z axis slider would disappear (DX#631)
 - Fixed issue where waterfall vs param would not load properly (DX#668)(102109)
-- Removed dark theme due to external library problems. (102026)
+- Removed dark theme due to display compatibility issues. (102026)
 - Fixed incorrect number of columns for external legend. (101869)
 
 ## DX 2019.10.651
@@ -642,7 +642,7 @@ Large feature and quality of life update.
 - Fixed issues with exporting foreign files to RWX/PKX with “parameter from signal”
 - Fixed possible crash when attempting to convert a signal to a parameter using invalid parameter type
 - Fixed issue with manual noise flagging not using ‘Flag All as Noise’ option
-- Added additional open SSL library to Linux packages, to fix some xdg-open issues
+- Updated Linux package dependencies to resolve `xdg-open` link-handling issues
 - Parameters added to quick plot signal selection, allows History quickplots to use parameters
 - Quick plots with multiple history plots that are “one channel per page” will now be prompted to select ‘n’ number of statistics
 - Overwriting quick plots now works correctly

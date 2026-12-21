@@ -5130,10 +5130,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#windows-ni-daqmx-output-transfer-modes" class="md-nav__link">
+  <a href="#windows-ni-daqmx-output-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Windows NI-DAQmx Output Transfer Modes
+        Windows NI-DAQmx Output Modes
       
     </span>
   </a>
@@ -5283,7 +5283,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6666,7 +6666,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6694,7 +6694,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7437,7 +7437,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7465,7 +7465,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8298,7 +8298,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9525,10 +9525,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9700,62 +9696,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9763,7 +9703,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10513,7 +10453,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11802,7 +11742,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16667,10 +16607,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#windows-ni-daqmx-output-transfer-modes" class="md-nav__link">
+  <a href="#windows-ni-daqmx-output-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Windows NI-DAQmx Output Transfer Modes
+        Windows NI-DAQmx Output Modes
       
     </span>
   </a>
@@ -16816,25 +16756,25 @@
 <td style="text-align: left;">Combo 2 AO + 2 AI module</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Linux (<code>d2adevice</code> / Contec)</strong></td>
+<td style="text-align: left;"><strong>Linux (Contec)</strong></td>
 <td style="text-align: left;"><code>Contec DA-0818-S</code></td>
 <td style="text-align: center;">8</td>
 <td style="text-align: left;"><code>±2.5 V</code>, <code>±5.0 V</code>, <code>±10.0 V</code></td>
-<td style="text-align: left;">Requires linking the Linux Contec <code>d2adevice</code> driver (default stub build returns <code>"Device not supported"</code>)</td>
+<td style="text-align: left;">Requires the Linux Contec analog output driver installed on the host</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Linux (<code>d2adevice</code> / Contec)</strong></td>
+<td style="text-align: left;"><strong>Linux (Contec)</strong></td>
 <td style="text-align: left;"><code>Contec DA-3218-S</code></td>
 <td style="text-align: center;">32</td>
 <td style="text-align: left;"><code>±2.5 V</code>, <code>±5.0 V</code>, <code>±10.0 V</code></td>
-<td style="text-align: left;">Requires linking the Linux Contec <code>d2adevice</code> driver</td>
+<td style="text-align: left;">Requires the Linux Contec analog output driver installed on the host</td>
 </tr>
 </tbody>
 </table>
-<h4 id="windows-ni-daqmx-output-transfer-modes">Windows NI-DAQmx Output Transfer Modes<a class="headerlink" href="#windows-ni-daqmx-output-transfer-modes" title="Permanent link">&para;</a></h4>
+<h4 id="windows-ni-daqmx-output-modes">Windows NI-DAQmx Output Modes<a class="headerlink" href="#windows-ni-daqmx-output-modes" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Voltage mode (<code>&lt;= 205 kHz</code>):</strong> Writes floating-point voltages (<code>float64</code>) directly through <code>DAQmxWriteAnalogF64</code>.</li>
-<li><strong>High-speed raw mode (<code>&gt; 205 kHz</code>):</strong> Queries <code>DAQmxGetAODevScalingCoeff</code>, pre-scales samples to signed 16-bit integers (<code>int16</code>), disables buffer regeneration (<code>DAQmx_Val_DoNotAllowRegen</code>), and streams via <code>DAQmxWriteRaw</code> to sustain high sample rates (up to <code>NI PXIe-6124</code> throughput).</li>
+<li><strong>Standard mode (<code>&lt;= 205 kHz</code>):</strong> Outputs scaled floating-point voltages directly via NI-DAQmx.</li>
+<li><strong>High-speed mode (<code>&gt; 205 kHz</code>):</strong> Uses calibrated 16-bit streaming without buffer regeneration to sustain maximum analog output rates (such as <code>NI PXIe-6124</code> throughput).</li>
 </ul>
 <h3 id="supported-input-files-network-streams">Supported Input Files &amp; Network Streams<a class="headerlink" href="#supported-input-files-network-streams" title="Permanent link">&para;</a></h3>
 <table>
@@ -16842,27 +16782,23 @@
 <tr>
 <th style="text-align: left;">Input Source</th>
 <th style="text-align: left;">Supported Formats / Protocol</th>
-<th style="text-align: left;">Supported Sample Formats</th>
 <th style="text-align: left;">Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>APEX Raw Files</strong></td>
-<td style="text-align: left;"><code>.raw</code>, <code>.rwx</code>, <code>.rwz</code> (<code>FileDspEdas</code> / <code>FileDspEdasLegacy</code>)</td>
-<td style="text-align: left;"><code>I16</code>, <code>I32</code>, <code>F32</code>, <code>RawZ</code>, <code>RawPI32</code>, <code>RawPF32</code></td>
+<td style="text-align: left;"><code>.raw</code>, <code>.rwx</code>, <code>.rwz</code></td>
 <td style="text-align: left;">Uses embedded channel setup, sample rate, and EU scaling coefficients</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DspCON DATX Files</strong></td>
-<td style="text-align: left;"><code>.datx</code>, <code>.datx_index</code> (<code>FileDspCustomDatx</code> / <code>FileDspCustomDatxIndex</code>)</td>
-<td style="text-align: left;"><code>I16</code>, <code>I32</code>, <code>F32</code>, <code>RawPI32</code>, <code>RawPF32</code></td>
+<td style="text-align: left;"><code>.datx</code>, <code>.datx_index</code></td>
 <td style="text-align: left;">Brick time-series playback at file sample rate</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Live APEX DS Stream</strong></td>
-<td style="text-align: left;">Network Discovery &amp; TCP stream (<code>DspNetwork</code>)</td>
-<td style="text-align: left;"><code>RAWBIT</code> raw stream subscription</td>
+<td style="text-align: left;">Live DS network discovery &amp; stream</td>
 <td style="text-align: left;">Live channels mirror active DS sample rate and EU scaling</td>
 </tr>
 </tbody>
@@ -16870,19 +16806,15 @@
 <h3 id="output-scaling-buffering-replay-controls">Output Scaling, Buffering &amp; Replay Controls<a class="headerlink" href="#output-scaling-buffering-replay-controls" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Slot Addressing (<code>Card(s):</code>):</strong> Defaults to <code>"2-9"</code> and parses comma-separated slot indices or hyphenated ranges (for example <code>"2,4,6-9"</code>).</li>
-<li><strong>Voltage Scaling (<code>Scaling</code>):</strong> Defaults to <code>10.0</code> V/EU per channel:<ul>
-<li>For integer formats (<code>I16</code>, <code>I32</code>, <code>RawZ</code>, <code>RawPI32</code>): <code>Voltage = Scaling[ch] * combinedEuA() * sample</code></li>
-<li>For floating-point formats (<code>F32</code>, <code>RawPF32</code>): <code>Voltage = Scaling[ch] * euA() * sample</code></li>
-</ul>
-</li>
+<li><strong>Voltage Scaling (<code>Scaling</code>):</strong> Defaults to <code>10.0</code> V/EU per channel. Incoming samples are converted to engineering units (EU) using the source calibration factor and then multiplied by the channel <code>Scaling</code> value (<code>V/EU</code>) to produce the output voltage.</li>
 <li><strong>FIFO Buffer Sizing (<code>Buffer:</code>):</strong> Configurable from <strong><code>1.0 s</code> to <code>20.0 s</code></strong> in <strong><code>0.1 s</code></strong> steps (default <strong><code>5.0 s</code></strong>).<ul>
-<li><strong>File Mode:</strong> Pre-fills 100% of the FIFO before DAC start; when <strong>Loop</strong> is enabled, seeks seamlessly back to file start upon EOF.</li>
-<li><strong>Live DS Mode:</strong> Pre-fills to <strong>50%</strong> before DAC start and resets back to <strong>50%</strong> whenever clock skew causes the FIFO to exceed <code>100%</code> (overflow) or drain to empty (underflow).</li>
+<li><strong>File Mode:</strong> Pre-fills 100% of the buffer before DAC start; when <strong>Loop</strong> is enabled, seeks seamlessly back to file start upon EOF.</li>
+<li><strong>Live DS Mode:</strong> Pre-fills to <strong>50%</strong> before DAC start and resets back to <strong>50%</strong> whenever clock skew causes the buffer to overflow or drain empty.</li>
 </ul>
 </li>
 </ul>
 <h3 id="licensing">Licensing<a class="headerlink" href="#licensing" title="Permanent link">&para;</a></h3>
-<p><code>DO</code> links the APEX licensing runtime library (<code>CoreApexLm</code> / <code>ApexLicenser</code>) as part of the suite build, while the <code>DO</code> application window itself does not check out dedicated per-channel or display feature tokens. When streaming live telemetry from <strong>APEX DS</strong>, hardware channel and network streaming entitlements remain enforced on the upstream DS acquisition server.</p>
+<p>The <code>DO</code> application window itself does not check out dedicated per-channel or display feature tokens. When streaming live telemetry from <strong>APEX DS</strong>, hardware channel and network streaming entitlements remain enforced on the upstream DS acquisition server.</p>
 <p>See also: <a href="../index.html">APEX DS Suite Overview</a> · <a href="../Drivers/index.html">Hardware Device Drivers</a></p>
 
 

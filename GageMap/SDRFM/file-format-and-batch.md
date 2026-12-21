@@ -11,28 +11,28 @@ The APEX Standard Reduced (`.sdr`) format stores a compact, self-contained repre
 
 | Section | Stored Contents |
 | --- | --- |
-| **Header & Endianness** | Format magic (`SDR_MAGIC_OLD`, `SDR_MAGIC_NEW`, `SDR_MAGIC_CSS`, `SDR_MAGIC_NEWER`), format version (`2.0` through `3.6+`), byte-order verification tokens (automatic cross-platform byte swapping on read), and byte offsets to geometry, sensors, and shapes. |
-| **Geometry** | Node records (`origidx`, 3D coordinates, nodal temperature, stress layer count); Element records (`origeidx`, element type, corner node connectivity, material ID, real-constant/section ID); External free faces (`bl_face` connectivity & adjacency); Material property tables (isotropic/anisotropic flag, temperature-dependent `E`, `G`, `nu`, `alpha`, reference temperature, `ESYS` Euler orientation); Shell real constants & section thickness data. |
-| **Cyclic Symmetry & Blade Tip** | Sector count (`nsecs`), cyclic expansion flag, rotation axis (`axial`, `radial`, `tangential` direction vectors), and optional NSMS blade-tip edges (`v3.05`). |
+| **Header & Endianness** | File format identifier, format version (`2.0` through `3.6+`), automatic cross-platform byte-order detection, and section offsets for geometry, sensors, and shapes. |
+| **Geometry** | Node records (original FE node ID, 3D coordinates, nodal temperature, stress layer count); Element records (original FE element ID, element type, corner node connectivity, material ID, real-constant/section ID); External free surface faces (connectivity & adjacency); Material property tables (isotropic/anisotropic flag, temperature-dependent `E`, `G`, `nu`, `alpha`, reference temperature, Euler orientation); Shell real constants & section thickness data. |
+| **Cyclic Symmetry & Blade Tip** | Sector count, cyclic expansion flag, rotation axis (`axial`, `radial`, `tangential` direction vectors), and optional NSMS blade-tip edges (`v3.05`). |
 | **Sensors** | Embedded strain gages and tip-timing spot probes (`v3.0+`), including gage type, coordinates, sensing vectors, dimensions, and mapped surface status. |
-| **Solution Shapes** | Ordered list of dynamic modes (`frequency`, `nodalDiameter`, `isStatic=false`) and static load cases (`rpm`, `isStatic=true`), each holding real and optional imaginary per-node displacements (`Ux, Uy, Uz`), rotations (`Rx, Ry, Rz`), engineering strains (`ex, ey, ez, gxy, gyz, gzx`), and stresses (`sx, sy, sz, txy, tyz, tzx`) across stress layers (top/bottom for shells). |
+| **Solution Shapes** | Ordered list of dynamic modes (frequency, nodal diameter) and static load cases (RPM), each holding real and optional imaginary per-node displacements (`Ux, Uy, Uz`), rotations (`Rx, Ry, Rz`), engineering strains (`ex, ey, ez, gxy, gyz, gzx`), and stresses (`sx, sy, sz, txy, tyz, tzx`) across stress layers (top/bottom for shells). |
 
 > [!NOTE]
-> An `.sdr` file can flag whether imported strains/stresses are stored in the **element local coordinate system** (`usesLocalCoords`) or transformed to the global Cartesian coordinate system. When stresses/strains are omitted during conversion, GageMap computes them from nodal displacements and material constitutive properties.
+> An `.sdr` file tracks whether imported strains and stresses are stored in the **element local coordinate system** or transformed to the global Cartesian coordinate system. When stresses/strains are omitted during conversion, GageMap computes them from nodal displacements and material constitutive properties.
 
 ---
 
 ## Model Comparison & Compatibility Validation
 
-Whenever shapes are loaded from a secondary `.sdr` file (**Shapes > Load from SDR File** or `sdrfm.load_shapes()`), `SDRFM` performs a structural diff (`sdrfm_model_validate`) between the loaded base model (`Model #1`) and the incoming `.sdr` file (`Model #2`):
+Whenever shapes are loaded from a secondary `.sdr` file (**Shapes > Load from SDR File** or `sdrfm.load_shapes()`), `SDRFM` validates structural compatibility between the loaded base model (`Model #1`) and the incoming `.sdr` file (`Model #2`):
 
-1. **Entity Counts**: `nnodes`, `nelems`, `nfaces`, `nmatprop`, and `nreals` must match exactly.
+1. **Entity Counts**: Node, element, surface face, material, and real-constant counts must match exactly.
 2. **Nodal Geometry**: Every node is compared index-by-index for:
-      - `origidx` (original FE node ID)
+      - Original FE node ID
       - Coordinates ($|x_1 - x_2| \le 1.0\times 10^{-8}$, $|y_1 - y_2| \le 1.0\times 10^{-8}$, $|z_1 - z_2| \le 1.0\times 10^{-8}$)
-      - `temperature` and `nstress` (stress layer count)
-3. **Elements**: Matching original element ID (`origeidx`), corner count, material index (`matnum`), and real-constant/thickness index (`realnum`).
-4. **Materials & Real Constants**: Matching `aniflag`, temperature count, temperature points, elastic/shear/Poisson constants (within `1.0e-8`), and thickness values.
+      - Nodal temperature and stress layer count
+3. **Elements**: Matching original FE element ID, corner count, material assignment, and real-constant/thickness assignment.
+4. **Materials & Real Constants**: Matching isotropic/anisotropic classification, temperature count, temperature points, elastic/shear/Poisson constants (within `1.0e-8`), and thickness values.
 
 Any mismatch aborts the shape import and writes a side-by-side comparison (`Model #1` vs. `Model #2`, or `Original Material` vs. `New Material`) into the **History Browser** log.
 
@@ -73,7 +73,7 @@ Key `GM.sdrfm()` methods include:
     - **CSV (`.csv`)** — Comma-separated tables
     - **Text (`.txt`)** — Formatted ASCII report
     - **MATLAB Script (`.m`)** — MATLAB ASCII array definitions
-    - **MATLAB Binary (`.mat`)** — Native MATLAB binary file (requires MATLAB `libmat` on `PATH` / `LD_LIBRARY_PATH`)
+    - **MATLAB Binary (`.mat`)** — Native MATLAB binary file (requires a local MATLAB installation on `PATH` / `LD_LIBRARY_PATH`)
 - **Selectable Data Blocks**: Node indices/normals/temperatures, face indices/normals/center strains, element node/face connectivity, sensor definitions, material properties, mode eigenvalues/eigenvectors/strains/stresses, static load eigenvalues/eigenvectors/strains/stresses, mean-stress aligned tensors, node-subset filtering (e.g., `1-100, 250`), double precision (`2X`), and complex magnitude/phase representation.
 
 Inside GageMap Classic (`GM`), this same capability is integrated under **Options > Model Export** (see [Working With SDR Models](../GM/usingSDR.md#exporting-a-model)).

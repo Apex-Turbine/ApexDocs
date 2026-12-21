@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11596,7 +11536,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16407,13 +16347,13 @@
 
 
 <h1 id="dx-online-analysis">DX+ Online Analysis<a class="headerlink" href="#dx-online-analysis" title="Permanent link">&para;</a></h1>
-<p><strong>DX+ Online Analysis</strong> (<code>DX+AnalysisOnline.exe</code>) is the graphical node-graph environment for building, submitting, and monitoring <strong>real-time streaming signal processing pipelines</strong>. While <a href="../DX%2BDAQ/index.html">DX+ DAQ</a> configures physical hardware acquisition in a tabular grid (<code>.dxt</code>), DX+ Online Analysis lets engineers wire arbitrary multi-stage DSP DAGs (<code>.dpd</code>) across live network streams, evaluate solution fits and math expressions in real time, and route results simultaneously to embedded plots, databases, binary files, 3D model viewers, and downstream DXNet subscribers.</p>
+<p><strong>DX+ Online Analysis</strong> (<code>DX+AnalysisOnline.exe</code>) is the graphical workspace for building, submitting, and monitoring <strong>real-time streaming signal processing workflows</strong>. While <a href="../DX%2BDAQ/index.html">DX+ DAQ</a> configures physical hardware acquisition in a tabular grid (<code>.dxt</code>), DX+ Online Analysis lets engineers wire custom multi-stage processing pipelines (<code>.dpd</code>) across live network streams, evaluate solution fits and math expressions in real time, and route results simultaneously to embedded plots, databases, binary files, 3D model viewers, and downstream DXNet subscribers.</p>
 <p><img alt="DX+ Online Analysis Designer Workspace" src="images/dxplus-designer.png" />
 <em>DX+ Online Analysis Designer workspace</em></p>
 <hr />
 <h2 id="key-capabilities">Key Capabilities<a class="headerlink" href="#key-capabilities" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Visual Node-Graph Pipeline (<code>.dpd</code>)</strong>: Drag inputs, processors, and outputs onto an unlimited canvas, toggle individual streams, annotate nodes, and wire parallel or branching processing chains.</li>
+<li><strong>Visual Processing Workflow (<code>.dpd</code>)</strong>: Drag inputs, processors, and outputs onto an unlimited canvas, toggle individual streams, annotate nodes, and wire parallel or branching processing chains.</li>
 <li><strong>Real-Time Streaming DSP</strong>: Execute spectral FFT/DFT and Order FFT, digital FIR/IIR and Order filters, tachometer &amp; angular resampling, relative phase alignment, octave bands, frequency limits, modal/static fit, and multi-stream <code>Signal Math</code>.</li>
 <li><strong>Simultaneous Multi-Sink Fan-Out</strong>: Forward streams concurrently to the embedded live <strong>Viewer</strong>, <strong>DXDB (<code>.dxdb</code>)</strong>, <strong>PSQL Database</strong> (PostgreSQL), <strong>APEX-H5</strong>, <strong>DATX</strong>, <strong>RWX</strong>, <strong>3D Model Viewer/Publisher</strong>, <strong>iDDS</strong>, and <strong>Transmit</strong> (DXNet) (for <a href="../DX%2BViewer/DX%2BRemoteViewer/index.html">DX+ Remote Viewer</a> or <a href="../Services/DXNet%20Bridge%20%28OPCUA%29/index.html">OPC UA</a> / <a href="../Services/DXNet%20Bridge%20%28PLC%29/index.html">PLC</a> bridges).</li>
 <li><strong>Integrated Live Viewer &amp; DAQ Control</strong>: Submitting a design starts it running and switches directly to the embedded real-time Viewer and <strong>DAQ Control</strong> ribbon.</li>
@@ -16421,8 +16361,8 @@
 <hr />
 <h2 id="licensing-startup">Licensing &amp; Startup<a class="headerlink" href="#licensing-startup" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>License Entitlement</strong>: Requires <code>DX+ONLINEANALYSIS</code> (or <code>DXPLUS</code> / <code>ANY</code>) in <strong>ApexLM</strong> (<code>dx+onlineanalysis</code> checked out at startup with a 5-second connection heartbeat). Individual processor groups and storage/stream sinks check out feature tokens from the <code>ANALYSIS</code> pool or add-on entitlements as configured in your license; see <a href="../introduction/installing-and-licensing.html">Installing &amp; Licensing</a>.</li>
-<li><strong>Hardware Graphics</strong>: Uses desktop OpenGL sharing for hardware-accelerated 60 Hz spectral waterfalls and VTK 3D model rendering.</li>
+<li><strong>License Entitlement</strong>: Requires <code>DX+ONLINEANALYSIS</code> (or <code>DXPLUS</code> / <code>ANY</code>) in <strong>ApexLM</strong> (checked out at startup with a 5-second connection heartbeat). Individual processor groups and storage/stream sinks check out feature tokens from the <code>ANALYSIS</code> pool or add-on entitlements as configured in your license; see <a href="../introduction/installing-and-licensing.html">Installing &amp; Licensing</a>.</li>
+<li><strong>Hardware Graphics</strong>: Uses a hardware-accelerated 3D graphics card for smooth 60 Hz spectral waterfalls and 3D Model Viewer rendering.</li>
 </ul>
 <hr />
 <h2 id="in-this-section">In This Section<a class="headerlink" href="#in-this-section" title="Permanent link">&para;</a></h2>

@@ -105,7 +105,7 @@ TARGETS: Dict[str, TargetSpec] = {
         folder="License Manager",
         slug="License-Manager",
         title="APEX License Manager (ApexLM) Documentation",
-        subtitle="Workstation & Floating Server Daemons, CLI Tools, Web Admin UI & Offline Reservations",
+        subtitle="Workstation & Floating License Services, CLI Tools, Web Admin UI & Offline Reservations",
     ),
     "Release Policies": TargetSpec(
         key="Release Policies",
@@ -1233,7 +1233,6 @@ def assemble_book_html(spec: TargetSpec, src_folder: Path, work_dir: Path) -> Pa
       <p class="cover-subtitle">{html.escape(spec.subtitle)}</p>
     </div>
     <div class="cover-meta">
-      <strong>Repository:</strong> ApexDocs ({html.escape(spec.folder)}/)<br>
       <strong>Generated:</strong> {today}<br>
       <strong>Sections Compiled:</strong> {len(ordered_mds)} documents
     </div>

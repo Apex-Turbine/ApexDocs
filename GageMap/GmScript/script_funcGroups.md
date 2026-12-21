@@ -4,7 +4,7 @@ All GageMap functions are accessible through special structures that group them 
 
 To access these function groups, use the global GM structure to assign them to any variable name desired. For example:
 
-> `def main()`
+> `function main()`
 >
 > > `gm = GM.main()`
 > >

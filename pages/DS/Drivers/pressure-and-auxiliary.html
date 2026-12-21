@@ -5077,7 +5077,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -5329,17 +5329,6 @@
     <span class="md-ellipsis">
       
         PC Sound Card (sndcard)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#unbuilt-experimental-source-notes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Unbuilt / Experimental Source Notes
       
     </span>
   </a>
@@ -6584,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6612,7 +6601,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7355,7 +7344,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7383,7 +7372,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8216,7 +8205,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9443,10 +9432,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9618,62 +9603,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9681,7 +9610,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10431,7 +10360,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11720,7 +11649,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16543,17 +16472,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#unbuilt-experimental-source-notes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Unbuilt / Experimental Source Notes
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -16583,7 +16501,7 @@
 <li><strong>OS Support:</strong> Windows 64-bit and Linux 64-bit.</li>
 <li><strong>Interface:</strong> Ethernet TCP/IP using the <strong>Optomux</strong> protocol (<code>port=9000</code> default).</li>
 <li><strong>Mapping &amp; Behavior:</strong><ul>
-<li><strong>Parameter-only driver</strong> (<code>numChannels = 0</code>, <code>numParameters = 16</code> per unit).</li>
+<li><strong>Parameter-only driver</strong> (<code>0</code> dynamic channels, <code>16</code> parameters per unit).</li>
 <li>Polls scanner pressures at configurable intervals (<code>period=100</code> ms default), supports subset selection (<code>channels=1-16</code>), and block-averages values into DS parameter frames.</li>
 <li>Does <strong>not</strong> support IEEE 1588 PTP timestamp synchronization.</li>
 </ul>
@@ -16639,10 +16557,10 @@
 <ul>
 <li><strong>License Class:</strong> <code>OTHER_CHANNELS</code> (<code>ANY_CHANNELS</code> fallback), plus <code>PARAMETER_SERVER</code> on DS when external parameters are active.</li>
 <li><strong>OS Support:</strong> Windows 64-bit and Linux 64-bit.</li>
-<li><strong>Mapping:</strong> Parameter-only (<code>numChannels = 0</code>, default <code>numParameters = 10</code>, configurable via <code>map=PARAMLIST</code>).</li>
+<li><strong>Mapping:</strong> Parameter-only (<code>0</code> dynamic channels, default <code>10</code> parameters, configurable via <code>map=PARAMLIST</code>).</li>
 <li><strong>Two Connection Protocols:</strong><ul>
-<li><strong><code>param</code> (<code>drv-param</code>):</strong> Connects to a legacy EDAS/DS 2.x TCP parameter socket (<code>localhost:6600</code> default).</li>
-<li><strong><code>paramds</code> (<code>drv-paramds</code>):</strong> Subscribes to parameters emitted by another running <strong>APEX DS</strong> server using the DS-to-DR protocol (<code>server=&lt;HOST&gt;:&lt;CONFIG&gt;</code>).</li>
+<li><strong><code>param</code>:</strong> Connects to a legacy DS 2.x TCP parameter socket (<code>localhost:6600</code> default).</li>
+<li><strong><code>paramds</code>:</strong> Subscribes to parameters emitted by another running <strong>APEX DS</strong> server using the DS-to-DR protocol (<code>server=&lt;HOST&gt;:&lt;CONFIG&gt;</code>).</li>
 </ul>
 </li>
 </ul>
@@ -16653,7 +16571,6 @@
 <thead>
 <tr>
 <th style="text-align: left;">Driver ID</th>
-<th style="text-align: left;">Plugin Module</th>
 <th style="text-align: left;">Supported Inputs</th>
 <th style="text-align: left;">ApexLM License Pool</th>
 </tr>
@@ -16661,19 +16578,16 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong><code>apexfile</code></strong></td>
-<td style="text-align: left;"><code>drv-datafile</code></td>
 <td style="text-align: left;">Recorded <code>.rwx</code>, <code>.rwz</code>, and legacy <code>.raw</code> dynamic files</td>
 <td style="text-align: left;"><code>OTHER_CHANNELS</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>datxfile</code></strong></td>
-<td style="text-align: left;"><code>drv-datafile</code></td>
 <td style="text-align: left;">Recorded <code>.datx</code> / <code>.datx_index</code> DspCON brick files</td>
 <td style="text-align: left;"><code>OTHER_CHANNELS</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>bttfile</code></strong></td>
-<td style="text-align: left;"><code>drv-bttfile</code></td>
 <td style="text-align: left;">Recorded <code>.cdt</code> Blade Tip-Timing (BTT) datasets</td>
 <td style="text-align: left;"><code>BTT_CHANNELS</code></td>
 </tr>
@@ -16682,12 +16596,12 @@
 <hr />
 <h2 id="built-in-signal-simulator-simul-nsimul-simuldll">Built-in Signal Simulator (<code>simul</code>, <code>nsimul</code>, <code>simuldll</code>)<a class="headerlink" href="#built-in-signal-simulator-simul-nsimul-simuldll" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>License Requirement:</strong> Selecting simulated input (<code>INPUT_SIMULATOR</code> / <code>simul</code>) in <strong>APEX DS</strong> runs in <strong>evaluation mode</strong>, waiving hardware channel and optional DS feature checkouts (<code>AEROPLOTS</code>, <code>PARAMETER_SERVER</code>, <code>RWX_COMPRESSION</code>, <code>DS_MANAGER</code>).</li>
+<li><strong>License Requirement:</strong> Selecting simulated input (<code>simul</code>) in <strong>APEX DS</strong> runs in <strong>evaluation mode</strong>, waiving hardware channel and optional DS feature checkouts (<code>AEROPLOTS</code>, <code>PARAMETER_SERVER</code>, <code>RWX_COMPRESSION</code>, <code>DS_MANAGER</code>).</li>
 <li><strong>Capabilities:</strong><ul>
 <li>Generates <strong><code>32</code> dynamic channels</strong> and <strong><code>4</code> low-speed parameters</strong> using continuous swept-sine waveforms.</li>
 <li>Configurable output types (<code>I16</code>, <code>I32</code>, <code>F32</code>), effective bit depth (<code>bits=8..24</code>), and multi-card skew testing (<code>diverge</code>).</li>
 <li>Supports amplifier UI mimic modes emulating NI <code>449x</code>, <code>446x</code>, and <code>4331</code> configuration panels.</li>
-<li><strong><code>nsimul</code> (<code>drv-nsimul</code> + <code>srv-nsimul</code>):</strong> Proxy-wrapped variant used for validating <code>ProxyDev</code> IPC transport without physical cards.</li>
+<li><strong><code>nsimul</code>:</strong> Remote-mode simulator variant for testing multi-host DS connections without physical cards.</li>
 </ul>
 </li>
 </ul>
@@ -16698,12 +16612,7 @@
 <li><strong>OS Support:</strong> Windows and Linux (ALSA <code>asound</code>).</li>
 <li><strong>Capabilities:</strong> Uses standard PC audio inputs for <code>1</code> or <code>2</code> AC-coupled 16-bit channels at <strong><code>8000</code></strong>, <strong><code>11025</code></strong>, <strong><code>22050</code></strong>, or <strong><code>44100 Hz</code></strong>.</li>
 </ul>
-<hr />
-<h2 id="unbuilt-experimental-source-notes">Unbuilt / Experimental Source Notes<a class="headerlink" href="#unbuilt-experimental-source-notes" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong><code>modbus</code>:</strong> A <code>libmodbus</code>-based driver scaffold resides in the DS driver source tree (<code>drivers/modbus</code>) and is currently disabled in <code>drivers/CMakeLists.txt</code> (<code>#MODBUS TODO</code>), so no <code>drv-modbus</code> binary is built in standard releases.</li>
-</ul>
-<p>See also: <a href="index.html">Driver Matrix Overview</a> · <a href="architecture-and-licensing.html">Architecture &amp; Licensing</a></p>
+<p>See also: <a href="index.html">Driver Matrix Overview</a> · <a href="architecture-and-licensing.html">Driver Installation &amp; Channel Licensing</a></p>
 
 
 

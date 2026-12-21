@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9319,10 +9319,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9570,6 +9566,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#storage-throughput-for-live-recording" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage Throughput for Live Recording
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -9630,62 +9637,6 @@
   
   
     <li class="md-nav__item">
-      <a href="quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="data-formats.html" class="md-nav__link">
         
   
@@ -9693,7 +9644,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10443,7 +10394,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11732,7 +11683,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16562,6 +16513,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#storage-throughput-for-live-recording" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage Throughput for Live Recording
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -16612,7 +16574,7 @@
 </ul>
 <h3 id="linux-services-64-bit">Linux Services (64-bit)<a class="headerlink" href="#linux-services-64-bit" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>APEX License Manager (<code>ApexLM</code> / <code>apexlm.service</code> &amp; <code>apexlm-server.service</code>)</strong> runs identically on 64-bit Linux distributions with <strong>systemd</strong>, alongside Python/Qt6 Phoenix services and CLI utilities where deployed on Linux hosts.</li>
+<li><strong>APEX License Manager (<code>ApexLM</code> / <code>apexlm.service</code> &amp; <code>apexlm-server.service</code>)</strong> runs identically on 64-bit Linux distributions with <strong>systemd</strong>, alongside supported background services where deployed on Linux hosts.</li>
 </ul>
 <hr />
 <h2 id="hardware-requirements">Hardware Requirements<a class="headerlink" href="#hardware-requirements" title="Permanent link">&para;</a></h2>
@@ -16626,15 +16588,17 @@
 <li><strong>Processor</strong>: 64-bit dual-core CPU at 2.0 GHz or faster with <strong>AVX2</strong> support.</li>
 <li><strong>Memory</strong>: 2,048 MB (2 GB) RAM.</li>
 <li><strong>Storage</strong>: 120 GB 7,200 RPM hard drive (SSD strongly recommended for multi-channel database recording).</li>
-<li><strong>Display &amp; Graphics</strong>: OpenGL-capable graphics adapter and monitor at <code>1280 x 1024</code> or higher.</li>
+<li><strong>Display &amp; Graphics</strong>: Hardware-accelerated 3D graphics card and monitor at <code>1280 x 1024</code> or higher.</li>
 </ul>
 <h3 id="recommended-baseline-hardware">Recommended Baseline Hardware<a class="headerlink" href="#recommended-baseline-hardware" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Processor</strong>: 64-bit quad-core (or higher) CPU with <strong>AVX2</strong> support.</li>
 <li><strong>Memory</strong>: 4,096 MB (4 GB) RAM or higher (8–32 GB recommended for high-channel-count Spectral, Campbell, PostgreSQL, or 3D Model workloads).</li>
 <li><strong>Storage</strong>: 500 GB NVMe / SATA SSD.</li>
-<li><strong>Display &amp; Graphics</strong>: Hardware-accelerated desktop <strong>OpenGL</strong> graphics card and <code>1920 x 1080</code> (or higher) monitor (required for VTK 3D Model Viewer and smooth 60 Hz spectral waterfall rendering).</li>
+<li><strong>Display &amp; Graphics</strong>: Hardware-accelerated 3D graphics card and <code>1920 x 1080</code> (or higher) monitor (recommended for 3D Model Viewer and smooth 60 Hz spectral waterfall rendering).</li>
 </ul>
+<h3 id="storage-throughput-for-live-recording">Storage Throughput for Live Recording<a class="headerlink" href="#storage-throughput-for-live-recording" title="Permanent link">&para;</a></h3>
+<p>Size sustained sequential disk write throughput at <strong>least 3×</strong> your combined peak recording rate to absorb operating-system flushes and database commits without dropped samples. For multi-channel high-rate acquisition, use a dedicated NVMe SSD. See the full sizing table in <strong><a href="../../Release%20Policies/system-requirements.html#storage-bandwidth-rule-of-thumb-for-live-acquisition">System Requirements &amp; OS Matrix</a></strong>.</p>
 <hr />
 <h2 id="network-ports-reference">Network Ports Reference<a class="headerlink" href="#network-ports-reference" title="Permanent link">&para;</a></h2>
 <p>Ensure local firewalls permit traffic on the ports required for your deployment:</p>
@@ -16651,19 +16615,19 @@
 <tr>
 <td style="text-align: left;"><strong>ApexLM Local Service</strong></td>
 <td style="text-align: left;"><code>27884</code></td>
-<td style="text-align: left;">TCP / CurveZMQ</td>
+<td style="text-align: left;">TCP</td>
 <td style="text-align: left;">Local &amp; Passthrough license checkouts (<code>APEXLM_PORT</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ApexLM Floating Server</strong></td>
 <td style="text-align: left;"><code>27885</code></td>
-<td style="text-align: left;">TCP / CurveZMQ</td>
+<td style="text-align: left;">TCP</td>
 <td style="text-align: left;">Network floating license server (<code>APEXLM_SERVER_PORT</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ApexLM Server Listen</strong></td>
 <td style="text-align: left;"><code>27886</code></td>
-<td style="text-align: left;">TCP / CurveZMQ</td>
+<td style="text-align: left;">TCP</td>
 <td style="text-align: left;">Floating server external listen port (<code>APEXLM_SERVER_LISTEN</code>).</td>
 </tr>
 <tr>
@@ -16685,10 +16649,10 @@
 <td style="text-align: left;">Default DXNet receiver/bridge ports (<code>dx+opcua</code> outbound <code>27126</code>, <code>dx+plc</code> outbound <code>27136</code>).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>mDNS Service Discovery</strong></td>
+<td style="text-align: left;"><strong>Automatic LAN Discovery</strong></td>
 <td style="text-align: left;"><code>5353</code></td>
 <td style="text-align: left;">UDP Multicast (<code>224.0.0.251</code>)</td>
-<td style="text-align: left;">Automatic LAN discovery (<code>_dxnet._tcp.local</code>).</td>
+<td style="text-align: left;">Automatic LAN publisher discovery.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet Remote Manager</strong></td>

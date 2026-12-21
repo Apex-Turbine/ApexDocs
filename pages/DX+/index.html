@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11594,7 +11534,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16414,7 +16354,7 @@
 <p>DX+ licensing is managed by <strong><a href="../License%20Manager/index.html">APEX License Manager</a></strong> (<code>ApexLM</code>); legacy FlexNet (<code>lmgrd</code>) will be discontinued in <strong>October 2027</strong>. For hardware (<code>x86-64</code> + <strong>AVX2</strong>), 18-month version support, and end-user license terms, see <strong><a href="../Release%20Policies/index.html">Software Release Policies</a></strong>.</p>
 </div>
 <p><img alt="APEX DX+ Logo" src="images/dxplus-logo-dark.svg" /></p>
-<p><strong>APEX DX+</strong> is a multi-purpose platform for high-speed data acquisition, real-time streaming signal processing, post-test engineering analysis, live remote monitoring, and industrial protocol bridging. Built on the native <strong>Phoenix</strong> C++20 processing engine and Qt 6 desktop applications, DX+ stores telemetry in open <strong>DXDB (<code>.dxdb</code>)</strong> and <strong>PostgreSQL</strong> databases alongside industry-standard binary file formats (<code>.datx</code>, <code>.rwx</code>, <code>.pkx</code>, <code>.h5</code>).</p>
+<p><strong>APEX DX+</strong> is a multi-purpose platform for high-speed data acquisition, real-time streaming signal processing, post-test engineering analysis, live remote monitoring, and industrial protocol bridging. DX+ stores telemetry in open <strong>DXDB (<code>.dxdb</code>)</strong> and <strong>PostgreSQL</strong> databases alongside industry-standard binary file formats (<code>.datx</code>, <code>.rwx</code>, <code>.pkx</code>, <code>.h5</code>).</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>New to DX+? Follow the <strong><a href="quick-start.html">APEX DX+ Quick Start Guide</a></strong> to set up <strong>ApexLM</strong>, acquire and stream channels in <code>DX+ DAQ</code>, view live data, and inspect runs in <code>DX+ Data Viewer</code>.</p>
@@ -16431,18 +16371,18 @@
 
     subgraph Acquisition["Real-Time Acquisition &amp; Streaming DSP"]
         DAQ["DX+ DAQ&lt;br/&gt;Tabular Setup (.dxt)"]
-        ONLINE["DX+ Online Analysis&lt;br/&gt;Graphic DAG (.dpd)"]
+        ONLINE["DX+ Online Analysis&lt;br/&gt;Visual Processing Workflow (.dpd)"]
     end
 
     subgraph Transport["Telemetry Bus &amp; Storage"]
-        DXNET["DXNet Streams + mDNS&lt;br/&gt;Ports 27026 / 27126-27176"]
+        DXNET["DXNet Streams &amp; Auto-Discovery&lt;br/&gt;Ports 27026 / 27126-27176"]
         DB["Databases&lt;br/&gt;DXDB (.dxdb / .dxdb.index) &amp; PostgreSQL"]
         FILES["Binary Files&lt;br/&gt;.datx, .rwx, .pkx, .h5"]
     end
 
     subgraph Viewing["Visualization &amp; Post-Test Analysis"]
         REMOTE["DX+ Remote Viewer &amp; DXNet-Rx&lt;br/&gt;Live Network Monitoring"]
-        OFFLINE["DX+ Offline Analysis &amp; Query CLI&lt;br/&gt;Batch &amp; Multi-Match Processing"]
+        OFFLINE["DX+ Offline Analysis&lt;br/&gt;Post-Test &amp; Multi-Match Processing"]
         DATAV["DX+ Data Viewer&lt;br/&gt;Recorded File &amp; DB Plotting"]
         DBM["DX+ DB Manager&lt;br/&gt;Inspection, Events, CSV/Binary Export"]
     end
@@ -16491,12 +16431,12 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DX+ Online Analysis</strong></td>
-<td style="text-align: left;">Visual node-graph pipeline designer (<code>.dpd</code>), real-time streaming DSP, triggers, solution fits, models, and live outputs.</td>
+<td style="text-align: left;">Visual processing workflow designer (<code>.dpd</code>), real-time streaming DSP, triggers, solution fits, models, and live outputs.</td>
 <td style="text-align: left;"><a href="DX%2BOnlineAnalysis/index.html">DX+ Online Analysis Guide</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DX+ Offline Analysis</strong></td>
-<td style="text-align: left;">Post-test database querying, multi-source/reference disambiguation, DSP pipelines, and headless CLI execution.</td>
+<td style="text-align: left;">Post-test database querying, multi-source/reference disambiguation, DSP pipelines, and batch file/database export.</td>
 <td style="text-align: left;"><a href="DX%2BOfflineAnalysis/index.html">DX+ Offline Analysis Guide</a></td>
 </tr>
 <tr>
@@ -16521,12 +16461,12 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet Bridge (OPC UA)</strong></td>
-<td style="text-align: left;">Bidirectional OPC UA <span class="arithmatex">\(\leftrightarrow\)</span> DXPNet bridge (<code>dx+opcua.exe</code>) with certificate auth and embedded read-only Mirror Server.</td>
+<td style="text-align: left;">Bidirectional OPC UA ↔ DXNet bridge (<code>dx+opcua.exe</code>) with certificate auth and embedded read-only Mirror Server.</td>
 <td style="text-align: left;"><a href="Services/DXNet%20Bridge%20%28OPCUA%29/index.html">DXNet Bridge (OPC UA)</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet Bridge (PLC)</strong></td>
-<td style="text-align: left;">Bidirectional Allen-Bradley ControlLogix EtherNet/IP (CIP) <span class="arithmatex">\(\leftrightarrow\)</span> DXPNet bridge (<code>dx+plc.exe</code>) with Poll/COV &amp; boolean interlocks.</td>
+<td style="text-align: left;">Bidirectional Allen-Bradley ControlLogix EtherNet/IP (CIP) ↔ DXNet bridge (<code>dx+plc.exe</code>) with Poll/COV &amp; boolean interlocks.</td>
 <td style="text-align: left;"><a href="Services/DXNet%20Bridge%20%28PLC%29/index.html">DXNet Bridge (PLC)</a></td>
 </tr>
 </tbody>

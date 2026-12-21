@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16633,9 +16573,10 @@
 <hr />
 <h2 id="1-cpu-architecture-mandatory-avx2-instruction-set">1. CPU Architecture &amp; Mandatory <code>AVX2</code> Instruction Set<a class="headerlink" href="#1-cpu-architecture-mandatory-avx2-instruction-set" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>64-Bit <code>x86-64</code> Architecture Only</strong>: All current <strong>APEX</strong> applications, processing pipelines, acquisition daemons, and SDK binaries require a <strong>64-bit <code>x86-64</code> (<code>AMD64</code> / Intel 64)</strong> processor.<ul>
-<li>Native 32-bit operating systems (<code>x86</code>) and non-<code>x86-64</code> processors (including ARM64 CPUs lacking hardware <code>AVX2</code>) are <strong>not supported</strong>.</li>
-<li><em>(Note: On 64-bit <strong>APEX DS</strong> acquisition workstations using legacy 32-bit hardware vendor DLLs, 64-bit DS communicates out-of-process with helper <code>ProxyDev</code> servers rather than running the main suite in 32-bit mode.)</em></li>
+<li><strong>64-Bit <code>x86-64</code> Architecture (Desktop &amp; Server Suites)</strong>: All current <strong>APEX</strong> desktop applications, acquisition servers, processing pipelines, licensing services, and SDK binaries require a <strong>64-bit <code>x86-64</code> (<code>AMD64</code> / Intel 64)</strong> processor.<ul>
+<li>Native 32-bit operating systems (<code>x86</code>) and non-<code>x86-64</code> processors (including ARM64 CPUs lacking hardware <code>AVX2</code>) are <strong>not supported</strong> for desktop/server suites.</li>
+<li><em>(Companion apps exception: <strong>DXNet-Rx</strong> and <strong>DXNet Control</strong> support <strong>Windows 10/11 (x64)</strong> and <strong>Android 7.0+ (API 24+)</strong> phones and tablets.)</em></li>
+<li><em>(Note: On 64-bit <strong>APEX DS</strong> acquisition workstations using legacy 32-bit hardware vendor drivers, 64-bit DS communicates with those drivers through a local helper service rather than running the main suite in 32-bit mode.)</em></li>
 </ul>
 </li>
 <li><strong>Mandatory <code>AVX2</code> (Advanced Vector Extensions 2) &amp; FMA3</strong>:<ul>
@@ -16650,7 +16591,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows (PowerShell)</label><label for="__tabbed_1_2">Linux (Bash)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c"># Check CPU model and confirm .NET/OS reports hardware AVX2 support</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c"># Check CPU model and confirm hardware AVX2 support</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">Get-CimInstance</span> <span class="n">Win32_Processor</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">NumberOfCores</span><span class="p">,</span> <span class="n">NumberOfLogicalProcessors</span><span class="p">,</span> <span class="n">AddressWidth</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="no">[System.Runtime.Intrinsics.X86.Avx2]</span><span class="p">::</span><span class="n">IsSupported</span>
 </code></pre></div>
@@ -16738,7 +16679,7 @@
 <td style="text-align: left;"><strong>APEX License Manager (<code>ApexLM</code>)</strong><br>(<code>ApexLM_Service</code>, <code>ApexLM_Tray</code>, <code>ApexLM_CLI</code>, <code>ApexLM_Server_Service</code>, <code>ApexLM_Server_CLI</code>)</td>
 <td style="text-align: left;"><strong>Primary (Full Support)</strong><br>+ Windows Server 2019/2022</td>
 <td style="text-align: left;"><strong>Supported</strong> (<code>systemd</code> services &amp; CLI/Tray)</td>
-<td style="text-align: left;">Hardened auto-generated <code>systemd</code> units (<code>apexlm.service</code>, <code>apexlm-server.service</code>); SQLite state in <code>/var/lib/apexlm*</code>.</td>
+<td style="text-align: left;">Hardened auto-generated <code>systemd</code> units (<code>apexlm.service</code>, <code>apexlm-server.service</code>); service data in <code>/var/lib/apexlm*</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>APEX DS Suite</strong><br>(<code>DS</code>, <code>DR</code>, <code>DM</code>, <code>DO</code>, <code>Drivers</code>)</td>
@@ -16750,19 +16691,25 @@
 <td style="text-align: left;"><strong>APEX DX</strong></td>
 <td style="text-align: left;"><strong>Primary (Full Support)</strong></td>
 <td style="text-align: left;"><strong>Supported</strong></td>
-<td style="text-align: left;">Requires X11 / XCB / Fontconfig / FreeType shared libraries on 64-bit <code>x86-64</code> hosts; Slackware / RHEL-compatible runtime packaging.</td>
+<td style="text-align: left;">Requires standard 64-bit desktop display libraries on <code>x86-64</code> Linux hosts.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>APEX GageMap Suite</strong><br>(<code>GM</code>, <code>GMx</code>, <code>GmScript</code>, <code>SDRFM</code>, <code>SDR Converter</code>)</td>
 <td style="text-align: left;"><strong>Primary (Full Support)</strong></td>
 <td style="text-align: left;"><strong>Supported</strong></td>
-<td style="text-align: left;">On Linux, <code>GmScript</code> and Qt visualization tools require an X11 <code>DISPLAY</code> (use <code>xvfb-run</code> on headless batch nodes). Solver runtimes (ANSYS / ABAQUS / MATLAB <code>libmat</code>) must be on <code>PATH</code> / <code>LD_LIBRARY_PATH</code>.</td>
+<td style="text-align: left;">On Linux, <code>GmScript</code> and graphical visualization tools require an X11 <code>DISPLAY</code> (use <code>xvfb-run</code> on headless batch nodes). Solver runtimes (ANSYS / ABAQUS / local MATLAB installation) must be on <code>PATH</code> / <code>LD_LIBRARY_PATH</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>APEX DX+ Suite, Tools &amp; Services</strong><br>(<code>DX+DAQ</code>, <code>OnlineAnalysis</code>, <code>OfflineAnalysis</code>, <code>RemoteViewer</code>, <code>DataViewer</code>, <code>DB Manager</code>, <code>DXNet OPCUA &amp; PLC</code>)</td>
 <td style="text-align: left;"><strong>Primary (Full Support)</strong></td>
 <td style="text-align: left;"><strong>Limited / Headless Core Components</strong></td>
-<td style="text-align: left;">Desktop Qt 6 suite and <code>DXNet</code> bridges target <strong>Windows 10/11 64-bit</strong> as primary platform; cross-platform Phoenix components and CLI/Python utilities run on 64-bit Linux where packaged.</td>
+<td style="text-align: left;">Desktop DX+ applications and <code>DXNet</code> bridges target <strong>Windows 10/11 64-bit</strong> as primary platform; headless components and CLI/Python utilities run on 64-bit Linux where packaged.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DXNet-Rx &amp; DXNet Control</strong><br><em>(Free Companion Apps)</em></td>
+<td style="text-align: left;"><strong>Supported</strong><br>(Windows 10/11 <code>x64</code>, Microsoft Store; portable ZIP for DXNet Control)</td>
+<td style="text-align: left;"><strong>Not Applicable</strong> <em>(Android supported)</em></td>
+<td style="text-align: left;">Also supports <strong>Android 7.0+ (API 24+)</strong> phones and tablets via <strong>Google Play</strong>. No separate client license required.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Custom Development SDKs</strong><br>(<code>DS-API</code> &amp; <code>Phoenix API</code>)</td>
@@ -16777,8 +16724,8 @@
 <p>Refer to your deployment suite for full port tables:</p>
 <ul>
 <li><strong>APEX License Manager</strong>: TCP <strong><code>27884</code></strong> (local loopback), TCP <strong><code>27885</code></strong> / <strong><code>27886</code></strong> (<code>SERVER</code> incoming from <code>PASSTHROUGH</code> hosts), HTTP <strong><code>27887</code></strong> / <strong><code>27888</code></strong> (loopback admin UIs only). See <a href="../License%20Manager/index.html#network-ports-environment-variables-state-paths">License Manager Ports</a>.</li>
-<li><strong>APEX DS / DR / DM</strong>: UDP/TCP <strong><code>10995</code>–<code>11004</code></strong> (discovery &amp; streaming), TCP <strong><code>18400</code></strong> (<code>ProxyDev</code> <code>daqproxy</code>).</li>
-<li><strong>APEX DX+ &amp; Bridges</strong>: TCP <strong><code>27026</code></strong> / <strong><code>27100</code>–<code>27176</code></strong> (DXNet telemetry &amp; DXNet Remote Manager), UDP <strong><code>5353</code></strong> (<code>_dxnet._tcp.local</code> mDNS), TCP <strong><code>4840</code>/<code>4850</code></strong> (<code>OPC UA</code>), TCP/UDP <strong><code>44818</code></strong> (<code>EtherNet/IP CIP</code>), TCP <strong><code>5432</code></strong> (<code>PostgreSQL</code>).</li>
+<li><strong>APEX DS / DR / DM</strong>: UDP/TCP <strong><code>10995</code>–<code>11004</code></strong> (discovery &amp; streaming), TCP <strong><code>18400</code></strong> (remote chassis service <code>daqproxy</code>).</li>
+<li><strong>APEX DX+ &amp; Bridges</strong>: TCP <strong><code>27026</code></strong> / <strong><code>27100</code>–<code>27176</code></strong> (DXNet telemetry &amp; DXNet Remote Manager), UDP <strong><code>5353</code></strong> (<code>_dxnet._tcp.local</code> and <code>_dxcontrol._tcp.local</code> mDNS), TCP <strong><code>4840</code>/<code>4850</code></strong> (<code>OPC UA</code>), TCP/UDP <strong><code>44818</code></strong> (<code>EtherNet/IP CIP</code>), TCP <strong><code>5432</code></strong> (<code>PostgreSQL</code>).</li>
 </ul>
 <p>See also: <a href="index.html">18-Month Release Lifecycle Policy</a> · <a href="maintenance-and-support.html">Software Maintenance &amp; Support</a></p>
 

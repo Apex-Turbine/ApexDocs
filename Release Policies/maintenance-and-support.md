@@ -16,7 +16,7 @@ This policy establishes eligibility, renewal procedures, support access channels
     - Customers wishing to reinstate expired Software Maintenance must purchase **back-maintenance** covering every lapsed month plus **at least one (1) additional forward year** at APEX's then-current standard maintenance rates and calculation methodology. Advance quotes are provided upon request.
 4. **Alignment with the 18-Month Release Maintenance Policy**:
     - As governed by the **[Software Release Policy](README.md#2-18-month-release-lifecycle-update-requirement)**, **every APEX software version is maintained for no more than 18 months** from its release date.
-    - Active Maintenance customers are entitled to download all minor/major updates and receive updated `ApexLM` Format Version 2 license files (`YYYY.MM` ceiling bumps) to stay within the mandatory **18-month update cycle**. Backported fixes for versions older than 18 months are not available.
+    - Active Maintenance customers are entitled to download all minor/major updates and receive updated `ApexLM` license files (`YYYY.MM` ceiling bumps) to stay within the mandatory **18-month update cycle**. Backported fixes for versions older than 18 months are not available.
 5. **Maintenance Status Records**:
     - Customers can view maintenance coverage dates, registered products, and active licenses online through the **[APEX User Portal](https://users.apexturbine.com/)**.
 
@@ -27,7 +27,7 @@ This policy establishes eligibility, renewal procedures, support access channels
 During an active **Software Maintenance Agreement**, customers receive:
 
 - **Official Software Updates & Upgrades**: Access via **[https://apexturbine.com/](https://apexturbine.com/)** and **[https://users.apexturbine.com/](https://users.apexturbine.com/)** to feature enhancements, defect fixes, OS/driver compatibility updates, and new major versions of licensed APEX products.
-- **Updated Format v2 License Keys (`ApexLM`)**: New signed JSON keys when software upgrades exceed the previous version ceiling, when hardware/channel entitlements change, or during migration from legacy FlexNet (`lmgrd`) ahead of its **October 2027** discontinuation.
+- **Updated License Files (`ApexLM`)**: Updated license files when software upgrades exceed the previous version ceiling, when hardware/channel entitlements change, or during migration from legacy FlexNet (`lmgrd`) ahead of its **October 2027** discontinuation.
 - **Node-Locked License Transfers (Re-Hosting)**: Under active Maintenance, node-locked `LOCAL` or `SERVER` licenses can be transferred to replacement hardware upon formal request *(accompanied by `license-request.json` from the new host)*. Without an active Maintenance Agreement, APEX may issue replacement keys at its sole discretion for an administrative fee.
 - **Priority Engineering Support & Ticket Resolution**: Full access to Web Portal ticketing, FAQ knowledge base, and direct telephone engineering support per Section 3 & Section 4 below.
 

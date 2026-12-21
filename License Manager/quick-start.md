@@ -4,6 +4,8 @@ Follow one of the two deployment tracks below to activate a single-workstation n
 
 > [!IMPORTANT]
 > **Transitioning from FLEXlm / `lmgrd`?** Legacy FLEXlm licensing (`27000@host`, `.lic` files, `lmtools`) will be **discontinued in October 2027**. All current and future **APEX** software versions use **APEX License Manager (`ApexLM`)** (`ApexLM_Service` and `ApexLM_Server_Service`).
+>
+> **Need a license?** APEX enterprise suites use quote-based **Perpetual** or **Term** licenses (**Node-Locked** or **Floating Network**). Submit your `license-request.json` via the **[APEX User Portal](https://users.apexturbine.com/)** or contact **[https://apexturbine.com/](https://apexturbine.com/)**. Companion apps **DXNet-Rx** and **DXNet Control** are free and require no separate license.
 
 ---
 
@@ -30,7 +32,7 @@ Follow one of the two deployment tracks below to activate a single-workstation n
     ![ApexLM Administration — Overview](images/lm-overview.jpg)
     *ApexLM Administration — Overview*
 
-3. Submit the license request through the [APEX User Portal](https://users.apexturbine.com/) to obtain your Ed25519-signed **Format Version 2** license file.
+3. Submit the license request through the [APEX User Portal](https://users.apexturbine.com/) to obtain your **APEX License Manager** license file.
 
 ### 3. Install Your License
 
@@ -64,10 +66,10 @@ Floating pools require **APEX LM Server Daemon (`ApexLM_Server_Service`)** on a 
 
 ### 1. Prepare and Start the Central License Server
 
-1. Obtain a server-authorized Format Version 2 license (`"server": true`, bound to the server host MAC address) from **APEX**.
+1. Obtain a server-enabled **APEX License Manager** license (bound to the server host ID) from **APEX** via the [APEX User Portal](https://users.apexturbine.com/).
 2. On the license server host (elevated shell / `sudo`):
     ```powershell
-    # Validate signature & server flag, and stage license for server startup
+    # Validate and stage license for server startup
     ApexLM_Server_Service.exe install-license "C:\path\to\server-license.json"
 
     # Install and start the central OS service (binds TCP 27885)

@@ -9,12 +9,7 @@ The **ABAQUS** to **SDR** Converter, also known as ABA2SDR, is used to convert A
 
 As of version 3.0, this is distributed as a separate application. Installation requires the following:
 
-1. **Abaqus libraries:** The DLLs for Abaqus version 6.14-1 are needed to execute. They must be found in the system path. A list of the required libraries can be seen here: [Required Abaqus 6.14-1 Libraries](abq_required.md)
-
-> [!NOTE]
-> As of January 2015, The previously available link provided by Simulia for the Abaqus library downloads has been removed.
-
-2. **(WINDOWS ONLY) Microsoft's VS 2005 SP1 MFC Security Update:** This can be located [here](http://www.microsoft.com/en-us/download/details.aspx?id=26347).
+1. **Abaqus runtime libraries:** Current **`SdrConverter`** releases require **Abaqus 2018 or newer** runtime libraries (verified up through **Abaqus 2021**) on your system library search path (`PATH` on Windows, `LD_LIBRARY_PATH` on Linux). See **[ABAQUS Converter Guide](../SDR%20Converter/abaqus.md)** for full details. Legacy standalone `ABA2SDR` builds referenced Abaqus 6.14-1 ([Required Abaqus 6.14-1 Libraries](abq_required.md)).
 
 ## ELEMENTS
 

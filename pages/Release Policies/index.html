@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16457,7 +16397,7 @@
 </ul>
 </li>
 <li><strong>Prohibition of Unofficial Redistribution</strong>: Third-party download mirrors, unverified file-sharing portals, and unauthorized redistribution of APEX software installers, shared libraries, or license manager binaries are strictly prohibited and not covered by APEX warranty or support.</li>
-<li><strong>Package Authenticity &amp; Integrity</strong>: Official APEX Windows installers and binaries are digitally signed; APEX Format Version 2 license documents are cryptographically verified via Ed25519 signatures.</li>
+<li><strong>Package Authenticity &amp; Integrity</strong>: Official APEX Windows installers and binaries are digitally signed; APEX license files are issued exclusively by APEX.</li>
 </ul>
 <hr />
 <h2 id="2-18-month-release-lifecycle-update-requirement">2. 18-Month Release Lifecycle &amp; Update Requirement<a class="headerlink" href="#2-18-month-release-lifecycle-update-requirement" title="Permanent link">&para;</a></h2>
@@ -16474,7 +16414,7 @@
 <li><strong>No Legacy Backports</strong>: Defect resolutions (<code>CRITICAL</code>, <code>SEVERE</code>, or <code>IMPORTANT</code>), operating-system compatibility updates, and security patches are delivered exclusively in current releases within their 18-month window — patches are never backported to versions older than 18 months.</li>
 <li><strong>Alignment with Software Maintenance &amp; <code>ApexLM</code> Version Ceilings</strong>:<ul>
 <li>Maintaining an uninterrupted <strong>Software Maintenance Agreement</strong> entitles your organization to download every official release and maintenance update issued during your coverage period.</li>
-<li>Because <strong>APEX License Manager (<code>ApexLM</code>)</strong> licenses validate software versions (<code>YYYY.MM</code> ceiling), renewing Maintenance ensures updated Format v2 license keys are issued so upgraded software within the 18-month update cycle launches seamlessly. See <a href="maintenance-and-support.html">Software Maintenance &amp; Support Policy</a>.</li>
+<li>Because <strong>APEX License Manager (<code>ApexLM</code>)</strong> licenses validate software versions (<code>YYYY.MM</code> ceiling), renewing Maintenance ensures updated license files are issued so upgraded software within the 18-month update cycle launches seamlessly. See <a href="maintenance-and-support.html">Software Maintenance &amp; Support Policy</a>.</li>
 </ul>
 </li>
 </ol>
@@ -16516,10 +16456,10 @@
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p><strong>Mandatory Licensing Platform Transition — October 2027</strong></p>
-<p>All legacy licensing technologies built on <strong>FLEXlm / FlexNet Publisher (<code>lmgrd</code> license server daemon, <code>lmtools</code>, <code>lmutil</code>, legacy <code>.lic</code> files, <code>27000@host</code>, and OpenCode Trusted Storage)</strong> will be <strong>permanently discontinued as of October 2027</strong>.</p>
+<p>All legacy licensing technologies built on <strong>FLEXlm / FlexNet Publisher (<code>lmgrd</code> license server daemon, <code>lmtools</code>, <code>lmutil</code>, legacy <code>.lic</code> files, and <code>27000@host</code>)</strong> will be <strong>permanently discontinued as of October 2027</strong>.</p>
 <ul>
 <li><strong>All product versions going forward</strong> use the unified <strong>APEX License Manager (<code>ApexLM</code>)</strong> platform (<strong>APEX LM Daemon</strong>, <strong>APEX LM Server Daemon</strong>, loopback Web Admin UI, <code>ApexLM_CLI</code>, and <code>ApexLM_Server_CLI</code>).</li>
-<li>Customers must migrate workstation licenses and central floating license servers to <strong>ApexLM</strong> Format Version 2 licenses ahead of October 2027. See <strong><a href="../License%20Manager/index.html">APEX License Manager Documentation</a></strong> and the <strong><a href="../License%20Manager/quick-start.html">Quick Start Guide</a></strong>.</li>
+<li>Customers must migrate workstation licenses and central floating license servers to <strong>ApexLM</strong> licenses ahead of October 2027. See <strong><a href="../License%20Manager/index.html">APEX License Manager Documentation</a></strong> and the <strong><a href="../License%20Manager/quick-start.html">Quick Start Guide</a></strong>.</li>
 </ul>
 </div>
 <hr />

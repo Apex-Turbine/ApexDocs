@@ -44,17 +44,16 @@
 ### General
 
 - Versioning reverted back to Major.Minor.Micro.Tick rather than Year.Minor.Micro.Tick. This was done to better distinguish between the current generation GageMap and the next generation GageMap.
-- Licensing changed to use composite host ID’s and new APEX Host daemon. LICENSING WILL HAVE TO BE RE-KEYED. Please refer to: [https://documentation.docs.edasglobal.com/FlexLicensing/migration.html](https://documentation.docs.edasglobal.com/FlexLicensing/migration.html)
-- All GageMap products changed over to GCC 6.3 toolchain for LINUX and use of MSVC 2017 for Windows.
+- Licensing changed to use composite host IDs and the updated APEX license service. Legacy FlexNet licenses had to be re-keyed. *(Note: Current releases use [APEX License Manager (`ApexLM`)](flex.md).)*
+- Updated Linux and Windows build toolchains.
 - Corrected issue: Geometry loaded but no modes for files > 2 GB
 - Linux packages changed over to be in standard RPM and DEB packaging. A tar.gz archive is also available for easy extraction.
 - Linux packages removed the need for a shell wrapper.
-- Linux packages require X11 and libXcb libraries on Linux. This requirement is imposed by the graphics toolkit.
+- Updated Linux desktop display dependencies.
 
-### Minimum Supported Systems
+### Minimum Supported Systems *(Historical — See [System Requirements](../../Release%20Policies/system-requirements.md))*
 
-- LINUX: Linux systems must be newer or equal to RHEL 7.0 and UBUNTU 16.04
-- WINDOWS: Windows systems must be newer or equal to Windows 7.
+- See [System Requirements](../../Release%20Policies/system-requirements.md) for current supported operating systems.
 
 ### SDR Converter (SdrConverter.exe)
 
@@ -106,14 +105,14 @@
 - Command line package installers available for linux
 - Install names and locations have been updated
 - Graphical installers for linux dynamically create the shell wrapper script for application execution
-- XCB libraries are now **REQUIRED** to run GM applications. Please be sure the needed libxcb libraries are installed on linux systems
+- Updated Linux display dependencies
 
 ### GageMap
 
-- Application updated to use latest APEX CORE
-- Application updated to use latest libraries for its components
-- Application is c++11 optimized
-- Application has been updated to use QT 5.8 for part of its UI and a lot of its core functions
+- Application updated to latest shared APEX platform libraries
+- Application updated to use latest component libraries
+- Performance and compiler optimizations applied
+- Updated user interface framework and core components
 - Feature to specify strain gage color has been added
 - Feature to Specify Model color has been added
 - Feature to specify color of plate element negative face has been added
@@ -134,7 +133,7 @@
 
 ### GmScript
 
-- The Off Screen rendering library has been updated to the latest version (libOSMesa 17.0.0)
+- Updated off-screen rendering component
 - Modesup command updated to use the maximum allowable threads for computation
 - RPM option in the export_limits command has been removed. User must first set the RPM using set_rpm
 - Lua library updated to 5.3

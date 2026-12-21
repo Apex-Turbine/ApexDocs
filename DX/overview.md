@@ -2,7 +2,7 @@
 
 ## Introduction
 
-APEX DX is an offline data analysis application that is designed to process data from a variety of open dynamic data file formats. DX is built from a dual workspace interface. These workspaces are called the [Process Designer](design.md) and the [Data Viewer](view.md) Workspaces. In the Process Designer, a data processing chain is built using a variety of processing elements. Processing elements are linked together graphically to form unique process flows that can be shared and used repeatedly to analyze any number of consistant data files with one consistant processing chain. Once a process chain has been created, data is sent to the Data Viewer to be viewed and interrogated using an always growing number of specialized and fully interactive engineering plots, charts, and tables. Plots can be layed out in any imaginable format, and printed to a variety of PDF or image formtats.
+APEX DX is an offline data analysis application that is designed to process data from a variety of open dynamic data file formats (including `.rwx`, `.pkx`, and **DX+ Datastore (`.dxdb`)** files). DX is built from a dual workspace interface. These workspaces are called the [Process Designer](design.md) and the [Data Viewer](view.md) Workspaces. In the Process Designer, a data processing chain is built using a variety of processing elements. Processing elements are linked together graphically to form unique process flows that can be shared and used repeatedly to analyze any number of consistent data files with one consistent processing chain. Once a process chain has been created, data is sent to the Data Viewer to be viewed and interrogated using an always growing number of specialized and fully interactive engineering plots, charts, and tables. Plots can be laid out in any imaginable format, and printed to a variety of PDF or image formats.
 
 > ![Designer+ViewerCanvas](images/intro/Designer+ViewerCanvas.png)
 
@@ -14,7 +14,7 @@ The main goal of the 2 workspace process is to create a workflow that is easy to
 
 1. Easy drag and drop element processing
 2. Clear, repeatable analysis format
-3. Fast file processing using memory mapped files
+3. Fast processing of large data files
 4. Process multiple blocksizes in the same design
 5. Automatic file reblocking if specified FFT size different than the base block size
 6. Keep all processed peaks only, or view direct FFT data
@@ -86,7 +86,7 @@ The main goal of the 2 workspace process is to create a workflow that is easy to
 8. Plots may be re-arranged and/or resized
 9. All plots are fully interactive with zoom, pan, and customizable point selection
 10. Fully customizable plot settings including fonts, titles, axes settings, etc.
-11. Wide array of trace settings including point symbols, line width, line style, fills, ect.
+11. Wide array of trace settings including point symbols, line width, line style, fills, etc.
 12. Draw manual noise patterns on Campbell Plots
 13. Flexible limits editing
 14. Plot setup loading

@@ -11,7 +11,7 @@ This section defines **APEX Testing Technologies, Inc.** (**APEX**) software dis
     - Authenticated Customer & Maintenance Portal: **[https://users.apexturbine.com/](https://users.apexturbine.com/)**
     - Official Documentation Portal: **`https://docs.apexturbine.com/`**
 - **Prohibition of Unofficial Redistribution**: Third-party download mirrors, unverified file-sharing portals, and unauthorized redistribution of APEX software installers, shared libraries, or license manager binaries are strictly prohibited and not covered by APEX warranty or support.
-- **Package Authenticity & Integrity**: Official APEX Windows installers and binaries are digitally signed; APEX Format Version 2 license documents are cryptographically verified via Ed25519 signatures.
+- **Package Authenticity & Integrity**: Official APEX Windows installers and binaries are digitally signed; APEX license files are issued exclusively by APEX.
 
 ---
 
@@ -34,7 +34,7 @@ flowchart LR
 3. **No Legacy Backports**: Defect resolutions (`CRITICAL`, `SEVERE`, or `IMPORTANT`), operating-system compatibility updates, and security patches are delivered exclusively in current releases within their 18-month window — patches are never backported to versions older than 18 months.
 4. **Alignment with Software Maintenance & `ApexLM` Version Ceilings**:
     - Maintaining an uninterrupted **Software Maintenance Agreement** entitles your organization to download every official release and maintenance update issued during your coverage period.
-    - Because **APEX License Manager (`ApexLM`)** licenses validate software versions (`YYYY.MM` ceiling), renewing Maintenance ensures updated Format v2 license keys are issued so upgraded software within the 18-month update cycle launches seamlessly. See [Software Maintenance & Support Policy](maintenance-and-support.md).
+    - Because **APEX License Manager (`ApexLM`)** licenses validate software versions (`YYYY.MM` ceiling), renewing Maintenance ensures updated license files are issued so upgraded software within the 18-month update cycle launches seamlessly. See [Software Maintenance & Support Policy](maintenance-and-support.md).
 
 ---
 
@@ -54,10 +54,10 @@ flowchart LR
 > [!WARNING]
 > **Mandatory Licensing Platform Transition — October 2027**
 >
-> All legacy licensing technologies built on **FLEXlm / FlexNet Publisher (`lmgrd` license server daemon, `lmtools`, `lmutil`, legacy `.lic` files, `27000@host`, and OpenCode Trusted Storage)** will be **permanently discontinued as of October 2027**.
+> All legacy licensing technologies built on **FLEXlm / FlexNet Publisher (`lmgrd` license server daemon, `lmtools`, `lmutil`, legacy `.lic` files, and `27000@host`)** will be **permanently discontinued as of October 2027**.
 >
 > - **All product versions going forward** use the unified **APEX License Manager (`ApexLM`)** platform (**APEX LM Daemon**, **APEX LM Server Daemon**, loopback Web Admin UI, `ApexLM_CLI`, and `ApexLM_Server_CLI`).
-> - Customers must migrate workstation licenses and central floating license servers to **ApexLM** Format Version 2 licenses ahead of October 2027. See **[APEX License Manager Documentation](../License%20Manager/README.md)** and the **[Quick Start Guide](../License%20Manager/quick-start.md)**.
+> - Customers must migrate workstation licenses and central floating license servers to **ApexLM** licenses ahead of October 2027. See **[APEX License Manager Documentation](../License%20Manager/README.md)** and the **[Quick Start Guide](../License%20Manager/quick-start.md)**.
 
 ---
 

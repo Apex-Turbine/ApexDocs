@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11598,7 +11538,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16410,12 +16350,12 @@
 
 <h1 id="dx-remote-viewer-dxnet-rx">DX+ Remote Viewer &amp; DXNet-Rx<a class="headerlink" href="#dx-remote-viewer-dxnet-rx" title="Permanent link">&para;</a></h1>
 <p><strong>DX+ Remote Viewer</strong> (<code>DX+RemoteViewer.exe</code>) monitors <strong>live network telemetry streams</strong> broadcast from <a href="../../DX%2BDAQ/outputs/transmit.html">DX+ DAQ</a>, <a href="../../DX%2BOnlineAnalysis/outputs.html#transmit-dxnet">DX+ Online Analysis</a>, <a href="../../Services/DXNet%20Bridge%20%28OPCUA%29/index.html">DXNet Bridge (OPC UA)</a>, or <a href="../../Services/DXNet%20Bridge%20%28PLC%29/index.html">DXNet Bridge (PLC)</a> — allowing engineering, control-room, and remote workstations to inspect test data in real time without touching the primary DAQ host.</p>
-<p>For lightweight desktop, tablet, and Android field monitoring, the cross-platform <strong>DXNet-Rx</strong> (<code>DXPlus-ViewApp</code>) companion viewer connects to the same DXNet (<code>tcp://</code>) and WebSocket (<code>ws://</code>) publishers with hardware-accelerated dashboards.</p>
+<p>For lightweight desktop, tablet, and Android field monitoring, the cross-platform <strong><a href="../../../DXNet-Rx/index.html">DXNet-Rx</a></strong> companion viewer connects to the same DXNet (<code>tcp://</code>) and WebSocket (<code>ws://</code>) publishers with responsive live dashboards.</p>
 <p>Once connected, Remote Viewer uses the same plotting workspace as every DX+ viewer — see <a href="../General/index.html">Viewer General</a> for the ribbons, plot types, and live limit indicators.</p>
 <hr />
 <h2 id="core-capabilities">Core Capabilities<a class="headerlink" href="#core-capabilities" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Zero-Configuration LAN Auto-Discovery (mDNS)</strong>: Automatically discovers active DX+ transmitters on the local subnet via <code>_dxnet._tcp.local</code> (UDP <code>224.0.0.251:5353</code>), or connects manually over routed subnets and VPNs via <code>Host/IP : Port</code>.</li>
+<li><strong>Zero-Configuration LAN Auto-Discovery</strong>: Automatically discovers active DX+ transmitters on the local subnet over UDP <code>5353</code>, or connects manually over routed subnets and VPNs via <code>Host/IP : Port</code>.</li>
 <li><strong>Event &amp; Stream Filtering</strong>: Filter active channels and discrete event streams on connect via the <strong>Query Filter</strong> dialog.</li>
 <li><strong>Live Plotting &amp; Limit Alerts</strong>: Plot live streams and watch <strong>Range Limits (<code>R</code>)</strong> and <strong>Frequency Limits (<code>F</code>)</strong> alerts using the shared <a href="../General/workspace-and-ribbons.html">Viewer workspace</a>.</li>
 </ul>
@@ -16426,12 +16366,12 @@
 <hr />
 <h2 id="licensing">Licensing<a class="headerlink" href="#licensing" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>DX+ Remote Viewer</strong>: Checks out <code>DX+REMOTEVIEWER</code> (<code>"dx+remoteviewer"</code>) with a 5-second <strong>ApexLM</strong> heartbeat and stream-receiver entitlements (<code>DXNET-RX</code> / <code>DS-RX</code>) as required; see <a href="../../introduction/installing-and-licensing.html">Installing &amp; Licensing</a>.</li>
+<li><strong>DX+ Remote Viewer</strong>: Checks out <code>DX+REMOTEVIEWER</code> with a 5-second <strong>ApexLM</strong> heartbeat and stream-receiver entitlements (<code>DXNET-RX</code> / <code>DS-RX</code>) as required; see <a href="../../introduction/installing-and-licensing.html">Installing &amp; Licensing</a>.</li>
 </ul>
 <hr />
 <h2 id="in-this-section">In This Section<a class="headerlink" href="#in-this-section" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="connecting-and-streams.html">Connecting &amp; Discovering Streams</a> — LAN mDNS discovery, manual URI/port connection (<code>27026</code> vs <code>27126</code>–<code>27176</code>), firewall tips, and the <strong>DXNet-Rx</strong> companion app.</li>
+<li><a href="connecting-and-streams.html">Connecting &amp; Discovering Streams</a> — LAN auto-discovery, manual URI/port connection (<code>27026</code> vs <code>27126</code>–<code>27176</code>), firewall tips, and links to the <strong><a href="../../../DXNet-Rx/index.html">DXNet-Rx</a></strong> companion app guide.</li>
 </ul>
 <p>For plotting once connected, see <a href="../General/index.html">Viewer General</a>: <a href="../General/workspace-and-ribbons.html">Workspace &amp; Ribbons</a>, <a href="../General/building-plots.html">Building Plots</a>, and the <a href="../General/time-based-plots.html">Time-Based</a> and <a href="../General/frequency-based-plots.html">Frequency-Based</a> plot references.</p>
 

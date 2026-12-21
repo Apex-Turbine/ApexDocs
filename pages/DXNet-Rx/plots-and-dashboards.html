@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16562,12 +16502,12 @@
 <tr>
 <td style="text-align: left;"><strong><code>Scope (Single Message)</code></strong></td>
 <td style="text-align: left;">Waveforms, orbits &amp; sweeps</td>
-<td style="text-align: left;">Displays <strong>one incoming message at a time</strong> across time (<code>s</code>, <code>ms</code>), angle (<code>deg</code>, <code>rad</code>), or <code>Point2D</code> <code>(x, y)</code> domains with automatic X-axis unit labeling</td>
+<td style="text-align: left;">Displays <strong>one incoming message at a time</strong> across time (<code>s</code>, <code>ms</code>), angle (<code>deg</code>, <code>rad</code>), or <code>(x, y)</code> coordinate domains with automatic X-axis unit labeling</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>Spectral / FFT</code></strong></td>
 <td style="text-align: left;">Frequency &amp; vibration analysis</td>
-<td style="text-align: left;">Displays streamed <strong><code>SERVER FFT</code></strong> (<code>C32</code>/<code>C64</code>) or <strong><code>ON-DEVICE FFT</code></strong> (Hann window, <code>256–4096</code> pts) in <strong>Magnitude</strong>, <strong>PSD</strong>, or <strong>dB</strong>, with automatic <strong>Peak (<code>PK</code>)</strong> callout and dashed <strong>Peak Hold</strong></td>
+<td style="text-align: left;">Displays streamed <strong><code>SERVER FFT</code></strong> or <strong><code>ON-DEVICE FFT</code></strong> (Hann window, <code>256–4096</code> pts) in <strong>Magnitude</strong>, <strong>PSD</strong>, or <strong>dB</strong>, with automatic <strong>Peak (<code>PK</code>)</strong> callout and dashed <strong>Peak Hold</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>Session History (Decimated)</code></strong></td>
@@ -16623,11 +16563,11 @@
 <hr />
 <h2 id="3-multi-page-dashboards-pauseresume-clear">3. Multi-Page Dashboards, Pause/Resume &amp; Clear<a class="headerlink" href="#3-multi-page-dashboards-pauseresume-clear" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Pages</strong>: Click <strong><code>+ Page</code></strong> in the top bar to add a new dashboard page, tap the <strong>Edit (pencil)</strong> icon to rename it, or <strong><code>×</code></strong> to delete a page (at least one page always remains). On phones and narrow windows, the Page Tabs bar wraps cleanly onto a second header row.</li>
+<li><strong>Pages</strong>: Click <strong><code>+ Page</code></strong> in the top bar to add a new dashboard page, use the dedicated <strong>Rename Active Page</strong> (pencil) button pinned next to <strong><code>+ Page</code></strong> (or the edit icon on any page tab) to rename it, or <strong><code>×</code></strong> to delete a page (at least one page always remains). On phones and narrow windows, the Page Tabs bar wraps cleanly onto a second header row.</li>
 <li><strong>Layout Presets</strong> <em>(tablet/desktop)</em>: Switch instantaneously between <code>Auto Fit</code>, <code>1×1</code>, <code>2×1</code>, <code>2×2</code>, <code>3×2</code>, <code>3×3</code>, <code>4×3</code>, <code>4×4 (16)</code>, <code>Focus 1+3</code>, and <code>Mixed 2+4</code>.</li>
 <li><strong>Persistent Background Subscriptions</strong>: Switching tabs never disconnects or drops data—inactive pages continue updating their background Strip histories, Scope frames, and Min/Max statistics while pausing UI redraws until selected again.</li>
 <li><strong>Pause / Resume</strong>: Freezes all live plot redraws for careful inspection while data continues arriving in background buffers.</li>
-<li><strong>Clear</strong>: Click <strong><code>Clear</code></strong> in the top bar (next to Pause/Resume) to remove <strong>all</strong> currently added data plots across all pages in one click, immediately releasing all stream subscriptions and saving the workspace.</li>
+<li><strong>Clear</strong>: Click <strong><code>Clear</code></strong> in the top bar (next to Pause/Resume) to remove all plots on the <strong>current page only</strong>, releasing unused subscriptions and saving the workspace while preserving tiles on other pages.</li>
 </ul>
 
 

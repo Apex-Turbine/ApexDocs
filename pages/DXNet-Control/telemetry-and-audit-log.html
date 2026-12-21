@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -12111,10 +12051,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-themes-persistence-network-ports" class="md-nav__link">
+  <a href="#3-mobile-drawer-themes-persistence-network-ports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Themes, Persistence &amp; Network Ports
+        3. Mobile Drawer, Themes, Persistence &amp; Network Ports
       
     </span>
   </a>
@@ -16554,10 +16494,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-themes-persistence-network-ports" class="md-nav__link">
+  <a href="#3-mobile-drawer-themes-persistence-network-ports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Themes, Persistence &amp; Network Ports
+        3. Mobile Drawer, Themes, Persistence &amp; Network Ports
       
     </span>
   </a>
@@ -16591,7 +16531,9 @@
 <p><img alt="DXNet Control Data Tab — Live Scalar Telemetry Widgets" src="images/dxnetcontrol-data.png" /></p>
 <h3 id="connecting-telemetry-streams">Connecting Telemetry Streams<a class="headerlink" href="#connecting-telemetry-streams" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Click <strong><code>+ Connect Data</code></strong> to scan the LAN for <code>_dxnet._tcp.local</code> transmitters or connect manually by Host/IP and Control Port (default <code>27126</code>), <strong>or</strong></li>
+<li>Click <strong><code>+ Connect Data</code></strong> (or <strong><code>+ Connect Data Stream</code></strong> in the empty state / <strong><code>☰</code></strong> mobile drawer) and click <strong><code>Scan Data Streams</code></strong> to discover <strong>DXNet</strong> telemetry publishers on your LAN,</li>
+<li>Enter a single <strong><code>host:port</code></strong> (e.g., <code>192.168.1.50:27126</code>) and optional <strong><code>Alias</code></strong> manually and click <strong><code>Connect</code></strong>,</li>
+<li>Tap any chip under <strong>Saved Data Stream Profiles</strong> to reconnect quickly, <strong>or</strong></li>
 <li>Click a <strong>Linked DXNet Transmitter</strong> shortcut on any connected DX+ system card in the <strong><code>Control</code></strong> tab.</li>
 </ul>
 <p>Active telemetry connections appear as compact status chips below the toolbar showing live state and a one-click disconnect (<code>×</code>) button.</p>
@@ -16599,18 +16541,19 @@
 <ul>
 <li>Browse origin-collapsed time-domain channels and choose <strong>Raw</strong> or <strong>EU Scaled</strong> variants.</li>
 <li>For high-rate vector waveforms, DXNet Control automatically computes and displays the <strong>per-frame maximum</strong> amplitude alongside session <code>Min</code>, <code>Max</code>, and <code>RMS</code>.</li>
+<li>Click <strong><code>Add &amp; Pick Another</code></strong> to add the configured widget and immediately remain in the picker to add additional channels, or <strong><code>Save Widget</code></strong> to finish.</li>
 </ul>
 <h3 id="5-hardware-accelerated-scalar-widgets">5 Hardware-Accelerated Scalar Widgets<a class="headerlink" href="#5-hardware-accelerated-scalar-widgets" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Digital Readout</strong> (<code>TextDigital</code>): Large monospace value, engineering units, limit status pill, normalized range track, and <code>MIN / RMS / MAX</code>.</li>
-<li><strong>Speedometer Dial</strong> (<code>Speedometer</code>): <code>270°</code> radial gauge with colored Warn/Alert arc bands and live needle.</li>
-<li><strong>Thermometer Gauge</strong> (<code>Thermometer</code>): Vertical bulb thermometer with threshold tick marks.</li>
-<li><strong>Bar Gauge</strong> (<code>BarGauge</code>): Horizontal or vertical bar meter with limit markers.</li>
-<li><strong>LED Widget</strong> (<code>LedWidget</code>): 16-segment color-zoned LED bar or glowing Status Lamp.</li>
+<li><strong>Digital Readout</strong>: Large monospace value, engineering units, limit status pill, normalized range track, and <code>MIN / RMS / MAX</code>.</li>
+<li><strong>Speedometer Dial</strong>: <code>270°</code> radial gauge with colored Warn/Alert arc bands and live needle.</li>
+<li><strong>Thermometer Gauge</strong>: Vertical bulb thermometer with threshold tick marks.</li>
+<li><strong>Bar Gauge</strong>: Horizontal or vertical bar meter with limit markers.</li>
+<li><strong>LED Widget</strong>: 16-segment color-zoned LED bar or glowing Status Lamp.</li>
 </ol>
 <h3 id="widget-toolbar-actions">Widget &amp; Toolbar Actions<a class="headerlink" href="#widget-toolbar-actions" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Configure (<code>⚙</code>)</strong>: Change widget title, display type, decimal precision, accent color, custom min/max range, and custom Warn/Alert limit overrides.</li>
+<li><strong>Configure (<code>⚙</code>)</strong>: Change widget title, display type, <strong>Gauge Orientation</strong>, <strong>LED Style</strong>, decimal precision, accent trace color, <strong>Show Limit Markers</strong>, <strong>Custom Min/Max</strong> range, and <strong>Custom Alerts</strong> with 4-level thresholds (<strong>Low Alert</strong>, <strong>Low Warn</strong>, <strong>High Warn</strong>, <strong>High Alert</strong>).</li>
 <li><strong>Remove (<code>×</code>)</strong>: Delete an individual widget and release its stream subscription if unused by other widgets.</li>
 <li><strong>Double-Tap / <code>Reset Min/Max</code></strong>: Double-tap any widget canvas to reset its session Min/Max, or click <strong><code>Reset Min/Max</code></strong> in the toolbar to reset all widgets at once.</li>
 <li><strong><code>Clear</code></strong>: Removes <strong>all</strong> currently added data plots in one click, immediately releasing all telemetry stream leases and saving the workspace.</li>
@@ -16623,18 +16566,24 @@
 <ul>
 <li><strong>Category Filter Pills</strong>: Narrow entries to <code>All</code>, <code>System</code>, <code>Recording</code>, <code>Event</code>, <code>Connection</code>, <code>Approval</code>, <code>StateChange</code>, or <code>Error</code>.</li>
 <li><strong>Live Search &amp; <code>Errors Only</code></strong>: Filter by action name, instance name, or operator notes, or toggle <strong><code>Errors Only</code></strong> to isolate faults.</li>
+<li><strong>Pagination &amp; Timed Runs</strong>:<ul>
+<li>Click <strong><code>Show Older Entries</code></strong> at the bottom of the list when additional matching history entries exist.</li>
+<li>A <strong><code>TIMED SESSION / RECORDING / EVENT RUNS</code></strong> footer card summarizes completed and active timed acquisition, recording, and event runs.</li>
+</ul>
+</li>
 <li><strong>Export &amp; Maintenance</strong>:<ul>
-<li><strong><code>Export CSV</code></strong>: Exports filtered or complete audit entries as a spreadsheet-ready <code>.csv</code> file.</li>
-<li><strong><code>Export Report</code></strong>: Exports a human-readable plain-text session report.</li>
+<li><strong><code>Export CSV</code></strong>: Saves filtered/complete audit entries as a spreadsheet-ready <code>.csv</code> file in local app data <strong>and</strong> copies the CSV to your system clipboard.</li>
+<li><strong><code>Export Report</code></strong>: Saves a human-readable plain-text session report locally <strong>and</strong> copies it to your system clipboard.</li>
 <li><strong><code>Clear</code></strong>: Clears stored audit log entries.</li>
 </ul>
 </li>
 </ul>
 <hr />
-<h2 id="3-themes-persistence-network-ports">3. Themes, Persistence &amp; Network Ports<a class="headerlink" href="#3-themes-persistence-network-ports" title="Permanent link">&para;</a></h2>
+<h2 id="3-mobile-drawer-themes-persistence-network-ports">3. Mobile Drawer, Themes, Persistence &amp; Network Ports<a class="headerlink" href="#3-mobile-drawer-themes-persistence-network-ports" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Themes</strong>: Cycle between <strong><code>DX+ Dark</code></strong> <em>(default)</em>, <strong><code>Midnight OLED</code></strong>, <strong><code>Slate</code></strong>, <strong><code>DX+ Blue</code></strong>, and <strong><code>Engineer Light</code></strong> using the top-right theme button.</li>
-<li><strong>Automatic Persistence</strong>: Theme, operator username, controller hostname, default event metadata, saved endpoint lists, and configured telemetry widgets save automatically (<code>dxnet-control-workspace.json</code>). <strong>Passwords are never stored on disk</strong>, and Android cloud auto-backup is disabled (<code>android:allowBackup="false"</code>). See the <strong><a href="../Release%20Policies/privacy-policy.html">Privacy Policy</a></strong> for full details.</li>
+<li><strong>Responsive Mobile Menu (<code>☰</code>)</strong>: On phones and narrow screens, tap the hamburger button in the top-left corner to open the slide-over drawer containing <strong><code>+ Connect System</code></strong>, <strong><code>+ Connect Data Stream</code></strong>, <strong><code>Launch Demo Test Cell</code></strong>, <strong>Theme</strong> switcher, and <strong><code>Edit Event Metadata &amp; Notes...</code></strong>.</li>
+<li><strong>Themes</strong>: Cycle between <strong><code>DX+ Dark</code></strong> <em>(default)</em>, <strong><code>Midnight OLED</code></strong>, <strong><code>Slate</code></strong>, <strong><code>DX+ Blue</code></strong>, and <strong><code>Engineer Light</code></strong> using the top-right theme button (or the mobile menu drawer).</li>
+<li><strong>Automatic Persistence</strong>: Theme, operator username, controller host label, default event metadata, saved endpoint lists, and configured telemetry widgets save automatically (<code>dxnet-control-workspace.json</code>). <strong>Passwords are never stored on disk</strong>, and Android cloud auto-backup is disabled. See the <strong><a href="../Release%20Policies/privacy-policy.html">Privacy Policy</a></strong> for full details.</li>
 <li><strong>Required Network Ports</strong>:</li>
 </ul>
 <table>
@@ -16659,7 +16608,7 @@
 <tr>
 <td style="text-align: left;"><strong>DXNet Telemetry Control</strong></td>
 <td style="text-align: left;">TCP <code>27126</code> <em>(default)</em></td>
-<td style="text-align: left;">Stream catalog &amp; <code>PUB_INFO</code> discovery</td>
+<td style="text-align: left;">Stream catalog &amp; transmitter endpoint discovery</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet Telemetry Streaming</strong></td>

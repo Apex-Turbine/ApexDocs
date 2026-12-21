@@ -11,7 +11,7 @@ Both static (`STATIC`) and frequency extraction (`FREQUENCY`) steps are supporte
 Proprietary ABAQUS ODB libraries cannot be bundled with GageMap and must be accessible on the system library search path (`PATH` on Windows, `LD_LIBRARY_PATH` on Linux):
 
 - **`SdrConverter` (Current Releases)**: Requires ABAQUS runtime libraries from **Abaqus 2018 or newer** (verified up through **Abaqus 2021**). Earlier Abaqus versions are not supported by current `SdrConverter` builds.
-- **Legacy `ABA2SDR` Builds**: Compiled against **Abaqus 6.14-1** libraries and, on Windows, requires the **Visual Studio 2010 Runtime** and **Microsoft VS 2005 SP1 MFC Security Update**.
+- **Legacy `ABA2SDR` Builds**: Compiled against **Abaqus 6.14-1** runtime libraries (refer to your legacy installer notes if operating an older standalone build).
 
 <details markdown="1">
 <summary>Required Abaqus 6.14-1 Shared Libraries (Linux &amp; Windows Reference)</summary>

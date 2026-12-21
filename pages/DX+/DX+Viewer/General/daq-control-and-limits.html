@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11706,7 +11646,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16556,15 +16496,21 @@
 <li><strong><code>STOPPED</code></strong>: Setup submitted and validated; acquisition paused.</li>
 <li><strong><code>RUNNING</code></strong>: Live data acquisition and DSP streaming active (<code>Start</code> toggles between running and stopped). Data is plotted and transmitted, <strong>not</strong> written to disk unless recording is active.</li>
 <li><strong><code>RECORDING</code></strong>: Active continuous recording to configured DXDB/PostgreSQL/file sinks (<strong>All Data</strong> enabled).</li>
-<li><strong><code>EVENT REC</code></strong>: Active discrete test event (<code>APEX_DATAPOINT</code>) recording.</li>
+<li><strong><code>EVENT REC</code></strong>: Active discrete test event recording.</li>
 </ul>
 <h3 id="acquisition-event-buttons">Acquisition &amp; Event Buttons<a class="headerlink" href="#acquisition-event-buttons" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Start</strong>: Starts or stops live pipeline acquisition (<strong>RUNNING</strong> <span class="arithmatex">\(\leftrightarrow\)</span> <strong>STOPPED</strong>).</li>
+<li><strong>Start</strong>: Starts or stops live pipeline acquisition (<strong>RUNNING</strong> ↔ <strong>STOPPED</strong>).</li>
 <li><strong>Record</strong>: Starts or stops continuous data store writing (<strong>RECORDING</strong>).</li>
 <li><strong>Event</strong>: Begins a numbered test event (<strong>EVENT REC</strong>); click again to close the event interval.</li>
 <li><strong>Next</strong>: Immediately closes the active event and starts the subsequent event number without gaps.</li>
-<li><strong>Event number / event flag</strong>: Displays the active event index and its flag (<strong>S</strong>, <strong>A</strong>, <strong>D</strong>, or <strong>T</strong>).</li>
+<li><strong>Event number / event flag</strong>: Displays the active event index and its single-letter condition flag:<ul>
+<li><strong><code>S</code></strong> — <strong>Steady State</strong> (constant operating speed/condition)</li>
+<li><strong><code>A</code></strong> — <strong>Accel</strong> (acceleration / ramp-up)</li>
+<li><strong><code>D</code></strong> — <strong>Decel</strong> (deceleration / ramp-down)</li>
+<li><strong><code>T</code></strong> — <strong>Transient</strong> (short-duration or changing test event)</li>
+</ul>
+</li>
 <li>
 <p><strong>Metadata</strong>: Opens the <strong>Metadata</strong> dialog to describe the recording — <strong>Classification</strong>, <strong>Installation</strong>, <strong>Cell</strong>, <strong>Operator</strong>, <strong>Date</strong>, <strong>Test ID</strong>, <strong>Build</strong>, <strong>Article</strong>, <strong>Stand</strong>, and <strong>Test Info</strong> — plus any <strong>Extra Metadata</strong> key/value pairs. The metadata is stored with the recording.</p>
 <p><img alt="Metadata dialog" src="images/metadata.png" />
@@ -16580,7 +16526,7 @@
 <p>The <strong>Limits</strong> ribbon group displays two overall health lights alongside per-channel color coding across the Viewer tree and plots:</p>
 <ul>
 <li><strong><code>R</code> (Range Limits)</strong>: Aggregate health state against per-stream minimum/maximum amplitude <strong>Range Limits</strong> <em>(Warning default <code>70%</code>, Alert default <code>90%</code>)</em>.</li>
-<li><strong><code>F</code> (Frequency Limits)</strong>: Aggregate health state against assigned <strong>Frequency / Modal Limits</strong> <em>(checked against Spectral / <code>FDFT</code> or <code>Frequency Binner</code> outputs)</em>.</li>
+<li><strong><code>F</code> (Frequency Limits)</strong>: Aggregate health state against assigned <strong>Frequency / Modal Limits</strong> <em>(checked against Spectral / <code>FFT / DFT</code> or <code>Frequency Binner</code> outputs)</em>.</li>
 </ul>
 <p>Click <strong><code>R</code></strong> or <strong><code>F</code></strong> anytime to open the <strong>Limit Status Details</strong> dialog showing the real-time <strong>OK / WARN / ALERT</strong> status of every monitored channel (switchable between horizontal and vertical layouts, collapsible to alerted rows).</p>
 <p><img alt="Limit Status Details dialog" src="images/limit-status-details.png" />

@@ -8,24 +8,24 @@ This guide covers the `SDRFM` graphical user interface, all interactive tree bro
 
 The main `SDRFM` window consists of three coordinated regions:
 
-1. **Model Browser (`FM_Model_Browser`)**: Hierarchical tree displaying the loaded `SDR Model` root and four expandable branches (`Modes`, `Static Loads`, `Groups`, and `Sensors`). Clicking `+`/`-` expands or collapses each source file and individual item. Multi-selection is supported for batch inspection.
-2. **Information Panel (`reportDisplay`)**: Context-sensitive report view displaying detailed attributes for the currently highlighted tree item:
+1. **Model Browser**: Hierarchical tree displaying the loaded `SDR Model` root and four expandable branches (`Modes`, `Static Loads`, `Groups`, and `Sensors`). Clicking `+`/`-` expands or collapses each source file and individual item. Multi-selection is supported for batch inspection.
+2. **Information Panel**: Context-sensitive report view displaying detailed attributes for the currently highlighted tree item:
       - **SDR Model Root**: Node count, element count, element-type breakdown, external surface face count, material count, and shell thickness/real-constant count.
       - **Modes**: Source file, natural frequency, complex vs. real flag, nodal diameter (if cyclic symmetric), strain/stress availability, and node count in solution. When cyclic phase-search data is present, lists peak phase angles (`1.0°` increments) for displacements (`Ux`, `Uy`, `Uz`, `Usum`), engineering strains, and stresses.
       - **Static Loads**: Source file, rotational case indicator and rotational velocity (`RPM`), complex vs. real flag, strain/stress availability, and node count.
       - **Materials & Shell Constants**: Anisotropic/orthotropic flag, temperature points, directional elastic moduli (`Ex`, `Ey`, `Ez`), shear moduli (`Gxy`, `Gyz`, `Gzx`), Poisson's ratios (`Prxy`, `Pryz`, `Prxz`), and shell thickness properties.
       - **Groups**: Source `.grp` file, group name, member node count, group type (`Node Group`, `Element Group`, or `Face Group`), contour draw rule (`All nodes` vs. `One or more nodes`), RGB color, Boolean opcode, and node index list.
       - **Sensors**: Source `.sdr`/`.sga` file and raw sensor definition fields.
-3. **History Browser (`FM_History_Browser`)**: Timestamped operational log on the right/bottom panel. Entries display a **green** dot icon on success or a **red** dot icon on validation or I/O failure, with expandable multi-line diagnostic details.
+3. **History Browser**: Timestamped operational log on the right/bottom panel. Entries display a **green** dot icon on success or a **red** dot icon on validation or I/O failure, with expandable multi-line diagnostic details.
 
 Additional specialized tree browsers appear inside the **SDR File Exporter** (`SDR Editor`) workflow:
 
-- **`FM_Model_Exporter`**: Summary tree of staged export modes, static load cases, sensors, and model state (`Trimmed`, `Expanded`, or `Trimmed & Expanded`).
-- **`FM_Shape_Browser`**: Mode and static-load selector for direct subset export.
-- **`FM_Cyclic_Browser` & `FM_VMode_Browser`**: Selectors restricted to cyclic-symmetric modes (`FM_VMode_Browser` filters out `0` and `N/2` nodal-diameter modes when generating virtual modes or max-phase expansions).
-- **`FM_Sector_Browser`**: Cyclic sector toggle list for multi-sector geometry expansion.
-- **`FM_Sensor_Browser`**: Sensor tree selector for exporting subsets of `.sdr`/`.sga` gages.
-- **`FM_Group_Browser`**: Group Boolean selector (`And`, `Or`, `Not`, `Disabled`) inside the Trim Wizard.
+- **Model Exporter View**: Summary tree of staged export modes, static load cases, sensors, and model state (`Trimmed`, `Expanded`, or `Trimmed & Expanded`).
+- **Shape Selector**: Mode and static-load selector for direct subset export.
+- **Cyclic & Virtual Mode Selectors**: Selectors restricted to cyclic-symmetric modes (the Virtual Mode view filters out `0` and `N/2` nodal-diameter modes when generating virtual modes or max-phase expansions).
+- **Sector Selector**: Cyclic sector toggle list for multi-sector geometry expansion.
+- **Sensor Selector**: Sensor tree selector for exporting subsets of `.sdr`/`.sga` gages.
+- **Group Selector**: Group Boolean selector (`And`, `Or`, `Not`, `Disabled`) inside the Trim Wizard.
 
 > [!NOTE]
 > **Nodes, Elements, Materials & Boundary Conditions**: `.sdr` is a reduced structural post-processing format containing mesh nodes (coordinates, temperatures, stress layers), elements (connectivity, material ID, thickness/real-constant ID), external faces, materials, sensors, and response shapes. Explicit FE boundary-condition cards (SPC/MPC constraints) are not stored separately; fixed constraints appear as zero displacements in the static/modal shapes, and model sub-regions are managed via `.grp` component groups.
@@ -235,7 +235,7 @@ Expand cyclic-symmetric mode pairs across arbitrary sectors and phase angles $\p
 
 Produces results analogous to GageMap's [Cyclic Symmetry Solutions](../GM/task_cssPhaseSearch.md) phase search while optionally retaining the $90^\circ$-shifted imaginary cyclic mode (for non-zero, non-$N/2$ modes):
 
-1. Select one or more eligible cyclic modes (`FM_VMode_Browser`).
+1. Select one or more eligible cyclic modes.
 2. Select the target nodal variable (only variables stored in the `.sdr` file are active).
 3. Choose the phase angle increment slider.
 4. Enable **Mass Normalization** ($1 / \sqrt{N/2}$) if desired.

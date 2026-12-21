@@ -21,7 +21,7 @@ The easiest way to get started in DX is to **drag and drop** a data file directl
 
 ### Design From File
 
-To begin to better understand the designer workspace, the same design can be created before processing using the **"Design from File"** button, located along the top ribbon in DX Designer. To navigate back to the designer from the viewer workspace, click the tab on the far left of the window. Click the "Design from File" button, navigate to a file in the file browser, and then select the file. DX will automatically generate the best design to view the file that that can now be edited for further analysis.
+To begin to better understand the designer workspace, the same design can be created before processing using the **"Design from File"** button, located along the top ribbon in DX Designer. To navigate back to the designer from the viewer workspace, click the tab on the far left of the window. Click the "Design from File" button, navigate to a file in the file browser, and then select the file. DX will automatically generate the best design to view the file that can now be edited for further analysis.
 
 ![DesignFromFileDesign](images/quickstart/DesignFromFileDesign.png)
 

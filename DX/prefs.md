@@ -26,8 +26,8 @@
 ![prefs2](sam/prefs2.png)
 
 - **DX_VERBOSE**: Specifies the path of the DX log file, if set DX will verbosely log to the file specified.
-- **DX_MMAP_PATH**: Location where DX will store temporary memory mapped files.
-- **DX_MMAP_SIZE**: Size of memory mapped files
+- **DX_MMAP_PATH**: Location where DX stores temporary working files for fast processing of large datasets.
+- **DX_MMAP_SIZE**: Maximum size of temporary working files.
 - **DX_PLUGIN_PATH**: Alternative path DX will search for plugins.
 
 ## Third Party

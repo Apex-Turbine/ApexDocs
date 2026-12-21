@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16546,7 +16486,7 @@
 <p><strong>DXNet-Rx</strong> automatically monitors channel and modal limits published by <strong>APEX DX+</strong> systems:</p>
 <p><img alt="DXNet-Rx Global Limits Cache Inspector Modal" src="images/dxnetrx-limits.png" /></p>
 <ul>
-<li><strong>Automatic Subscription</strong>: Connects to <code>aggregate_limit_status</code> and <code>modal_limit_status</code> publisher streams, reads per-packet 2-byte limit header flags, and evaluates configured stream range limits (<code>min</code>, <code>max</code>, <code>warn</code>, <code>alert</code>).</li>
+<li><strong>Automatic Monitoring</strong>: Automatically tracks channel and modal limit status updates published by <strong>APEX DX+</strong> and evaluates configured stream range limits (<code>min</code>, <code>max</code>, <code>warn</code>, <code>alert</code>).</li>
 <li><strong>Color Coding</strong>:<ul>
 <li><strong>Green (<code>OK</code> / <code>GOOD</code>)</strong>: Within nominal bounds.</li>
 <li><strong>Amber (<code>WARN</code>)</strong>: Warning threshold exceeded.</li>
@@ -16560,7 +16500,7 @@
 </ul>
 </li>
 <li><strong>3-Second Peak-Hold Decay</strong>: Transient <code>WARN</code> and <code>ALERT</code> spikes hold visibly for <strong>3,000 ms</strong> before decaying back to nominal so brief excursions are never missed.</li>
-<li><strong>Limits Inspector</strong>: Click or tap the top-bar <strong>Global Limits Summary Pill</strong> at any time to inspect a live breakdown of every warned or alerted channel (<code>RangeState</code>, <code>ModalState</code>, <code>OverallState</code>, and active <code>Modes</code>).</li>
+<li><strong>Limits Inspector</strong>: Click or tap the top-bar <strong>Global Limits Summary Pill</strong> at any time to inspect a live breakdown of every warned or alerted channel (range status, modal status, overall status, and active modes).</li>
 </ul>
 <hr />
 <h2 id="2-visual-themes-workspace-persistence">2. Visual Themes &amp; Workspace Persistence<a class="headerlink" href="#2-visual-themes-workspace-persistence" title="Permanent link">&para;</a></h2>
@@ -16583,7 +16523,7 @@
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For security, <strong>connection passwords are never written to disk</strong>, and Android cloud auto-backup is disabled (<code>android:allowBackup="false"</code>). See the <strong><a href="../Release%20Policies/privacy-policy.html">Privacy Policy</a></strong> for full details.</p>
+<p>For security, <strong>connection passwords are never written to disk</strong>, and Android cloud auto-backup is disabled. See the <strong><a href="../Release%20Policies/privacy-policy.html">Privacy Policy</a></strong> for full details.</p>
 </div>
 <hr />
 <h2 id="3-network-wi-fi-firewall-checklist">3. Network, Wi-Fi &amp; Firewall Checklist<a class="headerlink" href="#3-network-wi-fi-firewall-checklist" title="Permanent link">&para;</a></h2>
@@ -16599,7 +16539,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>mDNS Service Discovery</strong></td>
-<td style="text-align: left;">UDP <code>5353</code> multicast <code>224.0.0.251</code></td>
+<td style="text-align: left;">UDP <code>5353</code> multicast <code>224.0.0.251</code> (<code>_dxnet._tcp.local</code>)</td>
 <td style="text-align: left;">Ensure Windows Firewall allows UDP <code>5353</code> and Wi-Fi access points do <strong>not</strong> enable AP/client isolation or multicast filtering</td>
 </tr>
 <tr>
@@ -16609,8 +16549,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet Streaming (<code>PUB</code>) Port</strong></td>
-<td style="text-align: left;">TCP <code>27126–27176</code> <em>(advertised by <code>PUB_INFO</code>)</em></td>
-<td style="text-align: left;">Ensure inbound TCP rules on the DX+ host permit the transmitter's <code>PUB</code> port</td>
+<td style="text-align: left;">TCP <code>27126–27176</code> <em>(dynamically advertised by host)</em></td>
+<td style="text-align: left;">Ensure inbound TCP rules on the DX+ host permit the transmitter's streaming port</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Routed / VPN Subnets</strong></td>

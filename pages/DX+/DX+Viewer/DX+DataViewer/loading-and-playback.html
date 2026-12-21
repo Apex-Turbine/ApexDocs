@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11303,10 +11243,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#database-adapters-file-connect" class="md-nav__link">
+  <a href="#database-readers-file-connect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Database Adapters (File → Connect)
+        Database Readers (File → Connect)
       
     </span>
   </a>
@@ -11314,10 +11254,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#file-adapters-file-connect" class="md-nav__link">
+  <a href="#file-readers-file-connect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File Adapters (File → Connect)
+        File Readers (File → Connect)
       
     </span>
   </a>
@@ -11358,10 +11298,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#playback-seek-time-sync" class="md-nav__link">
+  <a href="#playback-controls-timeline-time-sync" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Playback, Seek &amp; Time Sync
+        Playback Controls, Timeline &amp; Time Sync
       
     </span>
   </a>
@@ -11723,7 +11663,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16493,10 +16433,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#database-adapters-file-connect" class="md-nav__link">
+  <a href="#database-readers-file-connect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Database Adapters (File → Connect)
+        Database Readers (File → Connect)
       
     </span>
   </a>
@@ -16504,10 +16444,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#file-adapters-file-connect" class="md-nav__link">
+  <a href="#file-readers-file-connect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File Adapters (File → Connect)
+        File Readers (File → Connect)
       
     </span>
   </a>
@@ -16548,10 +16488,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#playback-seek-time-sync" class="md-nav__link">
+  <a href="#playback-controls-timeline-time-sync" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Playback, Seek &amp; Time Sync
+        Playback Controls, Timeline &amp; Time Sync
       
     </span>
   </a>
@@ -16582,34 +16522,34 @@
 <p><strong>DX+ Data Viewer</strong> connects to recorded telemetry sources dynamically via registered File and Database adapters in <strong>File → Connect</strong>.</p>
 <hr />
 <h2 id="supported-file-database-sources">Supported File &amp; Database Sources<a class="headerlink" href="#supported-file-database-sources" title="Permanent link">&para;</a></h2>
-<h3 id="database-adapters-file-connect">Database Adapters (<code>File → Connect</code>)<a class="headerlink" href="#database-adapters-file-connect" title="Permanent link">&para;</a></h3>
+<h3 id="database-readers-file-connect">Database Readers (<code>File → Connect</code>)<a class="headerlink" href="#database-readers-file-connect" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong><code>DXDBReader</code> <em>(<code>.dxdb</code> / <code>.dxdb.index</code>)</em></strong>: Opens single <code>.dxdb</code> recordings or multi-part sharded <strong><code>.dxdb.index</code></strong> archives seamlessly.</li>
-<li><strong><code>PostgreSQL</code> Reader</strong>: Connects to centralized enterprise PostgreSQL telemetry databases via server URI/credentials.</li>
+<li><strong>DXDB Reader <em>(<code>.dxdb</code> / <code>.dxdb.index</code>)</em></strong>: Opens single <code>.dxdb</code> recordings or multi-part sharded <strong><code>.dxdb.index</code></strong> archives seamlessly.</li>
+<li><strong>PostgreSQL Reader</strong>: Connects to centralized enterprise PostgreSQL telemetry databases via server address and credentials.</li>
 </ul>
-<h3 id="file-adapters-file-connect">File Adapters (<code>File → Connect</code>)<a class="headerlink" href="#file-adapters-file-connect" title="Permanent link">&para;</a></h3>
+<h3 id="file-readers-file-connect">File Readers (<code>File → Connect</code>)<a class="headerlink" href="#file-readers-file-connect" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong><code>RwxReader</code> <em>(APEX <code>.rwx</code> / <code>.pkx</code>)</em></strong>: Opens native APEX block-compressed waveform (<code>.rwx</code>) and peak (<code>.pkx</code>) recordings.</li>
-<li><strong><code>DatxReader</code> <em>(Dewesoft / DSPCon <code>.datx</code> / <code>.datx_index</code>)</em></strong>: Opens individual <code>.datx</code> files or multi-file <code>.datx_index</code> grouped test archives.</li>
-<li><strong><code>APEX-H5</code> <em>(HDF5 <code>.h5</code>)</em></strong>: Opens APEX HDF5 telemetry recordings.</li>
+<li><strong>APEX RWX Reader <em>(<code>.rwx</code> / <code>.pkx</code>)</em></strong>: Opens native APEX block-compressed waveform (<code>.rwx</code>) and peak (<code>.pkx</code>) recordings.</li>
+<li><strong>DATX Reader <em>(Dewesoft / DSPCon <code>.datx</code> / <code>.datx_index</code>)</em></strong>: Opens individual <code>.datx</code> files or multi-file <code>.datx_index</code> grouped test archives.</li>
+<li><strong>APEX-H5 <em>(HDF5 <code>.h5</code>)</em></strong>: Opens APEX HDF5 telemetry recordings.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>HDF5 Performance Recommendation:</strong> Because <code>.h5</code> files do not share DXDB's indexed relational query tables, opening many simultaneous plots from an <code>.h5</code> file can slow playback. When possible, record to or convert datasets into <strong>DXDB (<code>.dxdb</code>)</strong> or <strong>PostgreSQL</strong> for responsive multi-plot inspection.</p>
+<p><strong>HDF5 Performance Recommendation:</strong> Because <code>.h5</code> files are not indexed like DXDB databases, opening many simultaneous plots from an <code>.h5</code> file can slow playback. When possible, record to or convert datasets into <strong>DXDB (<code>.dxdb</code>)</strong> or <strong>PostgreSQL</strong> for responsive multi-plot inspection.</p>
 </div>
 <hr />
 <h2 id="opening-a-data-source-step-by-step">Opening a Data Source Step-by-Step<a class="headerlink" href="#opening-a-data-source-step-by-step" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Launch <strong>Start → APEX DX+ → DX+ Data Viewer</strong>.</li>
-<li>Click <strong>File → Connect</strong> and choose the reader adapter matching your file or database.</li>
+<li>Click <strong>File → Connect</strong> and choose the reader matching your file or database.</li>
 <li>In the <strong>Open Data Store</strong> dialog:<ul>
 <li>Enter the file path or database connection <strong>URI</strong>, or click <strong><code>...</code></strong> to browse local storage.</li>
 <li>For PostgreSQL connections, enter host, port (<code>5432</code>), username, password, and database name.</li>
 </ul>
 </li>
 <li>For databases, configure optional <strong>Data Store Options</strong>:<ul>
-<li><strong>Load Events</strong>: Loads discrete recorded event intervals (<code>APEX_DATAPOINT</code>) and metadata into the Viewer tree and Event Filter dialog (<code>PhoenixQueryDialog</code>).</li>
-<li><strong>Query Data Store</strong>: Restricts initial loading to a specific <strong>Start</strong> and <strong>End</strong> timestamp range (stored internally in nanosecond Unix epoch UTC).</li>
+<li><strong>Load Events</strong>: Loads discrete recorded event intervals and metadata into the Viewer tree and Event Filter dialog.</li>
+<li><strong>Query Data Store</strong>: Restricts initial loading to a specific <strong>Start</strong> and <strong>End</strong> date/time range (UTC/IRIG display).</li>
 </ul>
 </li>
 <li>Click <strong>Open</strong>. Loaded records, events, sources, and streams populate the left <strong>Signal Tree</strong>.</li>
@@ -16618,14 +16558,19 @@
 <h3 id="managing-open-stores">Managing Open Stores<a class="headerlink" href="#managing-open-stores" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong><code>File → Recent Stores</code></strong>: Reopen recently inspected files and databases directly.</li>
-<li><strong><code>File → Close</code></strong>: Select an active source handle to clear its pages cleanly, stop reader cursors, and release file locks.</li>
+<li><strong><code>File → Close</code></strong>: Select an active source handle to clear its pages cleanly, stop active playback, and release file locks.</li>
 </ul>
 <hr />
-<h2 id="playback-seek-time-sync">Playback, Seek &amp; Time Sync<a class="headerlink" href="#playback-seek-time-sync" title="Permanent link">&para;</a></h2>
+<h2 id="playback-controls-timeline-time-sync">Playback Controls, Timeline &amp; Time Sync<a class="headerlink" href="#playback-controls-timeline-time-sync" title="Permanent link">&para;</a></h2>
+<p>Once recorded plots are open, use the playback bar and <strong>Plot Tools</strong> ribbon to navigate through the recording:</p>
 <ul>
-<li><strong>Playback Controls &amp; Slider</strong>: Play forward at real-time or stepped rates, pause, single-step, or drag the playback slider to jump across the recording timeline. Forward micro-steps reuse prefetched row/file spans without redundant reads, while rewinding or jumping outside the active window seeks cleanly.</li>
+<li><strong>Play / Pause</strong>: Starts or pauses playback from the current cursor position. Forward playback reuses buffered spans so scrubbing and stepping feel responsive.</li>
+<li><strong>Stop / Reset</strong>: Halts playback and returns the cursor to the start of the active record or selected event interval.</li>
+<li><strong>Playback Speed</strong>: Step playback speed up or down (for example real-time <code>1x</code> or accelerated review rates) to scan long endurance runs quickly. <em>(Tip: On very large recordings with many open plots, avoid jumping straight to <code>Max</code> speed if playback lags — see <a href="../../release-notes/known-issues.html">Known Issues</a>.)</em></li>
+<li><strong>Timeline Slider &amp; Single-Step</strong>: Drag the horizontal playback slider to jump directly to any point in the recording, or single-step forward/backward block-by-block to inspect transient spikes closely. Rewinding or jumping outside the active window loads the target range cleanly.</li>
+<li><strong>Event Navigation</strong>: When <strong>Load Events</strong> was enabled on connect, select recorded events directly from the <strong>Signal Tree</strong> or Event Filter dialog to focus plots on specific steady-state, accel, decel, or transient intervals.</li>
 <li><strong>Time Sync (<code>Plots → Plot Tools → Time Sync</code>)</strong>: Synchronizes playback timestamps across multiple time-domain charts, spectrograms, and optional synchronized video plots on the active page.</li>
-<li><strong>Troubleshooting Slow Playback</strong>: Closing unused plots or switching high-density history displays to appropriate window durations improves playback fluidity across large multi-channel recordings.</li>
+<li><strong>Troubleshooting Slow Playback</strong>: Closing unused plots or reducing the visible window duration on high-density History plots improves playback fluidity across large multi-channel recordings.</li>
 </ul>
 
 

@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16518,7 +16458,7 @@
 <h2 id="apexlm-protocol-ports-licensing-modes">ApexLM Protocol, Ports &amp; Licensing Modes<a class="headerlink" href="#apexlm-protocol-ports-licensing-modes" title="Permanent link">&para;</a></h2>
 <p>See <a href="../../../License%20Manager/setup-and-server.html">Workstation &amp; Server Setup</a>, <a href="../../../License%20Manager/cli-reference.html">CLI Tools Reference</a>, and <a href="../../../License%20Manager/web-ui-and-reservations.html">Web UI &amp; Offline Reservations</a> for daemon administration.</p>
 <ul>
-<li><strong>Transport</strong>: ZeroMQ <strong>CurveZMQ</strong> encrypted client/server messaging with signed Format Version 2 JSON licenses stored in SQLite databases.</li>
+<li><strong>Transport</strong>: Local client/daemon licensing messaging on port <code>27884</code> (with floating server communication on ports <code>27885</code> / <code>27886</code>).</li>
 <li><strong>Deployment Modes</strong>: <code>LOCAL</code>, <code>PASSTHROUGH</code>, and floating <code>SERVER</code> (including offline reservations up to <strong>30 days</strong> via the <strong>Reserve</strong> tab).</li>
 <li><strong>Network Ports</strong>:</li>
 </ul>
@@ -16534,7 +16474,7 @@
 <tr>
 <td><code>27884</code></td>
 <td><code>APEXLM_PORT</code></td>
-<td>Local ApexLM CurveZMQ client handshake (<code>PhoenixLic::connect</code>)</td>
+<td>Local ApexLM client handshake (<code>PhoenixLic::connect</code>)</td>
 </tr>
 <tr>
 <td><code>27885</code></td>
@@ -16583,7 +16523,7 @@
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="mi">0</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="p">);</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="c1">// 2. Connect over CurveZMQ to ApexLM (port 27884)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="c1">// 2. Connect to ApexLM (port 27884)</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">lic</span><span class="p">.</span><span class="n">connect</span><span class="p">(</span><span class="n">err</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;ApexLM connect failed: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>

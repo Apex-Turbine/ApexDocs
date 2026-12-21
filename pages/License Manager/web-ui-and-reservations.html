@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -12255,10 +12195,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#loopback-security-model" class="md-nav__link">
+  <a href="#local-only-security-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Loopback Security Model
+        Local-Only Security Model
       
     </span>
   </a>
@@ -16605,10 +16545,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#loopback-security-model" class="md-nav__link">
+  <a href="#local-only-security-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Loopback Security Model
+        Local-Only Security Model
       
     </span>
   </a>
@@ -16785,7 +16725,7 @@
 
 
 <h1 id="web-admin-ui-configuration-reservation-system">Web Admin UI, Configuration &amp; Reservation System<a class="headerlink" href="#web-admin-ui-configuration-reservation-system" title="Permanent link">&para;</a></h1>
-<p>Both <strong>APEX LM Daemon</strong> and <strong>APEX LM Server Daemon</strong> host an embedded, loopback-only <strong>Web Administration UI</strong> for zero-install browser management, configuration, live seat monitoring, offline license reservations, log inspection, and compliance auditing.</p>
+<p>Both <strong>APEX LM Daemon</strong> and <strong>APEX LM Server Daemon</strong> host an embedded, local-only <strong>Web Administration UI</strong> for zero-install browser management, configuration, live seat monitoring, offline license reservations, log inspection, and compliance auditing.</p>
 <hr />
 <h2 id="1-accessing-securing-the-web-admin-ui">1. Accessing &amp; Securing the Web Admin UI<a class="headerlink" href="#1-accessing-securing-the-web-admin-ui" title="Permanent link">&para;</a></h2>
 <h3 id="opening-the-web-ui">Opening the Web UI<a class="headerlink" href="#opening-the-web-ui" title="Permanent link">&para;</a></h3>
@@ -16793,7 +16733,7 @@
 <li><strong>Workstation Daemon (Default <code>http://127.0.0.1:27887/</code>)</strong>:<ul>
 <li>Right-click <strong>ApexLM Tray</strong> -&gt; <strong>Open Configuration</strong> (or run <code>ApexLM_Tray.exe --open-browser</code>),</li>
 <li>Click <strong>Configure</strong> on the Splash/About dialog of an <strong>APEX</strong> application (<code>DS</code>, <code>DR</code>, <code>DX+</code>, etc.), or</li>
-<li>Navigate directly in a browser on the local host to <code>http://127.0.0.1:27887/</code> <em>(aliases <code>/index.html</code> and <code>/api/v1/ui</code> are also served)</em>.</li>
+<li>Navigate directly in a browser on the local host to <code>http://127.0.0.1:27887/</code>.</li>
 </ul>
 </li>
 <li><strong>Central License Server Daemon (Default <code>http://127.0.0.1:27888/</code>)</strong>:<ul>
@@ -16805,12 +16745,12 @@
 </ul>
 </li>
 </ul>
-<h3 id="loopback-security-model">Loopback Security Model<a class="headerlink" href="#loopback-security-model" title="Permanent link">&para;</a></h3>
+<h3 id="local-only-security-model">Local-Only Security Model<a class="headerlink" href="#local-only-security-model" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Loopback Binding Only</strong>: The HTTP server strictly binds <code>127.0.0.1</code> (<code>APEXLM_MANAGEMENT_PORT</code> / <code>APEXLM_SERVER_MANAGEMENT_PORT</code>). Any off-box direct HTTP attempt is refused at the socket layer.</li>
-<li><strong>Anti-Rebinding &amp; Framing Protection</strong>: Requests with a non-loopback <code>Host</code> header (<code>127.0.0.1</code>, <code>localhost</code>, <code>::1</code>, <code>[::1]</code>) or cross-origin <code>Origin</code> header are rejected with <strong>HTTP <code>403</code></strong>. No CORS headers are emitted and <code>X-Frame-Options: DENY</code> / <code>frame-ancestors 'none'</code> prevent clickjacking.</li>
-<li><strong>No Separate Login Cookie</strong>: Reachability on loopback authorizes workstation administration (no bearer token, session cookie, or password prompt).</li>
-<li><strong>Action Allow-List</strong>: Over HTTP, administrators can inspect state, update configuration, install licenses, and manage reservations, while application checkout/checkin operations remain exclusively on the authenticated CurveZMQ licensing channel (<code>27884</code> / <code>27885</code>). The UI auto-refreshes every <strong>30 seconds</strong>, when clicking <strong>Refresh</strong>, or upon window focus.</li>
+<li><strong>Local Access Only</strong>: The administration interface listens strictly on <code>127.0.0.1</code> (<code>APEXLM_MANAGEMENT_PORT</code> / <code>APEXLM_SERVER_MANAGEMENT_PORT</code>). Off-box direct browser requests are refused.</li>
+<li><strong>Browser Isolation</strong>: Cross-origin and external browser requests are blocked automatically so the administration interface can only be used locally on the machine and cannot be embedded in external web pages.</li>
+<li><strong>No Separate Login Cookie</strong>: Reachability on the local machine authorizes workstation administration (no bearer token, session cookie, or password prompt).</li>
+<li><strong>Separated Checkout Channel</strong>: Over the Web Admin UI, administrators can inspect state, update configuration, install licenses, and manage reservations, while application license checkout and check-in operations occur exclusively over the dedicated local/server licensing ports (<code>27884</code> / <code>27885</code>). The UI auto-refreshes every <strong>30 seconds</strong>, when clicking <strong>Refresh</strong>, or upon window focus.</li>
 </ul>
 <hr />
 <h2 id="2-tab-by-tab-interface-walkthrough">2. Tab-by-Tab Interface Walkthrough<a class="headerlink" href="#2-tab-by-tab-interface-walkthrough" title="Permanent link">&para;</a></h2>
@@ -16821,27 +16761,27 @@
 <li>Shows operating state (<code>LOCAL</code>, <code>PASSTHROUGH</code> green when server reachable, <code>PASSTHROUGH (Offline Reservation)</code> amber warning when server is offline with active local reservations, <code>PASSTHROUGH (Offline)</code> red when server is unreachable with no active reservations, or <code>SERVER</code>).</li>
 </ul>
 </li>
-<li><strong>Service Card</strong>: Running status, active <code>server_mode</code>, ZeroMQ <code>licensing_port</code> (<code>27884</code>/<code>27885</code>), <code>bind_address</code>, <code>license_loaded</code>, <code>signature_verified</code>, <code>expiry</code>, and <code>passthru_online</code> state.</li>
-<li><strong>License Card</strong>: Loaded licensee <code>username</code>, <code>company</code>, <code>license_date</code>, <code>expiration_date</code> (<code>Perpetual</code> if null), and <code>license_id</code>.</li>
-<li><strong>Host Card &amp; License Requests</strong>: Displays the machine <strong><code>Host ID</code></strong> MAC address and service <code>build_date</code>. Click <strong>Download license request</strong> (<code>GET /api/v1/license-request</code>) to export <code>license-request.json</code> containing the host's hardware fingerprint for submitting a node-locked or server license request to <strong>APEX</strong>.</li>
+<li><strong>Service Card</strong>: Displays running status, active operating mode, licensing port (<code>27884</code>/<code>27885</code>), bind address, license status, expiration summary, and server connectivity state.</li>
+<li><strong>License Card</strong>: Loaded licensee name, organization, issue date, expiration date (<code>Perpetual</code> if non-expiring), and license identifier.</li>
+<li><strong>Host Card &amp; License Requests</strong>: Displays the machine <strong><code>Host ID</code></strong> and service build date. Click <strong>Download license request</strong> to export <code>license-request.json</code> containing the host's hardware fingerprint for submitting a node-locked or server license request via the <strong><a href="https://users.apexturbine.com/">APEX User Portal</a></strong>.</li>
 </ul>
 <h3 id="usage-tab-usage"><code>Usage</code> Tab (<code>#usage</code>)<a class="headerlink" href="#usage-tab-usage" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Reserved / Borrowed Entitlements Card</strong> <em>(shown automatically whenever offline reservations exist)</em>: Table listing <code>Application</code>, <code>Feature</code>, <code>Borrowed</code> ceiling, <code>In Use</code>, and remaining <code>Available</code> offline seats.</li>
-<li><strong>Feature usage Card</strong>: Live sorted table across every licensed application and hardware pool displaying <code>Application</code>, <code>Feature</code> <em>(including <code>Hardware: &lt;vendor&gt;</code> entries)</em>, <code>Total</code> (<code>Unlimited</code> when <code>-1</code>), <code>In Use</code>, and <code>Available</code> counts.</li>
+<li><strong>Feature usage Card</strong>: Live sorted table across every licensed application and hardware pool displaying <code>Application</code>, <code>Feature</code> <em>(including <code>Hardware: &lt;vendor&gt;</code> entries)</em>, <code>Total</code> (<code>Unlimited</code> when uncounted), <code>In Use</code>, and <code>Available</code> counts.</li>
 </ul>
 <h3 id="clients-tab-clients"><code>Clients</code> Tab (<code>#clients</code>)<a class="headerlink" href="#clients-tab-clients" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Lists every currently connected local application or downstream workstation proxy daemon (<code>PASSTHROUGH</code> peer), displaying registered <code>app_name</code>, version, <code>instance_id</code>, connection ID, source IP, and heartbeat timestamps.</li>
+<li>Lists every currently connected local application or downstream workstation proxy daemon (<code>PASSTHROUGH</code> peer), displaying registered application name, version, instance identifier, connection ID, source IP, and heartbeat timestamps.</li>
 </ul>
 <h3 id="reserve-tab-borrow"><code>Reserve</code> Tab (<code>#borrow</code>)<a class="headerlink" href="#reserve-tab-borrow" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Interactive <strong>Offline License Reservation</strong> workspace for workstations in <strong><code>PASSTHROUGH</code></strong> mode <em>(covered in detail in <a href="#4-offline-reservation-system-reserve-tab">Section 4</a> below)</em>.</li>
 </ul>
 <h3 id="configuration-tab-config"><code>Configuration</code> Tab (<code>#config</code>)<a class="headerlink" href="#configuration-tab-config" title="Permanent link">&para;</a></h3>
-<p>Form fields are dynamically generated from <code>GET /api/v1/config/schema</code> so only settings honored by the running daemon mode appear:</p>
+<p>Form fields dynamically adapt to show only settings supported by the running daemon mode:</p>
 <ul>
-<li><strong>Settings Card</strong> <em>(only modified values are saved via <code>PUT /api/v1/config</code>; <strong>Revert</strong> discards unsaved edits)</em>:<ul>
+<li><strong>Settings Card</strong> <em>(saves only modified fields; <strong>Revert</strong> discards unsaved edits)</em>:<ul>
 <li><em>Workstation Daemon (<code>ApexLM_Service</code>)</em>:<ul>
 <li><strong><code>SERVER_MODE</code></strong> <em>(Service mode)</em>: <strong><code>Local</code></strong> <em>(local file)</em> or <strong><code>Passthrough</code></strong> <em>(forwards checkouts to central server and enables reservations)</em>.</li>
 <li><strong><code>PT_HOST</code></strong> <em>(License server host)</em> &amp; <strong><code>PT_PORT</code></strong> <em>(License server port, default <code>27885</code>)</em> <em>(shown when <code>Passthrough</code> is selected)</em>.</li>
@@ -16855,27 +16795,27 @@
 </ul>
 </li>
 <li><strong>Other settings Card</strong>: Read-only environment and discovery settings managed by the daemon.</li>
-<li><strong>Control Card</strong>: Click <strong>Restart service</strong> (<code>POST /api/v1/service/restart</code>) to schedule a clean in-place restart after modifying <strong><code>SERVER_MODE</code></strong>, <strong><code>PT_HOST</code></strong>, or <strong><code>PT_PORT</code></strong>.</li>
-<li><strong>Install license Card</strong>: Click <strong>Browse license file...</strong> (supporting <code>.json</code>, <code>.lic</code>, <code>.txt</code>), drag and drop a signed license file into the text box, or paste license JSON directly, then click <strong>Install</strong>.</li>
+<li><strong>Control Card</strong>: Click <strong>Restart service</strong> to schedule a clean in-place restart after modifying <strong><code>SERVER_MODE</code></strong>, <strong><code>PT_HOST</code></strong>, or <strong><code>PT_PORT</code></strong>.</li>
+<li><strong>Install license Card</strong>: Click <strong>Browse license file...</strong> (supporting <code>.json</code>, <code>.lic</code>, <code>.txt</code>), drag and drop an issued license file into the text box, or paste the license file contents directly, then click <strong>Install</strong>.</li>
 </ul>
 <h3 id="records-tab-records"><code>Records</code> Tab (<code>#records</code>)<a class="headerlink" href="#records-tab-records" title="Permanent link">&para;</a></h3>
 <p>Full entitlement breakdown grouped by licensed application:</p>
 <ul>
 <li><strong><code>Application</code> &amp; <code>Max Allowed Version</code> (<code>YYYY.MM</code>)</strong> pill.</li>
-<li><strong>Features &amp; Allowed Counts</strong>: Feature name, description, allowed count (<code>Unlimited</code> if <code>-1</code>), and policy (<code>Standard</code> vs. <code>Accrual</code>).</li>
+<li><strong>Features &amp; Allowed Counts</strong>: Feature name, description, allowed count (<code>Unlimited</code> if uncounted), and policy (<code>Standard</code> vs. <code>Accrual</code>).</li>
 <li><strong>Token Pools</strong>: Pool name, total token balance pill, and governed features table showing per-feature <strong>Token Cost</strong> and <strong>Policy</strong>.</li>
 <li><strong>Hardware Items</strong>: Hardware vendor, license type (<code>hardware-id</code> vs. counted pool), max/used/available counts, and list of permitted <strong>Allowed Hardware IDs (Serials)</strong>.</li>
 <li><strong>Included Features</strong>: Green status badges for bundled zero-cost included features.</li>
 </ul>
 <h3 id="log-tab-logs-audit-tab-audit"><code>Log</code> Tab (<code>#logs</code>) &amp; <code>Audit</code> Tab (<code>#audit</code>)<a class="headerlink" href="#log-tab-logs-audit-tab-audit" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Service log Card</strong>: Toggle <strong>Follow</strong> to stream live daemon logs during refreshes, or <strong>Load</strong>, <strong>Download</strong> (<code>apexlm-log.txt</code>), and <strong>Clear</strong> logs (<code>DELETE /api/v1/logs</code>).</li>
+<li><strong>Service log Card</strong>: Toggle <strong>Follow</strong> to stream live daemon logs during refreshes, or <strong>Load</strong>, <strong>Download</strong> (<code>apexlm-log.txt</code>), and <strong>Clear</strong> logs.</li>
 <li><strong>Crash Diagnostic Dump (<code>apexlm.crash.dmp</code>) Card</strong>: <strong>Load Crash Dump</strong>, <strong>Download</strong> (<code>apexlm.crash.dmp</code>), or <strong>Clear</strong> crash diagnostics captured after unexpected termination.</li>
-<li><strong>Audit Tab</strong>: Chronological compliance audit table (<code>audit_log</code>, up to <code>100</code> most recent mutating API calls, license installs, checkouts, and reservation events).</li>
+<li><strong>Audit Tab</strong>: Chronological compliance audit table (up to <code>100</code> most recent administrative actions, license installs, checkouts, and reservation events).</li>
 </ul>
 <hr />
 <h2 id="3-loopback-http-management-api-reference">3. Loopback HTTP Management API Reference<a class="headerlink" href="#3-loopback-http-management-api-reference" title="Permanent link">&para;</a></h2>
-<p>Automation tooling on the local machine can also query or script management actions directly against the daemon's <code>http://127.0.0.1:27887/api/v1</code> (workstation) or <code>http://127.0.0.1:27888/api/v1</code> (server) endpoints:</p>
+<p>Local automation tooling on the same host can query or script management actions against <code>http://127.0.0.1:27887/api/v1</code> (workstation) or <code>http://127.0.0.1:27888/api/v1</code> (server):</p>
 <table>
 <thead>
 <tr>
@@ -16886,11 +16826,6 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>GET /</code>, <code>/index.html</code>, <code>/api/v1/ui</code></td>
-<td style="text-align: left;">UI</td>
-<td style="text-align: left;">Serves the embedded Web Admin UI HTML page.</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>GET /api/v1/health</code></td>
 <td style="text-align: left;">Health</td>
 <td style="text-align: left;">Liveness &amp; API version check.</td>
@@ -16898,7 +16833,7 @@
 <tr>
 <td style="text-align: left;"><code>GET /api/v1/status</code>, <code>/license</code>, <code>/usage</code>, <code>/connections</code>, <code>/records</code>, <code>/hostid</code>, <code>/buildinfo</code>, <code>/license-request</code></td>
 <td style="text-align: left;">Read</td>
-<td style="text-align: left;">Runtime status, license document summary, seat usage, connected clients, full records, host ID, build date, and downloadable request payload.</td>
+<td style="text-align: left;">Runtime status, license summary, seat usage, connected clients, full records, host ID, build date, and downloadable request payload.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>GET /api/v1/config</code>, <code>/config/schema</code></td>
@@ -16913,17 +16848,17 @@
 <tr>
 <td style="text-align: left;"><code>POST /api/v1/license</code></td>
 <td style="text-align: left;">Write</td>
-<td style="text-align: left;">Validate &amp; hot-install Format v2 license text.</td>
+<td style="text-align: left;">Validate &amp; hot-install an <strong>APEX License Manager</strong> license file.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>GET /api/v1/borrows</code>, <code>/borrows/available</code></td>
 <td style="text-align: left;">Reserve</td>
-<td style="text-align: left;">List active workstation grants/reservations and query reservable server features/hardware.</td>
+<td style="text-align: left;">List active workstation reservations and query reservable server features/hardware.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST /api/v1/borrows</code>, <code>/borrows/return</code></td>
 <td style="text-align: left;">Reserve</td>
-<td style="text-align: left;">Create a new 1–30 day offline reservation (<code>{features, expires}</code>) or return an active reservation early (<code>{borrow_id}</code>).</td>
+<td style="text-align: left;">Create a new 1–30 day offline reservation or return an active reservation early.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST /api/v1/service/restart</code></td>
@@ -16939,7 +16874,7 @@
 </table>
 <hr />
 <h2 id="4-offline-reservation-system-reserve-tab">4. Offline Reservation System (<code>Reserve</code> Tab)<a class="headerlink" href="#4-offline-reservation-system-reserve-tab" title="Permanent link">&para;</a></h2>
-<p>The reservation system allows engineers to check out a temporary, cryptographically authenticated allotment of floating features, shared token pools, and hardware serials onto a field workstation or test-cell laptop for up to <strong>30 days</strong> (<code>MAX_BORROW_DAYS = 30</code>).</p>
+<p>The reservation system allows engineers to check out a temporary allotment of floating features, shared token pools, and hardware serials onto a field workstation or test-cell laptop for up to <strong>30 days</strong>.</p>
 <pre class="mermaid"><code>sequenceDiagram
     autonumber
     participant Admin as "Web Admin UI (:27887)"
@@ -16948,27 +16883,27 @@
     participant App as "APEX Application"
 
     Admin-&gt;&gt;Local: "Select features/hardware + Return date (&lt;= 30 days)"
-    Local-&gt;&gt;Server: "Request signed reservation grant over CurveZMQ"
-    Server-&gt;&gt;Server: "Deduct seats from floating pool (borrow_leases)"
-    Server--&gt;&gt;Local: "Issue cryptographically bound grant"
-    Local-&gt;&gt;Local: "Persist durable grant in apexlm.db (borrow_grants)"
+    Local-&gt;&gt;Server: "Request offline reservation"
+    Server-&gt;&gt;Server: "Deduct seats from shared floating pool"
+    Server--&gt;&gt;Local: "Issue temporary reservation"
+    Local-&gt;&gt;Local: "Save reservation locally"
     Admin--&gt;&gt;Admin: "Display in Reserved licenses table"
 
     Note over Local,Server: "Workstation disconnects from LAN / VPN"
     App-&gt;&gt;Local: "Checkout feature / hardware (127.0.0.1:27884)"
     Local-&gt;&gt;Local: "Auto-failover to PASSTHROUGH (Offline Reservation)"
-    Local--&gt;&gt;App: "Granted immediately from local durable grant"
+    Local--&gt;&gt;App: "Granted immediately from local reservation"
 
     Note over Local,Server: "Workstation reconnects or Return by date arrives"
     Admin-&gt;&gt;Local: "Click Return (or automatic expiry on server &amp; client)"
-    Local-&gt;&gt;Server: "Release borrow_leases back into shared floating pool"</code></pre>
+    Local-&gt;&gt;Server: "Release seats back into shared floating pool"</code></pre>
 <h3 id="step-by-step-reserving-licenses">Step-by-Step: Reserving Licenses<a class="headerlink" href="#step-by-step-reserving-licenses" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Verify Prerequisites</strong>: Your local <strong>APEX LM Daemon</strong> must be in <strong><code>PASSTHROUGH</code></strong> mode and online with your central <strong>APEX LM Server Daemon</strong> <em>(the server daemon itself lends licenses and cannot borrow)</em>.</li>
 <li>Open <strong><code>http://127.0.0.1:27887/#borrow</code></strong> (the <strong>Reserve</strong> tab).</li>
 <li><strong>Select Features &amp; Token Counts</strong>:<ul>
 <li>Check each needed application feature under <strong>Features</strong> and enter the seat <strong>Count</strong>.</li>
-<li><strong>Token Pool Behavior</strong>: When you reserve tokens or token-backed capabilities from a pool (such as <code>ANALYSIS</code>), the server copies the token pool definition and all governed feature multipliers (<code>cost</code> and <code>accrual</code>) into your local cryptographically bound reservation grant, allowing token-backed analytics apps (<code>APEX DX</code>, <code>DX+</code>, <code>GageMap</code>) to check out features identically offline.</li>
+<li><strong>Token Pool Behavior</strong>: When you reserve tokens or token-backed capabilities from a pool (such as <code>ANALYSIS</code>), the reservation carries the token pool balance and governed feature rules onto your workstation, allowing token-backed analytics apps (<code>APEX DX</code>, <code>DX+</code>, <code>GageMap</code>) to check out features identically offline.</li>
 </ul>
 </li>
 <li><strong>Select Hardware Vendors</strong>:<ul>
@@ -16984,16 +16919,16 @@
 </ol>
 <h3 id="runtime-failover-persistence-returning-reservations">Runtime Failover, Persistence &amp; Returning Reservations<a class="headerlink" href="#runtime-failover-persistence-returning-reservations" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Zero Client Code Changes</strong>: <strong>APEX</strong> applications continue connecting normally to <code>127.0.0.1:27884</code>. While online, checkouts proxy through to the server as usual; as soon as the central server becomes unreachable, the local daemon automatically switches into <strong><code>PASSTHROUGH (Offline Reservation)</code></strong> mode, shows an amber status banner in the Web UI, and serves checkouts immediately from <code>borrow_grants</code> in SQLite without waiting for network timeouts.</li>
-<li><strong>Survives Reboots</strong>: Unlike transient live checkouts, active reservations are stored in <code>borrow_grants</code> (workstation) and <code>borrow_leases</code> (server) and survive OS restarts on both hosts.</li>
+<li><strong>Zero Client Code Changes</strong>: <strong>APEX</strong> applications continue connecting normally to <code>127.0.0.1:27884</code>. While online, checkouts proxy through to the server as usual; as soon as the central server becomes unreachable, the local daemon automatically switches into <strong><code>PASSTHROUGH (Offline Reservation)</code></strong> mode, shows an amber status banner in the Web UI, and serves checkouts immediately from local reservations without waiting for network timeouts.</li>
+<li><strong>Survives Reboots</strong>: Unlike transient live checkouts, active reservations are stored persistently on both the workstation and server and survive OS restarts.</li>
 <li><strong>Preventing Stranded Server Seats</strong>: While a reservation is active, the central server deducts those seats from its floating pool (<code>Available</code> drops accordingly) so other users cannot over-subscribe them.</li>
 <li><strong>Returning Early vs. Auto-Expiration</strong>:<ul>
 <li><strong>Early Return</strong>: Reconnect to the corporate network/VPN, open <strong>Reserve</strong>, and click <strong>Return</strong> next to the active entry in <strong>Reserved licenses</strong> <em>(prompts for confirmation)</em> to release seats back into the central pool immediately.</li>
-<li><strong>Automatic Expiry</strong>: Both the local grant and the server's <code>borrow_lease</code> automatically expire at the end of the <strong>Return by</strong> date — even if a field laptop is never reconnected or is decommissioned — preventing permanently stranded seats.</li>
+<li><strong>Automatic Expiry</strong>: Both the workstation reservation and the server pool hold automatically expire at the end of the <strong>Return by</strong> date — even if a field laptop is never reconnected or is decommissioned — preventing permanently stranded seats.</li>
 </ul>
 </li>
 </ul>
-<p>See also: <a href="index.html">Overview &amp; Format v2 Architecture</a> · <a href="setup-and-server.html">Workstation &amp; Server Setup</a> · <a href="cli-reference.html">CLI Tools Reference</a></p>
+<p>See also: <a href="index.html">License Manager Overview</a> · <a href="setup-and-server.html">Workstation &amp; Server Setup</a> · <a href="cli-reference.html">CLI Tools Reference</a></p>
 
 
 

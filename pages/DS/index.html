@@ -5075,7 +5075,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7229,7 +7229,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7257,7 +7257,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8090,7 +8090,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11594,7 +11534,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16447,7 +16387,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>APEX DM</strong></td>
-<td style="text-align: left;">Distributed cluster manager, batch automation controller (<code>DM-cmd</code>, <code>DM-api</code>), and <code>DSAPI</code> command-line utilities (<code>dsdiscoverapp</code>, <code>dscalapp</code>, <code>dsrecordapp</code>, <code>dscontrolapp</code>).</td>
+<td style="text-align: left;">Distributed cluster manager, batch automation controller (<code>DM-cmd</code>), and command-line utilities (<code>dsdiscoverapp</code>, <code>dscalapp</code>, <code>dsrecordapp</code>, <code>dscontrolapp</code>).</td>
 <td style="text-align: left;"><a href="DM/index.html">APEX Data Manager</a></td>
 </tr>
 <tr>
@@ -16457,7 +16397,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Device Drivers</strong></td>
-<td style="text-align: left;">Modular <code>drv-*</code> acquisition plugin architecture, <code>ProxyDev</code> 32/64-bit IPC bridge, and per-vendor hardware manuals.</td>
+<td style="text-align: left;">Vendor hardware support, local and remote chassis deployment, and per-vendor channel licensing guides.</td>
 <td style="text-align: left;"><a href="Drivers/index.html">Hardware Device Drivers</a></td>
 </tr>
 </tbody>
@@ -16469,9 +16409,9 @@
 </div>
 <h2 id="system-architecture">System Architecture<a class="headerlink" href="#system-architecture" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
-    HW["Acquisition Hardware (NI, VTI, GS, HGL, Telemetry, Scanners)"] --&gt; DRV["Device Drivers (drv-*.dll / .so &amp; ProxyDev)"]
+    HW["Acquisition Hardware (NI, VTI, GS, HGL, Telemetry, Scanners)"] --&gt; DRV["Hardware Device Drivers"]
     DRV --&gt; DS["APEX DS Acquisition Server"]
-    DS &lt;--&gt; DM["DM Cluster Control (DM-cmd / DSAPI)"]
+    DS &lt;--&gt; DM["DM Cluster Control (DM-cmd)"]
     DS &lt;--&gt; DR["APEX DR Remote UI"]
     DS --&gt; NET["Network Stream Clients"]
     DS --&gt; STORE[("Data Storage (.rwx, .rwz, .pkx, .datx, .raw, .pks)")]
@@ -16479,8 +16419,8 @@
     STORE --&gt; DO
     STORE --&gt; DX["APEX DX / DX+ &amp; APEX DV Analysis"]</code></pre>
 <ul>
-<li><strong>Acquisition Layer (<a href="Drivers/index.html">Drivers</a>):</strong> DS dynamically loads vendor <code>PluginDev</code> modules (<code>drv-*.dll</code> / <code>drv-*.so</code>). Legacy 32-bit vendor SDKs and isolated chassis servers run out-of-process through <code>ProxyDev</code> (<code>srv-*</code>) over shared-memory FIFOs or TCP (<code>daqproxy</code> port <code>18400</code>).</li>
-<li><strong>Control &amp; Remote Display (<a href="DM/index.html">DM</a> &amp; <a href="DR/index.html">DR</a>):</strong> Clients discover DS instances via UDP/TCP (<code>10995</code>–<code>11004</code>), subscribe to raw/peak telemetry, or orchestrate synchronized multi-node <code>N:M</code> clusters.</li>
+<li><strong>Acquisition Layer (<a href="Drivers/index.html">Drivers</a>):</strong> DS connects to supported acquisition hardware through vendor device drivers. Legacy 32-bit vendor SDKs and remote chassis controllers are supported seamlessly as local or remote acquisition hosts (using TCP port <code>18400</code> for remote chassis streaming).</li>
+<li><strong>Control &amp; Remote Display (<a href="DM/index.html">DM</a> &amp; <a href="DR/index.html">DR</a>):</strong> Clients discover DS instances via UDP/TCP (<code>10995</code>–<code>11004</code>), subscribe to live telemetry, or orchestrate synchronized multi-node <code>N:M</code> clusters.</li>
 <li><strong>Analog Output &amp; Post-Processing (<a href="DO/index.html">DO</a> &amp; <a href="../DX/index.html">DX</a>):</strong> Recorded runs and live DS streams drive precision DAC hardware via <strong>DO</strong> or feed offline engineering toolkits in <strong>APEX DX / DX+</strong>.</li>
 </ul>
 <h2 id="data-file-formats">Data File Formats<a class="headerlink" href="#data-file-formats" title="Permanent link">&para;</a></h2>
@@ -16501,32 +16441,32 @@
 <tr>
 <td style="text-align: left;"><strong>APEX 3.0 Raw</strong></td>
 <td style="text-align: left;"><code>.rwx</code></td>
-<td style="text-align: left;">512-byte header, full DS setup/DP text, raw time-series packets (<code>0xbaf1</code>–<code>0xbaf3</code>), tachometer (<code>0xbaf6</code>), low-speed parameters (<code>0xbaf7</code>), optional seek index.</td>
-<td style="text-align: left;">Written by <code>DS</code> / <code>SR</code>; read by <code>DO</code>, <code>DV</code>, <code>DX</code>, <code>DX+</code>, <code>DSAPI</code>, <code>datafile</code></td>
+<td style="text-align: left;">Header, full DS setup and metadata, raw time-series waveforms, tachometer pulses, low-speed parameters, and optional seek index.</td>
+<td style="text-align: left;">Written by <code>DS</code> / <code>SR</code>; read by <code>DO</code>, <code>DV</code>, <code>DX</code>, <code>DX+</code>, <code>datafile</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>APEX 3.0 Compressed Raw</strong></td>
 <td style="text-align: left;"><code>.rwz</code></td>
-<td style="text-align: left;">Compressed variant of <code>.rwx</code> (requires <code>RWX_COMPRESSION</code> license flag).</td>
+<td style="text-align: left;">Compressed variant of <code>.rwx</code> (requires <code>RWX_COMPRESSION</code> license option).</td>
 <td style="text-align: left;">Written by <code>DS</code>; read by <code>DO</code>, <code>DV</code>, <code>DX</code>, <code>DX+</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>APEX 3.0 Processed / Peak</strong></td>
 <td style="text-align: left;"><code>.pkx</code></td>
-<td style="text-align: left;">Setup metadata, block peak/RMS statistics (<code>0xbaf6</code>), decimated time (<code>0xbaf4</code>), magnitude (<code>0xbaf5</code>), and FFT (<code>0xbaf8</code>) data.</td>
-<td style="text-align: left;">Written by <code>DS</code>; read by <code>DV</code>, <code>DX</code>, <code>DX+</code>, <code>DSAPI</code></td>
+<td style="text-align: left;">Setup metadata, block peak/RMS statistics, decimated time data, magnitude spectra, and FFT data.</td>
+<td style="text-align: left;">Written by <code>DS</code>; read by <code>DV</code>, <code>DX</code>, <code>DX+</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Legacy EDAS Raw</strong></td>
+<td style="text-align: left;"><strong>Legacy Raw</strong></td>
 <td style="text-align: left;"><code>.raw</code></td>
-<td style="text-align: left;">Legacy APEX/EDAS 2.x unindexed binary raw time-domain format.</td>
-<td style="text-align: left;">Legacy EDAS-DS; read by <code>DO</code>, <code>DV</code>, <code>DX</code></td>
+<td style="text-align: left;">Legacy 2.x unindexed binary raw time-domain format.</td>
+<td style="text-align: left;">Legacy systems; read by <code>DO</code>, <code>DV</code>, <code>DX</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Legacy EDAS Peak</strong></td>
+<td style="text-align: left;"><strong>Legacy Peak</strong></td>
 <td style="text-align: left;"><code>.pks</code></td>
-<td style="text-align: left;">Legacy APEX/EDAS 2.x processed peak/statistics format.</td>
-<td style="text-align: left;">Legacy EDAS-DS; read by <code>DV</code>, <code>DX</code></td>
+<td style="text-align: left;">Legacy 2.x processed peak/statistics format.</td>
+<td style="text-align: left;">Legacy systems; read by <code>DV</code>, <code>DX</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DspCON DATX</strong></td>
@@ -16537,22 +16477,22 @@
 <tr>
 <td style="text-align: left;"><strong>Project Configuration</strong></td>
 <td style="text-align: left;"><code>.dspro</code> / <code>.drpro</code> / <code>.srpro</code></td>
-<td style="text-align: left;">ASCII project definitions storing hardware setup, calibration, display layouts, and recording rules for DS, DR, and SR.</td>
+<td style="text-align: left;">Plain-text project definitions storing hardware setup, calibration, display layouts, and recording rules for DS, DR, and SR.</td>
 <td style="text-align: left;">Saved and loaded by <code>DS</code>, <code>DR</code>, <code>SR</code>, and <code>DM-cmd</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="licensing-overview">Licensing Overview<a class="headerlink" href="#licensing-overview" title="Permanent link">&para;</a></h2>
-<p>All current and future releases of the <strong>APEX</strong> suite use <strong><a href="../License%20Manager/index.html">APEX License Manager (<code>ApexLM</code>)</a></strong> (<strong>APEX LM Daemon</strong> &amp; <strong>APEX LM Server Daemon</strong>). Legacy <strong>FLEXlm / FlexNet (<code>lmgrd</code>, <code>27000@host</code>)</strong> licensing will be <strong>discontinued as of October 2027</strong>.</p>
+<p>All current and future releases of the <strong>APEX</strong> suite use <strong><a href="../License%20Manager/index.html">APEX License Manager (<code>ApexLM</code>)</a></strong>. Legacy <strong>FLEXlm / FlexNet (<code>lmgrd</code>, <code>27000@host</code>)</strong> licensing will be <strong>discontinued as of October 2027</strong>.</p>
 <ul>
 <li><strong><a href="../License%20Manager/index.html">APEX License Manager (<code>ApexLM</code>)</a>:</strong><ul>
-<li>Runs as a local or floating ZeroMQ CurveZMQ service (<code>ApexLMService</code> / <code>apexlm.service</code>), exposing client registration on TCP port <code>27884</code> (<code>27885</code>/<code>27886</code> for <strong>APEX LM Server Daemon</strong>) and a loopback Web Admin UI at <strong><code>http://127.0.0.1:27887/</code></strong>.</li>
-<li>Supports <strong><code>LOCAL</code></strong> (node-locked Ed25519 JSON license), <strong><code>PASSTHROUGH</code></strong> (forwards to a central <code>ApexLM</code> Server with offline reservations up to <strong>30 days</strong>), and <strong><code>SERVER</code></strong> (floating pool) modes.</li>
-<li>Licenses cover applications (<code>DS</code>, <code>DR</code>, <code>DM</code>, <code>DSAPI</code>, <code>DV</code>, <code>DX</code>, <code>DX+</code>), per-vendor counted channel pools (<code>&lt;VENDOR&gt;_CHANNELS</code> with fallback to <code>ANY_CHANNELS</code>), shared <code>AEROPLOTS</code> display tokens, feature flags (<code>PARAMETER_SERVER</code>, <code>RWX_COMPRESSION</code>, <code>DS_MANAGER</code>), and <code>ANALYSIS</code> analysis tokens.</li>
+<li>Runs as a local workstation service or central floating license server, exposing client communication on TCP port <code>27884</code> (<code>27885</code>/<code>27886</code> for floating license servers) and a local Web Admin UI at <strong><code>http://127.0.0.1:27887/</code></strong>.</li>
+<li>Supports <strong><code>LOCAL</code></strong> (node-locked APEX license file bound to Host ID), <strong><code>PASSTHROUGH</code></strong> (connects to a central license server with offline reservations up to <strong>30 days</strong>), and <strong><code>SERVER</code></strong> (floating pool) modes.</li>
+<li>Licenses cover applications (<code>DS</code>, <code>DR</code>, <code>DM</code>, <code>DSAPI</code>, <code>DV</code>, <code>DX</code>, <code>DX+</code>), per-vendor counted channel pools (<code>&lt;VENDOR&gt;_CHANNELS</code> with fallback to <code>ANY_CHANNELS</code>), shared <code>AEROPLOTS</code> display tokens, feature options (<code>PARAMETER_SERVER</code>, <code>RWX_COMPRESSION</code>, <code>DS_MANAGER</code>), and <code>ANALYSIS</code> tokens.</li>
 <li><strong>Simulator Mode:</strong> Running <strong>APEX DS</strong> in simulated input mode (<code>simul</code>) waives device channel and feature checkouts for evaluation and configuration testing.</li>
 </ul>
 </li>
-<li><strong>Legacy FlexNet <em>(Discontinued October 2027)</em>:</strong> Older builds use <code>lmgrd</code> / vendor daemon on port <code>27000@host</code>, node-locked <code>.lic</code> files, or APEX OpenCode trusted storage.</li>
+<li><strong>Legacy FlexNet <em>(Discontinued October 2027)</em>:</strong> Older builds use <code>lmgrd</code> / vendor daemon on port <code>27000@host</code> and legacy <code>.lic</code> files.</li>
 </ul>
 <p>For step-by-step installation, policy, and licensing details, see:</p>
 <ul>

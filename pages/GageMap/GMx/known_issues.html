@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7259,7 +7259,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -7956,10 +7956,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#general-legacy-gagemap" class="md-nav__link">
+  <a href="#general" class="md-nav__link">
     <span class="md-ellipsis">
       
-        General [LEGACY GageMap]
+        General
       
     </span>
   </a>
@@ -7978,10 +7978,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#abaqus-converter-aba2sdr" class="md-nav__link">
+  <a href="#abaqus-converter-sdrconverter-legacy-aba2sdr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ABAQUS Converter (ABA2SDR)
+        ABAQUS Converter (SdrConverter / Legacy ABA2SDR)
       
     </span>
   </a>
@@ -8172,7 +8172,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9399,10 +9399,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9574,62 +9570,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9637,7 +9577,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10387,7 +10327,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11676,7 +11616,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16434,10 +16374,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#general-legacy-gagemap" class="md-nav__link">
+  <a href="#general" class="md-nav__link">
     <span class="md-ellipsis">
       
-        General [LEGACY GageMap]
+        General
       
     </span>
   </a>
@@ -16456,10 +16396,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#abaqus-converter-aba2sdr" class="md-nav__link">
+  <a href="#abaqus-converter-sdrconverter-legacy-aba2sdr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ABAQUS Converter (ABA2SDR)
+        ABAQUS Converter (SdrConverter / Legacy ABA2SDR)
       
     </span>
   </a>
@@ -16487,43 +16427,45 @@
 
 
 <h1 id="known-issues">Known Issues<a class="headerlink" href="#known-issues" title="Permanent link">&para;</a></h1>
-<h2 id="general-legacy-gagemap">General [LEGACY GageMap]<a class="headerlink" href="#general-legacy-gagemap" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For current <strong>GageMap Next Gen (<code>GMx</code>)</strong> release-specific known issues and workarounds, see <strong><a href="versions.html">GMx Version History</a></strong>. For current licensing setup with <strong>APEX License Manager (<code>ApexLM</code>)</strong>, see <strong><a href="flex.html">GMx Licensing</a></strong>.</p>
+</div>
+<h2 id="general">General<a class="headerlink" href="#general" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>No support for Linux license servers:</strong> There is an issue with the new Flexera modules &amp; GageMap with Linux based license servers that prevents serving of either GageMap or GmScript licenses.</li>
-<li><strong>Linux version: Unable to acquire a license:</strong> Linux versions of GageMap that utilize a Windows license server may require restarting the application to acquire a valid licenses.</li>
-<li><strong>Shell element imported strain &amp; stresses may be incorrect:</strong> Imported values for shell elements should be checked against values in the FE solver prior to beginning a GageMap analysis. The conversion process has issues consistently averaging values from the upper &amp; lower surfaces in some instances.</li>
-<li><strong>Shell Element models may produce incorrect gage results:</strong> Applies to 3, 6 and 8 node shell elements.</li>
-<li><strong>Occasional crashes can occur in the conversion of ANSYS files:</strong> This appears to be related to the ANSYS API, and mainly for cyclic files.</li>
-<li><strong>Anisotropic material properties interface:</strong>  Limited support for anisotropic materials. Both TYPE=ANISOtropic and TYPE=ORTHOTROPIC are not supported. Additionally, EXPANSION, TYPE=ANISO is not supported.</li>
-<li><strong>Stresses and strains not averaged for all nodes:</strong> When using GageMap calculated results (Options/Stresses/Use GageMap computed), node contributions from some faces may be excluded from the averaging.<ul>
-<li><strong>Work-Around:</strong>  Use Imported results</li>
+<li><strong>Shell element imported strain &amp; stresses may be incorrect:</strong> Imported values for shell elements should be checked against values in the FE solver prior to beginning a GageMap analysis. The conversion process has issues consistently averaging values from the upper and lower surfaces in some instances.</li>
+<li><strong>Shell element models may produce incorrect gage results:</strong> Applies to 3, 6, and 8 node shell elements.</li>
+<li><strong>Occasional crashes can occur in the conversion of ANSYS files:</strong> This appears to be related to the ANSYS runtime API, and mainly for cyclic files.</li>
+<li><strong>Anisotropic material properties interface:</strong> Limited support for anisotropic materials. Both <code>TYPE=ANISOtropic</code> and <code>TYPE=ORTHOTROPIC</code> are not supported. Additionally, <code>EXPANSION, TYPE=ANISO</code> is not supported.</li>
+<li><strong>Stresses and strains not averaged for all nodes:</strong> When using GageMap calculated results (<strong>Options &gt; Stresses &gt; Use GageMap computed</strong>), node contributions from some faces may be excluded from the averaging.<ul>
+<li><strong>Workaround:</strong> Use imported results.</li>
 </ul>
 </li>
-<li><strong>Mis-identification of free faces:</strong>  During conversion from FE results to SDR geometry, free faces on the model are generated. Free faces are those element faces that are not mated to any other elements. Free faces that are incorrectly identified may have sensor placed upon them and whose nodes are incorrectly labeled as "external". Incorrect identification of free faces occurs under the following conditions:<ul>
+<li><strong>Mis-identification of free faces:</strong> During conversion from FE results to SDR geometry, free faces on the model are generated. Free faces are those element faces that are not mated to any other elements. Free faces that are incorrectly identified may have sensors placed upon them and whose nodes are incorrectly labeled as "external". Incorrect identification of free faces occurs under the following conditions:<ul>
 <li>3 node triangle mated with collapsed 4 node quad</li>
 <li>6 node triangle mated with collapsed 8 node quad</li>
 <li>2-3 node triangles mated with a single 4 node quad</li>
 <li>2-6 node triangles mated with a single 8 node quad</li>
-<li><strong>Work-Around:</strong>  Use grouping task to identify and eliminate face/nodes that are incorrectly identified as "free" or "external" for gage placement and/or within the fatigue assessment task.</li>
+<li><strong>Workaround:</strong> Use the grouping task to identify and eliminate faces/nodes that are incorrectly identified as "free" or "external" for gage placement and/or within the fatigue assessment task.</li>
 </ul>
 </li>
-<li><strong>Only constant thickness shells are supported:</strong> the first thickness defined is assigned to the all nodes for the shell element.</li>
-<li><strong>Incorrect number of static load cases when creating a virtual mode shape from the SDR File Manager:</strong> If the SDR basis file contains a static load case and is cyclic symmetric, when exporting a virtual mode shape the resulting SDR file may contain additional (incorrect) static load cases. If this problem is encountered, the following work-around can be implemented with ANSYS results:<ul>
-<li>Create 2 SDR files from the cyclic results:  CDB + Static &amp; CDB + Modal</li>
-<li>Load static SDR as a project.</li>
-<li>Load shapes from the modal SDR using the shapes menu.</li>
+<li><strong>Only constant thickness shells are supported:</strong> The first thickness defined is assigned to all nodes for the shell element.</li>
+<li><strong>Incorrect number of static load cases when creating a virtual mode shape from the SDR File Manager:</strong> If the SDR basis file contains a static load case and is cyclic symmetric, when exporting a virtual mode shape the resulting SDR file may contain additional (incorrect) static load cases. If this problem is encountered, use the following workaround with ANSYS results:<ul>
+<li>Create 2 SDR files from the cyclic results: <code>CDB + Static</code> and <code>CDB + Modal</code>.</li>
+<li>Load the static SDR as a project.</li>
+<li>Load shapes from the modal SDR using the Shapes menu.</li>
 <li>Proceed as before to create the VMS SDR.</li>
 </ul>
 </li>
 </ul>
 <h2 id="gmscript">GmScript<a class="headerlink" href="#gmscript" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Application requires a connection to a display for linux systems</strong></li>
+<li><strong>Application requires an active display on Linux systems:</strong> Use an X11 <code>DISPLAY</code> or <code>xvfb-run</code> for headless servers (see <a href="../GmScript/install.html">Install &amp; License GmScript</a>).</li>
 </ul>
-<h2 id="abaqus-converter-aba2sdr">ABAQUS Converter (ABA2SDR)<a class="headerlink" href="#abaqus-converter-aba2sdr" title="Permanent link">&para;</a></h2>
+<h2 id="abaqus-converter-sdrconverter-legacy-aba2sdr">ABAQUS Converter (<code>SdrConverter</code> / Legacy <code>ABA2SDR</code>)<a class="headerlink" href="#abaqus-converter-sdrconverter-legacy-aba2sdr" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>No support for initial temperatures:</strong>  Initial Temperatures are not currently supported when importing from ABAQUS. For this reason, stresses and strains might be incorrect when using GageMap Computed values.<ul>
-<li><strong>Work-around:</strong> Adjust material properties and thermal conditions such that zero initial conditions are valid.</li>
+<li><strong>No support for initial temperatures:</strong> Initial temperatures are not currently supported when importing from ABAQUS. For this reason, stresses and strains might be incorrect when using GageMap-computed values.<ul>
+<li><strong>Workaround:</strong> Adjust material properties and thermal conditions such that zero initial conditions are valid.</li>
 </ul>
 </li>
 </ul>

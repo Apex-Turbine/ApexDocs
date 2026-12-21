@@ -4,12 +4,12 @@ This group covers high-density General Standards (`gsdaq`) PMC/PCI/PCIe boards a
 
 ---
 
-## General Standards (`gsdaq` ProxyDev Family)
+## General Standards (`gsdaq` Family)
 
-General Standards cards map to **`GS_CHANNELS`** (with fallback to `ANY_CHANNELS`). Because General Standards' legacy Windows drivers are **32-bit**, `gsdaq` runs every hardware session through **`ProxyDev`** (`srv-<card>`):
+General Standards cards map to **`GS_CHANNELS`** (with fallback to `ANY_CHANNELS`). **APEX DS** manages communication with General Standards hardware automatically using the installed vendor driver package:
 
-- **Windows (64-bit DS):** 64-bit `drv-<card>.dll` launches `bin32/srv-<card>.exe` in local transient mode (`-t <port>`) using vendor MSI-installed 32-bit kernel drivers.
-- **Linux (64-bit DS):** 64-bit `drv-<card>.so` communicates with 64-bit `srv-<card>` backed by the Linux GS kernel module.
+- **Windows (64-bit DS):** Install the General Standards vendor driver package; DS automatically runs a local 32-bit helper process to talk to the legacy 32-bit vendor driver.
+- **Linux (64-bit DS):** Install and load the matching 64-bit General Standards Linux kernel module for your distribution kernel.
 
 | Driver ID | Board Model | Form Factor | Channels | Resolution (HW -> DS) | Sample Rate Range |
 | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -48,7 +48,7 @@ General Standards cards map to **`GS_CHANNELS`** (with fallback to `ANY_CHANNELS
 ## Tasler LTT24 (`lttdevice`) — *Linux 64-bit Only*
 
 - **License Class:** `LTT_CHANNELS` (`ANY_CHANNELS` fallback)
-- **OS Support:** **Linux 64-bit only**, linking vendor libraries `libltt2api30.so` and `liblttosal30.so`.
+- **OS Support:** **Linux 64-bit only**, using the installed Tasler LTT24 vendor runtime libraries.
 - **Hardware:** Tasler **LTT24** USB high-speed combo acquisition units supporting **`8` or `16` channels** across **`10 Hz` to `20.48 MHz`**.
 
 ---
@@ -63,4 +63,4 @@ General Standards cards map to **`GS_CHANNELS`** (with fallback to `ANY_CHANNELS
 | **`caddmas3x8`** | USB (1st Gen) | `24` (`3 x 8` banks) | 16-bit | `4.883 kHz`–`216 kHz` | `3` RPM tachometers + IRIG timecode |
 | **`caddmas8x4`** | USB 2.0 | Up to `32` (`8 x 4` banks) | 16-bit | `796 Hz`–`100 kHz` | Integrated bank configuration |
 
-See also: [Driver Matrix Overview](README.md) · [Architecture & Licensing](architecture-and-licensing.md)
+See also: [Driver Matrix Overview](README.md) · [Driver Installation & Channel Licensing](architecture-and-licensing.md)

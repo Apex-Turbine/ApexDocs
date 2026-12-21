@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16739,7 +16679,7 @@
 <tr>
 <td style="text-align: left;"><code>loadlic</code></td>
 <td style="text-align: left;"><code>&lt;filepath&gt;</code></td>
-<td style="text-align: left;">Read a Format Version 2 license JSON file from disk, validate its Ed25519 signature, install it into the daemon SQLite database, and display updated entitlements.</td>
+<td style="text-align: left;">Read an <strong>APEX License Manager</strong> license file from disk, validate it, install it into the local service, and display updated entitlements.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>service</code></td>
@@ -16865,7 +16805,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>install-license &lt;license-file&gt;</code></td>
-<td style="text-align: left;">Pre-validate JSON schema, Ed25519 signature, and <code>"server": true</code> flag, and stage the server license file.</td>
+<td style="text-align: left;">Pre-validate the server license file (ensuring server authorization and host match) and stage it for startup.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>start</code></td>

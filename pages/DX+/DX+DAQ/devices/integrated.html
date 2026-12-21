@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10017,10 +9957,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#device-view-svg" class="md-nav__link">
+  <a href="#device-view" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device View (SVG)
+        Device View
       
     </span>
   </a>
@@ -10505,7 +10445,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../outputs/sqlite.html" class="md-nav__link">
+      <a href="../outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11794,7 +11734,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16586,10 +16526,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#device-view-svg" class="md-nav__link">
+  <a href="#device-view" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device View (SVG)
+        Device View
       
     </span>
   </a>
@@ -16721,7 +16661,7 @@
 
 
 <h1 id="integrated">Integrated<a class="headerlink" href="#integrated" title="Permanent link">&para;</a></h1>
-<p><strong>Integrated</strong> devices are hardware systems that DX+ controls and configures directly through their native APIs. Rather than passively receiving streams, DX+ pushes channel setup, sample rates, and per-module options to the device and reads back its current state. The full set of available settings — and which models, modules, and channels are supported — comes from the vendor's hardware.</p>
+<p><strong>Integrated</strong> devices are hardware systems that DX+ controls and configures directly over the network. Rather than passively receiving streams, DX+ pushes channel setup, sample rates, and per-module options to the device and reads back its current state. The full set of available settings — and which models, modules, and channels are supported — comes from the vendor's hardware.</p>
 <p>After an integrated device is added, a <strong>Device Setup</strong> dialog opens (titled <em>Device Setup - \<device name></em>). This page covers how to navigate that dialog. For the meaning of specific module / channel settings, refer to the vendor's own documentation:</p>
 <ul>
 <li><strong>Mecalc:</strong> <a href="https://mecalc.com/support">https://mecalc.com/support</a></li>
@@ -16746,8 +16686,8 @@
 <li><strong>Change IP Address</strong> — returns to the Device Setup dialog so you can correct the address and try again.</li>
 <li><strong>Create Virtual Device</strong> — use this when the device is currently unavailable. DX+ creates a <a href="virtual.html">Virtual Device</a> so you can configure the device's logical channels now and apply them to the hardware later (see <a href="virtual.html#convert-device-to">Convert Device to...</a>).</li>
 </ul>
-<h3 id="device-view-svg">Device View (SVG)<a class="headerlink" href="#device-view-svg" title="Permanent link">&para;</a></h3>
-<p>The right side of the dialog shows a scaled SVG render of the physical device. When you select a module or channel in the tables on the left, the corresponding port or slot on the SVG is highlighted, providing a visual link between the configuration UI and the physical hardware.</p>
+<h3 id="device-view">Device View<a class="headerlink" href="#device-view" title="Permanent link">&para;</a></h3>
+<p>The right side of the dialog shows a scaled interactive hardware diagram of the physical device. When you select a module or channel in the tables on the left, the corresponding port or slot on the diagram is highlighted, providing a visual link between the configuration UI and the physical hardware.</p>
 <h3 id="module-channel-tables">Module / Channel Tables<a class="headerlink" href="#module-channel-tables" title="Permanent link">&para;</a></h3>
 <p>Integrated devices expose their configuration as tables of <strong>Modules</strong> and/or <strong>Channels</strong>, with columns such as Name, ID, Type, Parent, Operation Mode, and Sample Rate. Selecting a row populates the <strong>Module Settings</strong> / <strong>Channel Settings</strong> panel on the right, where the row's editable settings appear.</p>
 <div class="admonition note">

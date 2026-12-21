@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16409,7 +16349,7 @@
 <p class="admonition-title">Downloadable PDF Manual</p>
 <p>Prefer an offline printable manual? <strong><a href="../../pdf/DXNet-Control.pdf">Download DXNet Control Documentation (DXNet-Control.pdf)</a></strong> — or browse all manuals on the <strong><a href="../PDF_MANUALS.html">PDF Manuals</a></strong> page.</p>
 </div>
-<p><strong>DXNet Control</strong> is a cross-platform remote fleet control, event recording, live scalar telemetry monitoring, and operator audit logging application for <strong>Windows</strong> and <strong>Android</strong>. It enables test-cell engineers and operators to discover and control one or more <strong>APEX DX+</strong> (<code>DX+DAQ</code>, <code>DX+OnlineAnalysis</code>) systems over the LAN (<code>_dxcontrol._tcp.local</code>), manage continuous and event-driven recording with rich test-cell metadata, monitor live scalar/vector-max channels over <strong>DXNet</strong> (<code>_dxnet._tcp.local</code>), and export timestamped operator audit trails.</p>
+<p><strong>DXNet Control</strong> is a cross-platform remote fleet control, event recording, live scalar telemetry monitoring, and operator audit logging application for <strong>Windows</strong> and <strong>Android</strong>. It enables test-cell engineers and operators to discover and control one or more <strong>APEX DX+</strong> (<code>DX+DAQ</code>, <code>DX+OnlineAnalysis</code>) systems over the LAN, manage continuous and event-driven recording with rich test-cell metadata, monitor live scalar/vector-max channels over <strong>DXNet</strong>, and export timestamped operator audit trails.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>New to DXNet Control? Follow the <strong><a href="quick-start.html">DXNet Control Quick Start Guide</a></strong> to test offline with the built-in Demo Test Cell or connect to a live DX+ acquisition system.</p>
@@ -16418,8 +16358,8 @@
 <h2 id="system-overview">System Overview<a class="headerlink" href="#system-overview" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
     subgraph Hosts["APEX DX+ Acquisition &amp; Analysis Hosts"]
-        CTRL["Remote Control Server&lt;br/&gt;(_dxcontrol._tcp.local :27100+)"]
-        DXNET["DXPNet Telemetry Publisher&lt;br/&gt;(_dxnet._tcp.local :27126+)"]
+        CTRL["Remote Control Server&lt;br/&gt;(:27100+)"]
+        DXNET["DXNet Telemetry Publisher&lt;br/&gt;(:27126+)"]
         APPROVE["Host Operator Approval Prompt"]
     end
 
@@ -16440,12 +16380,13 @@
 <hr />
 <h2 id="key-capabilities">Key Capabilities<a class="headerlink" href="#key-capabilities" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Windows &amp; Android Distribution</strong>: Available via <strong>Microsoft Store</strong> (<code>APEXTesting.DXNet-Ctrl</code>) and <strong>Google Play</strong> (<code>com.apextesting.dxnetcontrol</code>), plus optional unpackaged Windows portable builds for offline test-cell workstations.</li>
-<li><strong>Operator-Approved Remote Control</strong>: Connects to DX+ hosts over <code>_dxcontrol._tcp.local</code>, triggers a desktop approval prompt on the DX+ host showing the remote operator's username and device, and automatically releases control on disconnect.</li>
-<li><strong>Persistent DAQ Control Dock</strong>: Always-visible top bar across <strong><code>Control</code></strong>, <strong><code>Data</code></strong>, and <strong><code>Log</code></strong> tabs with deterministic state-gated <strong>Start/Stop</strong>, <strong>Record/Stop</strong>, <strong>Event/Next</strong>, 4-digit <strong>Event #</strong> spinner, quick <strong>Event Flags</strong> (<code>A</code> Accel, <code>D</code> Decel, <code>T</code> Transient, <code>S</code> Steady State, plus custom/comma-separated flags), and full <strong>Test Cell Event Metadata</strong>.</li>
-<li><strong>Multi-System Fleet Dashboard</strong>: Target all or selected systems simultaneously, monitor per-host event numbers, live write rates (<code>MB/s</code>), available storage bars, component statuses, and jump directly into linked DXNet telemetry streams.</li>
-<li><strong>Live Scalar Telemetry Displays (<code>Data</code> Tab)</strong>: Monitor time-domain Raw or EU Scaled channels (and per-frame maxima of dynamic vector channels) using 5 hardware-accelerated widgets (<code>Digital Readout</code>, <code>Speedometer Dial</code>, <code>Thermometer Gauge</code>, <code>Bar Gauge</code>, <code>LED Widget</code>) with custom limits, <code>Reset Min/Max</code>, <strong>Clear</strong> (remove all plots), and Pause/Resume.</li>
-<li><strong>Operator Audit &amp; Event Log (<code>Log</code> Tab)</strong>: Automatically records every command, approval, state change, event marker, and error with category filters, search, <code>Errors Only</code>, and <strong>CSV / Text Report</strong> export.</li>
+<li><strong>Windows &amp; Android Distribution (Free Companion App)</strong>: Available <strong>free</strong> via <strong>Microsoft Store</strong> (<code>APEXTesting.DXNet-Ctrl</code>) and <strong>Google Play</strong> (<code>com.apextesting.dxnetcontrol</code>), plus portable Windows ZIP packages for offline test-cell workstations. No separate client license is required on the controlling device—connect directly to licensed <strong>APEX DX+</strong> systems on your LAN or test offline using the built-in <strong>Demo Test Cell</strong>.</li>
+<li><strong>Operator-Approved Remote Control</strong>: Discovers DX+ hosts automatically on your LAN (or connects via <strong><code>host:port</code></strong> and saved profiles), triggers a desktop approval prompt on the DX+ host showing the remote operator's username and device, and automatically releases control on disconnect.</li>
+<li><strong>Persistent DAQ Control Dock</strong>: Always-visible top bar across <strong><code>Control</code></strong>, <strong><code>Data</code></strong>, and <strong><code>Log</code></strong> tabs with deterministic state-gated <strong>Start/Stop</strong>, <strong>Record/Stop</strong>, <strong>Event/Next</strong>, 4-digit <strong>Event #</strong> spinner, quick <strong>Event Flags</strong> (<code>A</code> Accel, <code>D</code> Decel, <code>T</code> Transient, <code>S</code> Steady State, plus custom/comma-separated flags), a recessed overall status and live clock/timers strip, inline Quick Metadata fields (<code>Quick event note</code>, <code>Test Cell / Rig</code>, <code>Test ID</code>, <strong><code>Metadata...</code></strong>), quick flag chips, and <strong><code>All</code></strong> / <strong><code>None</code></strong> target buttons.</li>
+<li><strong>Multi-System Fleet Dashboard</strong>: Target all or selected systems simultaneously, monitor per-host event numbers, live write rates (<code>MB/s</code>), available storage bars, component statuses, review the compact <strong><code>RECENT LOG</code></strong> strip at the bottom of the <strong><code>Control</code></strong> tab, and jump directly into linked DXNet telemetry streams.</li>
+<li><strong>Live Scalar Telemetry Displays (<code>Data</code> Tab)</strong>: Monitor time-domain Raw or EU Scaled channels (and per-frame maxima of dynamic vector channels) using 5 hardware-accelerated widgets (<code>Digital Readout</code>, <code>Speedometer Dial</code>, <code>Thermometer Gauge</code>, <code>Bar Gauge</code>, <code>LED Widget</code>) with orientation and LED style options, 4-level custom alert thresholds, <strong><code>Add &amp; Pick Another</code></strong>, <code>Reset Min/Max</code>, <strong>Clear</strong> (remove all plots), and Pause/Resume.</li>
+<li><strong>Operator Audit &amp; Event Log (<code>Log</code> Tab)</strong>: Automatically records every command, approval, state change, event marker, and error with category filters, search, <code>Errors Only</code>, <strong><code>Show Older Entries</code></strong> pagination, a <strong><code>TIMED SESSION / RECORDING / EVENT RUNS</code></strong> footer card, and <strong>CSV / Text Report</strong> export (saved locally and copied to clipboard).</li>
+<li><strong>Responsive Mobile Drawer</strong>: On phones and narrow windows, a slide-over menu drawer (<code>☰</code>) provides quick access to connections, Demo Mode, theme switching, and Event Metadata.</li>
 </ul>
 <hr />
 <h2 id="documentation-guides">Documentation Guides<a class="headerlink" href="#documentation-guides" title="Permanent link">&para;</a></h2>
@@ -16463,11 +16404,11 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><a href="fleet-control-and-events.html">Fleet Control, Recording &amp; Events</a></strong></td>
-<td style="text-align: left;">LAN mDNS discovery (<code>_dxcontrol._tcp.local</code>), manual connections, host approval, fleet targeting, Persistent DAQ Dock, Continuous vs Event-Only modes, Event Metadata, and component health</td>
+<td style="text-align: left;">LAN auto-discovery, manual <strong><code>host:port</code></strong> &amp; Saved Control Profiles, host approval, fleet targeting, Persistent DAQ Dock (status/clock strip &amp; inline Quick Metadata), Continuous vs Event-Only modes, <strong><code>RECENT LOG</code></strong> strip, and component health</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><a href="telemetry-and-audit-log.html">Live Telemetry &amp; Operator Audit Log</a></strong></td>
-<td style="text-align: left;">Connecting <code>_dxnet._tcp.local</code> and linked transmitters, channel picking, all 5 scalar widgets, custom limits, <code>Reset Min/Max</code> &amp; <code>Clear</code>, Audit Log filtering/export, themes, and network ports</td>
+<td style="text-align: left;">Connecting telemetry streams &amp; Saved Data Stream Profiles, channel picking (<code>Add &amp; Pick Another</code>), all 5 scalar widgets (orientation, LED style, 4-level custom alerts), <code>Reset Min/Max</code> &amp; <code>Clear</code>, Audit Log pagination, timed runs, clipboard exports, themes, and network ports</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><a href="../Release%20Policies/privacy-policy.html">Privacy Policy</a></strong></td>

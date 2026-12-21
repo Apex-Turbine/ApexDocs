@@ -508,8 +508,6 @@ Below are some examples of how the Advanced Digital Signal Processing Element co
 
 - Below is a gif of the file to demonstrate this more clearly.
 
-#.. image:: sam/designer_peaksdemo.gif
-
 **Example 2 - Campbell Plots**
 
 - In this example we have compared FFT data with Advanced Digital Signal Processed data on two Campbell plots. On the right is the FFT data, on the left is the peak data.
@@ -892,8 +890,6 @@ the following configuration line:
 *TYPE CJC UNIT*
 ```
 
-image:: sam3/dialog_digital_filter_thermocouple.png
-
 Where:
 
 > - TYPE: thermocouple type (B, E, J, K, N, R, S, T)
@@ -909,8 +905,6 @@ the alarms window. This plugin executes at the **time plugin** stage of the data
 processing.  It is activated by the following configuration line setup:
 
 avgtime
-
-image:: sam3/dialog_digital_filter_windowstats.png
 
 Where:
 

@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7259,7 +7259,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8172,7 +8172,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9399,10 +9399,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9574,62 +9570,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9637,7 +9577,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10387,7 +10327,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11676,7 +11616,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16592,7 +16532,7 @@
 <li>Fixed a problem in GM where there was no prompt to save when closing a project.</li>
 <li>Addressed an issue in GM where the File menu initially showed a “Quit Gagemap” button instead of the File menu.</li>
 <li>Fixed a crash in GM when changing the displacement scale after closing the animation library.</li>
-<li>Resolved a crash in GM that occurred in the release build but not in the debug build when opening a project</li>
+<li>Resolved a crash in GM when opening a project</li>
 <li>Addressed an issue in GM where newly opened models were cropped at the top and bottom of the model window</li>
 <li>Fixed a problem in GM where mode amplitudes loaded from a file were incorrect when more than one sensor was active.</li>
 <li>Resolved an issue in GM where the animation was not cleared when the last library was closed.</li>
@@ -16613,12 +16553,12 @@
 <li><strong>Workaround:</strong> While most functionality should be apparent via text and tooltips in the software, if any usability questions should arise please log a ticket @ <a href="https://users.apexturbine.com/">https://users.apexturbine.com/</a></li>
 </ul>
 </li>
-<li><strong>Opening more than 2 models/projects may cause previous projects to reset their contour &amp; displacement settings. This is suspected to be an OpenGL bug.</strong><ul>
+<li><strong>Opening more than 2 models/projects may cause previous projects to reset their contour &amp; displacement settings. This is suspected to be a graphics display issue.</strong><ul>
 <li><strong>Impact:</strong> Minor inconvenience</li>
 <li><strong>Workaround:</strong> Click on the affected models' sub-windows to re-activate and refresh them</li>
 </ul>
 </li>
-<li><strong>Opening more than 2 models/projects may cause the contour legend to appear distorted until a different animation library is selected. This is suspected to be an OpenGL bug.</strong><ul>
+<li><strong>Opening more than 2 models/projects may cause the contour legend to appear distorted until a different animation library is selected. This is suspected to be a graphics display issue.</strong><ul>
 <li><strong>Impact:</strong> Minor inconvenience.</li>
 <li><strong>Workaround:</strong> Switch to a different animation library if multiple are present, then switch back. Alternatively, change the Animation Mode setting and then change back to the previous setting.</li>
 </ul>
@@ -16637,7 +16577,7 @@
 </li>
 </ul>
 </li>
-<li><strong>The red Selected Node and Selected Face indicators as well as the small Node indicators may briefly become invisible when changing the view (rotating, panning, zooming, etc.) This is suspected to be an OpenGL bug.</strong><ul>
+<li><strong>The red Selected Node and Selected Face indicators as well as the small Node indicators may briefly become invisible when changing the view (rotating, panning, zooming, etc.) This is suspected to be a graphics display issue.</strong><ul>
 <li><strong>Impact:</strong> Minor inconvenience</li>
 <li><strong>Workaround:</strong> Change the viewing angle such that the invisible elements become visible again. Until the issue is resolved, it will be best to refrain from changing the view while selecting faces or nodes for inspection</li>
 </ul>
@@ -16678,7 +16618,7 @@
 <h2 id="202051777">2020.5.1777<a class="headerlink" href="#202051777" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Fix generic window titles (e.g. "Dialog," "Form," etc.)</li>
-<li>Fix generic Qt window icons</li>
+<li>Fix generic window icons</li>
 <li>Fix missing GageMap icon in tray/shortcuts on Windows</li>
 <li>Add missing GageMap and APEX logos in all reports.</li>
 <li>Make the reports footer more consistent; fix issue where report footer was red</li>

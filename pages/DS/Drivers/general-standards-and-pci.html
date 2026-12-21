@@ -5077,7 +5077,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -5214,10 +5214,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#general-standards-gsdaq-proxydev-family" class="md-nav__link">
+  <a href="#general-standards-gsdaq-family" class="md-nav__link">
     <span class="md-ellipsis">
       
-        General Standards (gsdaq ProxyDev Family)
+        General Standards (gsdaq Family)
       
     </span>
   </a>
@@ -6562,7 +6562,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6590,7 +6590,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7333,7 +7333,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7361,7 +7361,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8194,7 +8194,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9421,10 +9421,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9596,62 +9592,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9659,7 +9599,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10409,7 +10349,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11698,7 +11638,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16456,10 +16396,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#general-standards-gsdaq-proxydev-family" class="md-nav__link">
+  <a href="#general-standards-gsdaq-family" class="md-nav__link">
     <span class="md-ellipsis">
       
-        General Standards (gsdaq ProxyDev Family)
+        General Standards (gsdaq Family)
       
     </span>
   </a>
@@ -16533,11 +16473,11 @@
 <h1 id="general-standards-pci-pcie-usb-drivers">General Standards &amp; PCI / PCIe / USB Drivers<a class="headerlink" href="#general-standards-pci-pcie-usb-drivers" title="Permanent link">&para;</a></h1>
 <p>This group covers high-density General Standards (<code>gsdaq</code>) PMC/PCI/PCIe boards as well as Linux-native Advantech PCI/PCIe (<code>adv17x4</code>), Concurrent DSCC (<code>ccurdscc</code>), Tasler USB (<code>lttdevice</code>), and cross-platform Caddmas USB (<code>caddmas</code>) devices.</p>
 <hr />
-<h2 id="general-standards-gsdaq-proxydev-family">General Standards (<code>gsdaq</code> ProxyDev Family)<a class="headerlink" href="#general-standards-gsdaq-proxydev-family" title="Permanent link">&para;</a></h2>
-<p>General Standards cards map to <strong><code>GS_CHANNELS</code></strong> (with fallback to <code>ANY_CHANNELS</code>). Because General Standards' legacy Windows drivers are <strong>32-bit</strong>, <code>gsdaq</code> runs every hardware session through <strong><code>ProxyDev</code></strong> (<code>srv-&lt;card&gt;</code>):</p>
+<h2 id="general-standards-gsdaq-family">General Standards (<code>gsdaq</code> Family)<a class="headerlink" href="#general-standards-gsdaq-family" title="Permanent link">&para;</a></h2>
+<p>General Standards cards map to <strong><code>GS_CHANNELS</code></strong> (with fallback to <code>ANY_CHANNELS</code>). <strong>APEX DS</strong> manages communication with General Standards hardware automatically using the installed vendor driver package:</p>
 <ul>
-<li><strong>Windows (64-bit DS):</strong> 64-bit <code>drv-&lt;card&gt;.dll</code> launches <code>bin32/srv-&lt;card&gt;.exe</code> in local transient mode (<code>-t &lt;port&gt;</code>) using vendor MSI-installed 32-bit kernel drivers.</li>
-<li><strong>Linux (64-bit DS):</strong> 64-bit <code>drv-&lt;card&gt;.so</code> communicates with 64-bit <code>srv-&lt;card&gt;</code> backed by the Linux GS kernel module.</li>
+<li><strong>Windows (64-bit DS):</strong> Install the General Standards vendor driver package; DS automatically runs a local 32-bit helper process to talk to the legacy 32-bit vendor driver.</li>
+<li><strong>Linux (64-bit DS):</strong> Install and load the matching 64-bit General Standards Linux kernel module for your distribution kernel.</li>
 </ul>
 <table>
 <thead>
@@ -16637,7 +16577,7 @@
 <h2 id="tasler-ltt24-lttdevice-linux-64-bit-only">Tasler LTT24 (<code>lttdevice</code>) — <em>Linux 64-bit Only</em><a class="headerlink" href="#tasler-ltt24-lttdevice-linux-64-bit-only" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>License Class:</strong> <code>LTT_CHANNELS</code> (<code>ANY_CHANNELS</code> fallback)</li>
-<li><strong>OS Support:</strong> <strong>Linux 64-bit only</strong>, linking vendor libraries <code>libltt2api30.so</code> and <code>liblttosal30.so</code>.</li>
+<li><strong>OS Support:</strong> <strong>Linux 64-bit only</strong>, using the installed Tasler LTT24 vendor runtime libraries.</li>
 <li><strong>Hardware:</strong> Tasler <strong>LTT24</strong> USB high-speed combo acquisition units supporting <strong><code>8</code> or <code>16</code> channels</strong> across <strong><code>10 Hz</code> to <code>20.48 MHz</code></strong>.</li>
 </ul>
 <hr />
@@ -16676,7 +16616,7 @@
 </tr>
 </tbody>
 </table>
-<p>See also: <a href="index.html">Driver Matrix Overview</a> · <a href="architecture-and-licensing.html">Architecture &amp; Licensing</a></p>
+<p>See also: <a href="index.html">Driver Matrix Overview</a> · <a href="architecture-and-licensing.html">Driver Installation &amp; Channel Licensing</a></p>
 
 
 

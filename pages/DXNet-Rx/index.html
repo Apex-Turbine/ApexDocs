@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16409,17 +16349,17 @@
 <p class="admonition-title">Downloadable PDF Manual</p>
 <p>Prefer an offline printable manual? <strong><a href="../../pdf/DXNet-Rx.pdf">Download DXNet-Rx Live Telemetry Viewer Documentation (DXNet-Rx.pdf)</a></strong> — or browse all manuals on the <strong><a href="../PDF_MANUALS.html">PDF Manuals</a></strong> page.</p>
 </div>
-<p><strong>DXNet-Rx</strong> is a cross-platform real-time telemetry and dynamic signal analysis viewer for <strong>Windows</strong> and <strong>Android</strong>. Built to scale smoothly across phones, tablets, and desktop engineering monitors, DXNet-Rx discovers and connects to one or more <strong>APEX DX+</strong> (<code>DXPNet</code>) publishers over your LAN, collapses multi-stage processing pipelines onto shared origin channels, tracks global channel and modal limits, and renders up to <strong>16 live plots per dashboard page</strong> across multiple persistent pages.</p>
+<p><strong>DXNet-Rx</strong> is a cross-platform real-time telemetry and dynamic signal analysis viewer for <strong>Windows</strong> and <strong>Android</strong>. Built to scale smoothly across phones, tablets, and desktop engineering monitors, DXNet-Rx discovers and connects to one or more <strong>APEX DX+</strong> (<strong>DXNet</strong>) publishers over your LAN, collapses multi-stage processing pipelines onto shared origin channels, tracks global channel and modal limits, and renders up to <strong>16 live plots per dashboard page</strong> across multiple persistent pages.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>New to DXNet-Rx? Follow the <strong><a href="quick-start.html">DXNet-Rx Quick Start Guide</a></strong> to launch the built-in Demo Rig or connect to a live DX+ publisher in minutes.</p>
+<p>New to DXNet-Rx? Follow the <strong><a href="quick-start.html">DXNet-Rx Quick Start Guide</a></strong> to toggle <strong>Demo Mode</strong> or connect to a live DX+ publisher in minutes.</p>
 </div>
 <hr />
 <h2 id="system-overview">System Overview<a class="headerlink" href="#system-overview" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
     subgraph Publishers["APEX DX+ Publishers (LAN)"]
-        DAQ["DX+ DAQ / Online Analysis&lt;br/&gt;DXPNet Transmitter (:27126+)"]
-        MDNS["mDNS Service Advertisement&lt;br/&gt;_dxnet._tcp.local (:5353)"]
+        DAQ["DX+ DAQ / Online Analysis&lt;br/&gt;DXNet Transmitter (:27126+)"]
+        MDNS["Automatic LAN Discovery&lt;br/&gt;(mDNS)"]
     end
 
     subgraph Client["DXNet-Rx (Windows &amp; Android)"]
@@ -16439,11 +16379,11 @@
 <hr />
 <h2 id="key-capabilities">Key Capabilities<a class="headerlink" href="#key-capabilities" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Windows &amp; Android Distribution</strong>: Available via <strong>Microsoft Store</strong> (<code>APEXTesting.DXNet-Rx</code>) and <strong>Google Play</strong> (<code>com.apextesting.dxnetrx</code>). No separate client license is required on viewing devices—connect directly to licensed DX+ publishers or evaluate offline using the built-in <strong>Demo Rig</strong>.</li>
-<li><strong>Automatic LAN Discovery &amp; Manual Connections</strong>: Discovers <code>_dxnet._tcp.local</code> publishers across active Wi-Fi and Ethernet adapters, supports <code>tcp://</code> and <code>ws://</code> transports with optional authentication, and automatically reconnects if a publisher restarts on a new port.</li>
-<li><strong>Origin-Collapsed Stream Catalog</strong>: Groups Raw, EU Scaled, Server FFT, and nested <code>Statistics</code> / <code>Modal Limits</code> containers under shared physical origin channels with live search, origin filtering, quick filter pills (<code>All</code>, <code>Plot</code>, <code>Alert</code>, <code>FFT</code>, <code>Stats</code>), and a <strong>Data Source Selector</strong>.</li>
+<li><strong>Windows &amp; Android Distribution (Free Companion App)</strong>: Available <strong>free</strong> via <strong>Microsoft Store</strong> (<code>APEXTesting.DXNet-Rx</code>) and <strong>Google Play</strong> (<code>com.apextesting.dxnetrx</code>). No separate client license is required on viewing devices—connect directly to licensed DX+ publishers or evaluate offline using the built-in <strong>Demo Mode</strong>.</li>
+<li><strong>Automatic LAN Discovery &amp; Manual Connections</strong>: Discovers <strong>DXNet</strong> publishers across active Wi-Fi and Ethernet adapters, supports <code>tcp://</code> and <code>ws://</code> transports with optional authentication, and automatically reconnects if a publisher restarts on a new port.</li>
+<li><strong>Origin-Collapsed Stream Catalog</strong>: Groups Raw, EU Scaled, Server FFT, and nested <code>Statistics</code> / <code>Modal Limits</code> containers under shared physical origin channels with a collapsible <strong>Filters</strong> bar (live search, origin picker, default plot picker, and quick filter pills: <code>All</code>, <code>Plot</code>, <code>Alert</code>, <code>FFT</code>, <code>Stats</code>) and a <strong>Data Source Selector</strong>.</li>
 <li><strong>9 Live Visualizations</strong>: <code>Strip Chart (Full / Decimated)</code>, <code>Scope (Single Message)</code>, <code>Spectral / FFT</code> (streamed Server FFT or on-device Hann-windowed FFT), <code>Session History</code>, <code>Digital Readout</code>, <code>Speedometer Dial</code>, <code>Thermometer Gauge</code>, <code>Bar Meter</code>, and <code>LED Bar / Status Lamp</code>.</li>
-<li><strong>Multi-Page Dashboards &amp; One-Click Clear</strong>: Create and rename custom pages (up to 16 tiles each) with persistent background subscriptions across page switches, <strong>Pause/Resume</strong> inspection, and a <strong>Clear</strong> button to remove all active plots at once.</li>
+<li><strong>Multi-Page Dashboards &amp; Page-Scoped Clear</strong>: Create and rename custom pages (up to 16 tiles each, with a dedicated <strong>Rename Active Page</strong> button next to <strong><code>+ Page</code></strong>) with persistent background subscriptions across page switches, <strong>Pause/Resume</strong> inspection, and a <strong>Clear</strong> button to remove plots on the <strong>current page only</strong> (preserving other pages).</li>
 <li><strong>Global Limits Monitoring</strong>: Real-time <code>OK</code> / <code>WARN</code> / <code>ALERT</code> status badge with 3-second peak-hold decay and a dedicated <strong>Limits Inspector</strong>.</li>
 </ul>
 <hr />
@@ -16458,11 +16398,11 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong><a href="quick-start.html">Quick Start Guide</a></strong></td>
-<td style="text-align: left;">Installing DXNet-Rx, testing with the built-in Demo Rig, connecting to a live DX+ publisher, adding plots, and clearing your workspace</td>
+<td style="text-align: left;">Installing DXNet-Rx (free companion app), toggling <strong>Demo Mode</strong>, connecting to a live DX+ publisher, adding plots, and clearing the current page</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><a href="connecting-and-streams.html">Connecting &amp; Browsing Streams</a></strong></td>
-<td style="text-align: left;">LAN mDNS auto-discovery, manual <code>tcp://</code>/<code>ws://</code> setup, authentication, searching 1,000+ channels, quick filters, and Data Source Selection</td>
+<td style="text-align: left;">Automatic LAN discovery, collapsible manual <code>tcp://</code>/<code>ws://</code> setup, authentication, collapsible <strong>Filters</strong> bar, searching 1,000+ channels, and Data Source Selection</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><a href="plots-and-dashboards.html">Plots &amp; Multi-Page Dashboards</a></strong></td>

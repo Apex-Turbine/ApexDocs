@@ -5050,10 +5050,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-compact-interactive-dm-cmd-session-dm-cmdcxx-profile" class="md-nav__link">
+  <a href="#3-compact-interactive-dm-cmd-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Compact Interactive DM-cmd Session (DM-cmd.cxx Profile)
+        3. Compact Interactive DM-cmd Session
       
     </span>
   </a>
@@ -5229,7 +5229,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6612,7 +6612,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6640,7 +6640,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7383,7 +7383,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7411,7 +7411,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8244,7 +8244,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9471,10 +9471,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9646,62 +9642,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9709,7 +9649,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10459,7 +10399,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11748,7 +11688,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16595,10 +16535,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-compact-interactive-dm-cmd-session-dm-cmdcxx-profile" class="md-nav__link">
+  <a href="#3-compact-interactive-dm-cmd-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Compact Interactive DM-cmd Session (DM-cmd.cxx Profile)
+        3. Compact Interactive DM-cmd Session
       
     </span>
   </a>
@@ -16637,8 +16577,8 @@
 </code></pre></div>
 <ul>
 <li><strong>Interactive Prompt &amp; Batch Scripts:</strong> Commands can be typed interactively at the <code>DM-cmd</code> prompt or read sequentially from batch files via the <code>load</code> (<code>l</code>) command (supports recursive batch script nesting up to <strong>20 levels</strong> deep).</li>
-<li><strong>Command Abbreviations (<code>*</code>):</strong> In the full <code>DM-cmd</code> batch grammar (<code>DM-api.info</code>), an asterisk <code>*</code> in the command specification denotes the shortest accepted prefix (for example <code>fa*tal</code> matches <code>fa</code>, <code>fat</code>, <code>fata</code>, or <code>fatal</code>).</li>
-<li><strong>Dual Build Profiles:</strong> Standard cluster/batch automation builds expose the full command set documented below (<code>DM-api.info</code> specification), while minimal interactive builds (<code>DM-cmd.cxx</code>) expose a compact single-letter subset (<code>?</code>, <code>q</code>, <code>h</code>, <code>c host config</code>, <code>d</code>, <code>i</code>, <code>m</code>, <code>s</code>, <code>r dpnum dpflags</code>, <code>e</code>, <code>l filename</code>, <code>w seconds</code>, with a <code>60 s</code> server handshake timeout). Both forms are noted below where applicable.</li>
+<li><strong>Command Abbreviations (<code>*</code>):</strong> In the full <code>DM-cmd</code> batch grammar, an asterisk <code>*</code> in the command specification denotes the shortest accepted prefix (for example <code>fa*tal</code> matches <code>fa</code>, <code>fat</code>, <code>fata</code>, or <code>fatal</code>).</li>
+<li><strong>Dual Profiles:</strong> Standard cluster/batch automation builds expose the full command set documented below, while compact interactive builds expose a single-letter subset (<code>?</code>, <code>q</code>, <code>h</code>, <code>c host config</code>, <code>d</code>, <code>i</code>, <code>m</code>, <code>s</code>, <code>r dpnum dpflags</code>, <code>e</code>, <code>l filename</code>, <code>w seconds</code>, with a <code>60 s</code> server handshake timeout). Both forms are noted below where applicable.</li>
 </ul>
 <h2 id="exit-status">Exit Status<a class="headerlink" href="#exit-status" title="Permanent link">&para;</a></h2>
 <table>
@@ -16785,7 +16725,7 @@
 <td style="text-align: left;">— <em>(compact)</em></td>
 <td style="text-align: left;"><code>h</code></td>
 <td style="text-align: left;">None</td>
-<td style="text-align: left;">Compact CLI discovery command: probes the LAN (<code>DSAPI_net_discover</code>) and lists visible DS servers and configuration names.</td>
+<td style="text-align: left;">Compact CLI discovery command: probes the LAN and lists visible DS servers and configuration names.</td>
 </tr>
 </tbody>
 </table>
@@ -16904,7 +16844,7 @@
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>disconnect
 <a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>quit
 </code></pre></div>
-<h3 id="3-compact-interactive-dm-cmd-session-dm-cmdcxx-profile">3. Compact Interactive <code>DM-cmd</code> Session (<code>DM-cmd.cxx</code> Profile)<a class="headerlink" href="#3-compact-interactive-dm-cmd-session-dm-cmdcxx-profile" title="Permanent link">&para;</a></h3>
+<h3 id="3-compact-interactive-dm-cmd-session">3. Compact Interactive <code>DM-cmd</code> Session<a class="headerlink" href="#3-compact-interactive-dm-cmd-session" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>h
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>c localhost RigA
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>i

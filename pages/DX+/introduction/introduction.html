@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9319,10 +9319,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9452,6 +9448,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#which-dx-application-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which DX+ Application Should I Use?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -9552,62 +9559,6 @@
   
   
     <li class="md-nav__item">
-      <a href="quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="data-formats.html" class="md-nav__link">
         
   
@@ -9615,7 +9566,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10365,7 +10316,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11654,7 +11605,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16422,6 +16373,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#which-dx-application-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which DX+ Application Should I Use?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -16469,22 +16431,22 @@
 <tr>
 <td style="text-align: left;"><strong>DX+ Online Analysis</strong></td>
 <td style="text-align: left;"><code>DX+AnalysisOnline.exe</code></td>
-<td style="text-align: left;">Free-form node-graph pipeline builder (<code>.dpd</code>) for real-time streaming DSP and multi-sink routing.</td>
+<td style="text-align: left;">Free-form visual processing workflow builder (<code>.dpd</code>) for real-time streaming DSP and multi-sink routing.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DX+ Offline Analysis</strong></td>
 <td style="text-align: left;"><code>DX+AnalysisOffline.exe</code></td>
-<td style="text-align: left;">Post-test database and file processing with multi-source/reference resolution and batch CLI support.</td>
+<td style="text-align: left;">Post-test database and file processing with multi-source/reference resolution and batch export.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DX+ Remote Viewer</strong></td>
 <td style="text-align: left;"><code>DX+RemoteViewer.exe</code></td>
-<td style="text-align: left;">Standalone live telemetry viewer subscribing over DXNet (<code>DXPNet</code> / <code>DSNet</code>).</td>
+<td style="text-align: left;">Standalone live telemetry viewer subscribing over DXNet.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet-Rx</strong></td>
 <td style="text-align: left;"><code>DXNet-Rx</code></td>
-<td style="text-align: left;">Cross-platform (Windows &amp; Android) live dashboard viewer for <code>DXPNet</code> publishers.</td>
+<td style="text-align: left;">Cross-platform (Windows &amp; Android) live dashboard viewer for DXNet publishers.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DX+ Data Viewer</strong></td>
@@ -16499,15 +16461,25 @@
 <tr>
 <td style="text-align: left;"><strong>DXNet Bridge (OPC UA)</strong></td>
 <td style="text-align: left;"><code>dx+opcua.exe</code></td>
-<td style="text-align: left;">Bidirectional OPC UA <span class="arithmatex">\(\leftrightarrow\)</span> <code>DXPNet</code> gateway and embedded read-only OPC UA mirror server.</td>
+<td style="text-align: left;">Bidirectional OPC UA ↔ DXNet gateway and embedded read-only OPC UA mirror server.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DXNet Bridge (PLC)</strong></td>
 <td style="text-align: left;"><code>dx+plc.exe</code></td>
-<td style="text-align: left;">Bidirectional Allen-Bradley ControlLogix EtherNet/IP (CIP) <span class="arithmatex">\(\leftrightarrow\)</span> <code>DXPNet</code> gateway.</td>
+<td style="text-align: left;">Bidirectional Allen-Bradley ControlLogix EtherNet/IP (CIP) ↔ DXNet gateway.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="which-dx-application-should-i-use">Which DX+ Application Should I Use?<a class="headerlink" href="#which-dx-application-should-i-use" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Connecting directly to DAQ hardware and recording tests</strong>: Start with <strong><a href="../DX%2BDAQ/index.html">DX+ DAQ</a></strong>. It gives you a fast, spreadsheet-style setup table (<code>.dxt</code>) for configuring hardware channels, scaling, filtering, FFTs, limits, DXDB recording, and network streaming.</li>
+<li><strong>Building custom multi-stage real-time processing</strong>: Use <strong><a href="../DX%2BOnlineAnalysis/index.html">DX+ Online Analysis</a></strong> to subscribe to live streams from DX+ DAQ or plant bridges and wire branching visual workflows (<code>.dpd</code>) with Signal Math, Order FFT, Triggers, Mode Fit, and multiple database or network outputs.</li>
+<li><strong>Monitoring live data on another screen, workstation, or tablet</strong>: Use <strong><a href="../DX%2BViewer/DX%2BRemoteViewer/index.html">DX+ Remote Viewer</a></strong> for full desktop engineering plots, or <strong><a href="../../DXNet-Rx/index.html">DXNet-Rx</a></strong> for lightweight touch-friendly dashboards on Windows and Android.</li>
+<li><strong>Viewing saved test recordings without reprocessing</strong>: Open <code>.dxdb</code>, PostgreSQL, <code>.datx</code>, <code>.rwx</code>, <code>.pkx</code>, or <code>.h5</code> files in <strong><a href="../DX%2BViewer/DX%2BDataViewer/index.html">DX+ Data Viewer</a></strong>.</li>
+<li><strong>Reprocessing recorded runs with new filters, math, or FFTs</strong>: Use <strong><a href="../DX%2BOfflineAnalysis/index.html">DX+ Offline Analysis</a></strong> to apply reusable <code>.dpd</code> workflows across one or many saved records and export processed results.</li>
+<li><strong>Tagging events, exporting CSV/binary files, or maintaining archives</strong>: Use <strong><a href="../Tools/DB%20Manager/index.html">DX+ DB Manager</a></strong>.</li>
+<li><strong>Connecting test-cell telemetry to SCADA, historians, or PLCs</strong>: Run <strong><a href="../Services/DXNet%20Bridge%20%28OPCUA%29/index.html">DXNet Bridge (OPC UA)</a></strong> or <strong><a href="../Services/DXNet%20Bridge%20%28PLC%29/index.html">DXNet Bridge (PLC)</a></strong>.</li>
+</ul>
 
 
 

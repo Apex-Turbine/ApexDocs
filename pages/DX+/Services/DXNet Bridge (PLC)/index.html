@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11752,7 +11692,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16653,12 +16593,12 @@
         WRITE["Write Mode (DX+ to PLC)&lt;br/&gt;Reductions, Scale/Clamp, Conditions &amp; Rate Limit"]
     end
 
-    DXP["APEX DX+ / DXNet&lt;br/&gt;(DXNet Streams &amp; mDNS)"]
+    DXP["APEX DX+ / DXNet&lt;br/&gt;(DXNet Streams &amp; Auto-Discovery)"]
 
     PLC &lt;--&gt;|"EtherNet/IP (CIP :44818)"| CONN
     CONN --&gt; READ
-    READ --&gt;|"PUB :27136"| DXP
-    DXP --&gt;|"SUB Streams"| WRITE
+    READ --&gt;|"Transmit :27136"| DXP
+    DXP --&gt;|"Live Streams"| WRITE
     WRITE --&gt; CONN</code></pre>
 <ul>
 <li><strong>Protocol</strong>: Native <strong>EtherNet/IP Common Industrial Protocol (CIP)</strong> over TCP/UDP port <strong><code>44818</code></strong> <em>(including CIP <code>ListIdentity</code> <code>0x0063</code> broadcast discovery and <code>1756</code> chassis backplane slot querying)</em>.</li>
@@ -16677,17 +16617,17 @@
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Flag / Environment Variable</th>
+<th style="text-align: left;">Flag</th>
 <th style="text-align: left;">Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>--config &lt;path.json&gt;</code> <em>(or <code>--config=&lt;path.json&gt;</code>)</em></td>
-<td style="text-align: left;">Automatically loads a saved <code>dxnet-plc-bridge.v1</code> JSON configuration and connects all PLCs on startup.</td>
+<td style="text-align: left;">Automatically loads a saved bridge JSON configuration and connects all PLCs on startup.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>--tray</code> / <code>--minimized</code> / <code>--hidden</code> <em>(or <code>PHOENIX_PLC_START_IN_TRAY=1</code>)</em></td>
+<td style="text-align: left;"><code>--tray</code> / <code>--minimized</code> / <code>--hidden</code></td>
 <td style="text-align: left;">Starts hidden in the Windows system tray <em>(closing/minimizing the window keeps bridging active; right-click tray → <strong>Exit</strong> to stop)</em>.</td>
 </tr>
 <tr>
@@ -16695,8 +16635,8 @@
 <td style="text-align: left;">Skips the startup splash screen.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>--single-instance</code> <em>(or <code>PHOENIX_PLC_SINGLE_INSTANCE=1</code>)</em></td>
-<td style="text-align: left;">Enforces single-instance lock (<code>phoenix_plc.lock</code>).</td>
+<td style="text-align: left;"><code>--single-instance</code></td>
+<td style="text-align: left;">Prevents multiple copies of the bridge from running simultaneously.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--force</code> / <code>--ignore-lock</code> / <code>--allow-multiple</code></td>
@@ -16714,7 +16654,7 @@
 </table>
 <h3 id="licensing">Licensing<a class="headerlink" href="#licensing" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Checked out via <code>PhoenixLic</code> at launch (<code>app_name = "plc"</code>, <code>primary_feature = "plc-bridge-app"</code>). Verify your <strong>ApexLM</strong> service grants PLC bridge access; see <a href="../../introduction/installing-and-licensing.html">Installing &amp; Licensing</a> and <strong><a href="../../../License%20Manager/index.html">APEX License Manager</a></strong> (legacy FLEXlm discontinued <strong>October 2027</strong>).</li>
+<li>Verify your <strong>ApexLM</strong> service grants PLC bridge access; see <a href="../../introduction/installing-and-licensing.html">Installing &amp; Licensing</a> and <strong><a href="../../../License%20Manager/index.html">APEX License Manager</a></strong> (legacy FLEXlm discontinued <strong>October 2027</strong>).</li>
 </ul>
 <hr />
 <h2 id="step-by-step-bridge-setup">Step-by-Step Bridge Setup<a class="headerlink" href="#step-by-step-bridge-setup" title="Permanent link">&para;</a></h2>
@@ -16730,7 +16670,7 @@
 <li>Set the top header switch to <strong>Read (PLC -&gt; DX+)</strong> <em>(or press <code>Left</code>/<code>R</code>)</em>.</li>
 <li>Locate tags using <strong>Search</strong>, <strong>PLC Filter</strong>, <strong>Scope Filter</strong>, and <strong>Subscribed Only</strong>.</li>
 <li>Configure per-tag (or bulk-selected via <strong>Apply to Selected</strong>) metadata and acquisition mode:<ul>
-<li><strong><code>Units</code> &amp; <code>Unit Domain</code></strong>: Auto-inferred when recognizable from tag metadata or suffixes <em>(e.g., <code>_RPM</code>, <code>_DegC</code>, <code>_kPa</code>, <code>STRING</code> -&gt; <code>txt</code>)</em> with full manual dropdowns across standard Phoenix engineering units (<code>time - seconds (s)</code> domain by default).</li>
+<li><strong><code>Units</code> &amp; <code>Unit Domain</code></strong>: Auto-inferred when recognizable from tag metadata or suffixes <em>(e.g., <code>_RPM</code>, <code>_DegC</code>, <code>_kPa</code>, <code>STRING</code> -&gt; <code>txt</code>)</em> with full manual dropdowns across standard DX+ engineering units (<code>time - seconds (s)</code> domain by default).</li>
 <li><strong><code>Mode</code> &amp; <code>Rate / Deadband</code></strong>:<ul>
 <li><strong><code>Poll</code></strong>: Periodic CIP sampling from <strong><code>20 ms</code></strong> to <strong><code>60,000 ms</code></strong> <em>(default <code>100 ms</code>)</em>.</li>
 <li><strong><code>On-Change (COV)</code></strong>: Publishes only when a tag value shifts beyond the configured <strong>± deadband</strong>.</li>
@@ -16738,8 +16678,8 @@
 </li>
 </ul>
 </li>
-<li>Select rows and click <strong>Subscribe Selected</strong> <em>(subscribed rows highlight in amber <code>#3d2b0d</code>)</em>.</li>
-<li>Confirm responder <strong>Port</strong> <em>(default <strong><code>27136</code></strong>; PUB on <code>27137</code>)</em> in <strong>DXNet Transmit Settings (PLC -&gt; DX+)</strong> and click <strong>Start DX+ Transmit</strong>. Streams publish cleanly using the PLC variable name under the PLC connection Group/Source name and announce via <code>_dxnet._tcp.local</code> mDNS.</li>
+<li>Select rows and click <strong>Subscribe Selected</strong> <em>(subscribed rows highlight in amber)</em>.</li>
+<li>Confirm control <strong>Port</strong> <em>(default <strong><code>27136</code></strong>; streaming data on <code>27137</code>)</em> in <strong>DXNet Transmit Settings (PLC -&gt; DX+)</strong> and click <strong>Start DX+ Transmit</strong>. Streams publish cleanly using the PLC variable name under the PLC connection Group/Source name with automatic LAN discovery.</li>
 </ol>
 <h3 id="3-write-mode-writing-dx-streams-to-plc-tags-dx-plc">3. Write Mode: Writing DX+ Streams to PLC Tags (<code>DX+ -&gt; PLC</code>)<a class="headerlink" href="#3-write-mode-writing-dx-streams-to-plc-tags-dx-plc" title="Permanent link">&para;</a></h3>
 <ol>
@@ -16762,7 +16702,7 @@
 <hr />
 <h2 id="saving-configs-offline-resilience-local-simulation-testing">Saving Configs, Offline Resilience &amp; Local Simulation Testing<a class="headerlink" href="#saving-configs-offline-resilience-local-simulation-testing" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>JSON Configuration (<code>dxnet-plc-bridge.v1</code>)</strong>: Use <strong>Save Config / Load Config</strong> to persist connections, Poll/COV rates, DXNet endpoints, and Write transforms. If a PLC is offline at config load time, <code>DXNet Bridge (PLC)</code> preserves its saved subscriptions/mappings as <code>Offline</code> and activates them automatically once <strong>Refresh Tags</strong> succeeds.</li>
+<li><strong>JSON Configuration</strong>: Use <strong>Save Config / Load Config</strong> to persist connections, Poll/COV rates, DXNet endpoints, and Write transforms. If a PLC is offline at config load time, <code>DXNet Bridge (PLC)</code> preserves its saved subscriptions/mappings as <code>Offline</code> and activates them automatically once <strong>Refresh Tags</strong> succeeds.</li>
 <li><strong>Built-In ControlLogix CIP Test Server &amp; Client</strong>:
     <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># Simulate ControlLogix L75/L63 hardware on 127.0.0.1:44818 (--model 1756-L63 for 500B legacy test)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">dx</span><span class="p">+</span><span class="n">plc</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-test-server</span> <span class="p">-</span><span class="n">-model</span> <span class="n">1756-L75</span> <span class="p">-</span><span class="n">-channels</span> <span class="n">0</span>

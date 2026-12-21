@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7229,7 +7229,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7257,7 +7257,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8090,7 +8090,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9449,10 +9449,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9624,62 +9620,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9687,7 +9627,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10437,7 +10377,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11726,7 +11666,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16604,15 +16544,15 @@
 <tbody>
 <tr>
 <td><strong>Header &amp; Endianness</strong></td>
-<td>Format magic (<code>SDR_MAGIC_OLD</code>, <code>SDR_MAGIC_NEW</code>, <code>SDR_MAGIC_CSS</code>, <code>SDR_MAGIC_NEWER</code>), format version (<code>2.0</code> through <code>3.6+</code>), byte-order verification tokens (automatic cross-platform byte swapping on read), and byte offsets to geometry, sensors, and shapes.</td>
+<td>File format identifier, format version (<code>2.0</code> through <code>3.6+</code>), automatic cross-platform byte-order detection, and section offsets for geometry, sensors, and shapes.</td>
 </tr>
 <tr>
 <td><strong>Geometry</strong></td>
-<td>Node records (<code>origidx</code>, 3D coordinates, nodal temperature, stress layer count); Element records (<code>origeidx</code>, element type, corner node connectivity, material ID, real-constant/section ID); External free faces (<code>bl_face</code> connectivity &amp; adjacency); Material property tables (isotropic/anisotropic flag, temperature-dependent <code>E</code>, <code>G</code>, <code>nu</code>, <code>alpha</code>, reference temperature, <code>ESYS</code> Euler orientation); Shell real constants &amp; section thickness data.</td>
+<td>Node records (original FE node ID, 3D coordinates, nodal temperature, stress layer count); Element records (original FE element ID, element type, corner node connectivity, material ID, real-constant/section ID); External free surface faces (connectivity &amp; adjacency); Material property tables (isotropic/anisotropic flag, temperature-dependent <code>E</code>, <code>G</code>, <code>nu</code>, <code>alpha</code>, reference temperature, Euler orientation); Shell real constants &amp; section thickness data.</td>
 </tr>
 <tr>
 <td><strong>Cyclic Symmetry &amp; Blade Tip</strong></td>
-<td>Sector count (<code>nsecs</code>), cyclic expansion flag, rotation axis (<code>axial</code>, <code>radial</code>, <code>tangential</code> direction vectors), and optional NSMS blade-tip edges (<code>v3.05</code>).</td>
+<td>Sector count, cyclic expansion flag, rotation axis (<code>axial</code>, <code>radial</code>, <code>tangential</code> direction vectors), and optional NSMS blade-tip edges (<code>v3.05</code>).</td>
 </tr>
 <tr>
 <td><strong>Sensors</strong></td>
@@ -16620,27 +16560,27 @@
 </tr>
 <tr>
 <td><strong>Solution Shapes</strong></td>
-<td>Ordered list of dynamic modes (<code>frequency</code>, <code>nodalDiameter</code>, <code>isStatic=false</code>) and static load cases (<code>rpm</code>, <code>isStatic=true</code>), each holding real and optional imaginary per-node displacements (<code>Ux, Uy, Uz</code>), rotations (<code>Rx, Ry, Rz</code>), engineering strains (<code>ex, ey, ez, gxy, gyz, gzx</code>), and stresses (<code>sx, sy, sz, txy, tyz, tzx</code>) across stress layers (top/bottom for shells).</td>
+<td>Ordered list of dynamic modes (frequency, nodal diameter) and static load cases (RPM), each holding real and optional imaginary per-node displacements (<code>Ux, Uy, Uz</code>), rotations (<code>Rx, Ry, Rz</code>), engineering strains (<code>ex, ey, ez, gxy, gyz, gzx</code>), and stresses (<code>sx, sy, sz, txy, tyz, tzx</code>) across stress layers (top/bottom for shells).</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <code>.sdr</code> file can flag whether imported strains/stresses are stored in the <strong>element local coordinate system</strong> (<code>usesLocalCoords</code>) or transformed to the global Cartesian coordinate system. When stresses/strains are omitted during conversion, GageMap computes them from nodal displacements and material constitutive properties.</p>
+<p>An <code>.sdr</code> file tracks whether imported strains and stresses are stored in the <strong>element local coordinate system</strong> or transformed to the global Cartesian coordinate system. When stresses/strains are omitted during conversion, GageMap computes them from nodal displacements and material constitutive properties.</p>
 </div>
 <hr />
 <h2 id="model-comparison-compatibility-validation">Model Comparison &amp; Compatibility Validation<a class="headerlink" href="#model-comparison-compatibility-validation" title="Permanent link">&para;</a></h2>
-<p>Whenever shapes are loaded from a secondary <code>.sdr</code> file (<strong>Shapes &gt; Load from SDR File</strong> or <code>sdrfm.load_shapes()</code>), <code>SDRFM</code> performs a structural diff (<code>sdrfm_model_validate</code>) between the loaded base model (<code>Model #1</code>) and the incoming <code>.sdr</code> file (<code>Model #2</code>):</p>
+<p>Whenever shapes are loaded from a secondary <code>.sdr</code> file (<strong>Shapes &gt; Load from SDR File</strong> or <code>sdrfm.load_shapes()</code>), <code>SDRFM</code> validates structural compatibility between the loaded base model (<code>Model #1</code>) and the incoming <code>.sdr</code> file (<code>Model #2</code>):</p>
 <ol>
-<li><strong>Entity Counts</strong>: <code>nnodes</code>, <code>nelems</code>, <code>nfaces</code>, <code>nmatprop</code>, and <code>nreals</code> must match exactly.</li>
+<li><strong>Entity Counts</strong>: Node, element, surface face, material, and real-constant counts must match exactly.</li>
 <li><strong>Nodal Geometry</strong>: Every node is compared index-by-index for:<ul>
-<li><code>origidx</code> (original FE node ID)</li>
+<li>Original FE node ID</li>
 <li>Coordinates (<span class="arithmatex">\(|x_1 - x_2| \le 1.0\times 10^{-8}\)</span>, <span class="arithmatex">\(|y_1 - y_2| \le 1.0\times 10^{-8}\)</span>, <span class="arithmatex">\(|z_1 - z_2| \le 1.0\times 10^{-8}\)</span>)</li>
-<li><code>temperature</code> and <code>nstress</code> (stress layer count)</li>
+<li>Nodal temperature and stress layer count</li>
 </ul>
 </li>
-<li><strong>Elements</strong>: Matching original element ID (<code>origeidx</code>), corner count, material index (<code>matnum</code>), and real-constant/thickness index (<code>realnum</code>).</li>
-<li><strong>Materials &amp; Real Constants</strong>: Matching <code>aniflag</code>, temperature count, temperature points, elastic/shear/Poisson constants (within <code>1.0e-8</code>), and thickness values.</li>
+<li><strong>Elements</strong>: Matching original FE element ID, corner count, material assignment, and real-constant/thickness assignment.</li>
+<li><strong>Materials &amp; Real Constants</strong>: Matching isotropic/anisotropic classification, temperature count, temperature points, elastic/shear/Poisson constants (within <code>1.0e-8</code>), and thickness values.</li>
 </ol>
 <p>Any mismatch aborts the shape import and writes a side-by-side comparison (<code>Model #1</code> vs. <code>Model #2</code>, or <code>Original Material</code> vs. <code>New Material</code>) into the <strong>History Browser</strong> log.</p>
 <hr />
@@ -16673,7 +16613,7 @@
 <li><strong>CSV (<code>.csv</code>)</strong> — Comma-separated tables</li>
 <li><strong>Text (<code>.txt</code>)</strong> — Formatted ASCII report</li>
 <li><strong>MATLAB Script (<code>.m</code>)</strong> — MATLAB ASCII array definitions</li>
-<li><strong>MATLAB Binary (<code>.mat</code>)</strong> — Native MATLAB binary file (requires MATLAB <code>libmat</code> on <code>PATH</code> / <code>LD_LIBRARY_PATH</code>)</li>
+<li><strong>MATLAB Binary (<code>.mat</code>)</strong> — Native MATLAB binary file (requires a local MATLAB installation on <code>PATH</code> / <code>LD_LIBRARY_PATH</code>)</li>
 </ul>
 </li>
 <li><strong>Selectable Data Blocks</strong>: Node indices/normals/temperatures, face indices/normals/center strains, element node/face connectivity, sensor definitions, material properties, mode eigenvalues/eigenvectors/strains/stresses, static load eigenvalues/eigenvectors/strains/stresses, mean-stress aligned tensors, node-subset filtering (e.g., <code>1-100, 250</code>), double precision (<code>2X</code>), and complex magnitude/phase representation.</li>

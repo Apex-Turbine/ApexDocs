@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -12011,10 +11951,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-connecting-to-dx-control-endpoints-_dxcontrol_tcplocal" class="md-nav__link">
+  <a href="#1-connecting-to-dx-control-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Connecting to DX+ Control Endpoints (_dxcontrol._tcp.local)
+        1. Connecting to DX+ Control Endpoints
       
     </span>
   </a>
@@ -12040,6 +11980,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. Persistent DAQ Control Dock">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#status-bar-live-clock-inline-quick-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status Bar, Live Clock &amp; Inline Quick Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -16443,10 +16400,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-connecting-to-dx-control-endpoints-_dxcontrol_tcplocal" class="md-nav__link">
+  <a href="#1-connecting-to-dx-control-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Connecting to DX+ Control Endpoints (_dxcontrol._tcp.local)
+        1. Connecting to DX+ Control Endpoints
       
     </span>
   </a>
@@ -16472,6 +16429,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. Persistent DAQ Control Dock">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#status-bar-live-clock-inline-quick-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status Bar, Live Clock &amp; Inline Quick Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -16509,20 +16483,21 @@
 <h1 id="fleet-control-recording-events">Fleet Control, Recording &amp; Events<a class="headerlink" href="#fleet-control-recording-events" title="Permanent link">&para;</a></h1>
 <p><strong>DXNet Control</strong> lets a single operator coordinate acquisition, recording, and event tagging across one or multiple <strong>APEX DX+</strong> hosts simultaneously while enforcing deterministic safety gating.</p>
 <hr />
-<h2 id="1-connecting-to-dx-control-endpoints-_dxcontrol_tcplocal">1. Connecting to DX+ Control Endpoints (<code>_dxcontrol._tcp.local</code>)<a class="headerlink" href="#1-connecting-to-dx-control-endpoints-_dxcontrol_tcplocal" title="Permanent link">&para;</a></h2>
-<p>Click <strong><code>+ Connect System</code></strong> in the top navigation bar to open the control connection overlay:</p>
+<h2 id="1-connecting-to-dx-control-endpoints">1. Connecting to DX+ Control Endpoints<a class="headerlink" href="#1-connecting-to-dx-control-endpoints" title="Permanent link">&para;</a></h2>
+<p>Click <strong><code>+ Connect System</code></strong> in the top navigation bar (or inside the <strong><code>☰</code></strong> slide-over menu drawer on phones) to open the control connection overlay:</p>
 <ul>
-<li><strong>LAN Auto-Discovery</strong>: Click <strong><code>Scan LAN</code></strong> to discover all DX+ systems advertising <code>_dxcontrol._tcp.local</code> on UDP <code>224.0.0.251:5353</code>.</li>
-<li><strong>Manual Connection</strong>: Enter <strong>Host / IP</strong> and <strong>Control Port</strong> (default <code>27100</code>) for routed networks or VPNs, then click <strong><code>Connect Host</code></strong>. Saved manual endpoints persist automatically across app launches.</li>
-<li><strong>Host Operator Approval</strong>: When connecting, DXNet Control sends your <strong>Operator Username</strong> and <strong>Controller Hostname</strong> to the DX+ host. The host displays a confirmation prompt before issuing a unique session <code>control_id</code>. If denied or already controlled by another operator, DXNet Control shows the reason on the system card and records it in the Audit Log.</li>
-<li><strong>Clean Release</strong>: Clicking <strong>Disconnect</strong> (<code>×</code>) on a card—or closing DXNet Control—automatically sends <code>control_stop</code> to release the remote control lock on the DX+ host.</li>
+<li><strong>LAN Auto-Discovery</strong>: Click <strong><code>Scan Control</code></strong> to discover all DX+ systems advertising remote control on your local network (see the <a href="telemetry-and-audit-log.html#3-mobile-drawer-themes-persistence-network-ports">Required Network Ports table</a> for firewall configuration), then click <strong><code>Request Control</code></strong> beside the host you want to operate.</li>
+<li><strong>Manual Connection</strong>: Enter a single <strong><code>host:port</code></strong> (e.g., <code>192.168.1.50:27100</code>) and optional <strong><code>Alias</code></strong> for routed networks or VPNs, then click <strong><code>Connect</code></strong>.</li>
+<li><strong>Saved Control Profiles</strong>: Previously connected endpoints appear as reusable <strong>Saved Control Profiles</strong> chips for one-tap reconnection (with <strong><code>×</code></strong> to remove a saved profile).</li>
+<li><strong>Host Operator Approval</strong>: When requesting control, DXNet Control sends your <strong>Operator Username</strong> and <strong>Controller Host Label</strong> to the DX+ host. The host displays a confirmation prompt before approving the remote control session. If denied or already controlled by another operator, DXNet Control shows the reason on the system card and records it in the Audit Log.</li>
+<li><strong>Clean Release</strong>: Clicking <strong>Disconnect</strong> (<code>×</code>) on a card—or closing DXNet Control—automatically releases the remote control lock on the DX+ host.</li>
 </ul>
 <hr />
 <h2 id="2-connected-fleet-cards-control-tab">2. Connected Fleet Cards (<code>Control</code> Tab)<a class="headerlink" href="#2-connected-fleet-cards-control-tab" title="Permanent link">&para;</a></h2>
 <p><img alt="Connected DX+ Fleet Cards in Ready State" src="images/dxnetcontrol-control.png" /></p>
 <p>Each connected DX+ host displays an interactive card containing:</p>
 <ul>
-<li><strong>Target Checkbox</strong>: Includes or excludes the host from <strong>Persistent DAQ Control Dock</strong> fleet commands. Use <strong><code>Select All</code></strong> and <strong><code>Clear</code></strong> above the grid to manage multi-host targeting quickly.</li>
+<li><strong>Target Checkbox</strong>: Includes or excludes the host from <strong>Persistent DAQ Control Dock</strong> fleet commands. Use <strong><code>Select All</code></strong> and <strong><code>Clear</code></strong> above the grid (or <strong><code>All</code></strong> and <strong><code>None</code></strong> in the dock) to manage multi-host targeting quickly.</li>
 <li><strong>State &amp; Mode Badges</strong>: Live state (<code>Ready</code>, <code>Starting</code>, <code>Running</code>, <code>Recording</code>, <code>Event Recording</code>, <code>Stopping</code>, <code>Stopped</code>, <code>Error</code>) and writer mode indicator (e.g., <code>Event Only</code>).</li>
 <li><strong>Approval &amp; Health Strip</strong>: Shows approval status, total pipeline components, and live round-trip latency (<code>RTT</code>).</li>
 <li><strong>Live Writer Telemetry</strong>: Displays the active <strong>Event #</strong>, live <strong>Write Rate (<code>MB/s</code>)</strong>, and <strong>Available Storage</strong> progress bar (reflecting the fullest active database drive).</li>
@@ -16534,6 +16509,7 @@
 </li>
 <li><strong>Linked DXNet Transmitters</strong>: One-click shortcuts at the bottom of the card open the <strong><code>Data</code></strong> tab channel picker directly against any DXNet stream publisher hosted by that DX+ system.</li>
 </ul>
+<p>Below the fleet card grid, a compact <strong><code>RECENT LOG</code></strong> strip displays the latest operator audit entries, the active/latest timer summary, and an <strong><code>Open Full Log</code></strong> shortcut to the <strong><code>Log</code></strong> tab.</p>
 <hr />
 <h2 id="3-persistent-daq-control-dock">3. Persistent DAQ Control Dock<a class="headerlink" href="#3-persistent-daq-control-dock" title="Permanent link">&para;</a></h2>
 <p>The <strong>Persistent DAQ Control Dock</strong> stays pinned directly under the top navigation bar across <strong><code>Control</code></strong>, <strong><code>Data</code></strong>, and <strong><code>Log</code></strong> views:</p>
@@ -16573,15 +16549,21 @@
 <td style="text-align: left;">Shown whenever database writers are configured</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Event Flag Selector</strong></td>
-<td style="text-align: left;">Quick flag selector attached to event commands</td>
+<td style="text-align: left;"><strong>Event Flag Editor</strong></td>
+<td style="text-align: left;">Comma-separated event flag input plus <strong><code>+</code></strong> metadata shortcut</td>
 <td style="text-align: left;">Shown whenever database writers are configured</td>
 </tr>
 </tbody>
 </table>
+<h3 id="status-bar-live-clock-inline-quick-metadata">Status Bar, Live Clock &amp; Inline Quick Metadata<a class="headerlink" href="#status-bar-live-clock-inline-quick-metadata" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Recessed Status &amp; Live Clock / Timers Strip</strong>: Directly below the dock command buttons, a recessed strip shows the aggregate fleet status, a live clock with active acquisition/recording/event timers, and any active fleet writer mode badge (e.g., <code>Event Only</code>).</li>
+<li><strong>Fleet Target Buttons</strong>: <strong><code>All</code></strong> and <strong><code>None</code></strong> buttons next to the target summary quickly select or deselect all connected hosts.</li>
+<li><strong>Inline Quick Metadata &amp; Flag Chips</strong>: Enter a <strong><code>Quick event note</code></strong>, <strong><code>Test Cell / Rig</code></strong>, and <strong><code>Test ID</code></strong> directly in the dock (collapsible on phones), toggle quick flag chips (<strong><code>A</code></strong>, <strong><code>D</code></strong>, <strong><code>T</code></strong>, <strong><code>S</code></strong>), or click <strong><code>Metadata...</code></strong> to open the full overlay.</li>
+</ul>
 <hr />
 <h2 id="4-test-cell-event-metadata-flags">4. Test Cell Event Metadata &amp; Flags<a class="headerlink" href="#4-test-cell-event-metadata-flags" title="Permanent link">&para;</a></h2>
-<p>Open the <strong>Test Cell Event Metadata</strong> overlay from the dock to pre-populate metadata attached to <code>event_start</code> and <code>event_next</code> database writer commands and audit log entries:</p>
+<p>Open the <strong>Test Cell Event Metadata</strong> overlay from the dock (or from the <strong><code>☰</code></strong> mobile drawer) to pre-populate metadata attached to event recording commands and audit log entries:</p>
 <ul>
 <li><strong>Event Number &amp; Quick Flags</strong>: Pick default synchronized test-cell flags (<strong><code>A</code></strong> Accel, <strong><code>D</code></strong> Decel, <strong><code>T</code></strong> Transient, <strong><code>S</code></strong> Steady State) or add/combine custom comma-separated flags.</li>
 <li><strong>Test-Cell Context Fields</strong>:<ul>

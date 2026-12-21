@@ -1,6 +1,6 @@
 # National Instruments Drivers (`nidaq` & Utilities)
 
-The **`nidaq`** driver family connects **APEX DS** to National Instruments PXI, PXIe, PCIe, CompactDAQ (cDAQ), and USB hardware using NI-DAQmx (`>= 9.6`), NI-SYNC (`>= 3.3.5`), and optional LabVIEW RT / `ProxyDev` remote servers. All NI drivers map to the **`NI_CHANNELS`** ApexLM pool (with automatic fallback to `ANY_CHANNELS`).
+The **`nidaq`** driver family connects **APEX DS** to National Instruments PXI, PXIe, PCIe, CompactDAQ (cDAQ), and USB hardware using NI-DAQmx (`>= 9.6`), NI-SYNC (`>= 3.3.5`), and optional remote LabVIEW RT chassis support. All NI drivers map to the **`NI_CHANNELS`** ApexLM pool (with automatic fallback to `ANY_CHANNELS`).
 
 ---
 
@@ -40,12 +40,12 @@ The **`nidaq`** driver family connects **APEX DS** to National Instruments PXI, 
 
 ---
 
-## Proxy & LabVIEW RT Drivers (`nni*`, `rni44xx`)
+## Remote Chassis & LabVIEW RT Drivers (`nni*`, `rni44xx`)
 
 To connect Windows or Linux **APEX DS** servers to remote NI chassis or LabVIEW Real-Time PXI controllers:
 
-- **Native `ProxyDev` Servers (`nni4353`, `nni449x`, `nni6124`):** Pair standard client plugins (`drv-nni4353`, `drv-nni449x`, `drv-nni6124`) with matching remote proxy servers (`srv-nni4353`, `srv-nni449x`, `srv-nni6124`) via `ProxyDev` / `daqproxy` (`TCP 18400`).
-- **LabVIEW RT Target Proxy (`rni44xx` / `srv-rni44xx`):** Communicates via `RTserver.dll` with LabVIEW Real-Time PXI controllers running `nni449x`, `nni449xv`, `nni446x`, `nni446xv`, or `nni4331`. Allows Linux and Windows DS servers to control NI PXIe systems without local NI-DAQmx installation.
+- **Remote NI Chassis (`nni4353`, `nni449x`, `nni6124`):** Stream data over TCP port **`18400`** from a remote host running the APEX remote acquisition service to your DS workstation.
+- **LabVIEW RT Target (`rni44xx`):** Connects over Ethernet to LabVIEW Real-Time PXI controllers running `nni449x`, `nni449xv`, `nni446x`, `nni446xv`, or `nni4331`. Allows Linux and Windows DS servers to acquire from NI PXIe systems without installing NI-DAQmx locally.
 
 ---
 
@@ -60,8 +60,8 @@ Multi-card and multi-chassis setups coordinate sample clocks, start triggers, an
 
 ## Companion NI Tools & Analog Output (`nidaqd2a`, `dout`, `pxidump`)
 
-- **`nidaqd2a`:** Windows NI-DAQmx digital-to-analog output module powering **[APEX Data Output (`DO`)](../DO/README.md)** across `NI PXIe-4322`, `NI PXIe-6738`, `NI PXIe-6124`, and `NI PXI-4462`. Automatically switches from `float64` voltage writes (`<= 205 kHz`) to calibrated 16-bit raw non-regenerating DMA streaming (`> 205 kHz`).
+- **`nidaqd2a`:** Windows NI-DAQmx digital-to-analog output module powering **[APEX Data Output (`DO`)](../DO/README.md)** across `NI PXIe-4322`, `NI PXIe-6738`, `NI PXIe-6124`, and `NI PXI-4462`. Supports calibrated continuous waveform output at standard (`<= 205 kHz`) and high-speed (`> 205 kHz`) sample rates.
 - **`dout`:** Command-line analog signal output diagnostic utility built on the NI D2A layer.
 - **`pxidump`:** Diagnostic enumeration utility inspecting NI PXI/PXIe chassis slots, card identifiers, serial numbers, and DAQmx routes on Windows hosts.
 
-See also: [Driver Matrix Overview](README.md) · [Architecture & Licensing](architecture-and-licensing.md)
+See also: [Driver Matrix Overview](README.md) · [Driver Installation & Channel Licensing](architecture-and-licensing.md)

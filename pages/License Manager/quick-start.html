@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16623,6 +16563,7 @@
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p><strong>Transitioning from FLEXlm / <code>lmgrd</code>?</strong> Legacy FLEXlm licensing (<code>27000@host</code>, <code>.lic</code> files, <code>lmtools</code>) will be <strong>discontinued in October 2027</strong>. All current and future <strong>APEX</strong> software versions use <strong>APEX License Manager (<code>ApexLM</code>)</strong> (<code>ApexLM_Service</code> and <code>ApexLM_Server_Service</code>).</p>
+<p><strong>Need a license?</strong> APEX enterprise suites use quote-based <strong>Perpetual</strong> or <strong>Term</strong> licenses (<strong>Node-Locked</strong> or <strong>Floating Network</strong>). Submit your <code>license-request.json</code> via the <strong><a href="https://users.apexturbine.com/">APEX User Portal</a></strong> or contact <strong><a href="https://apexturbine.com/">https://apexturbine.com/</a></strong>. Companion apps <strong>DXNet-Rx</strong> and <strong>DXNet Control</strong> are free and require no separate license.</p>
 </div>
 <hr />
 <h2 id="track-a-single-workstation-local-mode">Track A: Single Workstation (<code>LOCAL</code> Mode)<a class="headerlink" href="#track-a-single-workstation-local-mode" title="Permanent link">&para;</a></h2>
@@ -16646,7 +16587,7 @@
 <em>ApexLM Administration — Overview</em></p>
 </li>
 <li>
-<p>Submit the license request through the <a href="https://users.apexturbine.com/">APEX User Portal</a> to obtain your Ed25519-signed <strong>Format Version 2</strong> license file.</p>
+<p>Submit the license request through the <a href="https://users.apexturbine.com/">APEX User Portal</a> to obtain your <strong>APEX License Manager</strong> license file.</p>
 </li>
 </ol>
 <h3 id="3-install-your-license">3. Install Your License<a class="headerlink" href="#3-install-your-license" title="Permanent link">&para;</a></h3>
@@ -16681,9 +16622,9 @@
 <p>Floating pools require <strong>APEX LM Server Daemon (<code>ApexLM_Server_Service</code>)</strong> on a central host and local <strong>APEX LM Daemons (<code>ApexLM_Service</code>)</strong> configured in <strong><code>PASSTHROUGH</code></strong> mode on each client workstation. Client applications never connect directly across the network to port <code>27885</code>; they always talk locally to <code>127.0.0.1:27884</code>.</p>
 <h3 id="1-prepare-and-start-the-central-license-server">1. Prepare and Start the Central License Server<a class="headerlink" href="#1-prepare-and-start-the-central-license-server" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Obtain a server-authorized Format Version 2 license (<code>"server": true</code>, bound to the server host MAC address) from <strong>APEX</strong>.</li>
+<li>Obtain a server-enabled <strong>APEX License Manager</strong> license (bound to the server host ID) from <strong>APEX</strong> via the <a href="https://users.apexturbine.com/">APEX User Portal</a>.</li>
 <li>On the license server host (elevated shell / <code>sudo</code>):
-    <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c"># Validate signature &amp; server flag, and stage license for server startup</span>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c"># Validate and stage license for server startup</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">ApexLM_Server_Service</span><span class="p">.</span><span class="n">exe</span> <span class="nb">install-license</span> <span class="s2">&quot;C:\path\to\server-license.json&quot;</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c"># Install and start the central OS service (binds TCP 27885)</span>

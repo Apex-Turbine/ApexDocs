@@ -4,14 +4,15 @@
 
 ---
 
-## 1. Connecting to DX+ Control Endpoints (`_dxcontrol._tcp.local`)
+## 1. Connecting to DX+ Control Endpoints
 
-Click **`+ Connect System`** in the top navigation bar to open the control connection overlay:
+Click **`+ Connect System`** in the top navigation bar (or inside the **`☰`** slide-over menu drawer on phones) to open the control connection overlay:
 
-- **LAN Auto-Discovery**: Click **`Scan LAN`** to discover all DX+ systems advertising `_dxcontrol._tcp.local` on UDP `224.0.0.251:5353`.
-- **Manual Connection**: Enter **Host / IP** and **Control Port** (default `27100`) for routed networks or VPNs, then click **`Connect Host`**. Saved manual endpoints persist automatically across app launches.
-- **Host Operator Approval**: When connecting, DXNet Control sends your **Operator Username** and **Controller Hostname** to the DX+ host. The host displays a confirmation prompt before issuing a unique session `control_id`. If denied or already controlled by another operator, DXNet Control shows the reason on the system card and records it in the Audit Log.
-- **Clean Release**: Clicking **Disconnect** (`×`) on a card—or closing DXNet Control—automatically sends `control_stop` to release the remote control lock on the DX+ host.
+- **LAN Auto-Discovery**: Click **`Scan Control`** to discover all DX+ systems advertising remote control on your local network (see the [Required Network Ports table](telemetry-and-audit-log.md#3-mobile-drawer-themes-persistence-network-ports) for firewall configuration), then click **`Request Control`** beside the host you want to operate.
+- **Manual Connection**: Enter a single **`host:port`** (e.g., `192.168.1.50:27100`) and optional **`Alias`** for routed networks or VPNs, then click **`Connect`**.
+- **Saved Control Profiles**: Previously connected endpoints appear as reusable **Saved Control Profiles** chips for one-tap reconnection (with **`×`** to remove a saved profile).
+- **Host Operator Approval**: When requesting control, DXNet Control sends your **Operator Username** and **Controller Host Label** to the DX+ host. The host displays a confirmation prompt before approving the remote control session. If denied or already controlled by another operator, DXNet Control shows the reason on the system card and records it in the Audit Log.
+- **Clean Release**: Clicking **Disconnect** (`×`) on a card—or closing DXNet Control—automatically releases the remote control lock on the DX+ host.
 
 ---
 
@@ -21,7 +22,7 @@ Click **`+ Connect System`** in the top navigation bar to open the control conne
 
 Each connected DX+ host displays an interactive card containing:
 
-- **Target Checkbox**: Includes or excludes the host from **Persistent DAQ Control Dock** fleet commands. Use **`Select All`** and **`Clear`** above the grid to manage multi-host targeting quickly.
+- **Target Checkbox**: Includes or excludes the host from **Persistent DAQ Control Dock** fleet commands. Use **`Select All`** and **`Clear`** above the grid (or **`All`** and **`None`** in the dock) to manage multi-host targeting quickly.
 - **State & Mode Badges**: Live state (`Ready`, `Starting`, `Running`, `Recording`, `Event Recording`, `Stopping`, `Stopped`, `Error`) and writer mode indicator (e.g., `Event Only`).
 - **Approval & Health Strip**: Shows approval status, total pipeline components, and live round-trip latency (`RTT`).
 - **Live Writer Telemetry**: Displays the active **Event #**, live **Write Rate (`MB/s`)**, and **Available Storage** progress bar (reflecting the fullest active database drive).
@@ -30,6 +31,8 @@ Each connected DX+ host displays an interactive card containing:
     - **Components**: Expands the list of pipeline components and their individual statuses.
     - **Reconnect (`↻`)** & **Disconnect (`×`)**: Re-establish or release the host connection.
 - **Linked DXNet Transmitters**: One-click shortcuts at the bottom of the card open the **`Data`** tab channel picker directly against any DXNet stream publisher hosted by that DX+ system.
+
+Below the fleet card grid, a compact **`RECENT LOG`** strip displays the latest operator audit entries, the active/latest timer summary, and an **`Open Full Log`** shortcut to the **`Log`** tab.
 
 ---
 
@@ -46,13 +49,18 @@ The **Persistent DAQ Control Dock** stays pinned directly under the top navigati
 | **Event / Stop** | Starts or stops an event recording segment | Shown whenever database writers are configured |
 | **Next** | Advances to the next event number and tags the boundary | Enabled during active event recording |
 | **Event # Spinner** | 4-digit event number input with `▲` / `▼` steppers | Shown whenever database writers are configured |
-| **Event Flag Selector** | Quick flag selector attached to event commands | Shown whenever database writers are configured |
+| **Event Flag Editor** | Comma-separated event flag input plus **`+`** metadata shortcut | Shown whenever database writers are configured |
+
+### Status Bar, Live Clock & Inline Quick Metadata
+- **Recessed Status & Live Clock / Timers Strip**: Directly below the dock command buttons, a recessed strip shows the aggregate fleet status, a live clock with active acquisition/recording/event timers, and any active fleet writer mode badge (e.g., `Event Only`).
+- **Fleet Target Buttons**: **`All`** and **`None`** buttons next to the target summary quickly select or deselect all connected hosts.
+- **Inline Quick Metadata & Flag Chips**: Enter a **`Quick event note`**, **`Test Cell / Rig`**, and **`Test ID`** directly in the dock (collapsible on phones), toggle quick flag chips (**`A`**, **`D`**, **`T`**, **`S`**), or click **`Metadata...`** to open the full overlay.
 
 ---
 
 ## 4. Test Cell Event Metadata & Flags
 
-Open the **Test Cell Event Metadata** overlay from the dock to pre-populate metadata attached to `event_start` and `event_next` database writer commands and audit log entries:
+Open the **Test Cell Event Metadata** overlay from the dock (or from the **`☰`** mobile drawer) to pre-populate metadata attached to event recording commands and audit log entries:
 
 - **Event Number & Quick Flags**: Pick default synchronized test-cell flags (**`A`** Accel, **`D`** Decel, **`T`** Transient, **`S`** Steady State) or add/combine custom comma-separated flags.
 - **Test-Cell Context Fields**:

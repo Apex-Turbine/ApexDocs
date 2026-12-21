@@ -89,7 +89,7 @@ This is the MAC Matrix computed in the validator. The "run_validation" **MUST** 
 
 **Returns:**
 
-- 2D Array containing the the Experimental Modes as rows, and the GageMap Modes as columns.
+- 2D Array containing the Experimental Modes as rows, and the GageMap Modes as columns.
 
 **Example:**
 
@@ -125,7 +125,7 @@ This is the MFDP Matrix computed in the validator. The "run_validation" **MUST**
 
 **Returns:**
 
-- 2D Array containing the the Experimental Modes as rows, and the GageMap Modes as columns.
+- 2D Array containing the Experimental Modes as rows, and the GageMap Modes as columns.
 
 **Example:**
 

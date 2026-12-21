@@ -1,20 +1,25 @@
 # Install & License GmScript
 
+For supported platforms (`x86-64` with mandatory **`AVX2`**), RAM recommendations, and the **18-month release lifecycle**, see **[Master System Requirements](../../Release%20Policies/system-requirements.md)**.
+
 ## Installation
-
-### Linux Installation
-
-Download the main `GmScript` (`.tgz` file). Packages are installed by extracting them with the `tar` utility into the root (`/`) directory. If the package contains an installer script, it will be located under `/install/doinst.sh` and should be executed with the current directory being root (`/`).
-
-> [!NOTE]
-> The packages are built using the Slackware Linux distribution's package format because it installs cleanly across Linux distributions. Under native Slackware systems, package management utilities (`installpkg`, `removepkg`, `upgradepkg`, etc.) can be used directly. On non-Slackware distributions, installing Slackware `pkgtools` (from the `a` package series) enables clean installation, upgrades, and removal.
 
 ### Windows Installation
 
-Download the main `GmScript` package (`.exe` or `.zip` file):
+Download the **`GmScript`** package (`.exe` or `.zip`) from the **[APEX User Portal](https://users.apexturbine.com/)**:
 
-- **Installer (`.exe`)**: Recommended for standard workstations; configures Start Menu shortcuts, system files, and runtime dependencies.
-- **Portable Archive (`.zip`)**: Provided for corporate environments where users do not have administrator permissions to run an installer. Extract all files into a writable directory.
+- **Installer (`.exe`)**: Recommended for standard workstations; configures Start Menu shortcuts and system files automatically.
+- **Portable Archive (`.zip`)**: Provided for environments where users lack administrator permissions to run an installer. Extract all files into a writable directory.
+
+### Linux Installation
+
+Download the 64-bit **`GmScript`** `.tgz` archive and extract all contents to `/` as `root`:
+
+```bash
+sudo tar -xvf <gmscript-package>.tgz -C /
+```
+
+If the archive includes a post-install setup script, follow the included `README` instructions to finish setup.
 
 ---
 
@@ -22,23 +27,23 @@ Download the main `GmScript` package (`.exe` or `.zip` file):
 
 > [!WARNING]
 > **Legacy FLEXlm / FlexNet Discontinuation — October 2027**
-> Legacy licensing using **FLEXlm / FlexNet** (`lmgrd`, `lmstat`, `lmdiag`, `lmtools`, `.lic` files, and `27000@host` servers) will be **discontinued as of October 2027**. All product versions going forward will exclusively use **[APEX License Manager](../../License%20Manager/README.md)** (`ApexLM`), the **APEX LM Daemon (`ApexLM_Service`)**, and the **APEX LM Server Daemon (`ApexLM_Server_Service`)**.
+> Legacy licensing using **FLEXlm / FlexNet** (`lmgrd`, `lmstat`, `lmdiag`, `lmtools`, `.lic` files, and `27000@host` servers) will be **discontinued as of October 2027**. All product versions going forward will exclusively use **[APEX License Manager](../../License%20Manager/README.md)** (`ApexLM`).
 
-`GmScript` supports both **[APEX License Manager (ApexLM)](../../License%20Manager/README.md)** and **Legacy FlexNet Publisher** *(discontinued October 2027)*. At startup, `GmScript` checks out its license and logs licensing status and maintenance expiration dates to both console output and the script log file. If no valid license can be obtained, `GmScript` exits immediately with a non-zero exit code.
+`GmScript` supports **[APEX License Manager (ApexLM)](../../License%20Manager/README.md)** and legacy **FlexNet Publisher** *(discontinued October 2027)*. At startup, `GmScript` checks out its license and logs licensing status and maintenance expiration dates to both console output and the script log file. If no valid license can be obtained, `GmScript` exits immediately with a non-zero exit code.
 
 ### APEX License Manager (ApexLM)
 
 See [APEX License Manager](../../License%20Manager/README.md), [Workstation & Server Setup](../../License%20Manager/setup-and-server.md), [CLI Reference](../../License%20Manager/cli-reference.md), and [Web UI & Offline Reservations](../../License%20Manager/web-ui-and-reservations.md) for full details.
 
-- **Registered Application**: `GMSCRIPT` (`gmscript`), license category `GMSCRIPT`.
-- **Required Feature**: `GMSCRIPT` (counted feature in `ApexFeatures.csv` — *GM Scripting feature*).
+- **Registered Application**: `GMSCRIPT`, license category `GMSCRIPT`.
+- **Required Feature**: `GMSCRIPT` (GM Scripting entitlement).
 - **Operating Modes**: `LOCAL`, `PASSTHROUGH` (with offline **Reserve** tab leases up to 30 days), and `SERVER`.
 - **Default Ports & Admin UI**:
-    - `27884` (`APEXLM_PORT`): Local ApexLM ZeroMQ service port.
-    - `27885` (`APEXLM_SERVER_PORT`): Server service ZeroMQ port.
-    - `27886` (`APEXLM_SERVER_LISTEN`): External listen port for `PASSTHROUGH` services.
-    - `http://127.0.0.1:27887/` (`APEXLM_MANAGEMENT_PORT`): Local loopback Web Admin UI for loading licenses, inspecting active seats, and configuring `PASSTHROUGH` / `LOCAL` modes (`http://127.0.0.1:27888/` on loopback for `SERVER` admin UI).
-- **Version Enforcement**: The `GmScript` software version must not exceed the `YYYY.MM` version authorized in the ApexLM license file.
+    - `27884` (`APEXLM_PORT`): Local workstation ApexLM client port.
+    - `27885` (`APEXLM_SERVER_PORT`): Central server service port.
+    - `27886` (`APEXLM_SERVER_LISTEN`): External listen port for `PASSTHROUGH` workstations.
+    - `http://127.0.0.1:27887/` (`APEXLM_MANAGEMENT_PORT`): Local loopback Web Admin UI for loading your APEX license file, inspecting active seats, and configuring `PASSTHROUGH` / `LOCAL` modes (`http://127.0.0.1:27888/` on dedicated server hosts).
+- **Version Enforcement**: The `GmScript` software version must not exceed the `YYYY.MM` version authorized in your APEX license file.
 
 ### Legacy FlexNet Publisher *(Discontinued October 2027)*
 
@@ -66,8 +71,8 @@ GmScript [-h] [--help] [-?] [--doc] [-v] [--version] [--affinity <n>] <filename.
 
 ### System & Third-Party Dependencies
 
-- **Linux Display Server**: On Linux systems, `GmScript` initializes Qt GUI/font components and requires an active X11 `DISPLAY` connection (for headless servers, run under `xvfb-run` or export a valid `DISPLAY`).
+- **Linux Display Server**: On Linux systems, `GmScript` requires an active X11 `DISPLAY` connection (for headless servers, run under `xvfb-run` or export a valid `DISPLAY`).
 - **FE Converter Runtimes** (when using `GM.ansys()` or `GM.sdrconverter()`):
-    - **ANSYS**: ANSYS 2019 R2 or newer libraries (`CadoeKernel.dll` & `CadoeReader.dll` for 2021 R1+, or `CadoeCore.dll` for 2019 R2–2020 R2) must be present on `PATH` / `LD_LIBRARY_PATH`.
-    - **ABAQUS**: Required Abaqus ODB runtime libraries (`2018`–`2021` or `6.14-1`; see [ABAQUS Converter Guide](../SDR%20Converter/abaqus.md)) must be on `PATH` / `LD_LIBRARY_PATH`.
-- **MATLAB Exports**: Exporting `.mat` files via `GM.export()` requires MATLAB shared libraries (`libmat.dll` on Windows or `libmat.so` on Linux) on the system library path.
+    - **ANSYS**: ANSYS 2019 R2 or newer runtime libraries must be available on `PATH` / `LD_LIBRARY_PATH` (see [ANSYS Converter Guide](../SDR%20Converter/ansys.md)).
+    - **ABAQUS**: Required Abaqus runtime libraries (see [ABAQUS Converter Guide](../SDR%20Converter/abaqus.md)) must be available on `PATH` / `LD_LIBRARY_PATH`.
+- **MATLAB Exports**: Exporting `.mat` files via `GM.export()` requires a local MATLAB installation available on the system library path.

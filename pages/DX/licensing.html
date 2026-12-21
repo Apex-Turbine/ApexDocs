@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6574,7 +6574,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6602,7 +6602,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7345,7 +7345,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7373,7 +7373,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8206,7 +8206,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9433,10 +9433,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9608,62 +9604,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9671,7 +9611,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10421,7 +10361,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11710,7 +11650,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16566,7 +16506,7 @@ Legacy licensing powered by <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code
 <p><strong><a href="../License%20Manager/index.html">APEX License Manager (ApexLM)</a></strong> manages node-locked (<code>LOCAL</code>), central floating (<code>SERVER</code>), and client forwarding/reservation (<code>PASSTHROUGH</code>) entitlements through an authenticated license service. For complete setup, CLI usage, and server administration, see the <a href="../License%20Manager/index.html">APEX License Manager Documentation</a>.</p>
 <ul>
 <li><strong>Web Administration UI:</strong> Manage license installation, view live token consumption, audit client sessions, and reserve floating tokens locally on loopback at <strong><code>http://127.0.0.1:27887/</code></strong> (or <strong><code>http://127.0.0.1:27888/</code></strong> on a dedicated ApexLM Server host via local console or SSH tunnel) — see <a href="../License%20Manager/web-ui-and-reservations.html">Web UI &amp; Offline Reservations</a>.</li>
-<li><strong>Network Ports:</strong> Local client IPC uses TCP port <code>27884</code> (<code>127.0.0.1</code>), while remote <code>PASSTHROUGH</code> forwarding communicates with floating <code>SERVER</code> nodes over CurveZMQ on TCP <code>27885</code> (or <code>27886</code>). See <a href="../License%20Manager/setup-and-server.html">Workstation &amp; Server Setup</a> and the <a href="../License%20Manager/cli-reference.html">CLI Reference</a>.</li>
+<li><strong>Network Ports:</strong> Local client communication uses TCP port <code>27884</code> (<code>127.0.0.1</code>), while remote <code>PASSTHROUGH</code> workstations communicate with central floating license servers on TCP port <code>27885</code> (or <code>27886</code>). See <a href="../License%20Manager/setup-and-server.html">Workstation &amp; Server Setup</a> and the <a href="../License%20Manager/cli-reference.html">CLI Reference</a>.</li>
 <li><strong>Offline Reservations:</strong> When connected to a floating ApexLM Server in <code>PASSTHROUGH</code> mode, users can reserve licenses for offline field use for up to <strong>30 days</strong> from the <strong>Reserve</strong> tab in the Web UI.</li>
 </ul>
 <h3 id="shared-analysis-token-pool-applications">Shared <code>ANALYSIS</code> Token Pool &amp; Applications<a class="headerlink" href="#shared-analysis-token-pool-applications" title="Permanent link">&para;</a></h3>

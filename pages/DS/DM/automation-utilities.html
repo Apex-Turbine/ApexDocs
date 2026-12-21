@@ -5330,7 +5330,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6713,7 +6713,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6741,7 +6741,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7484,7 +7484,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7512,7 +7512,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8345,7 +8345,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9572,10 +9572,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9747,62 +9743,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9810,7 +9750,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10560,7 +10500,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11849,7 +11789,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16833,10 +16773,10 @@
 
 
 <h1 id="dm-api-standalone-dsapi-automation-utilities"><code>DM-api</code> &amp; Standalone <code>DSAPI</code> Automation Utilities<a class="headerlink" href="#dm-api-standalone-dsapi-automation-utilities" title="Permanent link">&para;</a></h1>
-<p>In addition to <strong><code>DM-cmd</code></strong>, the APEX DS suite ships <strong><code>DM-api</code></strong> and lightweight single-purpose C++ command-line utilities built against <strong><code>DSAPI</code></strong> (<code>libdsapi</code> / <code>dsapi.dll</code>) for integrating DS discovery, calibration, timed recording, and threshold-driven acquisition into external scripts and test-cell controllers.</p>
+<p>In addition to <strong><code>DM-cmd</code></strong>, the APEX DS suite ships <strong><code>DM-api</code></strong> and lightweight single-purpose command-line utilities for integrating DS discovery, calibration, timed recording, and threshold-driven acquisition into external scripts and test-cell controllers.</p>
 <hr />
 <h2 id="dm-api"><code>DM-api</code><a class="headerlink" href="#dm-api" title="Permanent link">&para;</a></h2>
-<p><code>DM-api</code> is a <code>DSAPI</code>-linked script runner (<code>DS/app/dm/DM-api.cxx</code>) implementing the <code>DM-cmd</code> script loader pattern directly on top of the <code>DSAPI</code> C++ network interface.</p>
+<p><code>DM-api</code> is a lightweight script runner implementing the <code>DM-cmd</code> script loader pattern for headless DS automation.</p>
 <h3 id="capabilities-workflow">Capabilities &amp; Workflow<a class="headerlink" href="#capabilities-workflow" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Runs interactively from standard input or executes batch files via:<ul>
@@ -16861,7 +16801,7 @@
 </ul>
 <h3 id="behavior-output-format">Behavior &amp; Output Format<a class="headerlink" href="#behavior-output-format" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Polls every <strong>5 seconds</strong> using a <strong><code>1000 ms</code></strong> discovery timeout (<code>DSAPI_net_discover_tout</code>).</li>
+<li>Polls every <strong>5 seconds</strong> using a <strong><code>1000 ms</code></strong> discovery timeout.</li>
 <li>
 <p>Prints each discovered DS server to standard output in the format:
   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>DS host &lt;index&gt;, port &lt;port&gt;, state &lt;state&gt;: &#39;&lt;hostname&gt;&#39; -- &#39;&lt;ip&gt;&#39; -- &#39;&lt;configuration&gt;&#39;
@@ -16877,7 +16817,7 @@
 </ul>
 <hr />
 <h2 id="dscalapp"><code>dscalapp</code><a class="headerlink" href="#dscalapp" title="Permanent link">&para;</a></h2>
-<p><code>dscalapp</code> connects to a running <strong>APEX DS</strong> server in manager mode and programmatically updates the ADC calibration scale (<code>adcCalScale</code>) across all active input channels before committing calibration back to the peer server.</p>
+<p><code>dscalapp</code> connects to a running <strong>APEX DS</strong> server in manager mode and programmatically updates the ADC calibration scale factor across all active input channels before committing calibration back to the peer server.</p>
 <h3 id="usage_1">Usage<a class="headerlink" href="#usage_1" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>dscalapp &lt;DShost&gt; &lt;DSconfigname&gt; &lt;calscale&gt;
 </code></pre></div>
@@ -16899,14 +16839,14 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>calscale</code></strong></td>
-<td style="text-align: left;">Floating-point calibration scale factor (<code>adcCalScale</code>) applied to every input channel in the peer setup.</td>
+<td style="text-align: left;">Floating-point calibration scale factor applied to every input channel in the peer setup.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="exit-status-workflow">Exit Status &amp; Workflow<a class="headerlink" href="#exit-status-workflow" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Discovers <code>&lt;DShost&gt;</code> and requests an exclusive manager connection (<code>DSAPI_net_connect(..., DS_MANAGER)</code>).</li>
-<li>Copies the server's active <code>Setup</code> (<code>DSAPI_net_peer_setup</code>), updates <code>adcCalScale(calscale)</code> on every channel (<code>0 .. channelCount - 1</code>), and invokes <code>DSAPI_net_calibrate</code>.</li>
+<li>Discovers <code>&lt;DShost&gt;</code> and requests an exclusive manager connection.</li>
+<li>Reads the server's active setup, updates the calibration scale factor on every active channel, and commits the updated calibration to the server.</li>
 <li>Disconnects and returns <strong><code>0</code></strong> on success or <strong><code>-1</code></strong> on discovery, manager lock, or calibration failure.</li>
 </ol>
 <h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
@@ -16943,7 +16883,7 @@
 </table>
 <h3 id="requirements-telemetry-reporting">Requirements &amp; Telemetry Reporting<a class="headerlink" href="#requirements-telemetry-reporting" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Precondition:</strong> The target DS server must already be in <code>RUNNING</code> acquisition state (<code>NET_DSP_STATE_RUNNING</code>); otherwise <code>dsrecordapp</code> reports an error and exits.</li>
+<li><strong>Precondition:</strong> The target DS server must already be in <code>RUNNING</code> acquisition state; otherwise <code>dsrecordapp</code> reports an error and exits.</li>
 <li>Subscribes to <code>"PR"</code> (Peak + Raw) network streams during execution and reports any missed data blocks or raw packets encountered during recording intervals.</li>
 </ul>
 <h3 id="example_1">Example<a class="headerlink" href="#example_1" title="Permanent link">&para;</a></h3>
@@ -16952,7 +16892,7 @@
 </code></pre></div>
 <hr />
 <h2 id="dscontrolapp"><code>dscontrolapp</code><a class="headerlink" href="#dscontrolapp" title="Permanent link">&para;</a></h2>
-<p><code>dscontrolapp</code> (<code>DS/api/examples/dscontrolapp.cxx</code>) connects as a <code>DSAPI</code> manager client to automate closed-loop Data Point (<code>DP</code>) recording triggered by live channel statistics or derived parameter thresholds with hysteresis.</p>
+<p><code>dscontrolapp</code> connects as a manager client to automate closed-loop Data Point (<code>DP</code>) recording triggered by live channel statistics or derived parameter thresholds with hysteresis.</p>
 <h3 id="usage_3">Usage<a class="headerlink" href="#usage_3" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>dscontrolapp &lt;DShost&gt; &lt;DSconfigname&gt; &lt;DPtrigger&gt; &lt;ONlevel&gt; &lt;OFFlevel&gt; [DPlength]
 </code></pre></div>

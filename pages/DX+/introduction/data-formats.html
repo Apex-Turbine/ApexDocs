@@ -11,7 +11,7 @@
       
       
       
-        <link rel="prev" href="quick-start-vti.html">
+        <link rel="prev" href="installing-and-licensing.html">
       
       
         <link rel="next" href="../DX%2BDAQ/index.html">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Data Formats - APEX Documentation</title>
+        <title>Data Formats & Storage - APEX Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#data-formats" class="md-skip">
+        <a href="#data-formats-storage" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Data Formats
+              Data Formats &amp; Storage
             
           </span>
         </div>
@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9319,10 +9319,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9491,62 +9487,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -9566,7 +9506,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -9584,7 +9524,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -9610,10 +9550,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#format-summary" class="md-nav__link">
+  <a href="#choosing-the-right-data-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Format Summary
+        Choosing the Right Data Format
       
     </span>
   </a>
@@ -9621,33 +9561,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-dxdb-dxdb-dxdbindex-postgresql-schema" class="md-nav__link">
+  <a href="#format-compatibility-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. DXDB (.dxdb / .dxdb.index) &amp; PostgreSQL Schema
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. DXDB (.dxdb / .dxdb.index) &amp; PostgreSQL Schema">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#core-tables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Core Tables
+        Format Compatibility Matrix
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#sharded-archives-dxdbindex-partitioning" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#1-databases-dxdb-postgresql" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sharded Archives (.dxdb.index) &amp; Partitioning
+        1. Databases: DXDB &amp; PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Databases: DXDB &amp; PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sharded-dxdb-archives-dxdbindex-partitioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharded DXDB Archives (.dxdb.index) &amp; Partitioning
       
     </span>
   </a>
@@ -9710,10 +9650,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-configuration-export-formats-dxt-dpd-csv" class="md-nav__link">
+  <a href="#3-project-csv-formats-dxt-dpd-csv" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Configuration &amp; Export Formats (.dxt, .dpd, .csv)
+        3. Project &amp; CSV Formats (.dxt, .dpd, .csv)
       
     </span>
   </a>
@@ -10465,7 +10405,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11754,7 +11694,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16512,10 +16452,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#format-summary" class="md-nav__link">
+  <a href="#choosing-the-right-data-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Format Summary
+        Choosing the Right Data Format
       
     </span>
   </a>
@@ -16523,33 +16463,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-dxdb-dxdb-dxdbindex-postgresql-schema" class="md-nav__link">
+  <a href="#format-compatibility-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. DXDB (.dxdb / .dxdb.index) &amp; PostgreSQL Schema
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. DXDB (.dxdb / .dxdb.index) &amp; PostgreSQL Schema">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#core-tables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Core Tables
+        Format Compatibility Matrix
       
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#sharded-archives-dxdbindex-partitioning" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#1-databases-dxdb-postgresql" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sharded Archives (.dxdb.index) &amp; Partitioning
+        1. Databases: DXDB &amp; PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Databases: DXDB &amp; PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sharded-dxdb-archives-dxdbindex-partitioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharded DXDB Archives (.dxdb.index) &amp; Partitioning
       
     </span>
   </a>
@@ -16612,10 +16552,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-configuration-export-formats-dxt-dpd-csv" class="md-nav__link">
+  <a href="#3-project-csv-formats-dxt-dpd-csv" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Configuration &amp; Export Formats (.dxt, .dpd, .csv)
+        3. Project &amp; CSV Formats (.dxt, .dpd, .csv)
       
     </span>
   </a>
@@ -16642,14 +16582,71 @@
   
 
 
-<h1 id="data-formats">Data Formats<a class="headerlink" href="#data-formats" title="Permanent link">&para;</a></h1>
+<h1 id="data-formats-storage">Data Formats &amp; Storage<a class="headerlink" href="#data-formats-storage" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p><strong>End-User Format License Notice:</strong> All APEX-provided file formats, database schemas, and streaming protocols are licensed strictly for internal end-user use with authorized APEX software and cannot be used for commercial means without explicit formal written authorization from APEX. See the <strong><a href="../../Release%20Policies/software-license-agreement.html">Software License Agreement</a></strong>. &amp; Storage Architecture</p>
+<p><strong>End-User Format License Notice:</strong> All APEX-provided file formats, database formats, and streaming protocols are licensed strictly for internal end-user use with authorized APEX software and cannot be used for commercial means without explicit formal written authorization from APEX. See the <strong><a href="../../Release%20Policies/software-license-agreement.html">Software License Agreement</a></strong>.</p>
 </div>
-<p><strong>APEX DX+</strong> supports open relational databases for fast indexed queries, sharded multi-file archives for high-throughput multi-rate recording, binary telemetry containers for compatibility with legacy and third-party tools, and JSON-based design/setup project files.</p>
+<p><strong>APEX DX+</strong> supports indexed databases for fast post-test review, multi-part archives for high-throughput multi-rate recording, binary telemetry files for compatibility with legacy and third-party tools, and project/export files for sharing configurations and results.</p>
 <hr />
-<h2 id="format-summary">Format Summary<a class="headerlink" href="#format-summary" title="Permanent link">&para;</a></h2>
+<h2 id="choosing-the-right-data-format">Choosing the Right Data Format<a class="headerlink" href="#choosing-the-right-data-format" title="Permanent link">&para;</a></h2>
+<p>Use this guide to pick the best storage or export format for your test:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Format / Store</th>
+<th style="text-align: left;">Best For</th>
+<th style="text-align: left;">Key Strength</th>
+<th style="text-align: left;">Main Trade-Off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DXDB (<code>.dxdb</code> / <code>.dxdb.index</code>)</strong></td>
+<td style="text-align: left;"><strong>Recommended default</strong> for most single-workstation tests &amp; archives</td>
+<td style="text-align: left;">Portable single file (or sharded set), fast indexed playback, stores full test events, metadata, logs, and mixed sample rates</td>
+<td style="text-align: left;">Best suited for one workstation at a time</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PostgreSQL</strong></td>
+<td style="text-align: left;">Multi-user test cells &amp; enterprise central repositories</td>
+<td style="text-align: left;">Shared network database accessible simultaneously by multiple analysts and applications</td>
+<td style="text-align: left;">Requires a managed database server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>APEX-H5 (<code>.h5</code>)</strong></td>
+<td style="text-align: left;">Interoperability with HDF5-compatible tools (MATLAB, Python, etc.)</td>
+<td style="text-align: left;">Standard hierarchical scientific container</td>
+<td style="text-align: left;">Slower interactive playback when many plots are open in DX+ Viewer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DATX (<code>.datx</code> / <code>.datx_index</code>)</strong></td>
+<td style="text-align: left;">Exchange with Dewesoft / DSPCon workflows</td>
+<td style="text-align: left;">Preserves test keywords, events, and IRIG timestamps</td>
+<td style="text-align: left;">Single <code>.datx</code> file requires identical sample rates across streams</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RWX (<code>.rwx</code>)</strong></td>
+<td style="text-align: left;">Legacy APEX DS compatibility &amp; high-speed replay</td>
+<td style="text-align: left;">Compact block-compressed waveforms; replays smoothly at <code>1x</code>–<code>Max</code> speed</td>
+<td style="text-align: left;">Single <code>.rwx</code> file requires identical or power-of-2 sample rates</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CSV (<code>.csv</code>)</strong></td>
+<td style="text-align: left;">Spreadsheets, quick reports, and Frequency Limits input</td>
+<td style="text-align: left;">Human-readable columns synced to IRIG, UTC, or integer timestamps</td>
+<td style="text-align: left;">Large file sizes; not intended for raw high-rate archival</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>.dxt</code> / <code>.dpd</code></strong></td>
+<td style="text-align: left;">Saving and sharing DX+ setups and processing workflows</td>
+<td style="text-align: left;">Reproducible configurations across rigs and teams</td>
+<td style="text-align: left;">Stores settings only (no recorded telemetry)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="format-compatibility-matrix">Format Compatibility Matrix<a class="headerlink" href="#format-compatibility-matrix" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -16670,7 +16667,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>PostgreSQL</strong></td>
-<td style="text-align: left;">Enterprise Relational / Timescale-compatible DBMS</td>
+<td style="text-align: left;">Enterprise Relational Database</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">DX+ Online/Offline Analysis, Data Viewer, DB Manager</td>
@@ -16691,35 +16688,35 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>.rwx</code></strong></td>
-<td style="text-align: left;">APEX DSAPI raw block-compressed waveform binary</td>
+<td style="text-align: left;">APEX block-compressed waveform binary</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">DX+ DAQ (replay), Online/Offline Analysis, Data Viewer, DB Manager</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>.pkx</code></strong></td>
-<td style="text-align: left;">APEX DSAPI legacy peak binary container</td>
+<td style="text-align: left;">APEX legacy peak binary container</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">DX+ Data Viewer (via DSAPI reader)</td>
+<td style="text-align: left;">DX+ Data Viewer</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>.dxt</code></strong></td>
-<td style="text-align: left;">DX+ DAQ Tabular Setup file (JSON, <code>"mode": "table"</code>)</td>
+<td style="text-align: left;">DX+ DAQ Tabular Setup file</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">DX+ DAQ</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>.dpd</code></strong> <em>(or <code>.json</code>)</em></td>
-<td style="text-align: left;">DX+ Analysis Graphic Design graph project (JSON)</td>
+<td style="text-align: left;">DX+ Analysis Processing Workflow file</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">DX+ Online Analysis, DX+ Offline Analysis</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>.csv</code></strong></td>
-<td style="text-align: left;">Strict Columnar Time-Series CSV export / Freq Limits</td>
+<td style="text-align: left;">Time-Series CSV export / Frequency Limits table</td>
 <td style="text-align: left;">Yes (Limits)</td>
 <td style="text-align: left;">Yes (Export)</td>
 <td style="text-align: left;">DX+ DB Manager (Export), DX+ DAQ / Analysis (Freq Limits)</td>
@@ -16727,85 +16724,49 @@
 </tbody>
 </table>
 <hr />
-<h2 id="1-dxdb-dxdb-dxdbindex-postgresql-schema">1. DXDB (<code>.dxdb</code> / <code>.dxdb.index</code>) &amp; PostgreSQL Schema<a class="headerlink" href="#1-dxdb-dxdb-dxdbindex-postgresql-schema" title="Permanent link">&para;</a></h2>
-<p>Both DXDB and PostgreSQL storage drivers share the standard <strong>APEX Phoenix Database Schema</strong>. All timestamps across tables and messages are stored as <strong>64-bit unsigned/signed integers in nanoseconds since Unix epoch (UTC)</strong>.</p>
-<h3 id="core-tables">Core Tables<a class="headerlink" href="#core-tables" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Table</th>
-<th style="text-align: left;">Purpose</th>
-<th style="text-align: left;">Key Columns</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><code>DS_INDEX</code></strong></td>
-<td style="text-align: left;">Master recording session registry (1 row per Record / <code>ds_id</code>)</td>
-<td style="text-align: left;"><code>ds_id</code>, <code>api_version</code>, <code>create_time</code>, <code>complete_time</code>, <code>graph_json</code>, <code>tables_json</code>, <code>metadata</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>APEX_DATA</code></strong></td>
-<td style="text-align: left;">Time-series vectors, spectra, and message payloads</td>
-<td style="text-align: left;"><code>ds_id</code>, <code>source_index</code>, <code>stream_index</code>, <code>starttime</code>, <code>endtime</code>, <code>delta</code>, <code>typecode</code>, <code>header</code>, <code>data</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>APEX_DATAPOINT</code></strong></td>
-<td style="text-align: left;">Discrete recorded <strong>Event</strong> windows <em>(physical table name preserved for <code>.dxdb</code> compatibility)</em></td>
-<td style="text-align: left;"><code>ds_id</code>, <code>starttime</code>, <code>endtime</code>, <code>event_number</code>, <code>event_flags</code>, <code>info</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>APEX_ERROR</code></strong></td>
-<td style="text-align: left;">Timestamped runtime error records emitted by sources/processors</td>
-<td style="text-align: left;"><code>ds_id</code>, <code>source_index</code>, <code>stream_index</code>, <code>timestamp</code>, <code>message</code>, <code>error_level</code>, <code>error_loc</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>APEX_LOG</code></strong></td>
-<td style="text-align: left;">Informational and diagnostic log entries</td>
-<td style="text-align: left;"><code>ds_id</code>, <code>source_index</code>, <code>stream_index</code>, <code>timestamp</code>, <code>message</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>APEX_MODEL_DATA</code></strong></td>
-<td style="text-align: left;">Serialized 3D model / modal analysis payloads</td>
-<td style="text-align: left;"><code>ds_id</code>, <code>source_index</code>, <code>stream_index</code>, <code>starttime</code>, <code>endtime</code>, <code>data</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="sharded-archives-dxdbindex-partitioning">Sharded Archives (<code>.dxdb.index</code>) &amp; Partitioning<a class="headerlink" href="#sharded-archives-dxdbindex-partitioning" title="Permanent link">&para;</a></h3>
-<p>When high-throughput DAQ setups enable file splitting (<strong>Time</strong>, <strong>Size</strong>, or <strong>Event</strong>) or partitioning (<strong>None</strong>, <strong>Sources</strong>, <strong>Streams</strong>):</p>
+<h2 id="1-databases-dxdb-postgresql">1. Databases: DXDB &amp; PostgreSQL<a class="headerlink" href="#1-databases-dxdb-postgresql" title="Permanent link">&para;</a></h2>
+<p>Both <strong>DXDB</strong> and <strong>PostgreSQL</strong> capture everything needed for repeatable post-test analysis:</p>
 <ul>
-<li>Data partitions are written into linked DXDB shard files referenced through <code>tables_json</code> (<code>parts[].location</code> and optional <code>parts[].recordNumber</code>).</li>
-<li>Opening the master <strong><code>.dxdb.index</code></strong> file in <a href="../DX%2BViewer/DX%2BDataViewer/index.html">DX+ Data Viewer</a>, <a href="../DX%2BOfflineAnalysis/index.html">DX+ Offline Analysis</a>, or <a href="../Tools/DB%20Manager/index.html">DX+ DB Manager</a> automatically resolves, attaches, and unions all external shard tables transparently.</li>
+<li><strong>Test Sessions &amp; Metadata</strong>: Recording start/end times, operator metadata (installation, cell, test ID, article, stand), and notes.</li>
+<li><strong>Time Series, Spectra &amp; Messages</strong>: Mixed-rate waveforms, FFT spectra, statistics, and modal payloads synchronized to UTC and IRIG time.</li>
+<li><strong>Events &amp; Diagnostics</strong>: Numbered discrete event windows (<code>S</code> / <code>A</code> / <code>D</code> / <code>T</code> flags and custom metadata) plus timestamped logs and error records.</li>
+<li><strong>3D Modal Payloads</strong>: Serialized modal analysis data for post-test 3D model playback.</li>
+</ul>
+<h3 id="sharded-dxdb-archives-dxdbindex-partitioning">Sharded DXDB Archives (<code>.dxdb.index</code>) &amp; Partitioning<a class="headerlink" href="#sharded-dxdb-archives-dxdbindex-partitioning" title="Permanent link">&para;</a></h3>
+<p>When high-throughput DAQ setups enable file splitting (<strong>Time</strong>, <strong>Size</strong>, or <strong>Event</strong>) or partitioning (<strong>None</strong>, <strong>Sources</strong>, or <strong>Streams</strong>):</p>
+<ul>
+<li>Data is split automatically into linked shard files managed by a master <strong><code>.dxdb.index</code></strong> file.</li>
+<li>Opening the master <strong><code>.dxdb.index</code></strong> file in <a href="../DX%2BViewer/DX%2BDataViewer/index.html">DX+ Data Viewer</a>, <a href="../DX%2BOfflineAnalysis/index.html">DX+ Offline Analysis</a>, or <a href="../Tools/DB%20Manager/index.html">DX+ DB Manager</a> automatically reads all linked shards together — always keep the <code>.dxdb.index</code> file and its shard files in the same folder when moving or archiving.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>All Data vs. Events-Only Recording (<code>eventmode</code>)</strong>: When <strong>All Data</strong> is checked in DAQ or Online Store settings (<code>eventmode = false</code> in JSON), configured streams write continuously while <strong>RECORDING</strong> is active. Disabling <strong>All Data</strong> (<code>eventmode = true</code>) or enabling <strong>Event-based file splitting</strong> restricts database writes strictly to active <strong>EVENT REC</strong> intervals.</p>
+<p><strong>All Data vs. Events-Only Recording</strong>: When <strong>All Data</strong> is checked in DAQ or Online Analysis store settings, configured streams record continuously while <strong>RECORDING</strong> is active. Unchecking <strong>All Data</strong> (or choosing <strong>Event-based</strong> file splitting) writes data strictly during active <strong>EVENT REC</strong> intervals.</p>
 </div>
 <hr />
 <h2 id="2-binary-file-formats-h5-datx-rwx-pkx">2. Binary File Formats (<code>.h5</code>, <code>.datx</code>, <code>.rwx</code>, <code>.pkx</code>)<a class="headerlink" href="#2-binary-file-formats-h5-datx-rwx-pkx" title="Permanent link">&para;</a></h2>
 <h3 id="apex-hdf5-h5">APEX HDF5 (<code>.h5</code>)<a class="headerlink" href="#apex-hdf5-h5" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Written and read via <strong>APEX-H5 Output</strong> (<code>HDF5Output</code>) and <strong>APEX-H5 Input</strong> (<code>HDF5Input</code>) components with configurable <strong>Write Interval (<code>commit_time</code>)</strong> and <strong>Event Mode</strong> (<code>only_data_points</code> when reading).</li>
-<li><strong>Performance Advisory</strong>: Multi-channel playback directly from <code>.h5</code> files in DX+ Viewer can incur higher latency when many plots are open simultaneously. For interactive multi-plot playback and post-test querying, <strong>DXDB (<code>.dxdb</code>)</strong> or <strong>PostgreSQL</strong> is recommended.</li>
+<li>Written and read via the <strong>APEX-H5</strong> output and input options, with configurable <strong>Write Interval</strong> and <strong>Event Mode</strong>.</li>
+<li><strong>Performance Tip</strong>: Opening many simultaneous plots directly from <code>.h5</code> files in DX+ Viewer can be slower than reading from a database. For responsive interactive multi-plot review, record to <strong>DXDB (<code>.dxdb</code>)</strong> or <strong>PostgreSQL</strong> and export <code>.h5</code> when needed for external tools.</li>
 </ul>
 <h3 id="datx-multi-part-index-datx-datx_index">DATX &amp; Multi-Part Index (<code>.datx</code> / <code>.datx_index</code>)<a class="headerlink" href="#datx-multi-part-index-datx-datx_index" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Native reader and writer supporting Dewesoft / DSPCon DATX binary files and <code>.datx_index</code> grouped file sets (with test keyword headers, events <code>event_NNNN</code>, IRIG timestamps, and channel mappings).</li>
-<li>Supports <strong>File Parts</strong> partitioning (<strong><code>Single File</code></strong>, <strong><code>Sample Rate</code></strong>, or <strong><code>Channels</code></strong>) and rollover <strong>Split Conditions</strong> (<strong><code>None</code></strong>, <strong><code>Time</code></strong>, <strong><code>Size</code></strong>, <strong><code>Event</code></strong>).</li>
-<li><strong>Rate Constraint</strong>: All streams written into a single <code>.datx</code> file must share the <strong>same sample rate</strong> (use <code>Sample Rate</code> or <code>Channels</code> partitioning when exporting mixed-rate records).</li>
+<li>Reads and writes Dewesoft / DSPCon <code>.datx</code> files and <code>.datx_index</code> grouped file sets (including test keyword headers, events, IRIG timestamps, and channel mappings).</li>
+<li>Supports partitioning (<strong><code>Single File</code></strong>, <strong><code>Sample Rate</code></strong>, or <strong><code>Channels</code></strong>) and rollover splitting (<strong><code>None</code></strong>, <strong><code>Time</code></strong>, <strong><code>Size</code></strong>, or <strong><code>Event</code></strong>).</li>
+<li><strong>Rate Constraint</strong>: All streams written into a single <code>.datx</code> file must share the <strong>same sample rate</strong> (choose <code>Sample Rate</code> or <code>Channels</code> partitioning when exporting mixed-rate records).</li>
 </ul>
 <h3 id="apex-rwx-pkx-rwx-pkx">APEX RWX &amp; PKX (<code>.rwx</code> / <code>.pkx</code>)<a class="headerlink" href="#apex-rwx-pkx-rwx-pkx" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Legacy/native APEX block-compressed binary waveform (<code>.rwx</code>) and peak (<code>.pkx</code>) formats accessed via <strong>DSAPI</strong> and <code>RWXReader</code>/<code>RWXWriter</code>.</li>
-<li><code>.rwx</code> files support playback at real-time or accelerated speeds (<code>1x</code>, <code>10x</code>, <code>100x</code>, <code>1000x</code>, <code>Max</code>) with optional looping, as well as multi-part export via <code>DX+ DB Manager</code> or <code>RWX File Writer</code>.</li>
+<li>Native APEX block-compressed waveform (<code>.rwx</code>) and peak (<code>.pkx</code>) binary formats.</li>
+<li><code>.rwx</code> files support live replay at real-time or accelerated speeds (<code>1x</code>, <code>10x</code>, <code>100x</code>, <code>1000x</code>, <code>Max</code>) with optional looping, as well as multi-part export from <a href="../Tools/DB%20Manager/index.html">DX+ DB Manager</a> or <a href="../DX%2BOfflineAnalysis/processors-and-outputs.html">DX+ Offline Analysis</a>.</li>
 <li><strong>Rate Constraint</strong>: Streams combined into a single <code>.rwx</code> file must share the same sample rate or have sample rates differing by an exact power of 2.</li>
 </ul>
 <hr />
-<h2 id="3-configuration-export-formats-dxt-dpd-csv">3. Configuration &amp; Export Formats (<code>.dxt</code>, <code>.dpd</code>, <code>.csv</code>)<a class="headerlink" href="#3-configuration-export-formats-dxt-dpd-csv" title="Permanent link">&para;</a></h2>
+<h2 id="3-project-csv-formats-dxt-dpd-csv">3. Project &amp; CSV Formats (<code>.dxt</code>, <code>.dpd</code>, <code>.csv</code>)<a class="headerlink" href="#3-project-csv-formats-dxt-dpd-csv" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>.dxt</code> (DAQ Tabular Setup)</strong>: JSON setup file (<code>"mode": "table"</code>) created and opened exclusively by <a href="../DX%2BDAQ/index.html">DX+ DAQ</a>. Auto-named <code>DXP&lt;YYYYMMDD&gt;.dxt</code> when unsaved. Cannot be opened in DX+ Online/Offline Analysis, and <code>.dpd</code> graphs cannot be loaded into DX+ DAQ.</li>
-<li><strong><code>.dpd</code> / <code>.json</code> (Analysis Design Graph)</strong>: Complete Phoenix node-graph topology (<code>sources</code>, <code>connections</code>, <code>settings</code>, <code>units</code>, limits) saved and loaded by <a href="../DX%2BOnlineAnalysis/index.html">DX+ Online Analysis</a> and <a href="../DX%2BOfflineAnalysis/index.html">DX+ Offline Analysis</a>.</li>
-<li><strong>Strict Columnar CSV (<code>.csv</code>)</strong>: Exported by <a href="../Tools/DB%20Manager/index.html#4-exporting-to-strict-columnar-csv">DX+ DB Manager</a> with selectable primary time columns (<code>timestamp_irig</code> default, <code>timestamp_utc</code>, or <code>timestamp_ns</code>), multi-rate sample-and-hold synchronization or binned downsampled statistics (<code>Average</code>, <code>Min</code>, <code>Max</code>, <code>Peak-to-Peak</code>, <code>RMS</code>), and <code>"Source.Stream"</code> headers. Also used by <a href="../DX%2BDAQ/general/ribbon.html#freq-limits">DX+ DAQ Freq Limits</a> CSV limit tables.</li>
+<li><strong><code>.dxt</code> (DAQ Tabular Setup)</strong>: Setup file created and opened exclusively by <a href="../DX%2BDAQ/index.html">DX+ DAQ</a>. Auto-named <code>DXP&lt;YYYYMMDD&gt;.dxt</code> when unsaved. Cannot be opened in DX+ Online/Offline Analysis, and <code>.dpd</code> workflows cannot be loaded into DX+ DAQ.</li>
+<li><strong><code>.dpd</code> / <code>.json</code> (Analysis Design Workflow)</strong>: Complete visual processing workflow (inputs, wiring, processor settings, units, limits, and outputs) saved and loaded by <a href="../DX%2BOnlineAnalysis/index.html">DX+ Online Analysis</a> and <a href="../DX%2BOfflineAnalysis/index.html">DX+ Offline Analysis</a>.</li>
+<li><strong>Columnar CSV (<code>.csv</code>)</strong>: Exported by <a href="../Tools/DB%20Manager/index.html#4-exporting-to-strict-columnar-csv">DX+ DB Manager</a> with selectable time columns (IRIG default, ISO 8601 UTC, or integer timestamp), full-rate sample-and-hold synchronization or binned downsampled statistics (<code>Average</code>, <code>Min</code>, <code>Max</code>, <code>Peak-to-Peak</code>, <code>RMS</code>), and <code>"Source.Stream"</code> column headers. Also used by <a href="../DX%2BDAQ/general/ribbon.html#freq-limits">DX+ DAQ Freq Limits</a> CSV limit tables.</li>
 </ul>
 
 

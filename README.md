@@ -32,7 +32,7 @@ Every product suite is compiled into a printable, self-contained PDF manual host
 flowchart LR
     subgraph Acq["Real-Time Acquisition & Control"]
         DS["APEX DS / DR / DM / DO<br/>(DS Suite & Drivers)"]
-        DXP_DAQ["DX+ DAQ & Online Analysis<br/>(Phoenix Runtime)"]
+        DXP_DAQ["DX+ DAQ & Online Analysis"]
     end
 
     subgraph Bridges["Plant & External Integration"]
@@ -48,7 +48,7 @@ flowchart LR
 
     subgraph Engineering["Visualization, Companion Apps & FE Post-Processing"]
         DX["APEX DX"]
-        VIEW["DX+ Viewers, DXNet-Rx & DXNet Control<br/>(Desktop, Windows Store & Android)"]
+        VIEW["DX+ Viewers, DXNet-Rx & DXNet Control<br/>(Desktop, Microsoft Store & Android)"]
         GM["GageMap Suite<br/>(GM / GMx / GmScript / SDRFM / SDR Converter)"]
     end
 
@@ -64,6 +64,13 @@ flowchart LR
     DB --> VIEW
     GM --> API
 ```
+
+---
+
+## Licensing & Obtaining APEX Software
+
+- **Enterprise Suites & Developer SDKs** (`DS`, `DX`, `GageMap`, `DX+`, `DS-API`, `Phoenix API`): Licensed through quote-based enterprise agreements managed by **APEX License Manager (`ApexLM`)**. Available as **Perpetual** or **Term** licenses in **Node-Locked (Workstation)** or **Floating Network** configurations (with up to **30-day offline reservations** for field use). Every new purchase includes **1 year of Software Maintenance**. Visit **[https://apexturbine.com/](https://apexturbine.com/)** or manage entitlements and download releases in the **[APEX User Portal](https://users.apexturbine.com/)**.
+- **Companion Mobile & Desktop Apps** (**DXNet-Rx** and **DXNet Control**): Available **free** on the **Microsoft Store** (Windows 10/11) and **Google Play** (Android 7.0+). No separate client license is required on viewing or controlling devices—simply connect to licensed **APEX DX+** systems on your local network or evaluate offline using built-in **Demo Mode**.
 
 ---
 
@@ -96,7 +103,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 ## DX+ — Modern Acquisition, Streaming & Analytics Platform
 
-**APEX DX+** is the next-generation Qt 6 and Phoenix-powered acquisition and analytics suite backed by open DXDB (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges. *(Maintained via the `dxplus-doc` Git submodule on `main`.)*
+**APEX DX+** is the next-generation acquisition and analytics suite backed by open DXDB (`.dxdb`), PostgreSQL, and `.h5`/`.datx`/`.rwx` storage. It encompasses `DX+DAQ`, `DX+OnlineAnalysis`, `DX+OfflineAnalysis`, `DX+RemoteViewer`, `DX+DataViewer`, `DB Manager`, and `DXNet` OPC-UA & PLC industrial bridges.
 
 - **[DX+ Quick Start Guide](DX+/quick-start.md)** · **[DX+ Master Documentation](DX+/README.md)** · **[DX+ PDF Manual](pdf/DX-Plus.pdf)**
 - **Applications**: [DX+DAQ](DX+/DX+DAQ/README.md) · [DX+OnlineAnalysis](DX+/DX+OnlineAnalysis/README.md) · [DX+OfflineAnalysis](DX+/DX+OfflineAnalysis/README.md) · [DX+Viewer](DX+/DX+Viewer/README.md) ([Remote Viewer](DX+/DX+Viewer/DX+RemoteViewer/README.md) · [Data Viewer](DX+/DX+Viewer/DX+DataViewer/README.md))
@@ -106,7 +113,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 ## DXNet-Rx — Cross-Platform Live Telemetry Viewer (Windows & Android)
 
-**DXNet-Rx** is the cross-platform Windows and Android live telemetry companion for **APEX DX+**. Connect to one or more `DXPNet` publishers over LAN mDNS (`_dxnet._tcp.local`) or manual `tcp://`/`ws://`, collapse 1,000+ multi-stage channels under shared physical origins, monitor Global Limits with 3-second peak-hold decay, and arrange up to 16 live plots per page across 9 visualization types.
+**DXNet-Rx** is the cross-platform Windows and Android live telemetry companion for **APEX DX+**. Connect to one or more **DXNet** publishers via automatic LAN discovery or manual `tcp://`/`ws://`, collapse 1,000+ multi-stage channels under shared physical origins, monitor Global Limits with 3-second peak-hold decay, and arrange up to 16 live plots per page across 9 visualization types.
 
 - **[DXNet-Rx Quick Start Guide](DXNet-Rx/quick-start.md)** · **[DXNet-Rx Master Documentation](DXNet-Rx/README.md)** · **[DXNet-Rx PDF Manual](pdf/DXNet-Rx.pdf)**
 - **User Guides**: [Connecting & Browsing Streams](DXNet-Rx/connecting-and-streams.md) · [Plots & Multi-Page Dashboards](DXNet-Rx/plots-and-dashboards.md) · [Limits, Themes & Settings](DXNet-Rx/limits-and-settings.md) · [Privacy Policy](Release%20Policies/privacy-policy.md)
@@ -115,7 +122,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 ## DXNet Control — Cross-Platform Remote DAQ Control & Monitor (Windows & Android)
 
-**DXNet Control** is the cross-platform Windows and Android remote test-cell controller for **APEX DX+**. Discover `_dxcontrol._tcp.local` hosts, perform operator-approved handshakes, control one or more DAQ hosts from the Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), display live scalar telemetry widgets over `_dxnet._tcp.local`, and export filterable Operator Audit Logs.
+**DXNet Control** is the cross-platform Windows and Android remote test-cell controller for **APEX DX+**. Discover remote control hosts on your LAN, perform operator-approved handshakes, control one or more DAQ hosts from the Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), display live scalar telemetry widgets from **DXNet** streams, and export filterable Operator Audit Logs.
 
 - **[DXNet Control Quick Start Guide](DXNet-Control/quick-start.md)** · **[DXNet Control Master Documentation](DXNet-Control/README.md)** · **[DXNet Control PDF Manual](pdf/DXNet-Control.pdf)**
 - **User Guides**: [Fleet Control, Recording & Events](DXNet-Control/fleet-control-and-events.md) · [Live Telemetry & Operator Audit Log](DXNet-Control/telemetry-and-audit-log.md) · [Privacy Policy](Release%20Policies/privacy-policy.md)
@@ -124,7 +131,7 @@ The **APEX DS** family provides synchronized multi-chassis dynamic data acquisit
 
 ## Custom Development — Developer APIs & SDKs
 
-Build custom file converters, live acquisition clients, automated test-stand controllers, composable streaming pipelines, database readers/writers, and C++ plugins using **DS-API** (C/C++, 64-bit MATLAB, Python) and **Phoenix API** (C++20, `phoenixpy` Python, maintained via the `phoenix-doc` Git submodule on `main`), including complete developer licensing details.
+Build custom file converters, live acquisition clients, automated test-stand controllers, composable streaming pipelines, database readers/writers, and C++ plugins using **DS-API** (C/C++, 64-bit MATLAB, Python) and **Phoenix API** (C++20, `phoenixpy` Python), including complete developer licensing details.
 
 - **[Custom Development Quick Start Guide](Custom%20Development/quick-start.md)** · **[Custom Development Master Documentation](Custom%20Development/README.md)** · **[Custom Development PDF Manual](pdf/Custom-Development.pdf)**
 - **SDKs**: [DS-API (`C++`, `MATLAB`, `Python`)](Custom%20Development/DS-API/README.md) · [Phoenix API (`C++`, `Python`)](Custom%20Development/Phoenix%20API/README.md) · [End-User API & Format SLA](Release%20Policies/software-license-agreement.md)
@@ -133,7 +140,7 @@ Build custom file converters, live acquisition clients, automated test-stand con
 
 ## APEX License Manager — Licensing, Floating Servers & Reservations
 
-**APEX License Manager (`ApexLM`)** replaces legacy FLEXlm (`lmgrd`, **discontinued as of October 2027**) across all **APEX** applications and SDKs. Deploy node-locked workstation daemons (`LOCAL`), central floating license servers (`SERVER` + `PASSTHROUGH`), loopback Web Admin UI dashboards (`27887` / `27888`), CLI automation (`ApexLM_CLI` / `ApexLM_Server_CLI`), and 30-day offline license reservations (`Reserve`).
+**APEX License Manager (`ApexLM`)** replaces legacy FLEXlm (`lmgrd`, **discontinued as of October 2027**) across all **APEX** applications and SDKs. Deploy node-locked workstation services (`LOCAL`), central floating license servers (`SERVER` + `PASSTHROUGH`), local Web Admin UI dashboards (`27887` / `27888`), CLI automation (`ApexLM_CLI` / `ApexLM_Server_CLI`), and 30-day offline license reservations (`Reserve`).
 
 - **[License Manager Quick Start Guide](License%20Manager/quick-start.md)** · **[License Manager Master Documentation](License%20Manager/README.md)** · **[License Manager PDF Manual](pdf/License-Manager.pdf)**
 - **Administration Guides**: [Workstation Daemon & Floating Server Setup](License%20Manager/setup-and-server.md) · [CLI Tools Reference](License%20Manager/cli-reference.md) · [Web Admin UI, Configuration & Reservations](License%20Manager/web-ui-and-reservations.md)
@@ -183,7 +190,7 @@ Official **APEX** software distribution policy, **18-month version maintenance l
    # Linux / macOS
    ./build.sh
    ```
-   This compiles all 7 downloadable PDFs into `pdf/*.pdf`, generates `favicon.ico` and `assets/images/favicon.png` from the APEX logo, and builds/validates (`--strict`) the GitHub Pages HTML site at the repository root (`index.html`, `404.html`, `pages/`, `assets/`, `search/`).
+   This compiles all 9 downloadable PDFs into `pdf/*.pdf`, generates `favicon.ico` and `assets/images/favicon.png` from the APEX logo, and builds/validates (`--strict`) the GitHub Pages HTML site at the repository root (`index.html`, `404.html`, `pages/`, `assets/`, `search/`).
 3. **Commit and push to `main` to publish**:
    ```powershell
    git add -A

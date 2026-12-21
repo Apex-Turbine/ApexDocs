@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6460,7 +6460,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6488,7 +6488,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7196,10 +7196,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#minimum-supported-systems" class="md-nav__link">
+  <a href="#minimum-supported-systems-historical-see-system-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Minimum Supported Systems
+        Minimum Supported Systems (Historical — See System Requirements)
       
     </span>
   </a>
@@ -8338,7 +8338,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -8366,7 +8366,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -9199,7 +9199,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -10426,10 +10426,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -10601,62 +10597,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -10664,7 +10604,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -11414,7 +11354,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -12703,7 +12643,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -17612,10 +17552,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#minimum-supported-systems" class="md-nav__link">
+  <a href="#minimum-supported-systems-historical-see-system-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Minimum Supported Systems
+        Minimum Supported Systems (Historical — See System Requirements)
       
     </span>
   </a>
@@ -18581,17 +18521,16 @@
 <h3 id="general_2">General<a class="headerlink" href="#general_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Versioning reverted back to Major.Minor.Micro.Tick rather than Year.Minor.Micro.Tick. This was done to better distinguish between the current generation GageMap and the next generation GageMap.</li>
-<li>Licensing changed to use composite host ID’s and new APEX Host daemon. LICENSING WILL HAVE TO BE RE-KEYED. Please refer to: <a href="https://documentation.docs.edasglobal.com/FlexLicensing/migration.html">https://documentation.docs.edasglobal.com/FlexLicensing/migration.html</a></li>
-<li>All GageMap products changed over to GCC 6.3 toolchain for LINUX and use of MSVC 2017 for Windows.</li>
+<li>Licensing changed to use composite host IDs and the updated APEX license service. Legacy FlexNet licenses had to be re-keyed. <em>(Note: Current releases use <a href="flex.html">APEX License Manager (<code>ApexLM</code>)</a>.)</em></li>
+<li>Updated Linux and Windows build toolchains.</li>
 <li>Corrected issue: Geometry loaded but no modes for files &gt; 2 GB</li>
 <li>Linux packages changed over to be in standard RPM and DEB packaging. A tar.gz archive is also available for easy extraction.</li>
 <li>Linux packages removed the need for a shell wrapper.</li>
-<li>Linux packages require X11 and libXcb libraries on Linux. This requirement is imposed by the graphics toolkit.</li>
+<li>Updated Linux desktop display dependencies.</li>
 </ul>
-<h3 id="minimum-supported-systems">Minimum Supported Systems<a class="headerlink" href="#minimum-supported-systems" title="Permanent link">&para;</a></h3>
+<h3 id="minimum-supported-systems-historical-see-system-requirements">Minimum Supported Systems <em>(Historical — See <a href="../../Release%20Policies/system-requirements.html">System Requirements</a>)</em><a class="headerlink" href="#minimum-supported-systems-historical-see-system-requirements" title="Permanent link">&para;</a></h3>
 <ul>
-<li>LINUX: Linux systems must be newer or equal to RHEL 7.0 and UBUNTU 16.04</li>
-<li>WINDOWS: Windows systems must be newer or equal to Windows 7.</li>
+<li>See <a href="../../Release%20Policies/system-requirements.html">System Requirements</a> for current supported operating systems.</li>
 </ul>
 <h3 id="sdr-converter-sdrconverterexe">SDR Converter (SdrConverter.exe)<a class="headerlink" href="#sdr-converter-sdrconverterexe" title="Permanent link">&para;</a></h3>
 <ul>
@@ -18641,14 +18580,14 @@
 <li>Command line package installers available for linux</li>
 <li>Install names and locations have been updated</li>
 <li>Graphical installers for linux dynamically create the shell wrapper script for application execution</li>
-<li>XCB libraries are now <strong>REQUIRED</strong> to run GM applications. Please be sure the needed libxcb libraries are installed on linux systems</li>
+<li>Updated Linux display dependencies</li>
 </ul>
 <h3 id="gagemap_1">GageMap<a class="headerlink" href="#gagemap_1" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Application updated to use latest APEX CORE</li>
-<li>Application updated to use latest libraries for its components</li>
-<li>Application is c++11 optimized</li>
-<li>Application has been updated to use QT 5.8 for part of its UI and a lot of its core functions</li>
+<li>Application updated to latest shared APEX platform libraries</li>
+<li>Application updated to use latest component libraries</li>
+<li>Performance and compiler optimizations applied</li>
+<li>Updated user interface framework and core components</li>
 <li>Feature to specify strain gage color has been added</li>
 <li>Feature to Specify Model color has been added</li>
 <li>Feature to specify color of plate element negative face has been added</li>
@@ -18669,7 +18608,7 @@
 </ul>
 <h3 id="gmscript_2">GmScript<a class="headerlink" href="#gmscript_2" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The Off Screen rendering library has been updated to the latest version (libOSMesa 17.0.0)</li>
+<li>Updated off-screen rendering component</li>
 <li>Modesup command updated to use the maximum allowable threads for computation</li>
 <li>RPM option in the export_limits command has been removed. User must first set the RPM using set_rpm</li>
 <li>Lua library updated to 5.3</li>

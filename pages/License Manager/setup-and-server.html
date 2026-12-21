@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16723,7 +16663,7 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Two Distinct System Services</strong></p>
-<p><strong>APEX LM Daemon (<code>ApexLM_Service</code>)</strong> and <strong>APEX LM Server Daemon (<code>ApexLM_Server_Service</code>)</strong> are separate services with independent TCP ports, environment namespaces, OS service names, and SQLite databases. A license server host can simultaneously run <code>ApexLM_Server_Service</code> (serving floating seats to your organization) and <code>ApexLM_Service</code> (serving local APEX applications on that same machine).</p>
+<p><strong>APEX LM Daemon (<code>ApexLM_Service</code>)</strong> and <strong>APEX LM Server Daemon (<code>ApexLM_Server_Service</code>)</strong> are separate services with independent TCP ports, environment namespaces, OS service names, and local data directories. A license server host can simultaneously run <code>ApexLM_Server_Service</code> (serving floating seats to your organization) and <code>ApexLM_Service</code> (serving local APEX applications on that same machine).</p>
 </div>
 <hr />
 <h2 id="1-comparison-workstation-daemon-vs-server-daemon">1. Comparison: Workstation Daemon vs. Server Daemon<a class="headerlink" href="#1-comparison-workstation-daemon-vs-server-daemon" title="Permanent link">&para;</a></h2>
@@ -16743,16 +16683,16 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>License Requirement</strong></td>
-<td style="text-align: left;">Standard Format v2 license (in <code>LOCAL</code> mode) or upstream server (in <code>PASSTHROUGH</code> mode)</td>
-<td style="text-align: left;">Format v2 license with <code>"server": true</code> matching server MAC address</td>
+<td style="text-align: left;">Standard workstation license (in <code>LOCAL</code> mode) or upstream server (in <code>PASSTHROUGH</code> mode)</td>
+<td style="text-align: left;">Server-enabled license matching the server host ID</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>ZeroMQ Bind Address &amp; Port</strong></td>
+<td style="text-align: left;"><strong>Licensing Bind Address &amp; Port</strong></td>
 <td style="text-align: left;"><code>127.0.0.1:27884</code> (<code>APEXLM_PORT</code>)</td>
-<td style="text-align: left;"><code>0.0.0.0:27885</code> (<code>APEXLM_SERVER_PORT</code>), optional <code>27886</code> (<code>APEXLM_SERVER_LISTEN</code>)</td>
+<td style="text-align: left;"><code>27885</code> (<code>APEXLM_SERVER_PORT</code>), optional <code>27886</code> (<code>APEXLM_SERVER_LISTEN</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Loopback Admin UI / API</strong></td>
+<td style="text-align: left;"><strong>Local Admin UI / API</strong></td>
 <td style="text-align: left;"><code>http://127.0.0.1:27887/</code> (<code>APEXLM_MANAGEMENT_PORT</code>)</td>
 <td style="text-align: left;"><code>http://127.0.0.1:27888/</code> (<code>APEXLM_SERVER_MANAGEMENT_PORT</code>)</td>
 </tr>
@@ -16772,9 +16712,9 @@
 <td style="text-align: left;"><code>/etc/systemd/system/apexlm-server.service</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>SQLite State Database</strong></td>
-<td style="text-align: left;">Windows: <code>C:\ProgramData\APEX\APEXLM\apexlm.db</code><br>Linux: <code>/var/lib/apexlm/apexlm.db</code></td>
-<td style="text-align: left;">Windows: <code>C:\ProgramData\APEX\APEXLM_Server\apexlm_server.db</code><br>Linux: <code>/var/lib/apexlm-server/apexlm_server.db</code></td>
+<td style="text-align: left;"><strong>Service Data Directory</strong></td>
+<td style="text-align: left;">Windows: <code>C:\ProgramData\APEX\APEXLM\</code><br>Linux: <code>/var/lib/apexlm/</code></td>
+<td style="text-align: left;">Windows: <code>C:\ProgramData\APEX\APEXLM_Server\</code><br>Linux: <code>/var/lib/apexlm-server/</code></td>
 </tr>
 </tbody>
 </table>
@@ -16782,24 +16722,24 @@
 <h2 id="2-operating-modes-connection-rules">2. Operating Modes &amp; Connection Rules<a class="headerlink" href="#2-operating-modes-connection-rules" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
     subgraph ClientA["Workstation A (LOCAL Mode)"]
-        A1["APEX Apps / APIs"] --&gt;|"CurveZMQ 127.0.0.1:27884"| D1["ApexLM_Service (LOCAL)"]
-        D1 --&gt;|"Validates local MAC + Ed25519"| DB1[("apexlm.db")]
+        A1["APEX Apps / APIs"] --&gt;|"Local 127.0.0.1:27884"| D1["ApexLM_Service (LOCAL)"]
+        D1 --&gt;|"Validates License &amp; Host ID"| DB1[("Local License Store")]
     end
 
     subgraph ClientB["Workstation B (PASSTHROUGH Mode)"]
-        A2["APEX Apps / APIs"] --&gt;|"CurveZMQ 127.0.0.1:27884"| D2["ApexLM_Service (PASSTHROUGH)"]
-        D2 --&gt;|"Fallback when offline"| GRANT[("Durable 30-Day Grants")]
+        A2["APEX Apps / APIs"] --&gt;|"Local 127.0.0.1:27884"| D2["ApexLM_Service (PASSTHROUGH)"]
+        D2 --&gt;|"Fallback when offline"| GRANT[("Offline Reservations (Up to 30 Days)")]
     end
 
     subgraph Central["Central License Server (SERVER Mode)"]
         SRV["ApexLM_Server_Service (:27885 / :27886)&lt;br/&gt;Direct remote app connections REJECTED"]
-        POOL[("Floating Pool + borrow_leases")]
+        POOL[("Shared Floating Pool &amp; Reservations")]
         SRV --- POOL
     end
 
-    D2 &lt;--&gt;|"CurveZMQ Service Tunnel (&lt;server&gt;:27885)"| SRV</code></pre>
+    D2 &lt;--&gt;|"Floating Server Link (&lt;server&gt;:27885)"| SRV</code></pre>
 <ul>
-<li><strong>Why Client Applications Never Target Port <code>27885</code> Directly</strong>: <code>ApexLM_Server_Service</code> explicitly rejects remote ZeroMQ checkouts from ordinary client applications with <em>"App connections in SERVER mode must be made through a local License Manager Service."</em> Always run a local <strong>APEX LM Daemon</strong> in <code>PASSTHROUGH</code> mode on every client workstation so heartbeats, seat reconciliation, proxy settings, and offline reservations operate transparently on <code>127.0.0.1:27884</code>.</li>
+<li><strong>Why Client Applications Never Target Port <code>27885</code> Directly</strong>: <code>ApexLM_Server_Service</code> explicitly rejects direct remote checkouts from ordinary client applications with <em>"App connections in SERVER mode must be made through a local License Manager Service."</em> Always run a local <strong>APEX LM Daemon</strong> in <code>PASSTHROUGH</code> mode on every client workstation so heartbeats, seat reconciliation, proxy settings, and offline reservations operate transparently on <code>127.0.0.1:27884</code>.</li>
 <li><strong>Same-Machine Dual Deployment</strong>: When engineering applications run directly on the license server host, configure the local <code>ApexLM_Service</code> in <code>PASSTHROUGH</code> mode pointing to <code>PT_HOST = 127.0.0.1</code> and <code>PT_PORT = 27885</code>.</li>
 </ul>
 <hr />
@@ -16818,7 +16758,7 @@
 </code></pre></div>
 <p><em>(Equivalent lifecycle commands are also available inside an elevated <code>ApexLM_CLI.exe</code> prompt via <code>service install</code>, <code>service start</code>, <code>service stop</code>, <code>service restart</code>, <code>service status</code>, and <code>service uninstall</code>, or via standard Windows <code>sc.exe</code> against <code>ApexLMService</code>.)</em></p>
 <h3 id="floating-server-daemon-apexlmserverservice">Floating Server Daemon (<code>ApexLMServerService</code>)<a class="headerlink" href="#floating-server-daemon-apexlmserverservice" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># 1. Validate &amp; stage a server license (&quot;server&quot;: true)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># 1. Validate &amp; stage a server-enabled license</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ApexLM_Server_Service</span><span class="p">.</span><span class="n">exe</span> <span class="nb">install-license</span> <span class="s2">&quot;C:\Licenses\server-license.json&quot;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c"># 2. Install &amp; start the Windows Server Service</span>
@@ -16846,7 +16786,7 @@
 </code></pre></div>
 <h3 id="generated-systemd-hardening-diagnostics">Generated <code>systemd</code> Hardening &amp; Diagnostics<a class="headerlink" href="#generated-systemd-hardening-diagnostics" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Environment &amp; Storage</strong>: Generated units export <code>APEXLM_DB_PATH</code> inside <code>/var/lib/apexlm/apexlm.db</code> (or <code>/var/lib/apexlm-server/apexlm_server.db</code>), ensuring system-wide state persists across reboots and headless 24/7 operation.</li>
+<li><strong>Environment &amp; Storage</strong>: Generated units persist system-wide license state under <code>/var/lib/apexlm/</code> (or <code>/var/lib/apexlm-server/</code>) across reboots and headless 24/7 operation.</li>
 <li><strong>Kernel/FS Sandboxing</strong>: Units enable <code>NoNewPrivileges=true</code>, <code>PrivateTmp=true</code>, <code>ProtectSystem=strict</code>, <code>ProtectHome=true</code>, <code>ReadWritePaths=&lt;state_dir&gt;</code>, <code>ProtectKernelTunables=true</code>, <code>ProtectKernelModules=true</code>, <code>ProtectControlGroups=true</code>, <code>RestrictRealtime=true</code>, and <code>LockPersonality=true</code>.</li>
 <li><strong>Inspecting Service Logs</strong>:
     <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>apexlm<span class="w"> </span>apexlm-server
@@ -16858,17 +16798,16 @@
 <h3 id="startup-validation-server-mode">Startup Validation (<code>SERVER</code> Mode)<a class="headerlink" href="#startup-validation-server-mode" title="Permanent link">&para;</a></h3>
 <p>Before <code>ApexLM_Server_Service</code> starts:</p>
 <ol>
-<li>It parses the license JSON cleanly through Format Version 2 structural checks.</li>
-<li>It verifies the whole-document <strong>Ed25519</strong> cryptographic signature.</li>
-<li>It verifies <code>"server": true</code> is present in the signed document <em>(tampering with <code>"server": true</code> invalidates the Ed25519 signature immediately and is rejected)</em>.</li>
-<li>It verifies the host system MAC addresses match the <code>host</code> allow-list (<code>001122334455</code>, <code>*</code>, or <code>demo</code>).</li>
+<li>It validates the structure and integrity of the installed license file.</li>
+<li>It verifies that the license is authorized for floating license server (<code>SERVER</code>) use <em>(workstation-only licenses are rejected)</em>.</li>
+<li>It verifies that the server machine matches the licensed Host ID.</li>
 </ol>
 <h3 id="safe-live-license-changeover-hot-reload">Safe Live License Changeover (Hot-Reload)<a class="headerlink" href="#safe-live-license-changeover-hot-reload" title="Permanent link">&para;</a></h3>
 <p>You can install an updated or expanded license through <strong><code>http://127.0.0.1:27888/#config</code></strong>, <strong><code>ApexLM_CLI loadlic</code></strong>, or <strong><code>ApexLM_Server_CLI loadlic</code></strong> without restarting the service:</p>
 <ul>
-<li><strong>Zero Active Checkouts</strong>: The new license is validated atomically (JSON structure, Ed25519 signature, <code>server</code> flag, and host MAC binding), stored in SQLite, merged with any active <code>borrow_leases</code>, and activated immediately.</li>
+<li><strong>Zero Active Checkouts</strong>: The new license is validated atomically, persisted in local service storage, reconciled with any active offline reservations, and activated immediately.</li>
 <li><strong>Active Checkouts Present on Server</strong>: If <strong>any</strong> features, token seats, or hardware licenses are currently checked out by connected clients, the server <strong>safely rejects the live changeover</strong> and reports a summary of the active checkouts so running test acquisitions are never invalidated mid-run. Have clients exit or check in seats before applying the replacement server license.</li>
-<li><strong>Atomic Rollback</strong>: If a replacement license fails signature or host verification, the service logs an audit entry (<code>LICENSE_SERVER_MODE_INVALID</code> or <code>LICENSE_HOST_INVALID</code>) and rolls back cleanly to the previously valid license.</li>
+<li><strong>Atomic Rollback</strong>: If a replacement license fails validation or host checks, the service logs an audit entry and rolls back cleanly to the previously valid license.</li>
 </ul>
 <hr />
 <h2 id="6-heartbeats-session-reaper-endpoint-security-crash-dumps">6. Heartbeats, Session Reaper, Endpoint Security &amp; Crash Dumps<a class="headerlink" href="#6-heartbeats-session-reaper-endpoint-security-crash-dumps" title="Permanent link">&para;</a></h2>
@@ -16876,13 +16815,13 @@
 <li><strong>Heartbeat &amp; Stale-Session Reaper (<code>120 s</code>)</strong>: Connected applications send periodic keepalive heartbeats (every <code>30 s</code> in standard SDKs / <code>5 s</code> in DX+ desktop applications). Any client connection showing no activity for <strong>120 seconds</strong> is automatically evicted by the server reaper, reclaiming its checked-out seats back into the shared pool.</li>
 <li><strong>Instance-Aware Non-Accrual Deduplication</strong>: Non-accrual features checked out multiple times within the same registered application <code>instance_id</code> are deduplicated using <code>max(existing, requested)</code> so multi-module applications never consume duplicate seats.</li>
 <li><strong>Single-Instance Guard</strong>: Only one instance of <code>ApexLM_Service</code> (or <code>ApexLM_Server_Service</code>) can run per variant at a time; launching a duplicate prints the active process ID and username and exits.</li>
-<li><strong>Loopback State Protection (<code>management.endpoint</code>)</strong>: When a service starts, it writes its bound HTTP management URL to <code>management.endpoint</code> next to its SQLite database, restricts file permissions (<code>icacls</code> on Windows to SYSTEM, Administrators, and owner; <code>0600</code> on Linux), and removes the file on clean shutdown. If the configured HTTP port is already in use, it automatically binds a free ephemeral port and advertises that live URL via <code>management.endpoint</code>.</li>
-<li><strong>Crash Diagnostic Dumps (<code>apexlm.crash.dmp</code>)</strong>: Unhandled fatal daemon exceptions automatically write a diagnostic dump file (<code>apexlm.crash.dmp</code>) beside the database, inspectable from either the <strong>Log</strong> tab of the Web Admin UI or <code>ApexLM_CLI crash-dump</code> even while the service is stopped.</li>
+<li><strong>Loopback State Protection (<code>management.endpoint</code>)</strong>: When a service starts, it writes its bound local HTTP management URL to <code>management.endpoint</code> inside its data directory, restricts file permissions (<code>icacls</code> on Windows to SYSTEM, Administrators, and owner; <code>0600</code> on Linux), and removes the file on clean shutdown. If the configured HTTP port is already in use, it automatically binds a free ephemeral port and advertises that live URL via <code>management.endpoint</code>.</li>
+<li><strong>Crash Diagnostic Dumps (<code>apexlm.crash.dmp</code>)</strong>: Unhandled fatal daemon exceptions automatically write a diagnostic dump file (<code>apexlm.crash.dmp</code>) in the service data directory, inspectable from either the <strong>Log</strong> tab of the Web Admin UI or <code>ApexLM_CLI crash-dump</code> even while the service is stopped.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p><strong>Deprecation Timeline for <code>lmgrd</code></strong></p>
-<p>All legacy FlexNet Publisher (<code>lmgrd</code>, <code>27000@host</code>, OpenCode) server workflows will be retired in <strong>October 2027</strong>. New test cells and server hosts should standardize directly on <strong>APEX LM Server Daemon</strong> (<code>ApexLM_Server_Service</code>) and workstation <code>PASSTHROUGH</code> daemons.</p>
+<p>All legacy FlexNet Publisher (<code>lmgrd</code>, <code>27000@host</code>) server workflows will be retired in <strong>October 2027</strong>. New test cells and server hosts should standardize directly on <strong>APEX LM Server Daemon</strong> (<code>ApexLM_Server_Service</code>) and workstation <code>PASSTHROUGH</code> daemons.</p>
 </div>
 <p>See also: <a href="cli-reference.html">CLI Tools Reference</a> · <a href="web-ui-and-reservations.html">Web Admin UI, Configuration &amp; Reservations</a> · <a href="../Release%20Policies/system-requirements.html">Release Policies &amp; System Requirements</a></p>
 

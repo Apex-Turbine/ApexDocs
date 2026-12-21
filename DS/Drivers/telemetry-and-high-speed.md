@@ -31,7 +31,7 @@ These drivers integrate slip-ring/rotor telemetry, distributed Ethernet/PTP test
 
 - **License Class:** `HGL_CHANNELS` (`ANY_CHANNELS` fallback)
 - **OS Support:** Windows 64-bit and Linux 64-bit.
-- **Hardware:** HGL **Dragonfly V2–V5B** and **Hummingbird** Ethernet dynamic systems (`FE-1410-DYN`, `FE-1408-DFY+PSU`, `FE-1408-DFY+PSU-B`, `FE-1418-DFY+PSU`), registered as combo acquisition hardware (`PLUGINDEV_TYPE_COMBO`).
+- **Hardware:** HGL **Dragonfly V2–V5B** and **Hummingbird** Ethernet dynamic systems (`FE-1410-DYN`, `FE-1408-DFY+PSU`, `FE-1408-DFY+PSU-B`, `FE-1418-DFY+PSU`).
 - **Network Protocol Ports:**
     - UDP device discovery: port **`19999`**
     - TCP control/command: port **`30000`** *(driver configuration option defaults to `14002` when overriding)*
@@ -86,11 +86,11 @@ These drivers integrate slip-ring/rotor telemetry, distributed Ethernet/PTP test
 ## TEAC `WX-7000` (`wx7000`) — *Windows Only*
 
 - **License Class:** `TEAC_CHANNELS` (`ANY_CHANNELS` fallback)
-- **OS Support:** **Windows only** (`drv-wx7000.dll` links against TEAC `Wx00.dll` / `Wx00.lib`; *note: older vendor SDK distributions documented 32-bit DLL constraints, whereas current DS Windows builds compile against 64-bit `mingw64/Wx00.lib`*).
+- **OS Support:** **Windows only** (requires the vendor TEAC WX-7000 runtime library installed on the workstation).
 - **Capabilities:**
     - Ethernet LAN connection to TEAC **WX-7000** chassis (up to **`128` channels** across `8` expansion modules)
     - Sample rates: **`1 kHz` to `204.8 kHz`**
     - Programmable **`24 V` / `28 V` IEPE** sensor compliance
     - **Network Throughput Ceiling:** Sustains approximately **`1.6 MB/s`** aggregate LAN streaming throughput; balance active channel count and sample rate accordingly during continuous acquisition.
 
-See also: [Driver Matrix Overview](README.md) · [Architecture & Licensing](architecture-and-licensing.md)
+See also: [Driver Matrix Overview](README.md) · [Driver Installation & Channel Licensing](architecture-and-licensing.md)

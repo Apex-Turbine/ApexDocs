@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16706,7 +16646,7 @@ Legacy <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>, <code>lmtools</cod
 </ol>
 </li>
 <li><strong>APEX License Manager (<code>ApexLM</code> / <code>CoreApexLm</code>, modern builds)</strong>:
-    When DS core is built with <code>-DAPEX_ALM_LICENSING</code>, licenses are served as Ed25519-signed JSON under application <code>DSAPI</code> in <code>ApexApps.csv</code> / <code>ApexFeatures.csv</code> (<code>Token Types=NULL</code>, <code>Token Cost=NULL</code>). Clients connect over ZeroMQ CurveZMQ to port <code>27884</code> (<code>APEXLM_PORT</code>) or a floating license server (<code>27885</code> <code>APEXLM_SERVER_PORT</code> / <code>27886</code> <code>APEXLM_SERVER_LISTEN</code>), and local license status can be inspected at <code>http://127.0.0.1:27887/</code> (<code>APEXLM_MANAGEMENT_PORT</code>).</li>
+    When DS core is built with <code>-DAPEX_ALM_LICENSING</code>, licenses are served under application <code>DSAPI</code> in <code>ApexApps.csv</code> / <code>ApexFeatures.csv</code> (<code>Token Types=NULL</code>, <code>Token Cost=NULL</code>). Clients connect to port <code>27884</code> (<code>APEXLM_PORT</code>) or via a local passthrough daemon to a floating license server (<code>27885</code> <code>APEXLM_SERVER_PORT</code> / <code>27886</code> <code>APEXLM_SERVER_LISTEN</code>), and local license status can be inspected at <code>http://127.0.0.1:27887/</code> (<code>APEXLM_MANAGEMENT_PORT</code>).</li>
 </ul>
 <h2 id="language-guides">Language Guides<a class="headerlink" href="#language-guides" title="Permanent link">&para;</a></h2>
 <ul>

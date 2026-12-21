@@ -709,8 +709,6 @@ If limits have been assigned to a file, they will appear on the following plots 
 
 1. **[Time Plots](#time-plots)**: Limits show as horizontal lines marking the upper and lower limits on time plots if min/max limits have been assigned to the file.
 
-..image:: sam2/viewer_timelimits.png
-
 1. **[Envelope plots](issues.md#envelope-plots)**: Limits appear as horizontal red or yellow lines on envelope plots indicating the magnitude limits of certain frequencies in the file.
 
 ![viewer_envelopelimits](sam2/viewer_envelopelimits.png)

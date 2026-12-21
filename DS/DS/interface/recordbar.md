@@ -11,7 +11,7 @@ APEX DS application.
 
 The coloring of the items on this toolbar indicates the current acquisition
 status. When APEX DS is in the *idle* state then all areas are colored with
-the the *background color* of the user interface (typically some shade of
+the *background color* of the user interface (typically some shade of
 gray).
 
 ![Monitoring](../images/interface/images/recordbar-ds-mon.png)

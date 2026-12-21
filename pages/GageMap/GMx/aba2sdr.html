@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7259,7 +7259,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8255,7 +8255,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9482,10 +9482,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9657,62 +9653,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9720,7 +9660,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10470,7 +10410,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11759,7 +11699,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16661,14 +16601,7 @@
 <p>The <strong>ABAQUS</strong> to <strong>SDR</strong> Converter, also known as ABA2SDR, is used to convert ABAQUS output database files to the standard reduced file (SDR) format for use within GageMap. Static (STATIC) and frequency extraction (FREQUENCY) steps are converted. Non-linear (STEP, NLGEOM=YES) static solutions are also supported, however, the base state of geometry that is saved within the SDR file is the geometry at the end of the static step. This may be important for sensor dimensioning.</p>
 <p>As of version 3.0, this is distributed as a separate application. Installation requires the following:</p>
 <ol>
-<li><strong>Abaqus libraries:</strong> The DLLs for Abaqus version 6.14-1 are needed to execute. They must be found in the system path. A list of the required libraries can be seen here: <a href="abq_required.html">Required Abaqus 6.14-1 Libraries</a></li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>As of January 2015, The previously available link provided by Simulia for the Abaqus library downloads has been removed.</p>
-</div>
-<ol start="2">
-<li><strong>(WINDOWS ONLY) Microsoft's VS 2005 SP1 MFC Security Update:</strong> This can be located <a href="http://www.microsoft.com/en-us/download/details.aspx?id=26347">here</a>.</li>
+<li><strong>Abaqus runtime libraries:</strong> Current <strong><code>SdrConverter</code></strong> releases require <strong>Abaqus 2018 or newer</strong> runtime libraries (verified up through <strong>Abaqus 2021</strong>) on your system library search path (<code>PATH</code> on Windows, <code>LD_LIBRARY_PATH</code> on Linux). See <strong><a href="../SDR%20Converter/abaqus.html">ABAQUS Converter Guide</a></strong> for full details. Legacy standalone <code>ABA2SDR</code> builds referenced Abaqus 6.14-1 (<a href="abq_required.html">Required Abaqus 6.14-1 Libraries</a>).</li>
 </ol>
 <h2 id="elements">ELEMENTS<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h2>
 <p>The following elements are supported:</p>

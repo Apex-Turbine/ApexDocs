@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16705,12 +16645,12 @@
 <p><strong>Legacy FLEXlm / FlexNet Discontinuation (October 2027):</strong> Legacy <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>) licensing is discontinued as of <strong>October 2027</strong>. All product versions going forward use <strong><a href="../../../License%20Manager/index.html">APEX License Manager</a></strong> (<code>ApexLM</code>), powered by the <strong>APEX LM Daemon (<code>ApexLM_Service</code>)</strong> and <strong>APEX LM Server Daemon (<code>ApexLM_Server_Service</code>)</strong>.</p>
 </div>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>The <code>PhoenixCore/PhoenixLic</code> module provides the client-side licensing infrastructure for Phoenix. It interfaces with the <strong><a href="../../../License%20Manager/index.html">APEX License Manager (<code>ApexLM</code>)</a></strong> daemon over ZeroMQ using CurveZMQ encryption to enforce:</p>
+<p>The <code>PhoenixCore/PhoenixLic</code> module provides the client-side licensing infrastructure for Phoenix. It interfaces with the <strong><a href="../../../License%20Manager/index.html">APEX License Manager (<code>ApexLM</code>)</a></strong> daemon on port <code>27884</code> to enforce:</p>
 <ul>
 <li><strong>Token-based functional feature licensing</strong> (e.g. <code>ANALYSIS</code>, <code>spectral_analysis</code>, <code>modal_analysis</code>)</li>
 <li><strong>Channel bandwidth and sampling rate limits</strong> (<code>APEXDS_CHANNELS_&lt;CLASS&gt;</code>)</li>
 <li><strong>Included features</strong> bundled with application tier configurations (granted locally with zero network round trips)</li>
-<li><strong>External hardware device validation</strong> (validating hardware vendor and serial numbers against signed licenses upon device connection)</li>
+<li><strong>External hardware device validation</strong> (validating hardware vendor and serial numbers against active licenses upon device connection)</li>
 <li><strong>Automatic reconnection and seat reconciliation</strong> across transient server restarts</li>
 </ul>
 <p>When using PhoenixCore or <code>PhoenixPy</code> in an external application or test suite, <strong>initializing the <code>PhoenixLic</code> client singleton is a mandatory prerequisite</strong> before instantiating components, opening licensed file readers/writers, connecting to acquisition devices, or running execution graphs.</p>
@@ -16718,7 +16658,7 @@
     autonumber
     participant App as External Application / Script
     participant Lic as PhoenixLic (Singleton)
-    participant LM as ApexLM Server (ZeroMQ / Curve)
+    participant LM as ApexLM Server
     participant Dev as Hardware Device / Driver
     participant Comp as Pipeline Component
 
@@ -16726,7 +16666,7 @@
     Note over App, LM: 1. Connection &amp; Registration Lifecycle
     App-&gt;&gt;Lic: PhoenixLic::instance()-&gt;setAppInfo(uuid, app, ver, host, ip, pid)
     App-&gt;&gt;Lic: connect(errMsg)
-    Lic-&gt;&gt;LM: Register Client (CurveZMQ Handshake + App Metadata)
+    Lic-&gt;&gt;LM: Register Client (App Metadata)
     LM--&gt;&gt;Lic: OK (Registration Acknowledged)
     Lic-&gt;&gt;LM: Request Included Features
     LM--&gt;&gt;Lic: OK (Included Features List)
@@ -17041,7 +16981,7 @@ The Phoenix Python SWIG bindings are built with <code>-DSWIG_PYTHON_STRICT_BYTE_
 <h2 id="reconnection-health-monitoring-fault-tolerance">Reconnection, Health Monitoring &amp; Fault Tolerance<a class="headerlink" href="#reconnection-health-monitoring-fault-tolerance" title="Permanent link">&para;</a></h2>
 <p><code>PhoenixLic</code> implements an autonomous background health monitoring and recovery loop in <code>ApexLmClient::monitorConnectionHealth</code>:</p>
 <ol>
-<li><strong>Heartbeat Probing</strong>: Every 30 seconds, the monitor thread verifies server liveness via ZeroMQ keepalive frames.</li>
+<li><strong>Heartbeat Probing</strong>: Every 30 seconds, the monitor thread verifies server liveness via keepalive frames.</li>
 <li><strong>Reconnection Window</strong>: If communication drops, the client enters a configurable reconnection window (default: 30 seconds, adjustable via <code>setReconnectTimeoutSeconds(seconds)</code>).</li>
 <li><strong>Automatic State Reconciliation (<code>reconcileCheckouts</code>)</strong>:<ul>
 <li>When the connection to the server is re-established, the client immediately re-registers its application identity and instance ID.</li>

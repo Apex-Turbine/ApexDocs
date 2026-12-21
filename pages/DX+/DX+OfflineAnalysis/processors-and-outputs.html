@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -10779,6 +10719,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Offline Outputs &amp; Exports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-export-to-dxdb-datx-or-rwx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Export to DXDB, DATX, or RWX
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -11676,7 +11633,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16453,6 +16410,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Offline Outputs &amp; Exports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-export-to-dxdb-datx-or-rwx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch Export to DXDB, DATX, or RWX
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -16492,7 +16466,7 @@
 <em>Process tab</em></p>
 <hr />
 <h2 id="signal-processing-in-offline-pipelines">Signal Processing in Offline Pipelines<a class="headerlink" href="#signal-processing-in-offline-pipelines" title="Permanent link">&para;</a></h2>
-<p>All <code>ANY</code>-domain processors documented in the <a href="../DX%2BOnlineAnalysis/processors.html">DX+ Online Analysis Processors Reference</a> work identically offline, and also handle channels recorded under more than one source:</p>
+<p>All processors documented in the <a href="../DX%2BOnlineAnalysis/processors.html">DX+ Online Analysis Processors Reference</a> work identically offline across mixed sample rates and signal types, and also handle channels recorded under more than one source:</p>
 <ul>
 <li><strong>Linear &amp; Rotating Pipelines (<code>FFT</code>, <code>Order FFT</code>, <code>FIR</code>, <code>IIR</code>, <code>Order Filter</code>, <code>Octave Band</code>, <code>Statistics</code>, <code>Adv. DSP</code>, <code>EU Scalar</code>, <code>WSB Strain</code>, <code>Tach</code>, <code>Triggers</code>)</strong>: Inherit database units, range limits, and the source each channel came from automatically through downstream stages, including grouped outputs (<code>Statistics</code>, <code>Octave Band</code>).</li>
 <li><strong>Multi-Input &amp; Reference Processors (<code>Signal Math</code>, <code>FFT</code> Trigger Reference, <code>Rev Resample</code>, <code>Relative Phase</code>)</strong>:<ul>
@@ -16540,6 +16514,25 @@
 </tr>
 </tbody>
 </table>
+<h3 id="batch-export-to-dxdb-datx-or-rwx">Batch Export to DXDB, DATX, or RWX<a class="headerlink" href="#batch-export-to-dxdb-datx-or-rwx" title="Permanent link">&para;</a></h3>
+<p>To process saved records and write the results directly to a new archive or binary format:</p>
+<ol>
+<li>Build your workflow in the <strong>Designer</strong> starting from <strong>Streams</strong> and connecting any desired processors (filtering, EU conversion, FFT, Order FFT, Signal Math, Statistics, etc.).</li>
+<li>In the <strong>DX+ Outputs</strong> dock, click <strong>Add Output</strong> and choose <strong>DXDB</strong>, <strong>DATX Writer</strong>, or <strong>RWX Writer</strong>.</li>
+<li>Select the new output icon and configure it in the right-hand settings panel:<ul>
+<li><strong>Inputs tree</strong>: Check only the raw and/or processed streams you want written to disk.</li>
+<li><strong>Destination &amp; file options</strong>:<ul>
+<li>For <strong>DXDB</strong>: Choose the target <code>.dxdb</code> file path, <strong>Optimize</strong>, and optional partitioning/splitting settings.</li>
+<li>For <strong>DATX Writer</strong>: Set output folder/layout (<strong><code>Single File</code></strong>, <strong><code>Sample Rate</code></strong>, or <strong><code>Channels</code></strong>). If streams have mixed sample rates, pick <strong><code>Sample Rate</code></strong> or <strong><code>Channels</code></strong> (a single <code>.datx</code> file requires identical sample rates).</li>
+<li>For <strong>RWX Writer</strong>: Set output folder/layout. Combined streams in one <code>.rwx</code> file must share the same sample rate or differ by an exact power of 2.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Click <strong>Process</strong> in the <strong>Control</strong> ribbon group.</li>
+<li>In the <strong>Process</strong> dialog, select one or more <strong>Records</strong> and/or <strong>Events</strong> (and optionally clamp a custom <strong>Start / End</strong> window under <strong>Time Range</strong>). If multiple sources match the same channel name, resolve them in <strong>Select Sources</strong> and click <strong>OK</strong>.</li>
+<li>Wait for processing to finish, then open the exported <code>.dxdb</code>, <code>.datx</code>, or <code>.rwx</code> files in <strong><a href="../DX%2BViewer/DX%2BDataViewer/index.html">DX+ Data Viewer</a></strong> or <strong><a href="../Tools/DB%20Manager/index.html">DX+ DB Manager</a></strong>.</li>
+</ol>
 <hr />
 <h2 id="interactive-offline-query-playback">Interactive Offline Query &amp; Playback<a class="headerlink" href="#interactive-offline-query-playback" title="Permanent link">&para;</a></h2>
 <p>When you drag a processed stream onto a Viewer plot:</p>

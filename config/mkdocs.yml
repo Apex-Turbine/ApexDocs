@@ -390,8 +390,6 @@ nav:
       - DX+/introduction/features-overview.md
       - DX+/introduction/system-requirements.md
       - DX+/introduction/installing-and-licensing.md
-      - DX+/introduction/quick-start-datatel.md
-      - DX+/introduction/quick-start-vti.md
       - DX+/introduction/data-formats.md
     - DX+DAQ:
       - DX+/DX+DAQ/README.md
@@ -415,7 +413,7 @@ nav:
       - Outputs:
         - DX+/DX+DAQ/outputs/README.md
         - DX+/DX+DAQ/outputs/viewer.md
-        - DX+/DX+DAQ/outputs/sqlite.md
+        - DX+/DX+DAQ/outputs/dxdb.md
         - DX+/DX+DAQ/outputs/transmit.md
     - DX+OnlineAnalysis:
       - DX+/DX+OnlineAnalysis/README.md
@@ -468,7 +466,7 @@ nav:
     - Fleet Control, Recording & Events: DXNet-Control/fleet-control-and-events.md
     - Live Telemetry & Audit Log: DXNet-Control/telemetry-and-audit-log.md
   - License Manager:
-    - Overview & Format v2: License Manager/README.md
+    - Overview: License Manager/README.md
     - Quick Start: License Manager/quick-start.md
     - Workstation & Server Setup: License Manager/setup-and-server.md
     - CLI Tools Reference: License Manager/cli-reference.md

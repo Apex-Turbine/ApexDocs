@@ -6,7 +6,7 @@ A script file may have any name, but the standard is to use the .lua format. Scr
 
 In order for GageMap to call a script, it must define a main function. A basic script file looks like this:
 
-> `def main()`
+> `function main()`
 >
 > > `print("Hello World!")`
 >
@@ -14,7 +14,7 @@ In order for GageMap to call a script, it must define a main function. A basic s
 
 Custom functions may be defined outside of main and called freely. Returning from anywhere in main (thus exiting the script) is done using the following syntax:
 
-> `def main()`
+> `function main()`
 >
 > > `do return end`
 > >

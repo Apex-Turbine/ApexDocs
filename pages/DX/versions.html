@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -7173,7 +7173,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -7201,7 +7201,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7944,7 +7944,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7972,7 +7972,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8805,7 +8805,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -10032,10 +10032,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -10207,62 +10203,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -10270,7 +10210,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -11020,7 +10960,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -12309,7 +12249,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -17761,10 +17701,10 @@
 <li>Added an ARD filter element that filters collections by available criteria, including Mode ID, with validation of the filter settings.</li>
 </ul>
 </blockquote>
-<p><strong>SQLite (DX+) Datastore Support:</strong></p>
+<p><strong>DX+ Datastore (<code>.dxdb</code>) Support:</strong></p>
 <blockquote>
 <ul>
-<li>Added support for reading DX+ SQLite datastores, including selecting records and indexes and handling multi-rate data.</li>
+<li>Added support for reading DX+ Datastore (<code>.dxdb</code>) files, including selecting records and indexes and handling multi-rate data.</li>
 </ul>
 </blockquote>
 <p><strong>Filtered and Unfiltered Trace Alignment:</strong></p>
@@ -17958,7 +17898,7 @@
 <p><strong>PWMIP.dll Version Confirmation:</strong></p>
 <blockquote>
 <ul>
-<li>We now append a -${VERSION} to the PWMIP.dll name to confirm the version. The version should match the version of DS/DX for which it was built. Support Ticket #102800</li>
+<li>We now append the release version number to the <code>PWMIP.dll</code> filename to confirm it matches the version of DS/DX for which it was built. Support Ticket #102800</li>
 </ul>
 </blockquote>
 <p><strong>Absolute Time Setting for Tracking Plots:</strong></p>
@@ -18310,7 +18250,7 @@
 <li>Fixed issue where plot scaling would reset when add a signal to existing plot (DX#679)</li>
 <li>Fixed issue where campbell z axis slider would disappear (DX#631)</li>
 <li>Fixed issue where waterfall vs param would not load properly (DX#668)(102109)</li>
-<li>Removed dark theme due to external library problems. (102026)</li>
+<li>Removed dark theme due to display compatibility issues. (102026)</li>
 <li>Fixed incorrect number of columns for external legend. (101869)</li>
 </ul>
 <h2 id="dx-201910651">DX 2019.10.651<a class="headerlink" href="#dx-201910651" title="Permanent link">&para;</a></h2>
@@ -18472,7 +18412,7 @@
 <li>Fixed issues with exporting foreign files to RWX/PKX with “parameter from signal”</li>
 <li>Fixed possible crash when attempting to convert a signal to a parameter using invalid parameter type</li>
 <li>Fixed issue with manual noise flagging not using ‘Flag All as Noise’ option</li>
-<li>Added additional open SSL library to Linux packages, to fix some xdg-open issues</li>
+<li>Updated Linux package dependencies to resolve <code>xdg-open</code> link-handling issues</li>
 <li>Parameters added to quick plot signal selection, allows History quickplots to use parameters</li>
 <li>Quick plots with multiple history plots that are “one channel per page” will now be prompted to select ‘n’ number of statistics</li>
 <li>Overwriting quick plots now works correctly</li>

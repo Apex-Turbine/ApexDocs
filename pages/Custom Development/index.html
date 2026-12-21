@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16575,14 +16515,14 @@ Legacy <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>, <code>lmtools</cod
 <td><strong>DS-API (C/C++, MATLAB, Python)</strong></td>
 <td><code>DSAPI</code></td>
 <td><code>APEXAPI_NET_STREAM</code>, <code>APEXAPI_NET_RECORD</code>, <code>APEXAPI_NET_CONFIG</code> (<code>COUNTED</code>)</td>
-<td>FlexNet <em>(legacy, ends Oct 2027)</em> or ApexLM (<code>-DAPEX_ALM_LICENSING</code>, CurveZMQ <code>27884</code>, loopback Web UI <code>27887</code>)</td>
+<td>FlexNet <em>(legacy, ends Oct 2027)</em> or ApexLM (<code>-DAPEX_ALM_LICENSING</code>, local port <code>27884</code>, local Web UI <code>27887</code>)</td>
 <td><strong>No</strong> (<code>DSAPI_file_*</code> does not check out network seats; still bound by <a href="../Release%20Policies/software-license-agreement.html">End-User SLA</a>)</td>
 </tr>
 <tr>
 <td><strong>Phoenix API (<code>PhoenixLic</code> / <code>ApexLmClient</code>)</strong></td>
 <td><code>PHOENIX</code>, <code>DXPLUS</code>, <code>DX+DAQ</code>, <code>DX+ONLINEANALYSIS</code>, <code>DX+OFFLINEANALYSIS</code>, <code>DX+REMOTEVIEWER</code>, <code>DX+DATAVIEWER</code>, <code>OPCUA</code>, <code>DBMANAGE</code></td>
 <td>Feature &amp; channel/token checkouts + hardware serial verification per workflow/component</td>
-<td><strong>ApexLM</strong> (<code>27884</code> local client, <code>27885</code>/<code>27886</code> server, <code>http://127.0.0.1:27887/</code> local UI, <code>http://127.0.0.1:27888/</code> server loopback UI; signed v2 JSON; <code>LOCAL</code>/<code>PASSTHROUGH</code>/<code>SERVER</code>; 30-day offline reservation via <strong>Reserve</strong> tab)</td>
+<td><strong>ApexLM</strong> (<code>27884</code> local client, <code>27885</code>/<code>27886</code> server, <code>http://127.0.0.1:27887/</code> local UI, <code>http://127.0.0.1:27888/</code> server loopback UI; <code>LOCAL</code>/<code>PASSTHROUGH</code>/<code>SERVER</code>; 30-day offline reservation via <strong>Reserve</strong> tab)</td>
 <td>Required when initializing licensed <code>PhoenixLic</code> components/pipelines</td>
 </tr>
 </tbody>

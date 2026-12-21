@@ -6,7 +6,7 @@ VTI Instruments drivers support **Windows 64-bit** and **Linux 64-bit** natively
 
 ## Dynamic & PXIe / Ethernet Hardware (`vtex`)
 
-The **`drv-vtex`** plugin communicates over Gigabit Ethernet with VTI LXI chassis controllers (such as **EMX-2500** PXIe controllers) and standalone **RX Series** instruments.
+The **`vtex`** driver communicates over Gigabit Ethernet with VTI LXI chassis controllers (such as **EMX-2500** PXIe controllers) and standalone **RX Series** instruments.
 
 | Hardware Target | Card / Architecture | Channels | Resolution | Max Sample Rate | Signal Types & Features |
 | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -22,16 +22,14 @@ EMX-2500 and RX series instruments support LXI / IEEE 1588 PTP clock synchroniza
 
 ## Thermocouple & Precision Voltage Scanner (`vtitc`)
 
-The **`drv-vtitc`** plugin connects to VTI **EX1048A** and **EX10xxA** Ethernet thermocouple / precision voltage scanners over **VXI-11 / ONC-RPC**.
+The **`vtitc`** driver connects to VTI **EX1048A** and **EX10xxA** Ethernet thermocouple / precision voltage scanners over **VXI-11**.
 
 ### Specifications & Transport
 - **Channel & Parameter Mapping:**
-    - **48** analog voltage / thermocouple measurement channels (`INT16` / `FLOAT32` scaled engineering units)
+    - **48** analog voltage / thermocouple measurement channels (scaled engineering units)
     - **12** Cold-Junction Compensation (CJC) readings (configurable as channels or DS low-speed parameters)
     - Embedded **IEEE 1588** timecode parameter support
-- **Sample Rate:** Standard configuration scan range **`1`–`1000 Hz`** (`vtitc.info` specification; internal driver attribute supports `0.01`–`16000` Hz for custom rate alignment).
-- **OS Transport Libraries:**
-    - **Windows:** Uses `oncrpc.dll` for VXI-11 RPC communication.
-    - **Linux:** Uses system `libtirpc` (`TI-RPC`) for VXI-11 RPC communication.
+- **Sample Rate:** Standard configuration scan range **`1`–`1000 Hz`**.
+- **Network Connectivity:** Uses standard VXI-11 network communication over Ethernet on both Windows and Linux (ensure the scanner's IP address is reachable from the DS workstation and no firewall blocks VXI-11 traffic).
 
-See also: [Driver Matrix Overview](README.md) · [Architecture & Licensing](architecture-and-licensing.md)
+See also: [Driver Matrix Overview](README.md) · [Driver Installation & Channel Licensing](architecture-and-licensing.md)

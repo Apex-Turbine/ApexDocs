@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11224,23 +11164,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="DXNet-Rx Companion Viewer (Windows &amp; Android)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#dxnet-rx-plot-views" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DXNet-Rx Plot Views
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
@@ -11701,7 +11624,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16495,23 +16418,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="DXNet-Rx Companion Viewer (Windows &amp; Android)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#dxnet-rx-plot-views" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DXNet-Rx Plot Views
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
@@ -16542,7 +16448,7 @@
 <li>Open <strong>Start → APEX DX+ → DX+ Remote Viewer</strong>.</li>
 <li>Click <strong>File → Connect</strong> and select the stream adapter (such as <strong><code>DX+Net Receiver</code></strong>).</li>
 <li>Choose either <strong>Auto-Discovery</strong> or <strong>Manual Connection</strong>:<ul>
-<li><strong>Auto-Discovery (<code>Discover</code>)</strong>: Click <strong>Discover</strong> to scan your LAN via mDNS (<code>_dxnet._tcp.local</code>). Select a discovered transmitter row showing <strong>Service Name</strong>, <strong>Host Name</strong>, <strong>IP Address</strong>, and <strong>Port</strong>. Under <strong>Connect using</strong>, select <strong>Host Name</strong> <em>(default)</em> or <strong>IP Address</strong>.</li>
+<li><strong>Auto-Discovery (<code>Discover</code>)</strong>: Click <strong>Discover</strong> to scan your local network automatically. Select a discovered transmitter row showing <strong>Service Name</strong>, <strong>Host Name</strong>, <strong>IP Address</strong>, and <strong>Port</strong>. Under <strong>Connect using</strong>, select <strong>Host Name</strong> <em>(default)</em> or <strong>IP Address</strong>.</li>
 <li><strong>Manual Endpoint</strong>: Enter the transmitting host's <strong>URI / IP Address</strong> and control <strong>Port</strong> directly.</li>
 </ul>
 </li>
@@ -16566,7 +16472,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DX+ Online Analysis (<code>DX+Net Transmitter</code>)</strong></td>
-<td style="text-align: left;"><strong><code>27026</code></strong> <em>(or auto <code>-1</code>)</em></td>
+<td style="text-align: left;"><strong><code>27026</code></strong> <em>(or auto-assigned)</em></td>
 <td style="text-align: left;">Sequential multi-instance transmitters also use <strong><code>27126</code>–<code>27176</code></strong>.</td>
 </tr>
 <tr>
@@ -16580,7 +16486,7 @@
 <td style="text-align: left;">DXNet Transmit control + streaming (<code>27137</code>).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>mDNS Discovery</strong></td>
+<td style="text-align: left;"><strong>Automatic LAN Discovery</strong></td>
 <td style="text-align: left;"><strong><code>5353</code></strong> (UDP Multicast <code>224.0.0.251</code>)</td>
 <td style="text-align: left;">Required for automatic LAN <strong>Discover</strong>; manual IP:Port works across routed subnets/VPNs when multicast is blocked.</td>
 </tr>
@@ -16588,31 +16494,17 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>Firewall Check:</strong> If <strong>Discover</strong> finds no transmitters or connection times out, verify Windows Firewall / network ACLs permit inbound TCP connections to both the publisher's <strong>Control Port</strong> (<code>27026</code> or <code>27126</code>–<code>27176</code>) and its dynamically announced <strong>PUB data port</strong>, plus UDP <code>5353</code> on LAN interfaces if using mDNS discovery.</p>
+<p><strong>Firewall Check:</strong> If <strong>Discover</strong> finds no transmitters or connection times out, verify Windows Firewall / network ACLs permit inbound TCP connections to both the publisher's <strong>Control Port</strong> (<code>27026</code> or <code>27126</code>–<code>27176</code>) and its companion streaming data port, plus UDP <code>5353</code> on LAN interfaces for automatic LAN discovery.</p>
 </div>
 <hr />
 <h2 id="dxnet-rx-companion-viewer-windows-android">DXNet-Rx Companion Viewer (Windows &amp; Android)<a class="headerlink" href="#dxnet-rx-companion-viewer-windows-android" title="Permanent link">&para;</a></h2>
-<p><strong>DXNet-Rx</strong> (<code>DXPlus-ViewApp</code>) provides a touch-friendly, cross-platform dashboard client for phones, tablets, control-room displays, and field laptops:</p>
-<ol>
-<li><strong>Connect or Scan LAN</strong>: Click <strong>Connect</strong> (top bar) or <strong>Scan LAN</strong> (<code>_dxnet._tcp.local</code>) to rank reachable adapters automatically. Enter a publisher password if authentication is enabled.</li>
-<li><strong>Manual / Routed / WebSocket (<code>ws://</code>)</strong>: Enter <strong>Host / IP</strong> and <strong>Control Port</strong> (default <code>27126</code>; use <code>10.0.2.2</code> inside an Android Emulator to reach Windows <code>localhost</code>), and optionally toggle <strong>Use WebSocket (<code>ws://</code>)</strong>. Saved connections reconnect automatically on startup.</li>
-<li><strong>Built-In Demo Rig</strong>: Click <strong>Launch Demo</strong> (or <strong>Demo</strong>) to start an in-process simulated turbine publisher with starter dashboards for training without hardware.</li>
-<li><strong>Origin-Collapsed Stream Browser</strong>: Automatically groups raw channels, server FFTs, nested <code>Statistics</code> (<code>Max</code>, <code>Min</code>, <code>Avg</code>, <code>Peak</code>, <code>P2P</code>, <code>RMS</code>), and <code>Modal Limits</code> beneath shared <strong>Origin Source</strong> groups with quick filter pills (<strong><code>All</code></strong>, <strong><code>Plot</code></strong>, <strong><code>Alert</code></strong>, <strong><code>FFT</code></strong>, <strong><code>Stats</code></strong>) and <strong><code>Src (N)</code></strong> variant selection (including <strong><code>SERVER FFT</code></strong> vs. local <strong><code>ON-DEVICE FFT</code></strong> fallback).</li>
-<li><strong>Themes &amp; Persistence</strong>: Switch between <code>DX+ Dark</code>, <code>Midnight OLED</code>, <code>Slate</code>, <code>DX+ Blue</code>, and <code>Engineer Light</code>; pages, layouts, strip buffers, and saved connections persist in <code>dxnet-rx-workspace.json</code>.</li>
-</ol>
-<h3 id="dxnet-rx-plot-views">DXNet-Rx Plot Views<a class="headerlink" href="#dxnet-rx-plot-views" title="Permanent link">&para;</a></h3>
-<p>When monitoring live <strong>DXNet</strong> streams from <strong>DXNet-Rx</strong> (<code>DXPlus-ViewApp</code>), 9 hardware-accelerated Skia views are supported out of the box (up to <strong>16 tiles per page</strong>, preserving subscriptions silently across tab switches):</p>
-<ol>
-<li><strong><code>Strip Chart</code></strong>: Defaults to full-session elapsed time with automatic <code>4096</code>-point min/max envelope decimation <em>(or switchable <code>30s</code> / <code>300s</code> rolling windows)</em>.</li>
-<li><strong><code>Scope</code></strong>: Displays the latest received block with automatic X-axis units (<code>s</code>, <code>deg</code>, <code>Hz</code>, or <code>Point2D</code> XY).</li>
-<li><strong><code>Spectral / FFT</code></strong>: Plots <strong><code>STREAMED FFT (SERVER)</code></strong> directly from complex streams or computes <strong><code>LOCAL FFT (ON-DEVICE · Hann)</code></strong> locally from time waveforms with <strong>Magnitude</strong>, <strong>PSD</strong>, <strong>dB</strong>, peak annotations, and <strong>Peak Hold</strong>.</li>
-<li><strong><code>Session History</code></strong>: Full-session min/max envelope trend.</li>
-<li><strong><code>Digital Readout</code></strong>: High-contrast value readout with <code>OK</code>/<code>WARN</code>/<code>ALERT</code> badge and <code>MIN / RMS / MAX</code>.</li>
-<li><strong><code>Speedometer Dial</code></strong>: <code>270°</code> radial gauge with colored Warning/Alert arc bands.</li>
-<li><strong><code>Thermometer Gauge</code></strong>: Vertical bulb thermometer with limit ticks.</li>
-<li><strong><code>Bar Meter</code></strong>: Horizontal/vertical bar meter with RMS indicator.</li>
-<li><strong><code>LED Bar / Status Lamp</code></strong>: 16-segment color meter or boolean interlock lamp (<code>GOOD</code> / <code>WARN</code> / <code>ALERT</code> / <code>ACTIVE</code> / <code>CLEAR</code>).</li>
-</ol>
+<p>For touch-friendly monitoring on phones, tablets, control-room displays, and field laptops, use the <strong><a href="../../../DXNet-Rx/index.html">DXNet-Rx</a></strong> companion viewer (available on Microsoft Store and Google Play, no separate client license required):</p>
+<ul>
+<li><strong>Quick Start &amp; Built-In Demo Rig</strong>: Install and evaluate immediately with simulated turbine data — see <strong><a href="../../../DXNet-Rx/quick-start.html">DXNet-Rx Quick Start</a></strong>.</li>
+<li><strong>Connecting &amp; Browsing Streams</strong>: Automatic LAN scanning, manual TCP / WebSocket (<code>ws://</code>) connections, optional password authentication, quick filters (<code>All</code>, <code>Plot</code>, <code>Alert</code>, <code>FFT</code>, <code>Stats</code>), and origin-collapsed stream selection — see <strong><a href="../../../DXNet-Rx/connecting-and-streams.html">Connecting &amp; Browsing Streams</a></strong>.</li>
+<li><strong>9 Live Visualizations &amp; Multi-Page Dashboards</strong>: <code>Strip Chart</code>, <code>Scope</code> (with time, angle, frequency, or XY axes), <code>Spectral / FFT</code> (streamed or local on-device FFT), <code>Session History</code>, <code>Digital Readout</code>, <code>Speedometer Dial</code>, <code>Thermometer Gauge</code>, <code>Bar Meter</code>, and <code>LED Bar / Status Lamp</code> (up to 16 tiles per page) — see <strong><a href="../../../DXNet-Rx/plots-and-dashboards.html">Plots &amp; Multi-Page Dashboards</a></strong>.</li>
+<li><strong>Themes, Limits &amp; Saved Workspaces</strong>: Switch between 5 built-in themes (<code>DX+ Dark</code>, <code>Midnight OLED</code>, <code>Slate</code>, <code>DX+ Blue</code>, <code>Engineer Light</code>), monitor live <code>OK</code>/<code>WARN</code>/<code>ALERT</code> indicators with a 3-second hold, and keep your pages and saved connections automatically between sessions — see <strong><a href="../../../DXNet-Rx/limits-and-settings.html">Limits, Themes &amp; Settings</a></strong>.</li>
+</ul>
 
 
 

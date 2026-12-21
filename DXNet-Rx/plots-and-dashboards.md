@@ -11,8 +11,8 @@
 | Representation | Best For | Key Capabilities |
 | :--- | :--- | :--- |
 | **`Strip Chart (Full / Decimated)`** | Session trends & transients | Defaults to **full / infinite session duration** with 4,096-point min/max envelope decimation so peaks are never lost; optional rolling time windows (`30s`, `300s`, custom) |
-| **`Scope (Single Message)`** | Waveforms, orbits & sweeps | Displays **one incoming message at a time** across time (`s`, `ms`), angle (`deg`, `rad`), or `Point2D` `(x, y)` domains with automatic X-axis unit labeling |
-| **`Spectral / FFT`** | Frequency & vibration analysis | Displays streamed **`SERVER FFT`** (`C32`/`C64`) or **`ON-DEVICE FFT`** (Hann window, `256–4096` pts) in **Magnitude**, **PSD**, or **dB**, with automatic **Peak (`PK`)** callout and dashed **Peak Hold** |
+| **`Scope (Single Message)`** | Waveforms, orbits & sweeps | Displays **one incoming message at a time** across time (`s`, `ms`), angle (`deg`, `rad`), or `(x, y)` coordinate domains with automatic X-axis unit labeling |
+| **`Spectral / FFT`** | Frequency & vibration analysis | Displays streamed **`SERVER FFT`** or **`ON-DEVICE FFT`** (Hann window, `256–4096` pts) in **Magnitude**, **PSD**, or **dB**, with automatic **Peak (`PK`)** callout and dashed **Peak Hold** |
 | **`Session History (Decimated)`** | Full-run overview | Dedicated session-long 4,096-point min/max envelope history chart |
 | **`Digital Readout`** | Crisp numeric monitoring | Large monospace readout with units, `OK`/`WARN`/`ALERT` pill, normalized limit track, and `MIN / RMS / MAX` summary *(reports vector max on vector streams)* |
 | **`Speedometer Dial`** | RPM, speed, amplitude | `270°` radial gauge with colored Warn/Alert arc bands, live needle, and center readout *(reports vector max on vector streams)* |
@@ -43,8 +43,8 @@
 
 ## 3. Multi-Page Dashboards, Pause/Resume & Clear
 
-- **Pages**: Click **`+ Page`** in the top bar to add a new dashboard page, tap the **Edit (pencil)** icon to rename it, or **`×`** to delete a page (at least one page always remains). On phones and narrow windows, the Page Tabs bar wraps cleanly onto a second header row.
+- **Pages**: Click **`+ Page`** in the top bar to add a new dashboard page, use the dedicated **Rename Active Page** (pencil) button pinned next to **`+ Page`** (or the edit icon on any page tab) to rename it, or **`×`** to delete a page (at least one page always remains). On phones and narrow windows, the Page Tabs bar wraps cleanly onto a second header row.
 - **Layout Presets** *(tablet/desktop)*: Switch instantaneously between `Auto Fit`, `1×1`, `2×1`, `2×2`, `3×2`, `3×3`, `4×3`, `4×4 (16)`, `Focus 1+3`, and `Mixed 2+4`.
 - **Persistent Background Subscriptions**: Switching tabs never disconnects or drops data—inactive pages continue updating their background Strip histories, Scope frames, and Min/Max statistics while pausing UI redraws until selected again.
 - **Pause / Resume**: Freezes all live plot redraws for careful inspection while data continues arriving in background buffers.
-- **Clear**: Click **`Clear`** in the top bar (next to Pause/Resume) to remove **all** currently added data plots across all pages in one click, immediately releasing all stream subscriptions and saving the workspace.
+- **Clear**: Click **`Clear`** in the top bar (next to Pause/Resume) to remove all plots on the **current page only**, releasing unused subscriptions and saving the workspace while preserving tiles on other pages.

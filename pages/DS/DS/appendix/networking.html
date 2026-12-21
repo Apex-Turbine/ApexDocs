@@ -5253,7 +5253,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6636,7 +6636,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6664,7 +6664,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7407,7 +7407,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7435,7 +7435,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8268,7 +8268,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9495,10 +9495,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9670,62 +9666,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9733,7 +9673,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10483,7 +10423,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11772,7 +11712,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16752,14 +16692,16 @@ The typical limiter of the data rate is the network bandwidth; given sufficient 
 This would allow users to write custom programs, using the DS API, and have the ability to capture, process and record all time domain data.
 The DR application uses this same protocol to receive data from DS. The plot update rate of a DR client is dependent on the available network bandwidth, the performance of the system and the performance of the DR application specifically, plots.</p>
 <h2 id="robustness">Robustness<a class="headerlink" href="#robustness" title="Permanent link">&para;</a></h2>
-<p>Previous version of EDAS-ds ( &lt;= 2.94 ) used multicast based networking to distribute data. The DS 3 series completely ditched multicast and has a brand new TCP based implementation to distribute data.
-The primary failing of the multicast network was it lack of robustness w.r.t network design; it required specific network design, lacking this the likely outcome was EDAS-dr clients losing their connections to EDAS-ds.
-The new DS 3 series networking <em>does not require a optimal network design</em>. If the network is poorly designed and it is heavily and/or erratically loaded, the DR clients will get data updates only at a reduced rate that is limited by the available network bandwidth.
-It is however <em>highly recommended</em> that users do a bandwidth analysis of their network so as to ensure adequate update performance to all DR clients.</p>
+<p>Earlier legacy DS 2.x releases used multicast networking to distribute data, which required specialized switch configuration and could cause remote display clients to drop connections on standard corporate networks. <strong>APEX DS</strong> uses reliable TCP-based streaming that adapts cleanly to available network bandwidth without requiring multicast routing.</p>
+<p>Even on heavily loaded or shared networks, <strong>APEX DR</strong> clients stay connected and continue updating at the rate supported by the network. For best real-time update performance, perform a basic bandwidth check to ensure your switch and NICs meet target plot rates.</p>
 <h2 id="detection">Detection<a class="headerlink" href="#detection" title="Permanent link">&para;</a></h2>
+<p><strong>APEX DS</strong> advertises active acquisition servers on the local subnet using <strong>UDP port <code>10995</code></strong>. When <strong>APEX DR</strong> or a management utility starts, it listens for discovery broadcasts (or probes a configured hostname/IP directly) and lists each server's hostname, active TCP control port (<code>10995</code>–<code>11004</code>), acquisition state, and loaded project configuration.</p>
+<ul>
+<li>If servers do not appear automatically across subnets or routers, enter the DS server hostname or IP address directly in <strong>APEX DR</strong> (or use <code>dsdiscoverapp &lt;host_or_ip&gt;</code> to verify connectivity).</li>
+<li>Ensure firewall rules permit <strong>UDP <code>10995</code></strong> for discovery and <strong>TCP <code>10995</code>–<code>11004</code></strong> for data and control connections.</li>
+</ul>
 <h2 id="subscription">Subscription<a class="headerlink" href="#subscription" title="Permanent link">&para;</a></h2>
-<p>A key feature to managing bandwidth usage with the TCP connection is the use of subscription to channels. In EDAS-ds ( &lt;= 2.94 ) all channels were sent on the multicast regardless if any client was actually viewing the data.
-The DS 3 series networking allows individual clients to <em>"subscribe</em>" to channels. Subscribing to a channel in DR simply means make the channel available for plotting. DR also has the intelligence to dynamically tune the subscription to channels based on if the plot is visible, this excludes any plots that require history - only for instantaneous data (i.e. Time or Magnitude Plots).
+<p>A key feature for managing bandwidth over TCP is per-channel subscription. Rather than broadcasting every channel continuously to every workstation (as in legacy DS 2.x systems), <strong>APEX DR</strong> subscribes only to the channels needed for currently visible plots and dynamically adjusts subscriptions when you switch views or pages (plots requiring history remain subscribed).
 The DS API can read any and all data types continuously or at the users discretion.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>

@@ -12,38 +12,38 @@ The following application-specific rules apply to **APEX DR** and companion DS s
     - **Live Hardware Mode:** **APEX DS** consumes one counted channel license per active channel (`<VENDOR>_CHANNELS` with fallback to `ANY_CHANNELS`), one shared `AEROPLOTS` token for full local Engineering Plots, and boolean feature flags (`PARAMETER_SERVER`, `RWX_COMPRESSION`, `DS_MANAGER`).
 - **Data Manager & `DSAPI` (`DM`, `DSAPI`):** Remote automation requires `DS_MANAGER` on non-simulator **DS** nodes; standalone `DSAPI` clients require `APEXAPI_NET_STREAM`, `APEXAPI_NET_RECORD`, and `APEXAPI_NET_CONFIG`.
 - **Data Viewer (`APEX DV`):** Runs in basic mode without tokens; optional capabilities (`DVFILE`, `DVBANNER`, `DVPROJECT`, `DVSCREEN2`–`DVSCREEN4`) consume `ANALYSIS` tokens (`5` tokens each), shared with **APEX DX**, **GageMap**, and **BT**.
-- **Device Drivers:** Plugins (`drv-*`) are not licensed standalone; channel entitlements are governed by **APEX DS** (with optional ApexLM hardware serial validation per vendor).
+- **Device Drivers:** Hardware drivers are not licensed standalone; channel entitlements are governed by **APEX DS** (with optional hardware serial number entitlements per vendor).
 
 ---
 
 ## Modern Licensing: APEX License Manager (`ApexLM` / `ALM`)
 
-Current and future **APEX DR** releases connect to **[APEX License Manager (`ApexLM`)](../../../License%20Manager/README.md)** (**APEX LM Daemon** & **APEX LM Server Daemon**).
+Current and future **APEX DR** releases connect to **[APEX License Manager (`ApexLM`)](../../../License%20Manager/README.md)**.
 
 > [!WARNING]
 > **Legacy FLEXlm / `lmgrd` Discontinuation Notice (October 2027)**
 >
-> The previous licensing method using **FLEXlm / FlexNet Publisher (`lmgrd` license server, `lmtools`, `lmutil`, `.lic` files, `27000@host`, and OpenCode Trusted Storage)** will be **discontinued as of October 2027**. All product versions going forward exclusively use **APEX License Manager (`ApexLM`)** (**APEX LM Daemon** & **APEX LM Server Daemon**).
+> The previous licensing method using **FLEXlm / FlexNet Publisher (`lmgrd` license server, `lmtools`, `lmutil`, `.lic` files, and `27000@host`)** will be **discontinued as of October 2027**. All product versions going forward exclusively use **APEX License Manager (`ApexLM`)**.
 
-### Architecture, Transport & Network Ports
+### Network Ports & Endpoints
 
-| Component | Default Endpoint / Env Var | Transport & Purpose |
+| Component | Default Endpoint / Env Var | Purpose |
 | :--- | :--- | :--- |
-| **Client Registration & Heartbeat** | `127.0.0.1:27884` (`APEXLM_HOST` / `APEXLM_PORT`) | Local ZeroMQ `REQ/REP` with CurveZMQ encryption (`5000 ms` `APEXLM_TIMEOUT`). DR requires an active local **APEX LM Daemon**. |
-| **Central Floating Server** | `27885` (`APEXLM_SERVER_PORT`), optional `27886` (`APEXLM_SERVER_LISTEN`) | CurveZMQ **APEX LM Server Daemon** serving remote `PASSTHROUGH` client daemons. |
-| **Local Web Administration UI** | **`http://127.0.0.1:27887/`** (`APEXLM_MANAGEMENT_PORT`) | Loopback browser console opened by **Configure** in DR/DS or `ApexLM_Tray`: install/inspect licenses, view shared `AEROPLOTS` usage & clients, configure upstream server, and **Reserve** offline seats. |
-| **Server Web Administration UI** | `http://127.0.0.1:27888/` (`APEXLM_SERVER_MANAGEMENT_PORT`) | Loopback browser console on dedicated **APEX LM Server Daemon** hosts (`ApexLMServerService` / `apexlm-server.service`). |
+| **Local Workstation Service** | `127.0.0.1:27884` (`APEXLM_HOST` / `APEXLM_PORT`) | Local client connection to **APEX License Manager** (`5000 ms` `APEXLM_TIMEOUT`). DR requires an active local service. |
+| **Central Floating Server** | `27885` (`APEXLM_SERVER_PORT`), optional `27886` (`APEXLM_SERVER_LISTEN`) | Incoming connection port for floating `PASSTHROUGH` workstations. |
+| **Local Web Administration UI** | **`http://127.0.0.1:27887/`** (`APEXLM_MANAGEMENT_PORT`) | Browser console opened by **Configure** in DR/DS or `ApexLM_Tray`: load an APEX license file, view shared `AEROPLOTS` usage, configure upstream server, and **Reserve** offline seats. |
+| **Server Web Administration UI** | `http://127.0.0.1:27888/` (`APEXLM_SERVER_MANAGEMENT_PORT`) | Browser console on dedicated floating license server hosts. |
 
 ### Operating Modes
 
-1. **`LOCAL` Mode (Node-Locked):** Ed25519-signed Format v2 JSON license stored in the local ApexLM SQLite database (`C:\ProgramData\APEX\APEXLM\apexlm.db` on Windows, `/var/lib/apexlm/apexlm.db` on Linux) bound to host MAC address(es) (`host` array, or `"*"` / `"demo"`).
-2. **`PASSTHROUGH` Mode (Floating Client & Offline Reservations):** Recommended for multi-seat **APEX DR** control rooms. The local `ApexLMService` / `apexlm.service` daemon on `127.0.0.1:27884` checks out shared **`AEROPLOTS`** tokens from a central ApexLM `SERVER` on TCP `27885`/`27886`. Users can reserve licenses for offline use for up to **30 days** from the **Reserve** tab at **`http://127.0.0.1:27887/`** ([Web UI & Reservations](../../../License%20Manager/web-ui-and-reservations.md)).
-3. **`SERVER` Mode (Floating License Server):** Runs `ApexLMServerService` (Windows) or `apexlm-server.service` (Linux) with `APEXLM_Server\apexlm_server.db` / `/var/lib/apexlm-server/apexlm_server.db`. Client workstations run in `PASSTHROUGH` mode pointing at the server ([Workstation & Server Setup](../../../License%20Manager/setup-and-server.md)).
+1. **`LOCAL` Mode (Node-Locked):** Your **APEX license file** is installed through the local **APEX License Manager** Web UI (`http://127.0.0.1:27887/`) or CLI and bound to the workstation's **Host ID** (network adapter address).
+2. **`PASSTHROUGH` Mode (Floating Client & Offline Reservations):** Recommended for multi-seat **APEX DR** control rooms. The local **APEX License Manager** service (`127.0.0.1:27884`) checks out shared **`AEROPLOTS`** tokens from a central floating server on TCP `27885`/`27886`. Users can reserve licenses for offline use for up to **30 days** from the **Reserve** tab at **`http://127.0.0.1:27887/`** ([Web UI & Reservations](../../../License%20Manager/web-ui-and-reservations.md)).
+3. **`SERVER` Mode (Floating License Server):** Runs the central floating **APEX License Manager** server service. Client workstations run in `PASSTHROUGH` mode pointing at the server ([Workstation & Server Setup](../../../License%20Manager/setup-and-server.md)).
 
-### Hardware Serial Binding & Version Ceilings
+### Hardware Serial Entitlements & Version Ceilings
 
-- ApexLM licenses validate per-application build version ceilings (`version`, e.g., `"2026.52"`). Note pre-release Alpha (`14`-day), Beta (`60`/`62`-day), and RC (`21`-day) builds also enforce build-date expirations ([Release Policies](../../../Release%20Policies/README.md)).
-- Server-side DS acquisition entitlements can additionally bind to per-vendor hardware serials (`mecalc`, `scanivalve`, `datatel`, `hgl`, `pacific`, `ni`, `dewesoft`, `ps9016`, `vti`) via `licenses[].hardware`.
+- APEX license files validate per-application build version ceilings (for example, `"2026.52"`). Note pre-release Alpha (`14`-day), Beta (`60`/`62`-day), and RC (`21`-day) builds also enforce build-date expirations ([Release Policies](../../../Release%20Policies/README.md)).
+- Server-side DS acquisition entitlements can additionally authorize specific hardware serial numbers per vendor (`mecalc`, `scanivalve`, `datatel`, `hgl`, `pacific`, `ni`, `dewesoft`, `ps9016`, `vti`).
 
 ---
 
@@ -55,9 +55,9 @@ Legacy APEX DR builds only use Flexera Software's FlexNet (`lmgrd`) license mana
 
 In node-locked mode, obtain the FlexNet **Host ID** from the licensing dialog, send it to APEX, Inc., and place the resulting `.lic` file either in `../licenses` relative to the executable or in a custom directory configured in the GUI. Counts on the host are shared across local application instances regardless of OS user.
 
-### APEX OpenCode Licensing
+### Legacy Activation-Code Licensing
 
-**APEX OpenCode** extends node-locked licensing using Flexera **Trusted Storage (TS)**. Operations (request, activation, deactivation, return, and move) exchange `6`–`10` alphanumeric code groups with the APEX activation server, supporting air-gapped environments.
+Legacy FlexNet deployments may also use node-locked activation codes instead of `.lic` files, letting users request, activate, return, and transfer entitlements against the APEX activation server (including offline environments).
 
 ### Server Based Licensing
 

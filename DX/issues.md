@@ -11,7 +11,7 @@
 
 ## Operating system
 
-- DX 2019.43 and later may crash on exit with Windows 7 SP1. Work around is to run DX in compatibility mode as Windows 7.
+- Legacy end-of-life operating systems (Windows 7, 8/8.1, Vista, XP) are no longer supported; see [System Requirements](require.md).
 
 ## Splitting
 

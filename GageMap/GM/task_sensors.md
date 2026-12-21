@@ -150,7 +150,8 @@ Cosine of the angle between modes
 >
 >     > ![angle](images/sensors/angle.gif)
 >     >
->     > ..note :: In order to capture certain modes, a strain gage may need to be mapped to a location of maximum strain in the fillet region.
+>     > > [!NOTE]
+>     > > In order to capture certain modes, a strain gage may need to be mapped to a location of maximum strain in the fillet region.
 >
 > 22. Zoom to the fillet region
 > 23. Create a sensor (while in the Animate task) & place in the fillet region.

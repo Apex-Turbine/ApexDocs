@@ -48,7 +48,7 @@ GMP files are the main GageMap Project file. All GageMap files are written as "K
 
 GMP Files must contain the following:
 
-- Library key. In the above example, it is "GMProject". This is consistant through GMP files and indicates the file type library for GageMap. Everything following the library key is surrounded in curly brackets.
+- Library key. In the above example, it is "GMProject". This is consistent through GMP files and indicates the file type library for GageMap. Everything following the library key is surrounded in curly brackets.
 - Name - Indicates the name of the project and the project file name.
 - id - Used internally for the project ID name. Can be a user defined sorting
 - sdr - The SDR file that is associated with the GageMap Project

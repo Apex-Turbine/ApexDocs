@@ -27,17 +27,20 @@ The DR application uses this same protocol to receive data from DS. The plot upd
 
 ## Robustness
 
-Previous version of EDAS-ds ( <= 2.94 ) used multicast based networking to distribute data. The DS 3 series completely ditched multicast and has a brand new TCP based implementation to distribute data.
-The primary failing of the multicast network was it lack of robustness w.r.t network design; it required specific network design, lacking this the likely outcome was EDAS-dr clients losing their connections to EDAS-ds.
-The new DS 3 series networking *does not require a optimal network design*. If the network is poorly designed and it is heavily and/or erratically loaded, the DR clients will get data updates only at a reduced rate that is limited by the available network bandwidth.
-It is however *highly recommended* that users do a bandwidth analysis of their network so as to ensure adequate update performance to all DR clients.
+Earlier legacy DS 2.x releases used multicast networking to distribute data, which required specialized switch configuration and could cause remote display clients to drop connections on standard corporate networks. **APEX DS** uses reliable TCP-based streaming that adapts cleanly to available network bandwidth without requiring multicast routing.
+
+Even on heavily loaded or shared networks, **APEX DR** clients stay connected and continue updating at the rate supported by the network. For best real-time update performance, perform a basic bandwidth check to ensure your switch and NICs meet target plot rates.
 
 ## Detection
 
+**APEX DS** advertises active acquisition servers on the local subnet using **UDP port `10995`**. When **APEX DR** or a management utility starts, it listens for discovery broadcasts (or probes a configured hostname/IP directly) and lists each server's hostname, active TCP control port (`10995`–`11004`), acquisition state, and loaded project configuration.
+
+- If servers do not appear automatically across subnets or routers, enter the DS server hostname or IP address directly in **APEX DR** (or use `dsdiscoverapp <host_or_ip>` to verify connectivity).
+- Ensure firewall rules permit **UDP `10995`** for discovery and **TCP `10995`–`11004`** for data and control connections.
+
 ## Subscription
 
-A key feature to managing bandwidth usage with the TCP connection is the use of subscription to channels. In EDAS-ds ( <= 2.94 ) all channels were sent on the multicast regardless if any client was actually viewing the data.
-The DS 3 series networking allows individual clients to *"subscribe*" to channels. Subscribing to a channel in DR simply means make the channel available for plotting. DR also has the intelligence to dynamically tune the subscription to channels based on if the plot is visible, this excludes any plots that require history - only for instantaneous data (i.e. Time or Magnitude Plots).
+A key feature for managing bandwidth over TCP is per-channel subscription. Rather than broadcasting every channel continuously to every workstation (as in legacy DS 2.x systems), **APEX DR** subscribes only to the channels needed for currently visible plots and dynamically adjusts subscriptions when you switch views or pages (plots requiring history remain subscribed).
 The DS API can read any and all data types continuously or at the users discretion.
 
 > [!WARNING]

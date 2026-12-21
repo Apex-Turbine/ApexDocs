@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -5533,6 +5533,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#windows-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#linux-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5556,10 +5567,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tar-gzip-tgz" class="md-nav__link">
+  <a href="#archive-tgz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tar gzip (.tgz)
+        Archive (.tgz)
       
     </span>
   </a>
@@ -5568,17 +5579,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#windows-installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Windows Installation
-      
-    </span>
-  </a>
   
 </li>
       
@@ -6557,7 +6557,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6585,7 +6585,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7328,7 +7328,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7356,7 +7356,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8189,7 +8189,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9416,10 +9416,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9591,62 +9587,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9654,7 +9594,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10404,7 +10344,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11693,7 +11633,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16451,6 +16391,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#windows-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#linux-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -16474,10 +16425,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tar-gzip-tgz" class="md-nav__link">
+  <a href="#archive-tgz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tar gzip (.tgz)
+        Archive (.tgz)
       
     </span>
   </a>
@@ -16486,17 +16437,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#windows-installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Windows Installation
-      
-    </span>
-  </a>
   
 </li>
       
@@ -16521,50 +16461,42 @@
 
 
 <h1 id="install-apex-dx">Install APEX DX<a class="headerlink" href="#install-apex-dx" title="Permanent link">&para;</a></h1>
-<h2 id="linux-installation">Linux Installation<a class="headerlink" href="#linux-installation" title="Permanent link">&para;</a></h2>
-<h3 id="installer-run">Installer (.run)<a class="headerlink" href="#installer-run" title="Permanent link">&para;</a></h3>
-<p>Download the APEX DX Installer (.run file).
-Packages are installed by running the .run file. Make sure the .run package
-has execute permissions by running chmod +x DXInstaller.run. You
-can then run the installer and follow the instructions. The installer needs
-sudo permissions to install in the default directory of /opt/Apex.
-The installer will prompt you to enter your password if necessary.</p>
-<p>The Linux Installer uses the Qt Installer Framework. The requirements
-for running this are listed in the Qt5 documentation
-<a href="http://doc.qt.io/qt-5/linux-requirements.html">http://doc.qt.io/qt-5/linux-requirements.html</a></p>
-<h3 id="tar-gzip-tgz">Tar gzip (.tgz)<a class="headerlink" href="#tar-gzip-tgz" title="Permanent link">&para;</a></h3>
-<p>Download the gzipped APEX DX (.tgz file).
-Packages are installed by extracting them with the 'tar' utility into
-the root (/) directory. If the package contains an installer script,
-it will be located under /install/doinst.sh. It should be executed
-with the current directory being root (/).</p>
-<p>IMPORTANT:
-Please be sure to copy all files from the gzipped package. DX
-relies on all of the provided files, from documentation to plugins and filters.</p>
-<p>NOTE:
-DX requires licensing to run, see the licensing section in the documentation.</p>
-<p>NOTE:
-The packages are built using the Slackware Linux
-distribution's package format. Reason for this is that this format
-is the easiest to install into other Linux distributions. Under
-native Slackware systems there are package management utilities:
-installpkg, removepkg, upgradepkg, etc.. Check their man pages for
-usage details. For non Slackware systems we recommend downloading
-and installing the Slackware package management tools. (It is the
-"pkgtools" package found in the "a" package series. Check the main
-Slackware site, www.slackware.com, for download mirrors.) The
-Slackware installer system is implemented in the form of shell
-scripts only, and it will work fine on other Linux systems. Using
-it will allow not just the installation of the APEX packages but
-also their proper removal or upgrade.</p>
+<p>Verify your workstation meets the <strong><a href="require.html">System Requirements</a></strong> (64-bit Windows 10/11 primary or supported 64-bit Linux, <code>x86-64</code> processor with <strong><code>AVX2</code></strong> support) before installing.</p>
 <h2 id="windows-installation">Windows Installation<a class="headerlink" href="#windows-installation" title="Permanent link">&para;</a></h2>
-<p>Download the main APEX DX package (.exe or .zip file).
-Generally, the ".exe" installers should be used as these set up the
-proper Start Menu items, system files, etc.. However, in corporate
-environments users may not have the necessary administrator
-permissions to run a proper installer. For such users we also
-provide a ZIP archive that contains all the files needed to run the
-product.</p>
+<p>Download the <strong>APEX DX</strong> package (<code>.exe</code> or <code>.zip</code>) from the APEX user portal (<a href="https://users.apexturbine.com/">https://users.apexturbine.com/</a>):</p>
+<ul>
+<li><strong>Recommended (<code>.exe</code> installer):</strong> Run the installer executable to configure Start Menu shortcuts and required system files automatically.</li>
+<li><strong>Portable (<code>.zip</code> archive):</strong> If corporate policies prevent running installers, extract the <code>.zip</code> archive to your chosen directory; it contains all files needed to run <strong>APEX DX</strong>.</li>
+</ul>
+<h2 id="linux-installation">Linux Installation<a class="headerlink" href="#linux-installation" title="Permanent link">&para;</a></h2>
+<h3 id="installer-run">Installer (<code>.run</code>)<a class="headerlink" href="#installer-run" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download the <strong>APEX DX</strong> Linux installer (<code>.run</code>).</li>
+<li>
+<p>Grant execute permissions and launch the installer:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>chmod<span class="w"> </span>+x<span class="w"> </span>DXInstaller.run
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>./DXInstaller.run
+</code></pre></div>
+</li>
+<li>
+<p>Follow the on-screen prompts to install to the default <code>/opt/Apex</code> directory.</p>
+</li>
+</ol>
+<h3 id="archive-tgz">Archive (<code>.tgz</code>)<a class="headerlink" href="#archive-tgz" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Download the <strong>APEX DX</strong> <code>.tgz</code> archive and extract all contents to <code>/</code> as <code>root</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>tar<span class="w"> </span>-xvf<span class="w"> </span>&lt;apexdx-package&gt;.tgz<span class="w"> </span>-C<span class="w"> </span>/
+</code></pre></div>
+</li>
+<li>
+<p>Ensure all extracted files (including documentation, plugins, and filters) remain in place inside the installation directory. If the archive includes a post-install setup script, follow the included <code>README</code> instructions to finish setup.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>APEX DX</strong> requires an active license to run. After installation, configure <strong><a href="licensing.html">APEX License Manager</a></strong> (Web Admin UI at <code>http://127.0.0.1:27887/</code>).</p>
+</div>
 
 
 

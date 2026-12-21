@@ -42,7 +42,7 @@ Manage the local **APEX LM Daemon** (`ApexLM_Service`, prompt `ApexLM> `, defaul
 | `setmode` | `<NL\|LS\|PT>` | Set legacy license type flag (`NL` Node-Locked, `LS` License Server, `PT` Passthrough). Prefer `setsrvmode` on modern builds. |
 | `setsrvmode` | `<LOCAL\|PASSTHROUGH>` | Switch daemon mode between `LOCAL` and `PASSTHROUGH` *(requires daemon restart to apply)*. |
 | `setport` | `<port>` | Update `APEXLM_PORT` in environment configuration *(requires daemon restart to apply)*. |
-| `loadlic` | `<filepath>` | Read a Format Version 2 license JSON file from disk, validate its Ed25519 signature, install it into the daemon SQLite database, and display updated entitlements. |
+| `loadlic` | `<filepath>` | Read an **APEX License Manager** license file from disk, validate it, install it into the local service, and display updated entitlements. |
 | `service` | `<cmd>` | Manage the OS system service (`install`, `uninstall`, `start`, `stop`, `restart`, `status`) from an **elevated** shell (`ApexLMService` / `apexlm.service`). |
 | `monitor` | `<on\|off>` | Toggle continuous auto-refresh dashboard output (status + feature counts; press `Enter` to stop). |
 | `refresh` | `<seconds>` | Set the auto-refresh interval for `monitor on` (minimum `1` second, default `5`). |
@@ -106,7 +106,7 @@ Command-line controller and daemon entrypoint for central floating license serve
 
 | Subcommand / Flag | Description |
 | :--- | :--- |
-| `install-license <license-file>` | Pre-validate JSON schema, Ed25519 signature, and `"server": true` flag, and stage the server license file. |
+| `install-license <license-file>` | Pre-validate the server license file (ensuring server authorization and host match) and stage it for startup. |
 | `start` | Validate the installed server license and start the **APEX LM Server Daemon** directly. |
 | `stop` | Stop the running server process (`taskkill` on Windows / `SIGTERM` -> `SIGKILL` on Linux). |
 | `restart` | Stop and restart the running server process cleanly. |

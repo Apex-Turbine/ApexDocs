@@ -2,22 +2,30 @@
 
 > [!WARNING]
 > **Legacy FLEXlm / FlexNet Discontinuation — October 2027**
-> Legacy licensing powered by **FLEXlm / FlexNet** (`lmgrd`, `lmtools`, `lmutil`, `.lic` files, and `27000@host` servers) will be **discontinued as of October 2027**. All product versions going forward will exclusively use **[APEX License Manager](../../License%20Manager/README.md)** (`ApexLM`), the **APEX LM Daemon (`ApexLM_Service`)**, and the **APEX LM Server Daemon (`ApexLM_Server_Service`)**.
+> Legacy licensing powered by **FLEXlm / FlexNet** (`lmgrd`, `lmtools`, `lmutil`, `.lic` files, and `27000@host` servers) will be **discontinued as of October 2027**. All product versions going forward will exclusively use **[APEX License Manager](../../License%20Manager/README.md)** (`ApexLM`).
 
-GageMap Next Gen (`GMx`) supports both the modern **[APEX License Manager (ApexLM)](../../License%20Manager/README.md)** service and **Legacy FlexNet Publisher** license servers *(discontinued October 2027)*.
+GageMap Next Gen (`GMx`) uses **[APEX License Manager (ApexLM)](../../License%20Manager/README.md)** for all current releases (legacy **FlexNet Publisher** remains documented below for older deployments retiring in October 2027).
+
+---
+
+## Quick Start: Obtaining & Loading an APEX License File
+
+1. **Locate your Host ID:** Open the **ApexLM Web Admin UI** at **`http://127.0.0.1:27887/`** (or click **Configure** in the startup dialog) and copy your workstation's **Host ID** (or download the license request file).
+2. **Request your license:** Log in to the **APEX User Portal** ([https://users.apexturbine.com/](https://users.apexturbine.com/)) or contact `support@apexturbine.com` with your Host ID to receive your **APEX license file**.
+3. **Load & verify:** In **`http://127.0.0.1:27887/`**, upload the APEX license file under **Configuration** (for `LOCAL` mode) or enter your central floating server address (for `PASSTHROUGH` mode), then confirm `GMx` / `VIRTUAL-MODELS` or module seats appear as active.
 
 ---
 
 ## APEX License Manager (ApexLM)
 
-`GMx` connects to the ApexLM service over encrypted ZeroMQ (`CurveZMQ` via `CoreApexLm` / `ApexLmLic`) and registers with application name `gmx`, version (`YYYY.MM`), and license category `ANALYSIS`. See [Workstation & Server Setup](../../License%20Manager/setup-and-server.md) and the [CLI Reference](../../License%20Manager/cli-reference.md) for deployment steps.
+`GMx` connects automatically to the local **APEX License Manager** service (`127.0.0.1:27884`) using your license category (`ANALYSIS`). See [Workstation & Server Setup](../../License%20Manager/setup-and-server.md) and the [CLI Reference](../../License%20Manager/cli-reference.md) for deployment steps.
 
 ### Operating Modes
 
 | Mode | Description |
 | --- | --- |
-| **LOCAL** | Connects exclusively to `127.0.0.1:27884` using a local signed JSON license bound to host MAC addresses. |
-| **PASSTHROUGH** | Connects locally on `127.0.0.1:27884` and proxies checkouts/checkins to a central `SERVER`. Supports **offline reservations for up to 30 days** via the **Reserve** tab across restarts ([Web UI & Reservations](../../License%20Manager/web-ui-and-reservations.md)). |
+| **LOCAL** | Connects exclusively to `127.0.0.1:27884` using a node-locked **APEX license file** bound to your workstation's **Host ID**. |
+| **PASSTHROUGH** | Connects locally on `127.0.0.1:27884` and forwards license checkouts to a central floating `SERVER`. Supports **offline reservations for up to 30 days** via the **Reserve** tab ([Web UI & Reservations](../../License%20Manager/web-ui-and-reservations.md)). |
 | **SERVER** | Hosts floating entitlements on `APEXLM_SERVER_LISTEN` (`27886`) for remote `PASSTHROUGH` workstations. Direct client application connections to `SERVER` are rejected. |
 
 ### Network Ports & Local Web Management Portal
@@ -27,22 +35,22 @@ Ports can be configured via environment variables or a local `.env` / `.env.apex
 | Port / URL | Environment Variable | Purpose |
 | --- | --- | --- |
 | `http://127.0.0.1:27887/` | `APEXLM_MANAGEMENT_PORT` / `APEXLM_ADMIN_PORT` | **Local Web Admin UI** (Overview, Usage, Clients, Reserve, Configuration, Records, Log, Audit). |
-| `http://127.0.0.1:27888/` | `APEXLM_SERVER_MANAGEMENT_PORT` / `APEXLM_SERVER_ADMIN_PORT` | **Server Web Admin UI** for central license server administration (loopback on server host). |
-| `27884` | `APEXLM_PORT` | Local ApexLM ZeroMQ service port. |
-| `27885` | `APEXLM_SERVER_PORT` | Server service ZeroMQ port. |
-| `27886` | `APEXLM_SERVER_LISTEN` | Server external listen port for `PASSTHROUGH` services. |
+| `http://127.0.0.1:27888/` | `APEXLM_SERVER_MANAGEMENT_PORT` / `APEXLM_SERVER_ADMIN_PORT` | **Server Web Admin UI** for central floating license server administration. |
+| `27884` | `APEXLM_PORT` | Local workstation ApexLM client port. |
+| `27885` | `APEXLM_SERVER_PORT` | Central server service port. |
+| `27886` | `APEXLM_SERVER_LISTEN` | Server external listen port for remote `PASSTHROUGH` workstations. |
 
-Configuration and audit records are persisted in SQLite (`C:\ProgramData\APEX\ApexLM\apexlm.db` on Windows; `/var/lib/apexlm/apexlm.db` on Linux).
+### GMx Token Pool vs. Module Licenses
 
-### GMx Features, Optimizer & Custom Fatigue Licensing
+`GMx` supports both the **shared `ANALYSIS` token pool** (`VIRTUAL-MODELS`) and **per-module licenses** (`GM_BASE` / `GM_PRO` and individual module entitlements):
 
 | Application / Feature | Type / Token Cost | Capabilities Covered |
 | --- | --- | --- |
-| `GMx` (App) / `VIRTUAL-MODELS` | Counted (`ANALYSIS`, 10 tokens) | Required base feature (`GageMap Base` / `GM_BASE`) enabling `GMx` startup, `.gmp`/`.sdr` project loading, 3D visualization, grouping, and animation. |
-| `GM_OPTIMIZER` | Module / Umbrella Feature | **Sensors Tab Optimization**: Quantity optimizer (`.gmo`) and genetic sensor placement optimization ([task_optimize.md](task_optimize.md)). |
-| `GM_FATIGUE` | Module / Umbrella Feature | **Fatigue Tab Assessments**: Goodman/Haigh constant-life diagrams, group assignments (`.gml`/`.gmm`), modal scale factor limits, and sensor limit/ratio reports ([task_fatigue.md](task_fatigue.md)). |
-| `GM_CSS` | Module / Umbrella Feature | Cyclic symmetry mode handling and phase search ([task_cssPhaseSearch.md](task_cssPhaseSearch.md)). |
-| `GM_TIP_TIMING` | Module / Umbrella Feature | Tip-timing / NSMS spot-probe sensor modeling ([tiptiming.md](tiptiming.md)). |
+| `GMx` (App) / `VIRTUAL-MODELS` | Shared Token Pool (`ANALYSIS`, 10 tokens) | Required base feature enabling `GMx` startup, `.gmp`/`.sdr` project loading, 3D visualization, grouping, and animation. |
+| `GM_OPTIMIZER` | Module / Bundle Feature | **Sensors Tab Optimization**: Quantity optimizer (`.gmo`) and genetic sensor placement optimization ([task_optimize.md](task_optimize.md)). |
+| `GM_FATIGUE` | Module / Bundle Feature | **Fatigue Tab Assessments**: Goodman/Haigh constant-life diagrams, group assignments (`.gml`/`.gmm`), modal scale factor limits, and sensor limit/ratio reports ([task_fatigue.md](task_fatigue.md)). |
+| `GM_CSS` | Module / Bundle Feature | Cyclic symmetry mode handling and phase search ([task_cssPhaseSearch.md](task_cssPhaseSearch.md)). |
+| `GM_TIP_TIMING` | Module / Bundle Feature | Tip-timing / NSMS spot-probe sensor modeling ([tiptiming.md](tiptiming.md)). |
 | `ANSYS_CONVERTER`, `ABAQUS_CONVERTER`, `NASTRAN_CONVERTER` | Converter Entitlements | FE-to-SDR conversion via `SdrConverter` ([SDR Converter](../SDR%20Converter/README.md)). |
 
 #### Custom Fatigue Library Support & Licensing
@@ -50,14 +58,14 @@ Configuration and audit records are persisted in SQLite (`C:\ProgramData\APEX\Ap
 `GMx` supports user-compiled **Custom Fatigue Assessment Libraries** (`.dll` on Windows, `.so` on Linux) for custom temperature interpolation and limit-curve calculations:
 
 - Custom fatigue libraries are configured under **File > Preferences > Fatigue** and enabled on a per-session basis in the **Fatigue** tab via **Use Custom Fatigue Library** (see [Custom Fatigue Library Support](custom_fatigue_library_support.md)).
-- No separate ApexLM feature seat is required to load a custom `.dll`/`.so` plugin beyond your active `GMx` / fatigue license (`VIRTUAL-MODELS` / `GM_FATIGUE`). Upon selection, `GMx` automatically validates library loading and required C-interface symbols before enabling custom fatigue calculations.
+- No separate ApexLM feature seat is required to load a custom plugin beyond your active `GMx` / fatigue license (`VIRTUAL-MODELS` / `GM_FATIGUE`). Upon selection, `GMx` validates the library automatically before enabling custom fatigue calculations.
 
 > [!NOTE]
-> When an umbrella seat (such as `GM_PRO`) is checked out, `ApexLmLic` caches all bundled child features locally (`m_includedFeatures`) so subsequent module checks succeed immediately with zero network round-trips.
+> When a bundle seat (such as `GM_PRO`) is checked out, all included module features are unlocked automatically for the active session.
 
 ---
 
-## Legacy FlexNet Publisher
+## Legacy FlexNet Publisher *(Discontinued October 2027)*
 
 For legacy FlexNet deployments (`FLEXnet` version 11.4), `GMx` uses:
 
@@ -85,4 +93,4 @@ The *FLEXnet Licensing End User Guide* is available via `Start > All Programs > 
 - `lmver` — Reports the FLEXnet version of a library or binary file.
 
 > [!NOTE]
-> APEX products use **FLEXnet version 11.4**. Sites running older FlexNet servers may need to update `lmgrd` (found in the application's `licenses` directory) to serve the APEX vendor daemon alongside existing daemons of version 11.4 or lower.
+> Legacy APEX products use **FLEXnet version 11.4**. Sites running older FlexNet servers may need to update `lmgrd` (found in the application's `licenses` directory) to serve the APEX vendor daemon alongside existing daemons of version 11.4 or lower.

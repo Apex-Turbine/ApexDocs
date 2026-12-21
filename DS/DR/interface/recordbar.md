@@ -11,7 +11,7 @@ APEX DR application.
 
 The coloring of the items on this toolbar indicates the current acquisition
 status. When APEX DR is in the *idle* state then all areas are colored with
-the the *background color* of the user interface (typically some shade of
+the *background color* of the user interface (typically some shade of
 gray).
 
 ![Recording](../images/interface/images/recordbar-dr-cf0a6a0c.png)

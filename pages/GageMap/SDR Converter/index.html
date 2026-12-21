@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7229,7 +7229,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7257,7 +7257,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8090,7 +8090,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9319,10 +9319,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9494,62 +9490,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9557,7 +9497,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10307,7 +10247,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11596,7 +11536,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16480,7 +16420,7 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Earlier GageMap releases shipped separate standalone converter binaries (<code>ansys2sdr</code>, <code>aba2sdr</code>, <code>nas2sdr</code>). Current releases unify all four solver pipelines inside the single <strong>SdrConverter</strong> Qt Wizard application.</p>
+<p>Earlier GageMap releases shipped separate standalone converter utilities (<code>ansys2sdr</code>, <code>aba2sdr</code>, <code>nas2sdr</code>). Current releases unify all four solver pipelines inside the single <strong>SdrConverter</strong> wizard application.</p>
 </div>
 <hr />
 <h2 id="gui-wizard-batch-queue-workflow">GUI Wizard &amp; Batch Queue Workflow<a class="headerlink" href="#gui-wizard-batch-queue-workflow" title="Permanent link">&para;</a></h2>
@@ -16501,7 +16441,7 @@
 </ol>
 <hr />
 <h2 id="programmatic-batch-conversion-gmscript">Programmatic &amp; Batch Conversion (<code>GmScript</code>)<a class="headerlink" href="#programmatic-batch-conversion-gmscript" title="Permanent link">&para;</a></h2>
-<p>Automated workflows can invoke the same converter libraries (<code>AnsysLib</code>, <code>AbaqusLib</code>, <code>NastranLib</code>) directly from Lua scripts in <a href="../GmScript/index.html">GmScript</a> via <code>GM.sdrconverter()</code> (or the legacy <code>GM.ansys()</code> helper; see <a href="../GmScript/script_ansys.html">Ansys Functions for Scripting</a>):</p>
+<p>Automated workflows can invoke the same conversion pipelines directly from Lua scripts in <a href="../GmScript/index.html">GmScript</a> via <code>GM.sdrconverter()</code> (or the legacy <code>GM.ansys()</code> helper; see <a href="../GmScript/script_ansys.html">Ansys Functions for Scripting</a>):</p>
 <ul>
 <li><code>sdrconverter.ansys(rst_list, outfile)</code> — Converts one or more ANSYS <code>.rst</code> files to <code>.sdr</code>.</li>
 <li><code>sdrconverter.abaqus(odb_file, outfile)</code> — Converts an ABAQUS <code>.odb</code> file to <code>.sdr</code>.</li>

@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16809,13 +16749,13 @@
 <h2 id="2-local-network-lan-communications-user-initiated">2. Local Network (LAN) Communications (User-Initiated)<a class="headerlink" href="#2-local-network-lan-communications-user-initiated" title="Permanent link">&para;</a></h2>
 <p>Both <strong>DXNet-Rx</strong> and <strong>DXNet Control</strong> are industrial engineering companion tools designed to communicate solely over your organization's private local area network (LAN) or corporate VPN with <strong>APEX DX+</strong> hosts that you select (or offline using their built-in simulated Demo Modes):</p>
 <ul>
-<li><strong>mDNS Local Service Discovery</strong>: When scanning the LAN, the applications listen on local multicast DNS (<code>224.0.0.251</code>, UDP port <code>5353</code>) to discover local <code>_dxnet._tcp.local</code> telemetry transmitters (both apps) and <code>_dxcontrol._tcp.local</code> remote control servers (<code>DXNet Control</code>). Multicast discovery packets stay within your local network segment.</li>
+<li><strong>mDNS Local Service Discovery</strong>: When scanning the LAN, the applications use local-network multicast discovery to locate <strong>APEX DX+</strong> telemetry transmitters (both apps) and remote control servers (<strong>DXNet Control</strong>). Multicast discovery packets stay within your local network segment (see the <a href="system-requirements.html#4-network-firewall-prerequisites">System Requirements firewall checklist</a> for port details).</li>
 <li><strong>DXNet Telemetry (<code>DXNet-Rx</code> &amp; <code>DXNet Control</code>)</strong>: Connects directly over TCP or WebSocket (default control port <code>27126</code> and advertised streaming ports <code>27126–27176</code>) to user-selected LAN hosts using the <strong>DXNet</strong> protocol solely to retrieve stream catalogs, live engineering measurements, and channel/modal limit statuses. If a user-configured host requires authentication, the optional password is transmitted directly to that LAN host in transient memory only and is <strong>never written to disk</strong>.</li>
 <li><strong>DXNet Remote Manager / Control (<code>DXNet Control</code> only)</strong>: Connects directly over TCP (default port <code>27100+</code>) to user-selected LAN <strong>APEX DX+</strong> hosts to send operator acquisition/recording commands, event numbers, event flags, and operator-entered test-cell metadata (such as Test Cell/Rig, Test ID, Event Notes, and Classification). During the host operator-approval handshake, <strong>DXNet Control</strong> transmits your locally configured <strong>Operator Username</strong> and <strong>Controller Hostname</strong> (defaulting to the device's local OS username and machine name, both editable by the user) directly to the selected <strong>APEX DX+</strong> host so the local host operator can identify and approve or deny the remote control session.</li>
 </ul>
 <hr />
 <h2 id="3-data-stored-locally-on-your-device">3. Data Stored Locally on Your Device<a class="headerlink" href="#3-data-stored-locally-on-your-device" title="Permanent link">&para;</a></h2>
-<p>All settings, workspace layouts, and logs created by the applications remain strictly on your device inside the operating system's private application data directory (<code>FileSystem.AppDataDirectory</code>).</p>
+<p>All settings, workspace layouts, and logs created by the applications remain strictly on your device inside the operating system's private application data directory.</p>
 <h3 id="dxnet-rx-local-files">DXNet-Rx Local Files<a class="headerlink" href="#dxnet-rx-local-files" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -16863,7 +16803,7 @@
 </tbody>
 </table>
 <h3 id="android-cloud-auto-backup-disabled">Android Cloud Auto-Backup Disabled<a class="headerlink" href="#android-cloud-auto-backup-disabled" title="Permanent link">&para;</a></h3>
-<p>Both Android applications explicitly declare <code>android:allowBackup="false"</code> in <code>AndroidManifest.xml</code>. This prevents Android Auto Backup from uploading local workspace configurations, saved LAN host endpoints, or audit logs to Google Drive or other cloud backup services.</p>
+<p>Both Android applications explicitly disable Android Auto Backup. This prevents Android Auto Backup from uploading local workspace configurations, saved LAN host endpoints, or audit logs to Google Drive or other cloud backup services.</p>
 <hr />
 <h2 id="4-device-permissions-capabilities">4. Device Permissions &amp; Capabilities<a class="headerlink" href="#4-device-permissions-capabilities" title="Permanent link">&para;</a></h2>
 <p>Neither application requests dangerous runtime Android permissions (such as Location, Camera, Microphone, Contacts, or External Storage). Only the following minimal platform permissions and capabilities are declared:</p>
@@ -16894,12 +16834,12 @@
 <tr>
 <td style="text-align: left;"><strong>Android</strong></td>
 <td style="text-align: left;"><code>android.permission.CHANGE_WIFI_MULTICAST_STATE</code></td>
-<td style="text-align: left;">Acquire Android's <code>WifiManager.MulticastLock</code> while scanning for local <code>_dxnet._tcp.local</code> and <code>_dxcontrol._tcp.local</code> services via mDNS (<code>224.0.0.251:5353</code>).</td>
+<td style="text-align: left;">Temporarily enable multicast reception while scanning for local-network <strong>APEX DX+</strong> telemetry transmitters and remote control services.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Windows</strong></td>
-<td style="text-align: left;"><code>runFullTrust</code> <em>(Microsoft Store MSIX)</em></td>
-<td style="text-align: left;">Required by the WinUI 3 / .NET MAUI desktop runtime for direct local-area-network TCP/UDP sockets, mDNS multicast discovery, and local application-data file persistence.</td>
+<td style="text-align: left;"><code>runFullTrust</code> <em>(Microsoft Store)</em></td>
+<td style="text-align: left;">Required on Windows desktop to communicate directly with local-network APEX DX+ systems, discover hosts on your LAN, and save workspace settings locally.</td>
 </tr>
 </tbody>
 </table>
@@ -16924,7 +16864,7 @@
 <p>We design <strong>DXNet-Rx</strong> and <strong>DXNet Control</strong> to minimize sensitive data exposure:</p>
 <ul>
 <li>Connection passwords are held in transient session memory only and are never persisted to disk.</li>
-<li>Android cloud auto-backup is disabled (<code>android:allowBackup="false"</code>).</li>
+<li>Android cloud auto-backup is disabled.</li>
 <li>No third-party advertising, behavioral analytics, or remote telemetry SDKs are embedded; bundled third-party components are strictly local UI rendering, vector graphics, and LAN networking libraries.</li>
 <li>Because both applications communicate over direct local network sockets, <strong>APEX</strong> recommends running them only on trusted, firewalled private test-cell LANs or encrypted corporate VPNs managed by your organization.</li>
 </ul>

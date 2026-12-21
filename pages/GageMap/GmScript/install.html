@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7229,7 +7229,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7257,7 +7257,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8092,7 +8092,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -8185,10 +8185,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#linux-installation" class="md-nav__link">
+  <a href="#windows-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Linux Installation
+        Windows Installation
       
     </span>
   </a>
@@ -8196,10 +8196,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#windows-installation" class="md-nav__link">
+  <a href="#linux-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Windows Installation
+        Linux Installation
       
     </span>
   </a>
@@ -9483,10 +9483,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9658,62 +9654,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9721,7 +9661,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10471,7 +10411,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11760,7 +11700,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16530,10 +16470,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#linux-installation" class="md-nav__link">
+  <a href="#windows-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Linux Installation
+        Windows Installation
       
     </span>
   </a>
@@ -16541,10 +16481,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#windows-installation" class="md-nav__link">
+  <a href="#linux-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Windows Installation
+        Linux Installation
       
     </span>
   </a>
@@ -16655,41 +16595,41 @@
 
 
 <h1 id="install-license-gmscript">Install &amp; License GmScript<a class="headerlink" href="#install-license-gmscript" title="Permanent link">&para;</a></h1>
+<p>For supported platforms (<code>x86-64</code> with mandatory <strong><code>AVX2</code></strong>), RAM recommendations, and the <strong>18-month release lifecycle</strong>, see <strong><a href="../../Release%20Policies/system-requirements.html">Master System Requirements</a></strong>.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<h3 id="linux-installation">Linux Installation<a class="headerlink" href="#linux-installation" title="Permanent link">&para;</a></h3>
-<p>Download the main <code>GmScript</code> (<code>.tgz</code> file). Packages are installed by extracting them with the <code>tar</code> utility into the root (<code>/</code>) directory. If the package contains an installer script, it will be located under <code>/install/doinst.sh</code> and should be executed with the current directory being root (<code>/</code>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The packages are built using the Slackware Linux distribution's package format because it installs cleanly across Linux distributions. Under native Slackware systems, package management utilities (<code>installpkg</code>, <code>removepkg</code>, <code>upgradepkg</code>, etc.) can be used directly. On non-Slackware distributions, installing Slackware <code>pkgtools</code> (from the <code>a</code> package series) enables clean installation, upgrades, and removal.</p>
-</div>
 <h3 id="windows-installation">Windows Installation<a class="headerlink" href="#windows-installation" title="Permanent link">&para;</a></h3>
-<p>Download the main <code>GmScript</code> package (<code>.exe</code> or <code>.zip</code> file):</p>
+<p>Download the <strong><code>GmScript</code></strong> package (<code>.exe</code> or <code>.zip</code>) from the <strong><a href="https://users.apexturbine.com/">APEX User Portal</a></strong>:</p>
 <ul>
-<li><strong>Installer (<code>.exe</code>)</strong>: Recommended for standard workstations; configures Start Menu shortcuts, system files, and runtime dependencies.</li>
-<li><strong>Portable Archive (<code>.zip</code>)</strong>: Provided for corporate environments where users do not have administrator permissions to run an installer. Extract all files into a writable directory.</li>
+<li><strong>Installer (<code>.exe</code>)</strong>: Recommended for standard workstations; configures Start Menu shortcuts and system files automatically.</li>
+<li><strong>Portable Archive (<code>.zip</code>)</strong>: Provided for environments where users lack administrator permissions to run an installer. Extract all files into a writable directory.</li>
 </ul>
+<h3 id="linux-installation">Linux Installation<a class="headerlink" href="#linux-installation" title="Permanent link">&para;</a></h3>
+<p>Download the 64-bit <strong><code>GmScript</code></strong> <code>.tgz</code> archive and extract all contents to <code>/</code> as <code>root</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>tar<span class="w"> </span>-xvf<span class="w"> </span>&lt;gmscript-package&gt;.tgz<span class="w"> </span>-C<span class="w"> </span>/
+</code></pre></div>
+<p>If the archive includes a post-install setup script, follow the included <code>README</code> instructions to finish setup.</p>
 <hr />
 <h2 id="licensing-gmscript">Licensing (<code>GMSCRIPT</code>)<a class="headerlink" href="#licensing-gmscript" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p><strong>Legacy FLEXlm / FlexNet Discontinuation — October 2027</strong>
-Legacy licensing using <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>, <code>lmstat</code>, <code>lmdiag</code>, <code>lmtools</code>, <code>.lic</code> files, and <code>27000@host</code> servers) will be <strong>discontinued as of October 2027</strong>. All product versions going forward will exclusively use <strong><a href="../../License%20Manager/index.html">APEX License Manager</a></strong> (<code>ApexLM</code>), the <strong>APEX LM Daemon (<code>ApexLM_Service</code>)</strong>, and the <strong>APEX LM Server Daemon (<code>ApexLM_Server_Service</code>)</strong>.</p>
+Legacy licensing using <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>, <code>lmstat</code>, <code>lmdiag</code>, <code>lmtools</code>, <code>.lic</code> files, and <code>27000@host</code> servers) will be <strong>discontinued as of October 2027</strong>. All product versions going forward will exclusively use <strong><a href="../../License%20Manager/index.html">APEX License Manager</a></strong> (<code>ApexLM</code>).</p>
 </div>
-<p><code>GmScript</code> supports both <strong><a href="../../License%20Manager/index.html">APEX License Manager (ApexLM)</a></strong> and <strong>Legacy FlexNet Publisher</strong> <em>(discontinued October 2027)</em>. At startup, <code>GmScript</code> checks out its license and logs licensing status and maintenance expiration dates to both console output and the script log file. If no valid license can be obtained, <code>GmScript</code> exits immediately with a non-zero exit code.</p>
+<p><code>GmScript</code> supports <strong><a href="../../License%20Manager/index.html">APEX License Manager (ApexLM)</a></strong> and legacy <strong>FlexNet Publisher</strong> <em>(discontinued October 2027)</em>. At startup, <code>GmScript</code> checks out its license and logs licensing status and maintenance expiration dates to both console output and the script log file. If no valid license can be obtained, <code>GmScript</code> exits immediately with a non-zero exit code.</p>
 <h3 id="apex-license-manager-apexlm">APEX License Manager (ApexLM)<a class="headerlink" href="#apex-license-manager-apexlm" title="Permanent link">&para;</a></h3>
 <p>See <a href="../../License%20Manager/index.html">APEX License Manager</a>, <a href="../../License%20Manager/setup-and-server.html">Workstation &amp; Server Setup</a>, <a href="../../License%20Manager/cli-reference.html">CLI Reference</a>, and <a href="../../License%20Manager/web-ui-and-reservations.html">Web UI &amp; Offline Reservations</a> for full details.</p>
 <ul>
-<li><strong>Registered Application</strong>: <code>GMSCRIPT</code> (<code>gmscript</code>), license category <code>GMSCRIPT</code>.</li>
-<li><strong>Required Feature</strong>: <code>GMSCRIPT</code> (counted feature in <code>ApexFeatures.csv</code> — <em>GM Scripting feature</em>).</li>
+<li><strong>Registered Application</strong>: <code>GMSCRIPT</code>, license category <code>GMSCRIPT</code>.</li>
+<li><strong>Required Feature</strong>: <code>GMSCRIPT</code> (GM Scripting entitlement).</li>
 <li><strong>Operating Modes</strong>: <code>LOCAL</code>, <code>PASSTHROUGH</code> (with offline <strong>Reserve</strong> tab leases up to 30 days), and <code>SERVER</code>.</li>
 <li><strong>Default Ports &amp; Admin UI</strong>:<ul>
-<li><code>27884</code> (<code>APEXLM_PORT</code>): Local ApexLM ZeroMQ service port.</li>
-<li><code>27885</code> (<code>APEXLM_SERVER_PORT</code>): Server service ZeroMQ port.</li>
-<li><code>27886</code> (<code>APEXLM_SERVER_LISTEN</code>): External listen port for <code>PASSTHROUGH</code> services.</li>
-<li><code>http://127.0.0.1:27887/</code> (<code>APEXLM_MANAGEMENT_PORT</code>): Local loopback Web Admin UI for loading licenses, inspecting active seats, and configuring <code>PASSTHROUGH</code> / <code>LOCAL</code> modes (<code>http://127.0.0.1:27888/</code> on loopback for <code>SERVER</code> admin UI).</li>
+<li><code>27884</code> (<code>APEXLM_PORT</code>): Local workstation ApexLM client port.</li>
+<li><code>27885</code> (<code>APEXLM_SERVER_PORT</code>): Central server service port.</li>
+<li><code>27886</code> (<code>APEXLM_SERVER_LISTEN</code>): External listen port for <code>PASSTHROUGH</code> workstations.</li>
+<li><code>http://127.0.0.1:27887/</code> (<code>APEXLM_MANAGEMENT_PORT</code>): Local loopback Web Admin UI for loading your APEX license file, inspecting active seats, and configuring <code>PASSTHROUGH</code> / <code>LOCAL</code> modes (<code>http://127.0.0.1:27888/</code> on dedicated server hosts).</li>
 </ul>
 </li>
-<li><strong>Version Enforcement</strong>: The <code>GmScript</code> software version must not exceed the <code>YYYY.MM</code> version authorized in the ApexLM license file.</li>
+<li><strong>Version Enforcement</strong>: The <code>GmScript</code> software version must not exceed the <code>YYYY.MM</code> version authorized in your APEX license file.</li>
 </ul>
 <h3 id="legacy-flexnet-publisher-discontinued-october-2027">Legacy FlexNet Publisher <em>(Discontinued October 2027)</em><a class="headerlink" href="#legacy-flexnet-publisher-discontinued-october-2027" title="Permanent link">&para;</a></h3>
 <ul>
@@ -16700,7 +16640,7 @@ Legacy licensing using <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>, <c
 <hr />
 <h2 id="runtime-requirements-command-line-usage">Runtime Requirements &amp; Command-Line Usage<a class="headerlink" href="#runtime-requirements-command-line-usage" title="Permanent link">&para;</a></h2>
 <h3 id="command-line-syntax">Command-Line Syntax<a class="headerlink" href="#command-line-syntax" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>GmScript [-h] [--help] [-?] [--doc] [-v] [--version] [--affinity &lt;n&gt;] &lt;filename.lua&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GmScript [-h] [--help] [-?] [--doc] [-v] [--version] [--affinity &lt;n&gt;] &lt;filename.lua&gt;
 </code></pre></div>
 <table>
 <thead>
@@ -16734,13 +16674,13 @@ Legacy licensing using <strong>FLEXlm / FlexNet</strong> (<code>lmgrd</code>, <c
 </table>
 <h3 id="system-third-party-dependencies">System &amp; Third-Party Dependencies<a class="headerlink" href="#system-third-party-dependencies" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Linux Display Server</strong>: On Linux systems, <code>GmScript</code> initializes Qt GUI/font components and requires an active X11 <code>DISPLAY</code> connection (for headless servers, run under <code>xvfb-run</code> or export a valid <code>DISPLAY</code>).</li>
+<li><strong>Linux Display Server</strong>: On Linux systems, <code>GmScript</code> requires an active X11 <code>DISPLAY</code> connection (for headless servers, run under <code>xvfb-run</code> or export a valid <code>DISPLAY</code>).</li>
 <li><strong>FE Converter Runtimes</strong> (when using <code>GM.ansys()</code> or <code>GM.sdrconverter()</code>):<ul>
-<li><strong>ANSYS</strong>: ANSYS 2019 R2 or newer libraries (<code>CadoeKernel.dll</code> &amp; <code>CadoeReader.dll</code> for 2021 R1+, or <code>CadoeCore.dll</code> for 2019 R2–2020 R2) must be present on <code>PATH</code> / <code>LD_LIBRARY_PATH</code>.</li>
-<li><strong>ABAQUS</strong>: Required Abaqus ODB runtime libraries (<code>2018</code>–<code>2021</code> or <code>6.14-1</code>; see <a href="../SDR%20Converter/abaqus.html">ABAQUS Converter Guide</a>) must be on <code>PATH</code> / <code>LD_LIBRARY_PATH</code>.</li>
+<li><strong>ANSYS</strong>: ANSYS 2019 R2 or newer runtime libraries must be available on <code>PATH</code> / <code>LD_LIBRARY_PATH</code> (see <a href="../SDR%20Converter/ansys.html">ANSYS Converter Guide</a>).</li>
+<li><strong>ABAQUS</strong>: Required Abaqus runtime libraries (see <a href="../SDR%20Converter/abaqus.html">ABAQUS Converter Guide</a>) must be available on <code>PATH</code> / <code>LD_LIBRARY_PATH</code>.</li>
 </ul>
 </li>
-<li><strong>MATLAB Exports</strong>: Exporting <code>.mat</code> files via <code>GM.export()</code> requires MATLAB shared libraries (<code>libmat.dll</code> on Windows or <code>libmat.so</code> on Linux) on the system library path.</li>
+<li><strong>MATLAB Exports</strong>: Exporting <code>.mat</code> files via <code>GM.export()</code> requires a local MATLAB installation available on the system library path.</li>
 </ul>
 
 

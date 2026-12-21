@@ -35,7 +35,7 @@ This Privacy Policy applies to the following cross-platform applications publish
 
 Both **DXNet-Rx** and **DXNet Control** are industrial engineering companion tools designed to communicate solely over your organization's private local area network (LAN) or corporate VPN with **APEX DX+** hosts that you select (or offline using their built-in simulated Demo Modes):
 
-- **mDNS Local Service Discovery**: When scanning the LAN, the applications listen on local multicast DNS (`224.0.0.251`, UDP port `5353`) to discover local `_dxnet._tcp.local` telemetry transmitters (both apps) and `_dxcontrol._tcp.local` remote control servers (`DXNet Control`). Multicast discovery packets stay within your local network segment.
+- **mDNS Local Service Discovery**: When scanning the LAN, the applications use local-network multicast discovery to locate **APEX DX+** telemetry transmitters (both apps) and remote control servers (**DXNet Control**). Multicast discovery packets stay within your local network segment (see the [System Requirements firewall checklist](system-requirements.md#4-network-firewall-prerequisites) for port details).
 - **DXNet Telemetry (`DXNet-Rx` & `DXNet Control`)**: Connects directly over TCP or WebSocket (default control port `27126` and advertised streaming ports `27126–27176`) to user-selected LAN hosts using the **DXNet** protocol solely to retrieve stream catalogs, live engineering measurements, and channel/modal limit statuses. If a user-configured host requires authentication, the optional password is transmitted directly to that LAN host in transient memory only and is **never written to disk**.
 - **DXNet Remote Manager / Control (`DXNet Control` only)**: Connects directly over TCP (default port `27100+`) to user-selected LAN **APEX DX+** hosts to send operator acquisition/recording commands, event numbers, event flags, and operator-entered test-cell metadata (such as Test Cell/Rig, Test ID, Event Notes, and Classification). During the host operator-approval handshake, **DXNet Control** transmits your locally configured **Operator Username** and **Controller Hostname** (defaulting to the device's local OS username and machine name, both editable by the user) directly to the selected **APEX DX+** host so the local host operator can identify and approve or deny the remote control session.
 
@@ -43,7 +43,7 @@ Both **DXNet-Rx** and **DXNet Control** are industrial engineering companion too
 
 ## 3. Data Stored Locally on Your Device
 
-All settings, workspace layouts, and logs created by the applications remain strictly on your device inside the operating system's private application data directory (`FileSystem.AppDataDirectory`).
+All settings, workspace layouts, and logs created by the applications remain strictly on your device inside the operating system's private application data directory.
 
 ### DXNet-Rx Local Files
 
@@ -63,7 +63,7 @@ All settings, workspace layouts, and logs created by the applications remain str
 
 ### Android Cloud Auto-Backup Disabled
 
-Both Android applications explicitly declare `android:allowBackup="false"` in `AndroidManifest.xml`. This prevents Android Auto Backup from uploading local workspace configurations, saved LAN host endpoints, or audit logs to Google Drive or other cloud backup services.
+Both Android applications explicitly disable Android Auto Backup. This prevents Android Auto Backup from uploading local workspace configurations, saved LAN host endpoints, or audit logs to Google Drive or other cloud backup services.
 
 ---
 
@@ -76,8 +76,8 @@ Neither application requests dangerous runtime Android permissions (such as Loca
 | **Android** | `android.permission.INTERNET` | Establish direct LAN TCP/WebSocket connections to user-selected **APEX DX+** / **DXNet** hosts. |
 | **Android** | `android.permission.ACCESS_NETWORK_STATE` | Detect network availability and enumerate active LAN network interfaces. |
 | **Android** | `android.permission.ACCESS_WIFI_STATE` | Inspect Wi-Fi interface availability for LAN discovery and connection diagnostics. |
-| **Android** | `android.permission.CHANGE_WIFI_MULTICAST_STATE` | Acquire Android's `WifiManager.MulticastLock` while scanning for local `_dxnet._tcp.local` and `_dxcontrol._tcp.local` services via mDNS (`224.0.0.251:5353`). |
-| **Windows** | `runFullTrust` *(Microsoft Store MSIX)* | Required by the WinUI 3 / .NET MAUI desktop runtime for direct local-area-network TCP/UDP sockets, mDNS multicast discovery, and local application-data file persistence. |
+| **Android** | `android.permission.CHANGE_WIFI_MULTICAST_STATE` | Temporarily enable multicast reception while scanning for local-network **APEX DX+** telemetry transmitters and remote control services. |
+| **Windows** | `runFullTrust` *(Microsoft Store)* | Required on Windows desktop to communicate directly with local-network APEX DX+ systems, discover hosts on your LAN, and save workspace settings locally. |
 
 ---
 
@@ -100,7 +100,7 @@ Because **APEX Testing Technologies, Inc.** does not collect or store any applic
 We design **DXNet-Rx** and **DXNet Control** to minimize sensitive data exposure:
 
 - Connection passwords are held in transient session memory only and are never persisted to disk.
-- Android cloud auto-backup is disabled (`android:allowBackup="false"`).
+- Android cloud auto-backup is disabled.
 - No third-party advertising, behavioral analytics, or remote telemetry SDKs are embedded; bundled third-party components are strictly local UI rendering, vector graphics, and LAN networking libraries.
 - Because both applications communicate over direct local network sockets, **APEX** recommends running them only on trusted, firewalled private test-cell LANs or encrypted corporate VPNs managed by your organization.
 

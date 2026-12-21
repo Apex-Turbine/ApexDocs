@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6694,7 +6694,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6722,7 +6722,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7465,7 +7465,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7493,7 +7493,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8326,7 +8326,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9553,10 +9553,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9728,62 +9724,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9791,7 +9731,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10541,7 +10481,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11830,7 +11770,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -17075,8 +17015,8 @@
 </table>
 
 <h2 id="dx-datastore">DX+ Datastore<a class="headerlink" href="#dx-datastore" title="Permanent link">&para;</a></h2>
-<p><strong>DX+ SQLite Datastore (*.dxdb)</strong></p>
-<p>DX reads SQLite datastores recorded by DX+. When a datastore contains more than one record or index, the record or index to process can be selected. Channels with different sample rates are supported.</p>
+<p><strong>DX+ Datastore (*.dxdb)</strong></p>
+<p>DX reads datastores recorded by DX+. When a datastore contains more than one record or index, the record or index to process can be selected. Channels with different sample rates are supported.</p>
 <h2 id="pacific-instruments">Pacific Instruments<a class="headerlink" href="#pacific-instruments" title="Permanent link">&para;</a></h2>
 <p><strong>RAW (*.RAW) Time Domain</strong></p>
 <h2 id="national-instruments">National Instruments<a class="headerlink" href="#national-instruments" title="Permanent link">&para;</a></h2>
@@ -17310,7 +17250,7 @@
 <td>Test Date</td>
 <td>Custom</td>
 <td>02-Feb-2014 15:15:15.125</td>
-<td>sscanf(string, "%2d-%3c-%4d %2d:%2d:%lf", &amp;day, mon, &amp;year, &amp;hour, &amp;mins, &amp;secs);</td>
+<td>Format: <code>DD-Mon-YYYY HH:MM:SS.fff</code></td>
 </tr>
 <tr>
 <td>Datapoint</td>
@@ -17394,7 +17334,7 @@
 <td>Parameter Range</td>
 <td>Int List</td>
 <td>0-100,0-1000</td>
-<td>List must match Parameter count length, sscanf(string, "%d-%d", &amp;min, &amp;max)</td>
+<td>List must match Parameter count length (<code>min-max</code> integer pair)</td>
 </tr>
 <tr>
 <td>Channel Count</td>
@@ -17564,7 +17504,7 @@
 <h2 id="hierarchical-data-format-5">Hierarchical Data Format 5<a class="headerlink" href="#hierarchical-data-format-5" title="Permanent link">&para;</a></h2>
 <p><strong>HDF5 (*.h5) Time Domain</strong></p>
 <p>File Metadata:</p>
-<p>["multi" indicates auto conversion of H5T_INTEGER", H5T_FLOAT or H5T_STRING]</p>
+<p>("multi" indicates automatic conversion of Integer, Float, or String values)</p>
 <table>
 <thead>
 <tr>
@@ -17577,21 +17517,21 @@
 <tbody>
 <tr>
 <td>DELTA_SEC</td>
-<td>H5T_INTEGER</td>
+<td>Integer</td>
 <td>Sets sample rate</td>
 <td></td>
 </tr>
 <tr>
 <td>ACQUISITION_DATE</td>
-<td>H5T_INTEGER</td>
-<td>Sets year month day</td>
-<td>%4d%2d%2d, &amp;year, &amp;month, &amp;day</td>
+<td>Integer</td>
+<td>Sets year, month, day</td>
+<td><code>YYYYMMDD</code></td>
 </tr>
 <tr>
 <td>ACQUISITION_TIME</td>
-<td>H5T_INTEGER</td>
-<td>Sets hour minute second</td>
-<td>%2d%2d%2d, &amp;hour, &amp;minute, &amp;second</td>
+<td>Integer</td>
+<td>Sets hour, minute, second</td>
+<td><code>HHMMSS</code></td>
 </tr>
 <tr>
 <td>TEST_ARTICLE</td>
@@ -17629,20 +17569,25 @@
 <table>
 <thead>
 <tr>
-<th>UNITS</th>
-<th>H5T_STRING</th>
-<th>Sets Unit Name</th>
+<th>Field</th>
+<th>HDF5 Type</th>
+<th>Usage in APEX Setup</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>UNITS</td>
+<td>String</td>
+<td>Sets Unit Name</td>
+</tr>
+<tr>
 <td>MAX</td>
-<td>H5T_STRING</td>
+<td>String</td>
 <td>Sets Max Range</td>
 </tr>
 <tr>
 <td>MIN</td>
-<td>H5T_STRING</td>
+<td>String</td>
 <td>Sets Min Range</td>
 </tr>
 </tbody>
@@ -17657,20 +17602,20 @@
 </thead>
 <tbody>
 <tr>
-<td>H5T_FLOAT</td>
-<td>H5T_ORDER_LE</td>
+<td>Float</td>
+<td>Little-Endian</td>
 </tr>
 <tr>
-<td>H5T_FLOAT</td>
-<td>H5T_ORDER_BE</td>
+<td>Float</td>
+<td>Big-Endian</td>
 </tr>
 <tr>
-<td>H5T_INTEGER</td>
-<td>H5T_ORDER_LE</td>
+<td>Integer</td>
+<td>Little-Endian</td>
 </tr>
 <tr>
-<td>H5T_INTEGER</td>
-<td>H5T_ORDER_BE</td>
+<td>Integer</td>
+<td>Big-Endian</td>
 </tr>
 </tbody>
 </table>

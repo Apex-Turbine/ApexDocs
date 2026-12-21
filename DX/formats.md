@@ -174,9 +174,9 @@ Channels in CATS/DATX files are assigned the following processing options by def
 
 ## DX+ Datastore
 
-**DX+ SQLite Datastore (\*.dxdb)**
+**DX+ Datastore (\*.dxdb)**
 
-DX reads SQLite datastores recorded by DX+. When a datastore contains more than one record or index, the record or index to process can be selected. Channels with different sample rates are supported.
+DX reads datastores recorded by DX+. When a datastore contains more than one record or index, the record or index to process can be selected. Channels with different sample rates are supported.
 
 ## Pacific Instruments
 
@@ -385,7 +385,7 @@ The Raw CSV format defines the file meta data at the begining of the file using 
 | --- | --- | --- | --- |
 | Version | Float | 1.0 | Must be 1.0 |
 | Test ID | String | T10001 |  |
-| Test Date | Custom | 02-Feb-2014 15:15:15.125 | sscanf(string, "%2d-%3c-%4d %2d:%2d:%lf", &day, mon, &year, &hour, &mins, &secs); |
+| Test Date | Custom | 02-Feb-2014 15:15:15.125 | Format: `DD-Mon-YYYY HH:MM:SS.fff` |
 | Datapoint | Integer | 1000 |  |
 | Datapoint Info | String | My test point |  |
 | Article Model | String | XF10191 |  |
@@ -399,7 +399,7 @@ The Raw CSV format defines the file meta data at the begining of the file using 
 | Parameter Count | Integer | 2 | Number of parameters defined, these must begin a the Data Start Column |
 | Parameter Names | String List | P0001,P0002 | List must match Parameter count length |
 | Parameter Units | String List | PSI,PSI | List must match Parameter count length |
-| Parameter Range | Int List | 0-100,0-1000 | List must match Parameter count length, sscanf(string, "%d-%d", &min, &max) |
+| Parameter Range | Int List | 0-100,0-1000 | List must match Parameter count length (`min-max` integer pair) |
 | Channel Count | Integer | 2 | Number of channels (signals) defined, these must begin after the parameters. |
 | Channel Names | String List | CH0,CH1 | List must match Channel count length |
 | Channel Units | String List | g,g | List must match Channel count length |
@@ -511,13 +511,13 @@ DEWETRON OXYGEN DMD data format
 
 File Metadata:
 
-["multi" indicates auto conversion of H5T_INTEGER", H5T_FLOAT or H5T_STRING]
+("multi" indicates automatic conversion of Integer, Float, or String values)
 
 | Field | HDF5 Type | Usage in APEX Setup | Notes |
 | --- | --- | --- | --- |
-| DELTA_SEC | H5T_INTEGER | Sets sample rate |  |
-| ACQUISITION_DATE | H5T_INTEGER | Sets year month day | %4d%2d%2d, &year, &month, &day |
-| ACQUISITION_TIME | H5T_INTEGER | Sets hour minute second | %2d%2d%2d, &hour, &minute, &second |
+| DELTA_SEC | Integer | Sets sample rate |  |
+| ACQUISITION_DATE | Integer | Sets year, month, day | `YYYYMMDD` |
+| ACQUISITION_TIME | Integer | Sets hour, minute, second | `HHMMSS` |
 | TEST_ARTICLE | multi | Sets File Data Point "Engine" |  |
 | TEST_ARTICLE_SN | multi | Sets File Data Point "Engine Info" |  |
 | TEST_CELL | multi | Sets File Data Point "Test Cell" |  |
@@ -526,16 +526,17 @@ File Metadata:
 
 Channel Metadata:
 
-| UNITS | H5T_STRING | Sets Unit Name |
+| Field | HDF5 Type | Usage in APEX Setup |
 | --- | --- | --- |
-| MAX | H5T_STRING | Sets Max Range |
-| MIN | H5T_STRING | Sets Min Range |
+| UNITS | String | Sets Unit Name |
+| MAX | String | Sets Max Range |
+| MIN | String | Sets Min Range |
 
 Channel Data Types:
 
 | HDF5 Type | Byte order |
 | --- | --- |
-| H5T_FLOAT | H5T_ORDER_LE |
-| H5T_FLOAT | H5T_ORDER_BE |
-| H5T_INTEGER | H5T_ORDER_LE |
-| H5T_INTEGER | H5T_ORDER_BE |
+| Float | Little-Endian |
+| Float | Big-Endian |
+| Integer | Little-Endian |
+| Integer | Big-Endian |

@@ -59,33 +59,31 @@ Once all configuration steps described above have been completed, the data repla
 | **Windows (`nidaqd2a` / NI-DAQmx)** | `NI PXIe-6738` | 16 (DO table) / 32 physical | `±10.0 V` | Addressed via NI-DAQmx |
 | **Windows (`nidaqd2a` / NI-DAQmx)** | `NI PXIe-6124` | 2 | `±10.0 V` | Runs separate parallel DAQmx tasks per slot synchronized via `PXI_Clk10` reference clock and `PXI_Trig0` start trigger |
 | **Windows (`nidaqd2a` / NI-DAQmx)** | `NI PXI-4462` | 2 | `±10.0 V` | Combo 2 AO + 2 AI module |
-| **Linux (`d2adevice` / Contec)** | `Contec DA-0818-S` | 8 | `±2.5 V`, `±5.0 V`, `±10.0 V` | Requires linking the Linux Contec `d2adevice` driver (default stub build returns `"Device not supported"`) |
-| **Linux (`d2adevice` / Contec)** | `Contec DA-3218-S` | 32 | `±2.5 V`, `±5.0 V`, `±10.0 V` | Requires linking the Linux Contec `d2adevice` driver |
+| **Linux (Contec)** | `Contec DA-0818-S` | 8 | `±2.5 V`, `±5.0 V`, `±10.0 V` | Requires the Linux Contec analog output driver installed on the host |
+| **Linux (Contec)** | `Contec DA-3218-S` | 32 | `±2.5 V`, `±5.0 V`, `±10.0 V` | Requires the Linux Contec analog output driver installed on the host |
 
-#### Windows NI-DAQmx Output Transfer Modes
-- **Voltage mode (`<= 205 kHz`):** Writes floating-point voltages (`float64`) directly through `DAQmxWriteAnalogF64`.
-- **High-speed raw mode (`> 205 kHz`):** Queries `DAQmxGetAODevScalingCoeff`, pre-scales samples to signed 16-bit integers (`int16`), disables buffer regeneration (`DAQmx_Val_DoNotAllowRegen`), and streams via `DAQmxWriteRaw` to sustain high sample rates (up to `NI PXIe-6124` throughput).
+#### Windows NI-DAQmx Output Modes
+- **Standard mode (`<= 205 kHz`):** Outputs scaled floating-point voltages directly via NI-DAQmx.
+- **High-speed mode (`> 205 kHz`):** Uses calibrated 16-bit streaming without buffer regeneration to sustain maximum analog output rates (such as `NI PXIe-6124` throughput).
 
 ### Supported Input Files & Network Streams
 
-| Input Source | Supported Formats / Protocol | Supported Sample Formats | Notes |
-| :--- | :--- | :--- | :--- |
-| **APEX Raw Files** | `.raw`, `.rwx`, `.rwz` (`FileDspEdas` / `FileDspEdasLegacy`) | `I16`, `I32`, `F32`, `RawZ`, `RawPI32`, `RawPF32` | Uses embedded channel setup, sample rate, and EU scaling coefficients |
-| **DspCON DATX Files** | `.datx`, `.datx_index` (`FileDspCustomDatx` / `FileDspCustomDatxIndex`) | `I16`, `I32`, `F32`, `RawPI32`, `RawPF32` | Brick time-series playback at file sample rate |
-| **Live APEX DS Stream** | Network Discovery & TCP stream (`DspNetwork`) | `RAWBIT` raw stream subscription | Live channels mirror active DS sample rate and EU scaling |
+| Input Source | Supported Formats / Protocol | Notes |
+| :--- | :--- | :--- |
+| **APEX Raw Files** | `.raw`, `.rwx`, `.rwz` | Uses embedded channel setup, sample rate, and EU scaling coefficients |
+| **DspCON DATX Files** | `.datx`, `.datx_index` | Brick time-series playback at file sample rate |
+| **Live APEX DS Stream** | Live DS network discovery & stream | Live channels mirror active DS sample rate and EU scaling |
 
 ### Output Scaling, Buffering & Replay Controls
 
 - **Slot Addressing (`Card(s):`):** Defaults to `"2-9"` and parses comma-separated slot indices or hyphenated ranges (for example `"2,4,6-9"`).
-- **Voltage Scaling (`Scaling`):** Defaults to `10.0` V/EU per channel:
-    - For integer formats (`I16`, `I32`, `RawZ`, `RawPI32`): `Voltage = Scaling[ch] * combinedEuA() * sample`
-    - For floating-point formats (`F32`, `RawPF32`): `Voltage = Scaling[ch] * euA() * sample`
+- **Voltage Scaling (`Scaling`):** Defaults to `10.0` V/EU per channel. Incoming samples are converted to engineering units (EU) using the source calibration factor and then multiplied by the channel `Scaling` value (`V/EU`) to produce the output voltage.
 - **FIFO Buffer Sizing (`Buffer:`):** Configurable from **`1.0 s` to `20.0 s`** in **`0.1 s`** steps (default **`5.0 s`**).
-    - **File Mode:** Pre-fills 100% of the FIFO before DAC start; when **Loop** is enabled, seeks seamlessly back to file start upon EOF.
-    - **Live DS Mode:** Pre-fills to **50%** before DAC start and resets back to **50%** whenever clock skew causes the FIFO to exceed `100%` (overflow) or drain to empty (underflow).
+    - **File Mode:** Pre-fills 100% of the buffer before DAC start; when **Loop** is enabled, seeks seamlessly back to file start upon EOF.
+    - **Live DS Mode:** Pre-fills to **50%** before DAC start and resets back to **50%** whenever clock skew causes the buffer to overflow or drain empty.
 
 ### Licensing
 
-`DO` links the APEX licensing runtime library (`CoreApexLm` / `ApexLicenser`) as part of the suite build, while the `DO` application window itself does not check out dedicated per-channel or display feature tokens. When streaming live telemetry from **APEX DS**, hardware channel and network streaming entitlements remain enforced on the upstream DS acquisition server.
+The `DO` application window itself does not check out dedicated per-channel or display feature tokens. When streaming live telemetry from **APEX DS**, hardware channel and network streaming entitlements remain enforced on the upstream DS acquisition server.
 
 See also: [APEX DS Suite Overview](../README.md) · [Hardware Device Drivers](../Drivers/README.md)

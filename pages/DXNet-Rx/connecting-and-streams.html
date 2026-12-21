@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9315,10 +9315,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9490,62 +9486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9553,7 +9493,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10303,7 +10243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11592,7 +11532,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -11832,10 +11772,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#lan-auto-discovery-mdns-_dxnet_tcplocal" class="md-nav__link">
+  <a href="#lan-auto-discovery" class="md-nav__link">
     <span class="md-ellipsis">
       
-        LAN Auto-Discovery (mDNS — _dxnet._tcp.local)
+        LAN Auto-Discovery
       
     </span>
   </a>
@@ -11877,23 +11817,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="2. Origin-Collapsed Stream Browser">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#quick-filter-pills" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick Filter Pills
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -16500,10 +16423,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#lan-auto-discovery-mdns-_dxnet_tcplocal" class="md-nav__link">
+  <a href="#lan-auto-discovery" class="md-nav__link">
     <span class="md-ellipsis">
       
-        LAN Auto-Discovery (mDNS — _dxnet._tcp.local)
+        LAN Auto-Discovery
       
     </span>
   </a>
@@ -16546,23 +16469,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Origin-Collapsed Stream Browser">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#quick-filter-pills" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick Filter Pills
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -16600,17 +16506,21 @@
 <p><strong>DXNet-Rx</strong> can connect to multiple <strong>APEX DX+</strong> publishers simultaneously and collapse thousands of multi-stage streams into a fast, searchable channel browser.</p>
 <hr />
 <h2 id="1-connecting-to-dxnet-publishers">1. Connecting to DXNet Publishers<a class="headerlink" href="#1-connecting-to-dxnet-publishers" title="Permanent link">&para;</a></h2>
-<p>Open the <strong>DXNet Publisher Connections</strong> overlay via <strong><code>Connect</code></strong> in the top bar, <strong><code>+ Source</code></strong> in the Stream Channels panel, or <strong><code>Connect / Scan LAN</code></strong> on the empty workspace card.</p>
-<h3 id="lan-auto-discovery-mdns-_dxnet_tcplocal">LAN Auto-Discovery (mDNS — <code>_dxnet._tcp.local</code>)<a class="headerlink" href="#lan-auto-discovery-mdns-_dxnet_tcplocal" title="Permanent link">&para;</a></h3>
+<p>Open the <strong>DXNet Publisher Connections</strong> overlay via <strong><code>+ Source</code></strong> in the <strong>Stream Channels</strong> (<code>☰</code>) sidebar or <strong><code>Connect / Scan LAN</code></strong> on the empty workspace welcome card. <em>(Once connected, <strong><code>Browse Streams</code></strong> also appears on the welcome card to open the Stream Channels sidebar directly.)</em></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Live source buttons (<strong><code>+ Source</code></strong> and <strong><code>Connect / Scan LAN</code></strong>) are disabled while <strong><code>Demo Mode</code></strong> is toggled ON. Turn off the <strong><code>Demo Mode</code></strong> switch at the top of the <strong>Stream Channels</strong> menu before connecting to live publishers.</p>
+</div>
+<h3 id="lan-auto-discovery">LAN Auto-Discovery<a class="headerlink" href="#lan-auto-discovery" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Click <strong><code>Scan LAN</code></strong> (also triggered automatically when opening the connections dialog with no listed servers).</li>
-<li>DXNet-Rx probes <code>_dxnet._tcp.local</code> over UDP multicast <code>224.0.0.251:5353</code> across active Ethernet and Wi-Fi interfaces.</li>
+<li>DXNet-Rx automatically probes your active Ethernet and Wi-Fi interfaces for <strong>APEX DX+</strong> publishers on the local subnet (see the <a href="limits-and-settings.html#3-network-wi-fi-firewall-checklist">Network, Wi-Fi &amp; Firewall Checklist</a> for required firewall ports).</li>
 <li>Each discovered server displays its <strong>name</strong>, <strong>best reachable IP and control port</strong>, <strong>transport (<code>tcp</code> or <code>ws</code>)</strong>, and <strong><code>Open</code></strong> / <strong><code>Auth Required</code></strong> badge.</li>
-<li>If authentication is enabled on the transmitter, enter the password in <strong>Password (Optional)</strong> before clicking <strong><code>Connect</code></strong>. <em>(Passwords are used in memory for the session and are never written to disk.)</em></li>
+<li>If authentication is enabled on the transmitter (<code>Auth Required</code>), DXNet-Rx automatically expands <strong><code>MANUAL CONNECTION (HOST / PORT)</code></strong> when needed so you can enter the password in <strong><code>Password (Optional)</code></strong> before connecting. <em>(Passwords are used in memory for the session and are never written to disk.)</em></li>
 <li>When a host advertises multiple IP addresses, DXNet-Rx automatically ranks same-subnet physical interfaces first and falls back across candidate IPs if needed.</li>
 </ol>
 <h3 id="manual-connection-tcp-or-ws">Manual Connection (<code>tcp://</code> or <code>ws://</code>)<a class="headerlink" href="#manual-connection-tcp-or-ws" title="Permanent link">&para;</a></h3>
-<p>Use manual connections across routed subnets, VPNs, or port-forwarded links:</p>
+<p>The <strong><code>MANUAL CONNECTION (HOST / PORT)</code></strong> section starts collapsed to keep LAN discovery front and center. Tap its header to expand it for routed subnets, VPNs, port-forwarded links, or entering an authentication password:</p>
 <ol>
 <li>Enter <strong>Host / IP</strong> and <strong>Control Port</strong> (default <code>27126</code>).</li>
 <li>Optionally set a friendly <strong>Alias</strong>, enter a <strong>Password</strong>, or enable <strong>Use WebSocket (<code>ws://</code>)</strong>.</li>
@@ -16623,18 +16533,21 @@
 <li><strong>Channel count</strong>,</li>
 <li>Live <strong>packet rate (<code>msg/s</code>)</strong> and <strong>bandwidth (<code>KB/s</code> or <code>MB/s</code>)</strong>.</li>
 </ul>
-<p>If a DX+ publisher restarts on a new streaming port, DXNet-Rx automatically re-queries <code>PUB_INFO</code> and re-subscribes active plots. Click the <strong>Disconnect</strong> icon beside any session to close it and release its stream subscriptions.</p>
+<p>If a DX+ publisher restarts on a new streaming port, DXNet-Rx automatically refreshes publisher stream metadata and re-subscribes active plots. Click the <strong>Disconnect</strong> icon beside any session to close it and release its stream subscriptions.</p>
 <hr />
 <h2 id="2-origin-collapsed-stream-browser">2. Origin-Collapsed Stream Browser<a class="headerlink" href="#2-origin-collapsed-stream-browser" title="Permanent link">&para;</a></h2>
 <p>When a DX+ pipeline publishes raw sensor channels, engineering-unit scaled signals, server-computed FFT spectra, <code>Statistics</code>, and <code>Modal Limits</code> derived from the same physical sensor, DXNet-Rx collapses all variants under a single shared <strong>Origin Source</strong> group and channel name:</p>
 <p><img alt="DXNet-Rx Origin-Collapsed Stream Channels Browser" src="images/dxnetrx-page.png" /></p>
 <ul>
 <li><strong>Expand / Collapse</strong>: Tap an Origin Group header or nested container node (for example, <code>Statistics -&gt; Max / Min / Avg / Peak / P2P / RMS</code> or <code>Modal Limits -&gt; 1X Synchronous -&gt; Limit Percent / Peak Amplitude / Peak Frequency</code>), or use the header <strong>Expand All</strong> / <strong>Collapse All</strong> buttons.</li>
+<li><strong>Collapsible <code>Filters</code> Bar</strong>: Tap <strong><code>Filters</code></strong> (shows <strong><code>Filters (Active)</code></strong> with an accent border when a filter is applied while collapsed) to reveal or hide:<ul>
 <li><strong>Search Box</strong>: Filter instantaneously by origin name, channel name, processor stage, or engineering unit.</li>
 <li><strong>Origin Picker</strong>: Scope the tree to a single Origin Source (<code>All Origins</code> by default).</li>
 <li><strong>Add As Picker</strong>: Choose the default plot or gauge type created when tapping a channel.</li>
+<li><strong>Quick Filter Pills</strong>:</li>
 </ul>
-<h3 id="quick-filter-pills">Quick Filter Pills<a class="headerlink" href="#quick-filter-pills" title="Permanent link">&para;</a></h3>
+</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -16657,7 +16570,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>FFT</code></strong></td>
-<td style="text-align: left;">Displays channels publishing a streamed complex spectrum (<code>C32</code> / <code>C64</code>)</td>
+<td style="text-align: left;">Displays channels publishing a streamed complex spectrum</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>Stats</code></strong></td>

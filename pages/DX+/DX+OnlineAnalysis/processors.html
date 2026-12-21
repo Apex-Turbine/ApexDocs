@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -10655,6 +10595,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="4. Acoustics, Frequency Binning &amp; Solution Fits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-practical-wiring-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Practical Wiring Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -11704,7 +11661,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16520,6 +16477,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Acoustics, Frequency Binning &amp; Solution Fits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-practical-wiring-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Practical Wiring Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -16543,7 +16517,7 @@
 
 
 <h1 id="signal-processors-reference">Signal Processors Reference<a class="headerlink" href="#signal-processors-reference" title="Permanent link">&para;</a></h1>
-<p>All <strong>DX+ Online Analysis</strong> processors are domain-independent (<code>ANY</code>) components and behave identically in real-time Online pipelines and post-test <a href="../DX%2BOfflineAnalysis/index.html">Offline Analysis</a>. Drag any processor from the <strong>Process</strong> tab of the <strong>Elements</strong> ribbon, connect an upstream element using <strong>Connect Element Mode</strong>, configure parameters, and re-click <strong>Submit Design</strong> to apply changes.</p>
+<p>All <strong>DX+ Online Analysis</strong> processors work seamlessly across mixed sample rates and signal types, and behave identically in real-time Online workflows and post-test <a href="../DX%2BOfflineAnalysis/index.html">Offline Analysis</a>. Drag any processor from the <strong>Process</strong> tab of the <strong>Elements</strong> ribbon, connect an upstream element using <strong>Connect Element Mode</strong>, configure parameters, and re-click <strong>Submit Design</strong> to apply changes.</p>
 <p><img alt="Designer Process Elements" src="images/dxplus-processors.png" />
 <em>Process tab</em></p>
 <div class="admonition tip">
@@ -16595,7 +16569,8 @@
 </table>
 <h3 id="using-signal-math">Using Signal Math<a class="headerlink" href="#using-signal-math" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Define each expression with output stream name (<code>result</code>), expression (<code>{StreamName}</code> tokens combined with standard arithmetic operators/functions), and optional <strong>Output Unit</strong> (<code>Automatic</code> preserves the inherited unit; explicit units relabel the result without rescaling numbers).</li>
+<li>Define each expression with an output stream name (for example <code>result</code>), an expression referencing input channels inside curly braces (<code>{CH1} + {CH6}</code>), and an optional <strong>Output Unit</strong> (<code>Automatic</code> preserves the inherited unit; explicit units relabel the result without rescaling numbers).</li>
+<li>Common operators and functions include arithmetic (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>), parentheses for grouping, comparisons/logic where supported, and standard math functions (such as <code>abs()</code>, <code>sqrt()</code>, <code>sin()</code>, <code>cos()</code>, <code>log()</code>, <code>exp()</code>).</li>
 <li>At least one valid operation must be configured for <strong>Signal Math</strong> to emit output streams.</li>
 </ul>
 <hr />
@@ -16707,6 +16682,25 @@
 </tr>
 </tbody>
 </table>
+<h3 id="common-practical-wiring-workflows">Common Practical Wiring Workflows<a class="headerlink" href="#common-practical-wiring-workflows" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Rotating Machinery Order Tracking (<code>Tach → Rev Resample → Order FFT</code>)</strong>:<ol>
+<li>Wire your tachometer pulse stream into <strong>Tach</strong> (to produce RPM for plotting and speed Campbell axes) and into <strong>Triggers</strong> (if starting from an analog pulse channel that downstream processors need as digital timestamps).</li>
+<li>Connect both your dynamic sensor channels (vibration/strain) and the tachometer/trigger reference into <strong>Rev Resample</strong>, which resamples time waveforms onto fixed angular increments (<code>deg</code>).</li>
+<li>Wire <strong>Rev Resample</strong> into <strong>Order FFT</strong> to compute live order-domain spectra synchronized to shaft rotation.</li>
+</ol>
+</li>
+<li><strong>Triggered Phase-Aligned Spectra (<code>Triggers → FFT</code> or <code>Relative Phase</code>)</strong>:<ul>
+<li>Feed a digital trigger stream into <strong>FFT</strong> <em>(enable Trigger-based Phase Origin Correction)</em> <strong>or</strong> downstream into <strong>Relative Phase</strong> alongside a reference FFT stream — never enable trigger phase correction in both places on the same branch, or phase will be shifted twice.</li>
+</ul>
+</li>
+<li><strong>Modal &amp; Structural Limits (<code>FFT → Freq Limits / Mode Fit</code>, <code>EU / WSB → Static Fit</code>)</strong>:<ul>
+<li><strong>Freq Limits</strong>: Pair an upstream <strong>FFT</strong> with a modal limits JSON file to evaluate per-mode and per-part warning (<code>70 %</code>) and alert (<code>90 %</code>) percentages in real time and light up the <strong><code>F</code></strong> indicator in <strong>DAQ Control</strong>.</li>
+<li><strong>Mode Fit</strong>: Wire spectral/FFT outputs into <strong>Mode Fit</strong> with an FEA mode-shape JSON limits file; adjust <strong>Mode Fit Weight</strong> and <strong>Freq Fit Weight</strong> to balance spatial mode-shape correlation against frequency closeness, and enable <strong>Output Expected Signals</strong> to compare measured versus predicted responses.</li>
+<li><strong>Static Fit</strong>: Wire steady-state or low-rate strain/stress/deflection channels (for example from <strong>WSB Strain</strong> or <strong>EU Scalar</strong>) into <strong>Static Fit</strong> with an FEA static limits JSON file to monitor static margin against predicted stress or deflection distributions.</li>
+</ul>
+</li>
+</ul>
 
 
 

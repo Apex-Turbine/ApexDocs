@@ -34,7 +34,7 @@ Launch `SDRFM` (`SDRFM.exe` on Windows, `SDRFM` on Linux) directly from your ins
 | Aspect | ApexLM (Modern) | Legacy FlexNet |
 | --- | --- | --- |
 | **Registered Applications** | `SDRFM`, `SDRDUMP` (category `ANALYSIS`) | `SDRFM`, `SdrDump` (shares `GAGEMAP_FLEX_SERVER`) |
-| **Server / Endpoint** | Local ZeroMQ `127.0.0.1:27884` (`LOCAL` / `PASSTHROUGH` / `SERVER` modes; external listen `27886`) | `GAGEMAP_FLEX_SERVER` or `LM_LICENSE_FILE` (`27000@host` or `.lic` path) |
+| **Server / Endpoint** | Local service `127.0.0.1:27884` (`LOCAL` / `PASSTHROUGH` / `SERVER` modes; external listen `27886`) | `GAGEMAP_FLEX_SERVER` or `LM_LICENSE_FILE` (`27000@host` or `.lic` path) |
 | **Admin Portal** | `http://127.0.0.1:27887/` (`27888` for server) | `lmtools` (Windows) / `lmstat` / `lmutil` |
 | **Feature Notes** | Checks `SDRFM` / `SDRDUMP` app entitlement; version must not exceed license `YYYY.MM`. | Legacy builds gated custom shape import/export and cyclic operations under `CUST_MODELING` and `CSS`. |
 

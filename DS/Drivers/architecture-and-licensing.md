@@ -1,90 +1,75 @@
-# Driver Architecture, `ProxyDev` IPC & Licensing
+# Driver Installation & Channel Licensing
 
-## Dynamic Plugin Discovery & Loading (`PluginDev`)
+## Driver Installation & Search Paths
 
-**APEX DS** discovers and loads acquisition hardware modules dynamically at runtime rather than hard-linking vendor SDKs into the main server binary:
+**APEX DS** loads vendor acquisition drivers automatically at startup when matching hardware or project configurations are selected. Supported hardware drivers are installed with the APEX DS package into the application `plugins` directory.
 
-- **Binary Naming & ABI:** Each hardware plugin compiles as a shared library named `drv-<name>.dll` (Windows) or `drv-<name>.so` (Linux) exporting `EDASpluginTable()`.
-- **Plugin Headers & Versioning (`PluginDev.h`):**
-    - Magic identifier: `PLUGIN_DEVICE = 0xEDA5A2DC`
-    - Interface version: `PLUGIN_VERSION | PLUGINDEV_VERSION` (`0x02000300`)
-    - Hardware class tags (`PluginDevType`): `ADC`, `AMP`, `COMB` (combo ADC+AMP), and `PARM` (parameter-only scanner/bridge).
-    - Emitted sample formats: `INT16`, `INT32`, `FLOAT32`, and `TACH`.
-- **Two Acquisition Load Paths:** `DsDevice` (`DsDeviceLoader.cxx` / `DsDevice.cxx`) handles UI setup, device options, and channel/calibration inspection, while `DspStageDaq::createShared()` instantiates the real-time acquisition pipeline stage. *(Note: Signal processing plugins under `DS/dsp/plugins/` separately use `DspPlugin` / `getPlugin(int)` and are not hardware device drivers.)*
-
-### Plugin Search Order
-DS searches for `drv-*` libraries in the following directories:
+If you deploy a custom or updated driver package provided by APEX support, DS searches the following locations in order:
 
 1. Application executable directory
 2. `plugins/` and `../plugins/` relative to the executable
-3. `EDASPLUGINS` environment variable path
-4. `$EDASTOOLS/plugins` environment variable path
-5. Per-user application plugin directory (`~/.apex/plugins` / `~/.edas/plugins` on Linux; `Application Data/APEX/plugins` on Windows)
+3. The directory specified by the `EDASPLUGINS` environment variable
+4. `$EDASTOOLS/plugins` (when `EDASTOOLS` is set)
+5. Per-user plugin directory (`~/.apex/plugins` on Linux; `Application Data/APEX/plugins` on Windows)
+
+After installing a vendor runtime (such as NI-DAQmx, VTI chassis utilities, or a USB WinUSB binding), restart **APEX DS** so newly available devices appear in the hardware setup list.
 
 ---
 
-## Out-of-Process `ProxyDev` Architecture
+## Local & Remote Chassis Deployment
 
-Some vendor SDKs ship strictly as **32-bit binaries**, install conflicting runtime libraries, or must run directly on a **real-time / remote chassis host** (such as LabVIEW RT or dedicated Linux serial/PCI appliances). The **`ProxyDev`** framework isolates those dependencies behind a lightweight server process (`srv-<name>`):
+Some acquisition hardware uses legacy 32-bit vendor software, specialized kernel drivers, or a dedicated remote chassis controller (such as a LabVIEW Real-Time PXI controller or a separate Linux acquisition host). **APEX DS** supports three deployment modes transparently:
 
-```mermaid
-flowchart LR
-    DS["64-bit APEX DS (drv-* Proxy Client)"]
-    SHM["Shared Memory FIFOs (Local Transient -t)"]
-    TCP["TCP Control & Stream (Remote / daqproxy :18400)"]
-    SRV["Out-of-Process Hardware Server (srv-*, 32-bit or Remote)"]
-    HW["Physical Hardware / Vendor SDK"]
-
-    DS <--> SHM <--> SRV
-    DS <--> TCP <--> SRV
-    SRV <--> HW
-```
-
-### Proxy Operating Modes
-
-| Mode | Trigger Flag / Mechanism | Data Transport | Typical Usage |
-| :--- | :--- | :--- | :--- |
-| **Local Transient** | `srv-<name> -t <port>` (spawned automatically by `drv-*`) | Control via TCP loop, bulk sample blocks via shared-memory FIFOs (`mapFifos()`) | 64-bit Windows DS driving 32-bit General Standards DLLs (`bin32/srv-*.exe`) or `nsimul` |
-| **Local Permanent** | `srv-<name> -p <port>` | Pre-started persistent hardware server | Dedicated host daemons keeping kernel/hardware handles open |
-| **Remote Daemon (`daqproxy`)** | `proxydevdaemon` / `srv-* -r <host> <port>` (default TCP port **`18400`** `PXD_PORT`) | Control and sample frames streamed over TCP sockets | Running `nni449x`, `nni4353`, `nni6124`, or `rni44xx` across separate OS hosts |
-
----
-
-## Hardware Licensing & Serial Validation
-
-Individual `drv-*` shared libraries are not licensed standalone. Instead, licensing is enforced centrally by **APEX DS** (and optionally validated per hardware serial in **[APEX License Manager (`ApexLM`)](../../License%20Manager/README.md)**; note legacy FLEXlm / `lmgrd` support will be **discontinued as of October 2027**):
-
-### 1. Per-Vendor Channel Pools (`<VENDOR>_CHANNELS` -> `ANY_CHANNELS`)
-Every active plugin reports its vendor class via `PLUGINDEV_ATTRIB_DEVCLASS`. During acquisition startup on real hardware (`INPUT_ADCDEVICE`):
-
-1. DS sums requested channel counts per vendor class (`<vendor>`) and requests **`<VENDOR>_CHANNELS`** from ApexLM (or `APEXDS_CHANNELS_<vendor>` in legacy FlexNet).
-2. If any vendor-specific pool returns fewer seats than needed, DS immediately releases those vendor checkouts and attempts to check out the total active channel count from **`ANY_CHANNELS`** (legacy `APEXDS_CHANNELS_ANY`).
-3. If both vendor-specific and `ANY_CHANNELS` pools lack sufficient seats, acquisition fails to arm and DS alerts the operator.
-
-| `DEVCLASS` Key | ApexLM Feature Pool | Hardware Scope |
+| Deployment Mode | How It Works | Typical Usage |
 | :--- | :--- | :--- |
-| `advtech` | `ADVTECH_CHANNELS` | Advantech (`adv17x4`) |
-| `astech` | `ASTECH_CHANNELS` | Astech DSR (`astechdsr`) |
-| `btt` | `BTT_CHANNELS` | Blade tip-timing file replay (`bttfile`) |
-| `caddmas` | `CADDMAS_CHANNELS` | Caddmas USB (`caddmas3x8`, `caddmas8x4`) |
-| `cc` | `CC_CHANNELS` | Concurrent DSCC (`ccurdscc`) |
-| `datatel` | `DATATEL_CHANNELS` | Datatel telemetry (`datatel`) |
-| `gs` | `GS_CHANNELS` | General Standards (`gsdaq`) |
-| `imc` | `IMC_CHANNELS` | IMC Cronos (`imcdevice`) |
-| `ltt` | `LTT_CHANNELS` | Tasler LTT24 (`lttdevice`) |
-| `mecalc` | `MECALC_CHANNELS` | MeCalc Quantus (`mecalc`) |
-| `ni` | `NI_CHANNELS` | National Instruments (`ni*`, `rni44xx`) |
-| `other` | `OTHER_CHANNELS` | `datafile`, `param`, `sndcard`, generic devices |
-| `pacific` | `PACIFIC_CHANNELS` | Pacific Instruments (`pi7000`) |
-| `psi` | `PSI_CHANNELS` | PSI `9016`/`9021` (`psi9016`) |
-| `scani` | `SCANI_CHANNELS` | Scanivalve `DSA`/`MPS` (`scani*`) |
-| `teac` | `TEAC_CHANNELS` | TEAC `WX-7000` (`wx7000`) |
-| `vti` | `VTI_CHANNELS` | VTI Instruments (`vtex`, `vtitc`) |
+| **Direct (Local)** | DS connects directly to locally attached PCIe, PXIe, USB, or networked Ethernet/LXI hardware on the same workstation. | Standard NI PXIe/cDAQ/USB, VTI Ethernet, MeCalc, HGL, Datatel, Scanivalve, and PSI setups |
+| **Local Helper** | DS automatically launches a local helper process to isolate legacy 32-bit vendor drivers or OS-specific libraries. | 64-bit Windows DS communicating with 32-bit General Standards cards |
+| **Remote Chassis Host** | A dedicated acquisition host runs the hardware service on TCP port **`18400`**, streaming data over the network to DS. | Connecting Linux or Windows DS servers to remote NI PXI/PXIe or LabVIEW Real-Time chassis |
 
-### 2. Simulator Evaluation Mode
-When **APEX DS** is running with simulated input (`simul`, `INPUT_SIMULATOR`), channel pool and DS optional feature checkouts are skipped so users can test project setups without consuming hardware licenses.
+When deploying a remote chassis host, ensure TCP port **`18400`** is open between the DS workstation and the remote controller.
 
-### 3. Hardware Serial Whitelisting (`ApexLmLic`)
-ApexLM Format v2 license documents support per-application `licenses[].hardware` bindings associating vendor IDs (`mecalc`, `scanivalve`, `datatel`, `hgl`, `pacific`, `ni`, `dewesoft`, `ps9016`, `vti`) with permitted device serial numbers (or `"*"` wildcard, matched case-insensitively). Clients invoking `ApexLmLic::checkoutHardware(vendor, serial)` validate physical chassis/module serial numbers against installed license records.
+---
+
+## Channel Licensing & Hardware Entitlements
+
+Individual hardware drivers do not require standalone license files. Channel and device entitlements are managed centrally through **[APEX License Manager (`ApexLM`)](../../License%20Manager/README.md)** (legacy FLEXlm / `lmgrd` support will be **discontinued as of October 2027**).
+
+### 1. Per-Vendor Channel Pools (`<VENDOR>_CHANNELS` → `ANY_CHANNELS`)
+
+When you start acquisition on physical hardware, **APEX DS** requests channel seats matching the active vendor families:
+
+1. DS totals the active channels per hardware vendor and requests seats from the matching vendor pool (for example, **`NI_CHANNELS`** or **`VTI_CHANNELS`**).
+2. If a vendor-specific pool does not have enough available seats, DS releases that partial request and automatically checks out the total active channel count from the universal **`ANY_CHANNELS`** pool (legacy `APEXDS_CHANNELS_ANY`).
+3. If neither pool contains sufficient seats, acquisition will not arm and DS displays a licensing message indicating the shortfall.
+
+| Hardware Vendor / Family | ApexLM Channel Pool | Supported Driver Groups |
+| :--- | :--- | :--- |
+| Advantech | `ADVTECH_CHANNELS` | `adv17x4` |
+| Astech DSR | `ASTECH_CHANNELS` | `astechdsr` |
+| Blade Tip-Timing Replay | `BTT_CHANNELS` | `bttfile` |
+| Caddmas USB | `CADDMAS_CHANNELS` | `caddmas3x8`, `caddmas8x4` |
+| Concurrent DSCC | `CC_CHANNELS` | `ccurdscc` |
+| Datatel Telemetry | `DATATEL_CHANNELS` | `datatel` |
+| General Standards | `GS_CHANNELS` | `gsdaq` |
+| IMC Cronos | `IMC_CHANNELS` | `imcdevice` |
+| Tasler LTT24 | `LTT_CHANNELS` | `lttdevice` |
+| MeCalc Quantus | `MECALC_CHANNELS` | `mecalc` |
+| National Instruments | `NI_CHANNELS` | `ni*`, `rni44xx` |
+| Replay, Parameters & Audio | `OTHER_CHANNELS` | `datafile`, `param`, `paramds`, `sndcard` |
+| Pacific Instruments | `PACIFIC_CHANNELS` | `pi7000` |
+| PSI Pressure Scanners | `PSI_CHANNELS` | `psi9016` |
+| Scanivalve Scanners | `SCANI_CHANNELS` | `scani*` |
+| TEAC WX-7000 | `TEAC_CHANNELS` | `wx7000` |
+| VTI Instruments | `VTI_CHANNELS` | `vtex`, `vtitc` |
+
+### 2. Simulator Mode Exemption
+
+Running **APEX DS** in **Simulator Mode (`simul`)** waives hardware channel pool and optional DS feature checkouts (`AEROPLOTS`, `PARAMETER_SERVER`, `RWX_COMPRESSION`, `DS_MANAGER`). This lets you build project setups, verify displays, and train operators without consuming live hardware licenses.
+
+### 3. Hardware Serial Entitlements
+
+Certain APEX license files restrict acquisition to specific authorized chassis or module serial numbers (or authorize all units for a vendor when issued with a wildcard entitlement). Supported vendor families include `mecalc`, `scanivalve`, `datatel`, `hgl`, `pacific`, `ni`, `dewesoft`, `ps9016`, and `vti`. Serial matching is case-insensitive.
+
+If you replace a chassis or add a new serialized module, contact APEX support with the new hardware serial number to update your APEX license file.
 
 See also: [Driver Matrix Overview](README.md) · [APEX DS Licensing](../DS/installation/licensing.md)

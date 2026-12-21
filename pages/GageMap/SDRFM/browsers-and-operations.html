@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6458,7 +6458,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7229,7 +7229,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7257,7 +7257,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8090,7 +8090,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9666,10 +9666,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9841,62 +9837,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9904,7 +9844,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10654,7 +10594,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11943,7 +11883,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -17026,8 +16966,8 @@
 <h2 id="user-interface-regions-browsers">User Interface Regions &amp; Browsers<a class="headerlink" href="#user-interface-regions-browsers" title="Permanent link">&para;</a></h2>
 <p>The main <code>SDRFM</code> window consists of three coordinated regions:</p>
 <ol>
-<li><strong>Model Browser (<code>FM_Model_Browser</code>)</strong>: Hierarchical tree displaying the loaded <code>SDR Model</code> root and four expandable branches (<code>Modes</code>, <code>Static Loads</code>, <code>Groups</code>, and <code>Sensors</code>). Clicking <code>+</code>/<code>-</code> expands or collapses each source file and individual item. Multi-selection is supported for batch inspection.</li>
-<li><strong>Information Panel (<code>reportDisplay</code>)</strong>: Context-sensitive report view displaying detailed attributes for the currently highlighted tree item:<ul>
+<li><strong>Model Browser</strong>: Hierarchical tree displaying the loaded <code>SDR Model</code> root and four expandable branches (<code>Modes</code>, <code>Static Loads</code>, <code>Groups</code>, and <code>Sensors</code>). Clicking <code>+</code>/<code>-</code> expands or collapses each source file and individual item. Multi-selection is supported for batch inspection.</li>
+<li><strong>Information Panel</strong>: Context-sensitive report view displaying detailed attributes for the currently highlighted tree item:<ul>
 <li><strong>SDR Model Root</strong>: Node count, element count, element-type breakdown, external surface face count, material count, and shell thickness/real-constant count.</li>
 <li><strong>Modes</strong>: Source file, natural frequency, complex vs. real flag, nodal diameter (if cyclic symmetric), strain/stress availability, and node count in solution. When cyclic phase-search data is present, lists peak phase angles (<code>1.0°</code> increments) for displacements (<code>Ux</code>, <code>Uy</code>, <code>Uz</code>, <code>Usum</code>), engineering strains, and stresses.</li>
 <li><strong>Static Loads</strong>: Source file, rotational case indicator and rotational velocity (<code>RPM</code>), complex vs. real flag, strain/stress availability, and node count.</li>
@@ -17036,16 +16976,16 @@
 <li><strong>Sensors</strong>: Source <code>.sdr</code>/<code>.sga</code> file and raw sensor definition fields.</li>
 </ul>
 </li>
-<li><strong>History Browser (<code>FM_History_Browser</code>)</strong>: Timestamped operational log on the right/bottom panel. Entries display a <strong>green</strong> dot icon on success or a <strong>red</strong> dot icon on validation or I/O failure, with expandable multi-line diagnostic details.</li>
+<li><strong>History Browser</strong>: Timestamped operational log on the right/bottom panel. Entries display a <strong>green</strong> dot icon on success or a <strong>red</strong> dot icon on validation or I/O failure, with expandable multi-line diagnostic details.</li>
 </ol>
 <p>Additional specialized tree browsers appear inside the <strong>SDR File Exporter</strong> (<code>SDR Editor</code>) workflow:</p>
 <ul>
-<li><strong><code>FM_Model_Exporter</code></strong>: Summary tree of staged export modes, static load cases, sensors, and model state (<code>Trimmed</code>, <code>Expanded</code>, or <code>Trimmed &amp; Expanded</code>).</li>
-<li><strong><code>FM_Shape_Browser</code></strong>: Mode and static-load selector for direct subset export.</li>
-<li><strong><code>FM_Cyclic_Browser</code> &amp; <code>FM_VMode_Browser</code></strong>: Selectors restricted to cyclic-symmetric modes (<code>FM_VMode_Browser</code> filters out <code>0</code> and <code>N/2</code> nodal-diameter modes when generating virtual modes or max-phase expansions).</li>
-<li><strong><code>FM_Sector_Browser</code></strong>: Cyclic sector toggle list for multi-sector geometry expansion.</li>
-<li><strong><code>FM_Sensor_Browser</code></strong>: Sensor tree selector for exporting subsets of <code>.sdr</code>/<code>.sga</code> gages.</li>
-<li><strong><code>FM_Group_Browser</code></strong>: Group Boolean selector (<code>And</code>, <code>Or</code>, <code>Not</code>, <code>Disabled</code>) inside the Trim Wizard.</li>
+<li><strong>Model Exporter View</strong>: Summary tree of staged export modes, static load cases, sensors, and model state (<code>Trimmed</code>, <code>Expanded</code>, or <code>Trimmed &amp; Expanded</code>).</li>
+<li><strong>Shape Selector</strong>: Mode and static-load selector for direct subset export.</li>
+<li><strong>Cyclic &amp; Virtual Mode Selectors</strong>: Selectors restricted to cyclic-symmetric modes (the Virtual Mode view filters out <code>0</code> and <code>N/2</code> nodal-diameter modes when generating virtual modes or max-phase expansions).</li>
+<li><strong>Sector Selector</strong>: Cyclic sector toggle list for multi-sector geometry expansion.</li>
+<li><strong>Sensor Selector</strong>: Sensor tree selector for exporting subsets of <code>.sdr</code>/<code>.sga</code> gages.</li>
+<li><strong>Group Selector</strong>: Group Boolean selector (<code>And</code>, <code>Or</code>, <code>Not</code>, <code>Disabled</code>) inside the Trim Wizard.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -17220,7 +17160,7 @@
 <h3 id="6-expand-at-maximum-phase-angle-preserving-complex-relationship">6. Expand at Maximum Phase Angle Preserving Complex Relationship<a class="headerlink" href="#6-expand-at-maximum-phase-angle-preserving-complex-relationship" title="Permanent link">&para;</a></h3>
 <p>Produces results analogous to GageMap's <a href="../GM/task_cssPhaseSearch.html">Cyclic Symmetry Solutions</a> phase search while optionally retaining the <span class="arithmatex">\(90^\circ\)</span>-shifted imaginary cyclic mode (for non-zero, non-<span class="arithmatex">\(N/2\)</span> modes):</p>
 <ol>
-<li>Select one or more eligible cyclic modes (<code>FM_VMode_Browser</code>).</li>
+<li>Select one or more eligible cyclic modes.</li>
 <li>Select the target nodal variable (only variables stored in the <code>.sdr</code> file are active).</li>
 <li>Choose the phase angle increment slider.</li>
 <li>Enable <strong>Mass Normalization</strong> (<span class="arithmatex">\(1 / \sqrt{N/2}\)</span>) if desired.</li>

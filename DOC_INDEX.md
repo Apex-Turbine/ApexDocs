@@ -32,7 +32,7 @@ High-speed synchronized hardware acquisition (`DS`), networked engineering displ
 
 ## 2. DX — Data Explorer
 
-Post-test engineering signal processing, visual DAG workflows, order-domain tracking, parameter merging, scope limits evaluation, and multi-format data viewing across `.rwx`, `.pkx`, `.datx`, `.raw`, and `.pks` runs.
+Post-test engineering signal processing, visual processing workflows, order-domain tracking, parameter merging, scope limits evaluation, and multi-format data viewing across `.rwx`, `.pkx`, `.datx`, `.raw`, and `.pks` runs.
 
 - **Primary Links**: **[DX Quick Start Guide](DX/quickstart.md)** · **[DX Master Documentation](DX/README.md)**
 
@@ -70,15 +70,13 @@ Finite-element model conversion from ANSYS, ABAQUS, and NASTRAN (`SDR Converter`
 
 ## 4. DX+ — Acquisition, Streaming & Analytics Platform
 
-*(Maintained via the `dxplus-doc` Git submodule)*
-
-Modern Phoenix-powered desktop and service ecosystem providing hardware DAQ (`DX+DAQ`), real-time streaming pipelines (`DX+OnlineAnalysis`), post-test querying (`DX+OfflineAnalysis`), live monitoring (`DX+RemoteViewer`), recorded visualization (`DX+DataViewer`), database tooling (`DB Manager`), and industrial OPC-UA / PLC bridges (`DXNet`).
+Modern desktop and service ecosystem providing hardware DAQ (`DX+DAQ`), real-time streaming pipelines (`DX+OnlineAnalysis`), post-test querying (`DX+OfflineAnalysis`), live monitoring (`DX+RemoteViewer`), recorded visualization (`DX+DataViewer`), database tooling (`DB Manager`), and industrial OPC-UA / PLC bridges (`DXNet`).
 
 - **Primary Links**: **[DX+ Quick Start Guide](DX+/quick-start.md)** · **[DX+ Master Documentation](DX+/README.md)**
 
 ### Applications, Tools & Services
 
-- **Getting Started ([`DX+/introduction/`](DX+/introduction/README.md))**: [Introduction](DX+/introduction/introduction.md) · [Features](DX+/introduction/features-overview.md) · [System Requirements](DX+/introduction/system-requirements.md) · [Installation & `ApexLM` Licensing](DX+/introduction/installing-and-licensing.md) · [Quick Start: Datatel](DX+/introduction/quick-start-datatel.md) · [Quick Start: VTI](DX+/introduction/quick-start-vti.md) · [Data Formats & DB Schema](DX+/introduction/data-formats.md)
+- **Getting Started ([`DX+/introduction/`](DX+/introduction/README.md))**: [Introduction](DX+/introduction/introduction.md) · [Features](DX+/introduction/features-overview.md) · [System Requirements](DX+/introduction/system-requirements.md) · [Installation & `ApexLM` Licensing](DX+/introduction/installing-and-licensing.md) · [Data Formats & Storage](DX+/introduction/data-formats.md)
 - **DX+DAQ ([`DX+/DX+DAQ/`](DX+/DX+DAQ/README.md))**: [General](DX+/DX+DAQ/general/README.md) · [Devices](DX+/DX+DAQ/devices/README.md) · [Processors](DX+/DX+DAQ/processors/README.md) · [Outputs](DX+/DX+DAQ/outputs/README.md)
 - **DX+OnlineAnalysis ([`DX+/DX+OnlineAnalysis/`](DX+/DX+OnlineAnalysis/README.md))**: [Designer Workspace](DX+/DX+OnlineAnalysis/designer-workspace.md) · [Inputs & Streams](DX+/DX+OnlineAnalysis/inputs-and-streams.md) · [Processors](DX+/DX+OnlineAnalysis/processors.md) · [Outputs](DX+/DX+OnlineAnalysis/outputs.md) · [Live Monitoring](DX+/DX+OnlineAnalysis/live-monitoring.md)
 - **DX+OfflineAnalysis ([`DX+/DX+OfflineAnalysis/`](DX+/DX+OfflineAnalysis/README.md))**: [Designer & Streams](DX+/DX+OfflineAnalysis/designer-and-stream-select.md) · [Record Selection](DX+/DX+OfflineAnalysis/record-selection-and-disambiguation.md) · [Processors & Outputs](DX+/DX+OfflineAnalysis/processors-and-outputs.md)
@@ -94,15 +92,15 @@ Modern Phoenix-powered desktop and service ecosystem providing hardware DAQ (`DX
 
 ## 5. DXNet-Rx — Live Telemetry Viewer (Windows & Android)
 
-Cross-platform Windows and Android live telemetry companion for **APEX DX+** (`DXPNet` publishers), supporting LAN mDNS discovery (`_dxnet._tcp.local`), origin-collapsed 1,000+ channel catalogs, 9 live plot & gauge types, persistent multi-page dashboards, one-click Clear, and Global Limits monitoring.
+Cross-platform Windows and Android live telemetry companion for **APEX DX+** (**DXNet** publishers), supporting automatic LAN discovery, origin-collapsed 1,000+ channel catalogs, 9 live plot & gauge types, persistent multi-page dashboards, one-click Clear, and Global Limits monitoring.
 
 - **Primary Links**: **[DXNet-Rx Quick Start Guide](DXNet-Rx/quick-start.md)** · **[DXNet-Rx Master Documentation](DXNet-Rx/README.md)**
 
 ### Guides
 
 - [Overview & System Capabilities](DXNet-Rx/README.md)
-- [Quick Start Guide (Demo Rig & Live LAN)](DXNet-Rx/quick-start.md)
-- [Connecting & Browsing Streams (`_dxnet._tcp.local` & Data Source Selector)](DXNet-Rx/connecting-and-streams.md)
+- [Quick Start Guide (Demo Mode & Live LAN)](DXNet-Rx/quick-start.md)
+- [Connecting & Browsing Streams (LAN Discovery & Data Source Selector)](DXNet-Rx/connecting-and-streams.md)
 - [Plots & Multi-Page Dashboards (9 Visualizations, Layouts & Clear)](DXNet-Rx/plots-and-dashboards.md)
 - [Limits, Themes, Persistence & Network Checklist](DXNet-Rx/limits-and-settings.md)
 - [Privacy Policy (DXNet Apps)](Release%20Policies/privacy-policy.md)
@@ -111,7 +109,7 @@ Cross-platform Windows and Android live telemetry companion for **APEX DX+** (`D
 
 ## 6. DXNet Control — Remote DAQ Control & Telemetry Monitor (Windows & Android)
 
-Cross-platform Windows and Android remote fleet controller for **APEX DX+** (`_dxcontrol._tcp.local`), featuring operator-approved host handshakes, a Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), 5 live scalar telemetry widgets over `_dxnet._tcp.local`, and an exportable Operator Audit Log.
+Cross-platform Windows and Android remote fleet controller for **APEX DX+**, featuring operator-approved host handshakes, a Persistent DAQ Control Dock (`Start/Stop`, `Record/Stop`, `Event/Next`, 4-digit Event # & flags, Event Metadata), 5 live scalar telemetry widgets from **DXNet** streams, and an exportable Operator Audit Log.
 
 - **Primary Links**: **[DXNet Control Quick Start Guide](DXNet-Control/quick-start.md)** · **[DXNet Control Master Documentation](DXNet-Control/README.md)**
 
@@ -127,7 +125,7 @@ Cross-platform Windows and Android remote fleet controller for **APEX DX+** (`_d
 
 ## 7. Custom Development — Developer APIs & SDKs
 
-Developer-facing API references, data models, network protocols, plugin SDKs, and **ApexLM / FlexNet** licensing specifications for building custom applications on **DS-API** and **Phoenix API** *(Phoenix API maintained via the `phoenix-doc` Git submodule)*.
+Developer-facing API references, data models, network protocols, plugin SDKs, and **ApexLM / FlexNet** licensing specifications for building custom applications on **DS-API** and **Phoenix API**.
 
 - **Primary Links**: **[Custom Development Quick Start Guide](Custom%20Development/quick-start.md)** · **[Custom Development Master Documentation](Custom%20Development/README.md)**
 
@@ -148,13 +146,13 @@ Developer-facing API references, data models, network protocols, plugin SDKs, an
 
 ## 8. APEX License Manager (`ApexLM`)
 
-Unified Ed25519 + CurveZMQ licensing runtime (**APEX LM Daemon** & **APEX LM Server Daemon**), replacing legacy FLEXlm / `lmgrd` (which is **discontinued as of October 2027**).
+Unified workstation & floating server licensing platform (**APEX LM Daemon** & **APEX LM Server Daemon**), replacing legacy FLEXlm / `lmgrd` (which is **discontinued as of October 2027**).
 
 - **Primary Links**: **[License Manager Quick Start Guide](License%20Manager/quick-start.md)** · **[License Manager Master Documentation](License%20Manager/README.md)**
 
 ### Guides
 
-- [Overview, Architecture, Ports & Format v2](License%20Manager/README.md)
+- [Overview, Licensing Options, Architecture & Ports](License%20Manager/README.md)
 - [Quick Start Guide (`LOCAL` Workstation & `SERVER` + `PASSTHROUGH`)](License%20Manager/quick-start.md)
 - [Workstation Daemon & Floating License Server Setup](License%20Manager/setup-and-server.md)
 - [CLI Tools Reference (`ApexLM_CLI`, `ApexLM_Server_CLI`, Daemons & Tray)](License%20Manager/cli-reference.md)

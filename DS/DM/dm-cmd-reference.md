@@ -9,8 +9,8 @@ DM-cmd
 ```
 
 - **Interactive Prompt & Batch Scripts:** Commands can be typed interactively at the `DM-cmd` prompt or read sequentially from batch files via the `load` (`l`) command (supports recursive batch script nesting up to **20 levels** deep).
-- **Command Abbreviations (`*`):** In the full `DM-cmd` batch grammar (`DM-api.info`), an asterisk `*` in the command specification denotes the shortest accepted prefix (for example `fa*tal` matches `fa`, `fat`, `fata`, or `fatal`).
-- **Dual Build Profiles:** Standard cluster/batch automation builds expose the full command set documented below (`DM-api.info` specification), while minimal interactive builds (`DM-cmd.cxx`) expose a compact single-letter subset (`?`, `q`, `h`, `c host config`, `d`, `i`, `m`, `s`, `r dpnum dpflags`, `e`, `l filename`, `w seconds`, with a `60 s` server handshake timeout). Both forms are noted below where applicable.
+- **Command Abbreviations (`*`):** In the full `DM-cmd` batch grammar, an asterisk `*` in the command specification denotes the shortest accepted prefix (for example `fa*tal` matches `fa`, `fat`, `fata`, or `fatal`).
+- **Dual Profiles:** Standard cluster/batch automation builds expose the full command set documented below, while compact interactive builds expose a single-letter subset (`?`, `q`, `h`, `c host config`, `d`, `i`, `m`, `s`, `r dpnum dpflags`, `e`, `l filename`, `w seconds`, with a `60 s` server handshake timeout). Both forms are noted below where applicable.
 
 ## Exit Status
 
@@ -48,7 +48,7 @@ DM-cmd
 | `res*tore` | — | None | Restores previously saved connection and acquisition state. |
 | `i*nspect` | `i` | `ID [FILENAME]` | Queries live status, configuration metadata, and channel tables for node `ID` (or writes inspected configuration to `FILENAME`). In compact CLI, `i` prints active host info/state. |
 | `conf*igure` | — | `ID [FILENAME]` | Pushes a `.dspro` / project configuration file (`FILENAME`) to DS node `ID` (or applies default node configuration). |
-| — *(compact)* | `h` | None | Compact CLI discovery command: probes the LAN (`DSAPI_net_discover`) and lists visible DS servers and configuration names. |
+| — *(compact)* | `h` | None | Compact CLI discovery command: probes the LAN and lists visible DS servers and configuration names. |
 
 ---
 
@@ -126,7 +126,7 @@ disconnect
 quit
 ```
 
-### 3. Compact Interactive `DM-cmd` Session (`DM-cmd.cxx` Profile)
+### 3. Compact Interactive `DM-cmd` Session
 
 ```text
 h

@@ -11,7 +11,7 @@ The ANSYS DB to SDR Converter option in the SdrConverter Application is used to 
 
 Ansys will be required to be installed on the system and the following steps taken:
 
-This will require some paths be added to your PATH environment variable with your ansys installation (Instructions [https://docs.microsoft.com/en-us/previous-versions/office/developer/sharepoint-2010/ee537574(v=office.14](https://docs.microsoft.com/en-us/previous-versions/office/developer/sharepoint-2010/ee537574(v=office.14))#:~:text=%20To%20add%20a%20path%20to%20the%20PATH,scroll%20to%20Path%20and%20select%20it.%20More%20 ). These are as follows (Linux will be similar):
+Add the following directories from your ANSYS installation to your system `PATH` environment variable (use the equivalent library directories on Linux via `LD_LIBRARY_PATH`):
 
 1. C:/Program Files/ANSYS Inc/${ANSYS_VER}/ansys/bin/winx64
 2. C:/Program Files/ANSYS Inc/${ANSYS_VER}/tp/IntelMKL/2020.0.166/winx64

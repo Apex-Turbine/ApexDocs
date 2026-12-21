@@ -225,7 +225,7 @@ Returns an object which can be accessed for seven data members:
 > 6. nodeValue   :   The denominator value, determined by search variable( arg4 )
 > 7. nodeLabel   :   The original index of the node
 
-Any of the above data members may be accessed using the standard C++ method of a dot (.) followed by the member.
+Any of the above data members may be accessed using dot notation (.) followed by the member.
 
 **Example:**
 
@@ -309,7 +309,7 @@ Returns an object which can be accessed for 3 data members:
 > 2. eY  :   Normalized strain in the transverse direction.
 > 3. eXY :   Normalized shear strain.
 
-Any of the above data members may be accessed using the standard C++ method of a dot (.) followed by the member.
+Any of the above data members may be accessed using dot notation (.) followed by the member.
 
 **Example:**
 
@@ -348,7 +348,7 @@ Returns an object which can be accessed for 10 data members:
 - tauMax   :   Maximum shear stress normalized by the maximum stress.
 - theta    :   Angle to the maximum principal stress direction.
 
-Any of the above data members may be accessed using the standard C++ method of a dot (.) followed by the member.
+Any of the above data members may be accessed using dot notation (.) followed by the member.
 
 **Example:**
 
@@ -382,7 +382,7 @@ Returns an object which can be accessed for 7 data members:
 - eSSE   :   Misplacement error SSE.
 - eRMSE  :   Misplacement error RMSE.
 
-Any of the above data members may be accessed using the standard C++ method of a dot (.) followed by the member.
+Any of the above data members may be accessed using dot notation (.) followed by the member.
 
 **Example:**
 
@@ -421,7 +421,7 @@ Returns an object which can be accessed for 7 data members:
     - minYoffset : Minimum normalized offset Y
     - minToffset : Minimum normalized offset Theta
 
-Any of the above data members may be accessed using the standard C++ method of a dot (.) followed by the member.
+Any of the above data members may be accessed using dot notation (.) followed by the member.
 
 **Example:**
 
@@ -545,7 +545,7 @@ Returns an object which can be accessed for 3 data members:
 > 2. deltaY  :   MIsplacement offset Y.
 > 3. deltaTheta :   MIsplacement offset Theta.
 
-Any of the above data members may be accessed using the standard C++ method of a dot (.) followed by the member.
+Any of the above data members may be accessed using dot notation (.) followed by the member.
 
 **Example:**
 

@@ -5068,7 +5068,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6451,7 +6451,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6479,7 +6479,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7250,7 +7250,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8083,7 +8083,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9310,10 +9310,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9485,62 +9481,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9548,7 +9488,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10298,7 +10238,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11587,7 +11527,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16451,7 +16391,7 @@
 <p>Before instantiating licensed acquisition hardware (<code>Device</code>), DSP processor components, or database writers in Python, initialize <strong><code>PhoenixLic</code></strong> (<code>PhoenixLic.i</code> / <code>apexlmclient.i</code>) against your running <strong><a href="../../../License%20Manager/index.html">APEX License Manager (<code>ApexLM</code>)</a></strong> instance.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Make sure the local ApexLM daemon is reachable on CurveZMQ port <code>27884</code> (<code>APEXLM_PORT</code>), or configured to reach a floating server (<code>27885</code> / <code>27886</code>). You can inspect active seats and load Format Version 2 licenses in your browser at <code>http://127.0.0.1:27887/</code>.</p>
+<p>Make sure the local ApexLM daemon is reachable on port <code>27884</code> (<code>APEXLM_PORT</code>), or configured to reach a floating server (<code>27885</code> / <code>27886</code>). You can inspect active seats and load license files in your browser at <code>http://127.0.0.1:27887/</code>.</p>
 </div>
 <h2 id="startup-checkout-pattern">Startup &amp; Checkout Pattern<a class="headerlink" href="#startup-checkout-pattern" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">phoenixpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">PhoenixLic</span><span class="p">,</span> <span class="n">apexlmclient</span>
@@ -16462,7 +16402,7 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">app_id</span> <span class="o">=</span> <span class="n">apexlmclient</span><span class="o">.</span><span class="n">ApexLmClient</span><span class="o">.</span><span class="n">DEFAULT_APP_ID</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">lic</span><span class="o">.</span><span class="n">setAppInfo</span><span class="p">(</span><span class="n">app_id</span><span class="p">,</span> <span class="s2">&quot;PHOENIX&quot;</span><span class="p">,</span> <span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span> <span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># 2. Connect over CurveZMQ (returns bool + error string depending on SWIG typemap)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># 2. Connect (returns bool + error string depending on SWIG typemap)</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">res</span> <span class="o">=</span> <span class="n">lic</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Connect result:&quot;</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>

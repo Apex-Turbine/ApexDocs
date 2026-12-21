@@ -16,7 +16,7 @@ This **Software License Agreement ("Agreement" / "SLA")** governs end-user and d
 - **1.3. `Maintenance Agreement`**: A written agreement between APEX and CUSTOMER under which APEX provides technical support, software upgrades/updates, updated license keys, and correction of software defects under agreed terms and conditions ([Software Maintenance & Support Policy](maintenance-and-support.md)).
 - **1.4. `Software and Licensed Materials`**: Any materials APEX provides to CUSTOMER, including executable applications, background services/daemons (**APEX License Manager**), device drivers, SDKs, APIs, scripts, libraries, training materials, technical specifications, and reference documentation.
 - **1.5. `APEX APIs and SDKs`**: All developer-facing programming interfaces, C/C++ headers, static/shared libraries, MATLAB wrappers, Python modules (`dsapi.py`, `phoenixpy`), Lua scripting modules (`GmScript`), device/DSP plugin ABIs (`PluginDev`, `DspPlugin`, `PhoenixCore`), sample programs, and API documentation.
-- **1.6. `APEX Formats and Protocols`**: All proprietary and APEX-documented file formats, database table schemas, JSON schemas, and binary/ZeroMQ/TCP wire protocols (including `.rwx`, `.rwz`, `.pkx`, `.raw`, `.pks`, `.datx`, `.dxdb`, `APEX-H5`, `.sdr`, `.gmp`/`.gms`/`.gmg`/`.gma`/`.gmo`/`.gml`/`.gmm`/`.gmf`/`.sga`/`.gbf`, `.dspro`/`.drpro`/`.srpro`, `.dxt`, `.dpd`, `GraphJson`, `TableJson`, `DXPNet`, and DS Parameter Server protocols).
+- **1.6. `APEX Formats and Protocols`**: All proprietary and APEX-documented file formats, database table schemas, JSON schemas, and binary/TCP wire protocols (including `.rwx`, `.rwz`, `.pkx`, `.raw`, `.pks`, `.datx`, `.dxdb`, `APEX-H5`, `.sdr`, `.gmp`/`.gms`/`.gmg`/`.gma`/`.gmo`/`.gml`/`.gmm`/`.gmf`/`.sga`/`.gbf`, `.dspro`/`.drpro`/`.srpro`, `.dxt`, `.dpd`, `GraphJson`, `TableJson`, `DXNet`, and DS Parameter Server protocols).
 
 ---
 
@@ -26,16 +26,16 @@ This **Software License Agreement ("Agreement" / "SLA")** governs end-user and d
 - **2.2. Official Distribution Channels**: APEX delivers Software and Licensed Materials exclusively through official APEX websites (**`https://apexturbine.com/`**, **`https://users.apexturbine.com/`**) or authorized physical distribution media. CUSTOMER is responsible for ensuring target machines meet published **64-bit `x86-64` + `AVX2`**, RAM, OS, and GPU requirements ([System Requirements](system-requirements.md)).
 - **2.3. Payment Terms**: Unless otherwise agreed in writing, payment is **NET 30** in **U.S. Dollars**. CUSTOMER is solely responsible for applicable duties, value-added or sales taxes, import/export fees, and currency exchange charges.
 - **2.4. License Keys & Activation Mechanisms**: APEX issues software license keys matching CUSTOMER's purchase (temporary acceptance keys may be issued prior to final payment at APEX's discretion):
-    - **2.4.1. Node-Locked (`LOCAL`) Licenses**: Authorize Software on a single designated host identified by physical MAC address (`host`), configured either as Perpetual or Temporary (expiring on the stated `expires` date). Re-hosting node-locked keys to replacement hardware is included under an active Maintenance Agreement and may incur an administrative fee otherwise.
+    - **2.4.1. Node-Locked (`LOCAL`) Licenses**: Authorize Software on a single designated host identified by physical MAC address, configured either as Perpetual or Temporary (expiring on the stated expiration date). Re-hosting node-locked keys to replacement hardware is included under an active Maintenance Agreement and may incur an administrative fee otherwise.
     - **2.4.2. Floating Network (`SERVER` / `PASSTHROUGH`) Licenses**: Managed centrally via an APEX-configured license server (`ApexLM_Server_Service`) accessible over local network/VPN by local workstation **APEX LM Daemons** (`PASSTHROUGH` mode). Concurrent active usage is capped at licensed seat/token counts.
     - **2.4.3. Offline Reservations (`Reserve`)**: Where supported by the floating **APEX LM Server Daemon**, a workstation in `PASSTHROUGH` mode may reserve eligible features, token pools, and hardware entitlements for disconnected operation up to **30 days**. Reserved seats are deducted from the server pool until returned manually online or automatically reclaimed upon reservation expiration.
-    - **2.4.4. Legacy FLEXlm Discontinuation**: Licensing methods using **FLEXlm / FlexNet Publisher (`lmgrd`, `.lic` files, OpenCode Trusted Storage)** are **discontinued as of October 2027**. All product releases going forward exclusively use **[APEX License Manager (`ApexLM`)](../License%20Manager/README.md)**.
+    - **2.4.4. Legacy FLEXlm Discontinuation**: Licensing methods using **FLEXlm / FlexNet Publisher (`lmgrd`, legacy `.lic` files)** are **discontinued as of October 2027**. All product releases going forward exclusively use **[APEX License Manager (`ApexLM`)](../License%20Manager/README.md)**.
 - **2.5. 18-Month Release Lifecycle**: Every released Software version is maintained for **no more than 18 months** from initial release. CUSTOMER acknowledges that an **18-month update cycle** (upgrading to a supported release within 18 months) is required to maintain technical support, driver compatibility, and defect maintenance ([Release Policies](README.md)).
 - **2.6. Internal Business Use & Affiliate Scope**: CUSTOMER may permit its Affiliates, leased employees, or on-site outsourced contractors to use the Software **solely for CUSTOMER's direct internal benefit**, provided CUSTOMER ensures such personnel comply with all terms herein and bind them to confidentiality obligations at least as protective as this Agreement.
 - **2.7. Prohibited Software Uses**: CUSTOMER shall NOT:
     1. Use the Software in a service bureau, hosting, SaaS, time-sharing, or outsourced testing capacity for the benefit of third parties (other than explicitly licensed Affiliates);
     2. Rent, lease, lend, resell, distribute, or sublicense the Software or license keys;
-    3. Circumvent, bypass, forge, share credentials/app identities across, or tamper with `ApexLM`, Ed25519 signatures, hardware serial checks, or version limits.
+    3. Circumvent, bypass, forge, share credentials/app identities across, or tamper with `ApexLM`, license files, hardware serial checks, or version limits.
 
 ---
 
@@ -58,7 +58,7 @@ This **Software License Agreement ("Agreement" / "SLA")** governs end-user and d
 
 ## 4. End-User License Terms for APEX Formats, Database Schemas & Wire Protocols
 
-- **4.1. Proprietary Rights & End-User Purpose**: Technical documentation describing **APEX Formats and Protocols** (including binary container structures, database tables/columns, project JSON schemas, and ZeroMQ/TCP streaming packet layouts) is published solely to assist licensed end-user CUSTOMERs in interoperability, archiving, internal validation, and custom end-user post-processing of **their own data**.
+- **4.1. Proprietary Rights & End-User Purpose**: Technical documentation describing **APEX Formats and Protocols** (including binary container structures, database tables/columns, project JSON schemas, and network streaming packet layouts) is published solely to assist licensed end-user CUSTOMERs in interoperability, archiving, internal validation, and custom end-user post-processing of **their own data**.
 - **4.2. Strict Prohibition on Commercial Format Exploitation**:
     - **Any use of APEX-provided file formats, database schemas, or network protocol specifications for commercial means is strictly prohibited unless explicitly authorized in advance by APEX Testing Technologies, Inc. through a formal written agreement.**
     - Specifically, CUSTOMER and any third party reviewing public or customer documentation shall **not**, without formal written authorization from APEX, develop, market, sell, license, or distribute commercial software products, commercial data converters/parsers, commercial database ingestors, or paid third-party data-translation services that read, write, emulate, or bridge APEX proprietary formats or protocols.
@@ -67,7 +67,7 @@ This **Software License Agreement ("Agreement" / "SLA")** governs end-user and d
 
 ## 5. Intellectual Property & Title
 
-- **5.1. No Reverse Engineering**: CUSTOMER shall not reverse assemble, reverse engineer, decompile, disassemble, decrypt, or unlock the Software, SDK libraries, or license mechanisms in whole or in part for any reason (including extracting cryptographic keys or internal application identifiers).
+- **5.1. No Reverse Engineering**: CUSTOMER shall not reverse assemble, reverse engineer, decompile, disassemble, decrypt, or unlock the Software, SDK libraries, or license mechanisms in whole or in part for any reason (including circumventing license protections).
 - **5.2. Retention of Source & Title**: APEX retains exclusive right, title, and ownership to all source code, algorithms, user interfaces, APIs, proprietary formats, Modifications, Enhancements, tools, and Licensed Materials. CUSTOMER owns physical removable media (if provided) and retains exclusive title to CUSTOMER's own acquired test data, analytical results, reports, and memoranda generated for CUSTOMER's internal operations.
 
 ---

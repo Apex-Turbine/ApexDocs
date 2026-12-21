@@ -5077,7 +5077,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -5180,10 +5180,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#proxy-labview-rt-drivers-nni-rni44xx" class="md-nav__link">
+  <a href="#remote-chassis-labview-rt-drivers-nni-rni44xx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Proxy &amp; LabVIEW RT Drivers (nni*, rni44xx)
+        Remote Chassis &amp; LabVIEW RT Drivers (nni*, rni44xx)
       
     </span>
   </a>
@@ -6562,7 +6562,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6590,7 +6590,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7333,7 +7333,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7361,7 +7361,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8194,7 +8194,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9421,10 +9421,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9596,62 +9592,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DX%2B/introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../DX%2B/introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9659,7 +9599,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10409,7 +10349,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../DX%2B/DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../../DX%2B/DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11698,7 +11638,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16478,10 +16418,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#proxy-labview-rt-drivers-nni-rni44xx" class="md-nav__link">
+  <a href="#remote-chassis-labview-rt-drivers-nni-rni44xx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Proxy &amp; LabVIEW RT Drivers (nni*, rni44xx)
+        Remote Chassis &amp; LabVIEW RT Drivers (nni*, rni44xx)
       
     </span>
   </a>
@@ -16531,7 +16471,7 @@
 
 
 <h1 id="national-instruments-drivers-nidaq-utilities">National Instruments Drivers (<code>nidaq</code> &amp; Utilities)<a class="headerlink" href="#national-instruments-drivers-nidaq-utilities" title="Permanent link">&para;</a></h1>
-<p>The <strong><code>nidaq</code></strong> driver family connects <strong>APEX DS</strong> to National Instruments PXI, PXIe, PCIe, CompactDAQ (cDAQ), and USB hardware using NI-DAQmx (<code>&gt;= 9.6</code>), NI-SYNC (<code>&gt;= 3.3.5</code>), and optional LabVIEW RT / <code>ProxyDev</code> remote servers. All NI drivers map to the <strong><code>NI_CHANNELS</code></strong> ApexLM pool (with automatic fallback to <code>ANY_CHANNELS</code>).</p>
+<p>The <strong><code>nidaq</code></strong> driver family connects <strong>APEX DS</strong> to National Instruments PXI, PXIe, PCIe, CompactDAQ (cDAQ), and USB hardware using NI-DAQmx (<code>&gt;= 9.6</code>), NI-SYNC (<code>&gt;= 3.3.5</code>), and optional remote LabVIEW RT chassis support. All NI drivers map to the <strong><code>NI_CHANNELS</code></strong> ApexLM pool (with automatic fallback to <code>ANY_CHANNELS</code>).</p>
 <hr />
 <h2 id="pxie-pxi-pcie-and-usb-acquisition-plugins">PXIe, PXI, PCIe, and USB Acquisition Plugins<a class="headerlink" href="#pxie-pxi-pcie-and-usb-acquisition-plugins" title="Permanent link">&para;</a></h2>
 <table>
@@ -16734,11 +16674,11 @@
 </tbody>
 </table>
 <hr />
-<h2 id="proxy-labview-rt-drivers-nni-rni44xx">Proxy &amp; LabVIEW RT Drivers (<code>nni*</code>, <code>rni44xx</code>)<a class="headerlink" href="#proxy-labview-rt-drivers-nni-rni44xx" title="Permanent link">&para;</a></h2>
+<h2 id="remote-chassis-labview-rt-drivers-nni-rni44xx">Remote Chassis &amp; LabVIEW RT Drivers (<code>nni*</code>, <code>rni44xx</code>)<a class="headerlink" href="#remote-chassis-labview-rt-drivers-nni-rni44xx" title="Permanent link">&para;</a></h2>
 <p>To connect Windows or Linux <strong>APEX DS</strong> servers to remote NI chassis or LabVIEW Real-Time PXI controllers:</p>
 <ul>
-<li><strong>Native <code>ProxyDev</code> Servers (<code>nni4353</code>, <code>nni449x</code>, <code>nni6124</code>):</strong> Pair standard client plugins (<code>drv-nni4353</code>, <code>drv-nni449x</code>, <code>drv-nni6124</code>) with matching remote proxy servers (<code>srv-nni4353</code>, <code>srv-nni449x</code>, <code>srv-nni6124</code>) via <code>ProxyDev</code> / <code>daqproxy</code> (<code>TCP 18400</code>).</li>
-<li><strong>LabVIEW RT Target Proxy (<code>rni44xx</code> / <code>srv-rni44xx</code>):</strong> Communicates via <code>RTserver.dll</code> with LabVIEW Real-Time PXI controllers running <code>nni449x</code>, <code>nni449xv</code>, <code>nni446x</code>, <code>nni446xv</code>, or <code>nni4331</code>. Allows Linux and Windows DS servers to control NI PXIe systems without local NI-DAQmx installation.</li>
+<li><strong>Remote NI Chassis (<code>nni4353</code>, <code>nni449x</code>, <code>nni6124</code>):</strong> Stream data over TCP port <strong><code>18400</code></strong> from a remote host running the APEX remote acquisition service to your DS workstation.</li>
+<li><strong>LabVIEW RT Target (<code>rni44xx</code>):</strong> Connects over Ethernet to LabVIEW Real-Time PXI controllers running <code>nni449x</code>, <code>nni449xv</code>, <code>nni446x</code>, <code>nni446xv</code>, or <code>nni4331</code>. Allows Linux and Windows DS servers to acquire from NI PXIe systems without installing NI-DAQmx locally.</li>
 </ul>
 <hr />
 <h2 id="synchronization-ni-sync-ni6674t">Synchronization (<code>NI-SYNC</code> &amp; <code>ni6674T</code>)<a class="headerlink" href="#synchronization-ni-sync-ni6674t" title="Permanent link">&para;</a></h2>
@@ -16750,11 +16690,11 @@
 <hr />
 <h2 id="companion-ni-tools-analog-output-nidaqd2a-dout-pxidump">Companion NI Tools &amp; Analog Output (<code>nidaqd2a</code>, <code>dout</code>, <code>pxidump</code>)<a class="headerlink" href="#companion-ni-tools-analog-output-nidaqd2a-dout-pxidump" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>nidaqd2a</code>:</strong> Windows NI-DAQmx digital-to-analog output module powering <strong><a href="../DO/index.html">APEX Data Output (<code>DO</code>)</a></strong> across <code>NI PXIe-4322</code>, <code>NI PXIe-6738</code>, <code>NI PXIe-6124</code>, and <code>NI PXI-4462</code>. Automatically switches from <code>float64</code> voltage writes (<code>&lt;= 205 kHz</code>) to calibrated 16-bit raw non-regenerating DMA streaming (<code>&gt; 205 kHz</code>).</li>
+<li><strong><code>nidaqd2a</code>:</strong> Windows NI-DAQmx digital-to-analog output module powering <strong><a href="../DO/index.html">APEX Data Output (<code>DO</code>)</a></strong> across <code>NI PXIe-4322</code>, <code>NI PXIe-6738</code>, <code>NI PXIe-6124</code>, and <code>NI PXI-4462</code>. Supports calibrated continuous waveform output at standard (<code>&lt;= 205 kHz</code>) and high-speed (<code>&gt; 205 kHz</code>) sample rates.</li>
 <li><strong><code>dout</code>:</strong> Command-line analog signal output diagnostic utility built on the NI D2A layer.</li>
 <li><strong><code>pxidump</code>:</strong> Diagnostic enumeration utility inspecting NI PXI/PXIe chassis slots, card identifiers, serial numbers, and DAQmx routes on Windows hosts.</li>
 </ul>
-<p>See also: <a href="index.html">Driver Matrix Overview</a> · <a href="architecture-and-licensing.html">Architecture &amp; Licensing</a></p>
+<p>See also: <a href="index.html">Driver Matrix Overview</a> · <a href="architecture-and-licensing.html">Driver Installation &amp; Channel Licensing</a></p>
 
 
 

@@ -73,7 +73,7 @@ Changes:
     4. Fixed a problem in GM where there was no prompt to save when closing a project.
     5. Addressed an issue in GM where the File menu initially showed a “Quit Gagemap” button instead of the File menu.
     6. Fixed a crash in GM when changing the displacement scale after closing the animation library.
-    7. Resolved a crash in GM that occurred in the release build but not in the debug build when opening a project
+    7. Resolved a crash in GM when opening a project
     8. Addressed an issue in GM where newly opened models were cropped at the top and bottom of the model window
     9. Fixed a problem in GM where mode amplitudes loaded from a file were incorrect when more than one sensor was active.
     10. Resolved an issue in GM where the animation was not cleared when the last library was closed.
@@ -90,10 +90,10 @@ Known Issues:
 1. **Documentation does not contain up-to-date screenshots, and some buttons, features, and text may have changed or been removed**
     - **Impact:** Inconvenience
     - **Workaround:** While most functionality should be apparent via text and tooltips in the software, if any usability questions should arise please log a ticket @ [https://users.apexturbine.com/](https://users.apexturbine.com/)
-2. **Opening more than 2 models/projects may cause previous projects to reset their contour & displacement settings. This is suspected to be an OpenGL bug.**
+2. **Opening more than 2 models/projects may cause previous projects to reset their contour & displacement settings. This is suspected to be a graphics display issue.**
     - **Impact:** Minor inconvenience
     - **Workaround:** Click on the affected models' sub-windows to re-activate and refresh them
-3. **Opening more than 2 models/projects may cause the contour legend to appear distorted until a different animation library is selected. This is suspected to be an OpenGL bug.**
+3. **Opening more than 2 models/projects may cause the contour legend to appear distorted until a different animation library is selected. This is suspected to be a graphics display issue.**
     - **Impact:** Minor inconvenience.
     - **Workaround:** Switch to a different animation library if multiple are present, then switch back. Alternatively, change the Animation Mode setting and then change back to the previous setting.
 4. **Sensors previously mapped to high curvature locations may not be mapped when reloading the project**
@@ -104,7 +104,7 @@ Known Issues:
     - **Workarounds**:
         - If the Current Sensor Library has multiple sensors, simply switch to another sensor in the Scale Sensor dropdown and switch back
         - If the Current Sensor Library has only one sensor, return to the Sensors tab, click the name of the sensor in the Sensors table to activate it, go back to the Model tab, switch the radio button to Stress and then back to Strain
-6. **The red Selected Node and Selected Face indicators as well as the small Node indicators may briefly become invisible when changing the view (rotating, panning, zooming, etc.) This is suspected to be an OpenGL bug.**
+6. **The red Selected Node and Selected Face indicators as well as the small Node indicators may briefly become invisible when changing the view (rotating, panning, zooming, etc.) This is suspected to be a graphics display issue.**
     - **Impact:** Minor inconvenience
     - **Workaround:** Change the viewing angle such that the invisible elements become visible again. Until the issue is resolved, it will be best to refrain from changing the view while selecting faces or nodes for inspection
 7. **Selected Face Indicator moves to an adjacent face when the model is switched between Max and Neutral displacement**
@@ -136,7 +136,7 @@ Known Issues:
 ## 2020.5.1777
 
 - Fix generic window titles (e.g. "Dialog," "Form," etc.)
-- Fix generic Qt window icons
+- Fix generic window icons
 - Fix missing GageMap icon in tray/shortcuts on Windows
 - Add missing GageMap and APEX logos in all reports.
 - Make the reports footer more consistent; fix issue where report footer was red

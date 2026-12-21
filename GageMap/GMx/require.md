@@ -1,52 +1,20 @@
 # Requirements
 
-## Windows
+> [!IMPORTANT]
+> For current **APEX** platform requirements—including mandatory **64-bit `x86-64` with `AVX2`**, OS support, GPU guidance, and the **18-month release lifecycle**—see **[Master System Requirements](../../Release%20Policies/system-requirements.md)** and **[Software Release Policies](../../Release%20Policies/README.md)**.
 
-Supported 64 bit Windows versions: Windows 10
+## Operating Systems
 
-## Linux
+- **Windows (Primary Supported OS):** **Windows 11 (64-bit)** and **Windows 10 (64-bit, supported LTSC / current servicing channels)**. Legacy end-of-life Windows releases (Windows 7, 8/8.1, Vista, XP) and 32-bit operating systems are not supported.
+- **Linux:** Supported 64-bit `x86-64` Linux distributions (such as modern RHEL/Rocky/AlmaLinux 8+ and Ubuntu 22.04/24.04 LTS) with standard X11 desktop and font libraries installed.
 
-GageMap releases are built on a CentOS 7/RHEL 7 Linux system and tested on more recent distributions for compatibility. Below is a list of these required operating system components and their minimum versions:
+## Hardware Recommendations
 
-| Name | "Library" | "Minimum version" |
-| --- | --- | --- |
-| XRender | libXrender | 0.9.0 |
-| xcb-render | libxcb-render | 1.8.1 |
-| xcb-render-util | libxcb-render-util | 0.3.8 |
-| xcb-shape | libxcb-shape | 1.8.1 |
-| xcb-randr | libxcb-randr | 1.8.1 |
-| xcb-xfixes | libxcb-xfixes | 1.8.1 |
-| xcb-sync | libxcb-sync | 1.8.1 |
-| xcb-shm | libxcb-shm | 1.8.1 |
-| xcb-icccm | libxcb-icccm | 0.3.9 |
-| xcb-keysyms | libxcb-keysyms | 0.3.9 |
-| xcb-image | libxcb-image | 0.3.9 |
-| Fontconfig | libfontconfig | 2.1 |
-| FreeType | libfreetype | 2.1.3 |
-| Xi | libXi | 1.3.0 |
-| Xext | libXext | 6.4.3 |
-| X11 | libX11 | 6.2.1 |
-| xcb | libxcb | 1.8.1 |
-| X11-xcb | libX11-xcb | 1.3.2 |
-| SM | libSM | 6.0.4 |
-| ICE | libICE | 6.3.5 |
-| glib | libglib-2.0 | 2.8.3 |
-| pthread | libpthread | 2.3.5 |
+Only 64-bit builds are available; ARM and non-`x86-64` processors are not supported.
 
-## Hardware
+- **CPU:** **8–32+ cores** (`>= 3.0 GHz`), 64-bit `x86-64` with mandatory **`AVX2`** support (Intel 4th Gen Core / Xeon E5 v3 or newer; AMD Zen / Ryzen / EPYC or newer).
+- **RAM:** **32 GB minimum / 64–128+ GB recommended** for large multi-million-DOF cyclic or modal `.sdr` models and sensor optimization.
+- **Storage:** **1–4 TB fast NVMe scratch SSD** recommended for large FEA conversions and optimization runs.
+- **Display & Graphics:** `1920 x 1080` or higher recommended (`1280 x 1024` minimum) with a discrete workstation graphics card (`8+ GB` VRAM recommended for large 3D FE models).
 
-GageMap is supported on the Intel x86 architecture running either the Windows or Linux operating system. Only 64 bit versions are available. The minimum and recommended hardware requirements are listed below.
-
-> Minimum supported 64 bit hardware:
->
-> - 64-bit dual core 2Ghz CPU.
-> - 2048MB memory.
-> - 120GB 7200RPM hard drive.
-> - Graphics controller and monitor capable of 1280x1024.
->
-> Recommended baseline 64 bit hardware:
->
-> - 64-bit quad core CPU.
-> - 4096MB memory
-> - 500GB 7200RPM hard drive.
-> - Graphics controller and monitor capable of 1920x1080.
+See also: [Install GMx](install.md) · [GMx Licensing](flex.md) · [Master System Requirements](../../Release%20Policies/system-requirements.md)

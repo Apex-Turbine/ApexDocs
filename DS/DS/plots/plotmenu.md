@@ -30,7 +30,7 @@ that are always present include:
 > pages from the plot area:
 >
 > > - **Plot:** Delete selected plots. This leaves grid cells intact.
-> > - **Cell:** Delete selected cells. This will change the the plots
+> > - **Cell:** Delete selected cells. This will change the plots
 > >   assigned to grid cells and possibly 'pull' plots from the next page
 > >   to the current one.
 > > - **Row:** Delete selected row. This does not change the layout of
@@ -46,7 +46,7 @@ that are always present include:
 
 > This sub-menu contains the following choices:
 >
-> > - **Cell:** Insert an empty cell at currently selected grid location. This will change the the plots
+> > - **Cell:** Insert an empty cell at currently selected grid location. This will change the plots
 > >   assigned to grid cells and possibly 'push' plots from the current page
 > >   to the next one.
 > > - **Page Before:** Insert a new page before the current one. This does not change the layout of

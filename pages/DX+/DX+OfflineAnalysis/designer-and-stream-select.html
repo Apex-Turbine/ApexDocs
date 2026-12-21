@@ -5073,7 +5073,7 @@
   <span class="md-ellipsis">
     
   
-    Driver Architecture, ProxyDev IPC &amp; Licensing
+    Driver Installation &amp; Channel Licensing
   
 
     
@@ -6456,7 +6456,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Classic (GM)
   
 
     
@@ -6484,7 +6484,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Classic (GM)
   
 
     
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction to GageMap
+    Introduction to GageMap Next Gen (GMx)
   
 
     
@@ -7255,7 +7255,7 @@
   <span class="md-ellipsis">
     
   
-    Install APEX GageMap
+    Install APEX GageMap Next Gen (GMx)
   
 
     
@@ -8088,7 +8088,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Introduction to GmScript
   
 
     
@@ -9317,10 +9317,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -9492,62 +9488,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../introduction/quick-start-datatel.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — Datatel Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../introduction/quick-start-vti.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick Start — VTI Device
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../introduction/data-formats.html" class="md-nav__link">
         
   
@@ -9555,7 +9495,7 @@
   <span class="md-ellipsis">
     
   
-    Data Formats
+    Data Formats &amp; Storage
   
 
     
@@ -10305,7 +10245,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../DX%2BDAQ/outputs/sqlite.html" class="md-nav__link">
+      <a href="../DX%2BDAQ/outputs/dxdb.html" class="md-nav__link">
         
   
   
@@ -11704,7 +11644,7 @@
   <span class="md-ellipsis">
     
   
-    Software License Agreement
+    Software License Agreement (SLA)
   
 
     
@@ -16552,7 +16492,7 @@
 <h3 id="adding-and-populating-streams">Adding and Populating Streams<a class="headerlink" href="#adding-and-populating-streams" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
-<p>Click <strong>Manage Data</strong> in the <strong>Database</strong> ribbon group, choose the <strong>Database Reader</strong> (<strong>DXDBReader</strong> for <code>.dxdb</code> / <code>.dxdb.index</code> files or <strong>PostgreSQL Database Reader</strong>), and click <strong>Add Database</strong>.</p>
+<p>Click <strong>Manage Data</strong> in the <strong>Database</strong> ribbon group, choose the <strong>Database Reader</strong> (<strong>DXDB Reader</strong> for <code>.dxdb</code> / <code>.dxdb.index</code> files or <strong>PostgreSQL Database Reader</strong>), and click <strong>Add Database</strong>.</p>
 <p><img alt="Manage Data dialog" src="images/manage-data.png" />
 <em>Manage Data — choose a Database Reader, add a database, and review available connections</em></p>
 </li>
@@ -16579,7 +16519,7 @@
 </ol>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>RWX Files with Streams:</strong> Do <strong>not</strong> load an <code>.rwx</code> file into <strong>Streams</strong> — doing so is a known crash vector in Offline Analysis. Use <strong>DXDB (<code>.dxdb</code> / <code>.dxdb.index</code>)</strong> or <strong>PostgreSQL</strong> databases with <strong>Streams</strong>, or inspect <code>.rwx</code> files directly in <strong><a href="../DX%2BViewer/DX%2BDataViewer/index.html">DX+ Data Viewer</a></strong>.</p>
+<p><strong>RWX Files with Streams:</strong> <code>.rwx</code> files are <strong>not supported</strong> in <strong>Streams</strong>. Load <strong>DXDB (<code>.dxdb</code> / <code>.dxdb.index</code>)</strong> or <strong>PostgreSQL</strong> databases into <strong>Streams</strong> instead (or import <code>.rwx</code> files into DXDB first using <strong><a href="../Tools/DB%20Manager/index.html">DX+ DB Manager</a></strong>). To view <code>.rwx</code> files directly without reprocessing, open them in <strong><a href="../DX%2BViewer/DX%2BDataViewer/index.html">DX+ Data Viewer</a></strong>.</p>
 </div>
 <hr />
 <h2 id="file-database-input-components">File &amp; Database Input Components<a class="headerlink" href="#file-database-input-components" title="Permanent link">&para;</a></h2>

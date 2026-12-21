@@ -9,8 +9,8 @@ APEX GageMap is an integrated suite of finite-element (FE) post-processing, sens
 
 | Product | Description | Documentation |
 | --- | --- | --- |
-| **GageMap Classic (`GM`)** | Production FLTK/Qt hybrid GageMap desktop application for model animation, grouping, strain-gage & tip-timing sensor placement, pre-test optimization, cyclic symmetry phase search, mean stress alignment, HCF fatigue assessment, and model validation. | [GM Documentation](GM/README.md) |
-| **GageMap Next Gen (`GMx`)** | Modern Qt 3D ribbon-based GageMap desktop application featuring `.gmp` JSON project libraries, updated 3D viewport navigation, genetic/quantity optimization, custom fatigue DLL/SO plugin support, and ApexLM integration. | [GMx Documentation](GMx/README.md) |
+| **GageMap Classic (`GM`)** | Production GageMap desktop application for model animation, grouping, strain-gage & tip-timing sensor placement, pre-test optimization, cyclic symmetry phase search, mean stress alignment, HCF fatigue assessment, and model validation. | [GM Documentation](GM/README.md) |
+| **GageMap Next Gen (`GMx`)** | Next-generation ribbon-based GageMap desktop application featuring `.gmp` JSON project libraries, updated 3D viewport navigation, genetic/quantity optimization, custom fatigue plugin support, and ApexLM integration. | [GMx Documentation](GMx/README.md) |
 | **GmScript** | Headless/batch Lua scripting engine (`GmScript`) automating SDR conversion, SDRFM operations, sensor mapping, optimization, fatigue assessment, and report generation. | [GmScript Documentation](GmScript/README.md) |
 | **GM Theory** | Theoretical reference covering strain/stress tensor computation, pre-test optimization metrics, cyclic symmetry expansion, anisotropic materials, mean stress alignment, tip-timing modeling, and modal scale factor determination. | [GM Theory Manual](GM%20Theory/README.md) |
 | **SDR File Manager (`SDRFM`)** | Utility for inspecting `.sdr` model contents, combining or scaling static/modal shapes, expanding cyclic symmetry sectors, generating virtual mode shapes, trimming geometry with `.grp` groups, and importing/exporting user-defined shapes. | [SDRFM Documentation](SDRFM/README.md) |
@@ -45,7 +45,7 @@ flowchart LR
 | `.sdr` | Binary (Reduced FE Model) | Stores reduced FE mesh (nodes, elements, free surfaces), temperature-dependent isotropic/orthotropic materials, shell real constants, cyclic symmetry metadata, mode shapes, static load cases, and optionally embedded sensors. |
 | `.gmp` | JSON (GageMap Project) | Master `GMx` project manifest (`GMProject`) linking one `.sdr` file with modular project library files (`.gma`, `.gms`, `.gmo`, `.gmg`, `.gml`, `.gmm`/`.gmf`). |
 | `.sga` | ASCII Text (Sensor Definitions) | Legacy plain-text format defining strain gages (`Single`), tip-timing spot probes (`NSMS_Spot`), and blade-tip rotation/edge data (`Blade_Tip`). Modern `GMx` sessions store sensors in JSON `.gms` files. |
-| `.mat` | MATLAB Binary | Binary data export generated via Model Export / `SDRDump` containing node coordinates, normals, mode frequencies, static RPMs, eigenvectors, strains, and stresses for MATLAB post-processing (requires MATLAB `libmat`). |
+| `.mat` | MATLAB Binary | Binary data export generated via Model Export / `SDRDump` containing node coordinates, normals, mode frequencies, static RPMs, eigenvectors, strains, and stresses for MATLAB post-processing (requires a local MATLAB installation). |
 | `.csv` | Comma-Separated Values | Tabular text export from GageMap Model Export, `SDRDump`, and sensor/fatigue reports for spreadsheet and external post-processing workflows. |
 
 Additional modular project and utility formats used across `GM` and `GMx` include `.gms` (Sensors), `.gmg` (Groups), `.gma` (Animation), `.gmo` (Optimizer), `.gml` (Fatigue), `.gmm`/`.gmf` (Assignments/Preferences), `.grp` (Legacy Group definitions), and `.gbf` (User-defined shape ASCII import/export). See [GMx File Formats](GMx/files.md) and [GM Working With SDR Models](GM/usingSDR.md).
@@ -58,9 +58,9 @@ Additional modular project and utility formats used across `GM` and `GMx` includ
 
 APEX GageMap supports a dual-licensing architecture across modern **APEX License Manager (ApexLM)** and legacy **FlexNet Publisher** deployments:
 
-- **APEX License Manager (ApexLM)**: ZeroMQ (`CurveZMQ`) local/network licensing service with Ed25519-signed JSON license files. Supports `LOCAL`, `PASSTHROUGH` (with offline borrowing up to 30 days), and `SERVER` modes.
-    - **Standard Ports**: `27884` (`APEXLM_PORT`, local ZMQ), `27885` (`APEXLM_SERVER_PORT`), `27886` (`APEXLM_SERVER_LISTEN`, external passthrough), `27887` (`http://127.0.0.1:27887/` Local Web Admin UI), `27888` (Server Web Admin UI).
-    - **Registered Suite Applications & Features**: `GM`, `GMx`, `GMSCRIPT`, `SDRFM`, `SDRDUMP` (with counted features `VIRTUAL-MODELS` and `GMSCRIPT`, plus legacy/modular feature gates `GM_BASE`, `GM_OPTIMIZER`, `GM_FATIGUE`, `GM_CSS`, `GM_TIP_TIMING`, `GM_SCRIPTING`, and converter seats).
+- **APEX License Manager (ApexLM)**: Local or central floating licensing service managed with your **APEX license file**. Supports `LOCAL` (node-locked), `PASSTHROUGH` (floating client with offline reservations up to 30 days), and `SERVER` (floating pool) modes.
+    - **Standard Ports**: `27884` (`APEXLM_PORT`, local client port), `27885` (`APEXLM_SERVER_PORT`), `27886` (`APEXLM_SERVER_LISTEN`, external passthrough), `27887` (`http://127.0.0.1:27887/` Local Web Admin UI), `27888` (Server Web Admin UI).
+    - **Registered Suite Applications & Features**: `GM`, `GMx`, `GMSCRIPT`, `SDRFM`, and `SDRDUMP`. Both `GM` and `GMx` use the shared **`ANALYSIS`** token pool (for example, `VIRTUAL-MODELS` base seats) or per-module licenses (`GM_BASE`, `GM_OPTIMIZER`, `GM_FATIGUE`, `GM_CSS`, `GM_TIP_TIMING`, `GM_SCRIPTING`, and converter seats). Request or download your APEX license file through the **APEX User Portal** ([https://users.apexturbine.com/](https://users.apexturbine.com/)).
 - **Legacy FlexNet Publisher**: Uses `lmgrd` / `lmutil` / `lmtools` (FLEXnet v11.4) with `27000@host` or `.lic` paths configured via `LM_LICENSE_FILE`, `GM_FLEX_SERVER`, `GAGEMAP_FLEX_SERVER`, or `GMSCRIPT_FLEX_SERVER`.
 
 For application-specific licensing and installation instructions, see:

@@ -6,9 +6,10 @@ Before installing **APEX** desktop suites, data acquisition servers, finite-elem
 
 ## 1. CPU Architecture & Mandatory `AVX2` Instruction Set
 
-- **64-Bit `x86-64` Architecture Only**: All current **APEX** applications, processing pipelines, acquisition daemons, and SDK binaries require a **64-bit `x86-64` (`AMD64` / Intel 64)** processor.
-    - Native 32-bit operating systems (`x86`) and non-`x86-64` processors (including ARM64 CPUs lacking hardware `AVX2`) are **not supported**.
-    - *(Note: On 64-bit **APEX DS** acquisition workstations using legacy 32-bit hardware vendor DLLs, 64-bit DS communicates out-of-process with helper `ProxyDev` servers rather than running the main suite in 32-bit mode.)*
+- **64-Bit `x86-64` Architecture (Desktop & Server Suites)**: All current **APEX** desktop applications, acquisition servers, processing pipelines, licensing services, and SDK binaries require a **64-bit `x86-64` (`AMD64` / Intel 64)** processor.
+    - Native 32-bit operating systems (`x86`) and non-`x86-64` processors (including ARM64 CPUs lacking hardware `AVX2`) are **not supported** for desktop/server suites.
+    - *(Companion apps exception: **DXNet-Rx** and **DXNet Control** support **Windows 10/11 (x64)** and **Android 7.0+ (API 24+)** phones and tablets.)*
+    - *(Note: On 64-bit **APEX DS** acquisition workstations using legacy 32-bit hardware vendor drivers, 64-bit DS communicates with those drivers through a local helper service rather than running the main suite in 32-bit mode.)*
 - **Mandatory `AVX2` (Advanced Vector Extensions 2) & FMA3**:
     - Modern **APEX** signal processing, FFT/order-domain resampling, vectorized math, 32,768-bin waveform envelope decimation, and GageMap FEA solver kernels are compiled for **`AVX2`** execution.
     - Compatible processors include **Intel 4th Generation Core (Haswell) / Xeon E5 v3 (2016+ recommended)** or newer, and **AMD Ryzen / Threadripper / EPYC (Zen architecture)** or newer.
@@ -20,7 +21,7 @@ Before installing **APEX** desktop suites, data acquisition servers, finite-elem
 === "Windows (PowerShell)"
 
     ```powershell
-    # Check CPU model and confirm .NET/OS reports hardware AVX2 support
+    # Check CPU model and confirm hardware AVX2 support
     Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, AddressWidth
     [System.Runtime.Intrinsics.X86.Avx2]::IsSupported
     ```
@@ -71,11 +72,12 @@ Selected **APEX** products, acquisition daemons, licensing services, FE converte
 
 | Product Suite / Component | Windows 10/11 (64-bit) | 64-bit Linux Support | Platform Notes & Constraints |
 | :--- | :--- | :--- | :--- |
-| **APEX License Manager (`ApexLM`)**<br>(`ApexLM_Service`, `ApexLM_Tray`, `ApexLM_CLI`, `ApexLM_Server_Service`, `ApexLM_Server_CLI`) | **Primary (Full Support)**<br>+ Windows Server 2019/2022 | **Supported** (`systemd` services & CLI/Tray) | Hardened auto-generated `systemd` units (`apexlm.service`, `apexlm-server.service`); SQLite state in `/var/lib/apexlm*`. |
+| **APEX License Manager (`ApexLM`)**<br>(`ApexLM_Service`, `ApexLM_Tray`, `ApexLM_CLI`, `ApexLM_Server_Service`, `ApexLM_Server_CLI`) | **Primary (Full Support)**<br>+ Windows Server 2019/2022 | **Supported** (`systemd` services & CLI/Tray) | Hardened auto-generated `systemd` units (`apexlm.service`, `apexlm-server.service`); service data in `/var/lib/apexlm*`. |
 | **APEX DS Suite**<br>(`DS`, `DR`, `DM`, `DO`, `Drivers`) | **Primary (Full Support)** | **Supported** (selected distros/drivers) | On Linux, device driver kernel modules (typically `/opt/apex/ds/modules`) must match LTS kernels and be recompiled after kernel upgrades; verify specific hardware driver availability. |
-| **APEX DX** | **Primary (Full Support)** | **Supported** | Requires X11 / XCB / Fontconfig / FreeType shared libraries on 64-bit `x86-64` hosts; Slackware / RHEL-compatible runtime packaging. |
-| **APEX GageMap Suite**<br>(`GM`, `GMx`, `GmScript`, `SDRFM`, `SDR Converter`) | **Primary (Full Support)** | **Supported** | On Linux, `GmScript` and Qt visualization tools require an X11 `DISPLAY` (use `xvfb-run` on headless batch nodes). Solver runtimes (ANSYS / ABAQUS / MATLAB `libmat`) must be on `PATH` / `LD_LIBRARY_PATH`. |
-| **APEX DX+ Suite, Tools & Services**<br>(`DX+DAQ`, `OnlineAnalysis`, `OfflineAnalysis`, `RemoteViewer`, `DataViewer`, `DB Manager`, `DXNet OPCUA & PLC`) | **Primary (Full Support)** | **Limited / Headless Core Components** | Desktop Qt 6 suite and `DXNet` bridges target **Windows 10/11 64-bit** as primary platform; cross-platform Phoenix components and CLI/Python utilities run on 64-bit Linux where packaged. |
+| **APEX DX** | **Primary (Full Support)** | **Supported** | Requires standard 64-bit desktop display libraries on `x86-64` Linux hosts. |
+| **APEX GageMap Suite**<br>(`GM`, `GMx`, `GmScript`, `SDRFM`, `SDR Converter`) | **Primary (Full Support)** | **Supported** | On Linux, `GmScript` and graphical visualization tools require an X11 `DISPLAY` (use `xvfb-run` on headless batch nodes). Solver runtimes (ANSYS / ABAQUS / local MATLAB installation) must be on `PATH` / `LD_LIBRARY_PATH`. |
+| **APEX DX+ Suite, Tools & Services**<br>(`DX+DAQ`, `OnlineAnalysis`, `OfflineAnalysis`, `RemoteViewer`, `DataViewer`, `DB Manager`, `DXNet OPCUA & PLC`) | **Primary (Full Support)** | **Limited / Headless Core Components** | Desktop DX+ applications and `DXNet` bridges target **Windows 10/11 64-bit** as primary platform; headless components and CLI/Python utilities run on 64-bit Linux where packaged. |
+| **DXNet-Rx & DXNet Control**<br>*(Free Companion Apps)* | **Supported**<br>(Windows 10/11 `x64`, Microsoft Store; portable ZIP for DXNet Control) | **Not Applicable** *(Android supported)* | Also supports **Android 7.0+ (API 24+)** phones and tablets via **Google Play**. No separate client license required. |
 | **Custom Development SDKs**<br>(`DS-API` & `Phoenix API`) | **Primary (Full Support)** | **Supported** | `DS-API` (`libdsapi.so`, `dsapi.py`, 64-bit MATLAB `mxapi`), `PhoenixCore` C++20, and `phoenixpy` SWIG wheels (`Python >= 3.12`) support 64-bit Linux and Windows 10/11. |
 
 ---
@@ -85,7 +87,7 @@ Selected **APEX** products, acquisition daemons, licensing services, FE converte
 Refer to your deployment suite for full port tables:
 
 - **APEX License Manager**: TCP **`27884`** (local loopback), TCP **`27885`** / **`27886`** (`SERVER` incoming from `PASSTHROUGH` hosts), HTTP **`27887`** / **`27888`** (loopback admin UIs only). See [License Manager Ports](../License%20Manager/README.md#network-ports-environment-variables-state-paths).
-- **APEX DS / DR / DM**: UDP/TCP **`10995`–`11004`** (discovery & streaming), TCP **`18400`** (`ProxyDev` `daqproxy`).
-- **APEX DX+ & Bridges**: TCP **`27026`** / **`27100`–`27176`** (DXNet telemetry & DXNet Remote Manager), UDP **`5353`** (`_dxnet._tcp.local` mDNS), TCP **`4840`/`4850`** (`OPC UA`), TCP/UDP **`44818`** (`EtherNet/IP CIP`), TCP **`5432`** (`PostgreSQL`).
+- **APEX DS / DR / DM**: UDP/TCP **`10995`–`11004`** (discovery & streaming), TCP **`18400`** (remote chassis service `daqproxy`).
+- **APEX DX+ & Bridges**: TCP **`27026`** / **`27100`–`27176`** (DXNet telemetry & DXNet Remote Manager), UDP **`5353`** (`_dxnet._tcp.local` and `_dxcontrol._tcp.local` mDNS), TCP **`4840`/`4850`** (`OPC UA`), TCP/UDP **`44818`** (`EtherNet/IP CIP`), TCP **`5432`** (`PostgreSQL`).
 
 See also: [18-Month Release Lifecycle Policy](README.md) · [Software Maintenance & Support](maintenance-and-support.md)
