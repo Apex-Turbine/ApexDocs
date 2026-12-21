@@ -9339,7 +9339,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started & Licensing
+    Overview & Installation
   
 
     
@@ -9361,7 +9361,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Getting Started & Licensing
+    Overview & Installation
   
 
           </label>
@@ -9876,19 +9876,19 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#store-transmit" class="md-nav__link">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Store, Transmit
+        Outputs
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -16536,19 +16536,19 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#store-transmit" class="md-nav__link">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Store, Transmit
+        Outputs
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -16573,17 +16573,17 @@
 
 
 <h1 id="table-operations">Table Operations<a class="headerlink" href="#table-operations" title="Permanent link">&para;</a></h1>
-<p>The <strong>Configuration</strong> table is the central view of DX+ DAQ. Each row is a single stream and each column either describes that stream's identity (device, channel, logical name, classification) or shows the processing and outputs applied to it (Range Limits, Raw Units, Filtering, Conversion, Spectral, Statistics, Store, Transmit). This page covers how to work with the table itself; for processor settings see the <a href="../processors/index.html">Processors</a> section.</p>
+<p>The <strong>Configuration</strong> table is the central view of DX+ DAQ. Each row is a single stream and each column either describes that stream's identity (device, channel, logical name, classification) or shows the limits and processing applied to it (Range Limits, Raw Units, Filtering, Conversion, Statistics, Spectral). This page covers how to work with the table itself; for processor settings see the <a href="../processors/index.html">Processors</a> section.</p>
 <p><img alt="Configuration table" src="../images/daq-table-operations.png" />
 <em>Configuration table</em></p>
 <h2 id="toolbar">Toolbar<a class="headerlink" href="#toolbar" title="Permanent link">&para;</a></h2>
 <p>The toolbar above the table lets you scope and filter the visible rows:</p>
 <ul>
-<li><strong>Source filter</strong> <em>(left dropdown, defaults to "All")</em> — limits the table to streams from a single device, or shows all devices at once.</li>
-<li><strong>Filter</strong> <em>(textbox)</em> — narrows the table to rows whose values match the entered text.</li>
-<li><strong>Enabled Only</strong> <em>(toggle)</em> — hides disabled (unchecked) streams so only enabled streams are listed. While it's on, the stream count shows only the enabled streams.</li>
+<li><strong>Filter column</strong> <em>(left dropdown, defaults to "All")</em> — chooses which column the <strong>Filter</strong> text is matched against. <strong>All</strong> searches every column. To show the streams from one device, choose <strong>Device</strong> and type the device name.</li>
+<li><strong>Filter</strong> <em>(textbox)</em> — narrows the table to rows whose values contain the entered text. The table updates after a short pause.</li>
+<li><strong>Enabled Only</strong> <em>(toggle)</em> — hides disabled (unchecked) streams so only enabled streams are listed.</li>
 <li><strong>Check selected / Uncheck selected</strong> <em>(top right)</em> — enables or disables the selected streams.</li>
-<li><strong>Stream count</strong> <em>(right)</em> — total number of streams in the table, including both enabled and disabled streams (<code>32</code> in the screenshot above).</li>
+<li><strong>Stream count</strong> <em>(right)</em> — number of rows currently listed (<code>32</code> in the screenshot above). With no filter applied, this is every stream in the table, enabled or disabled. It drops to match when <strong>Filter</strong> or <strong>Enabled Only</strong> hides rows.</li>
 </ul>
 <p>Each row also has its own checkbox on the left. Unchecking a row disables that stream from being processed and forwarded to the outputs.</p>
 <h2 id="columns">Columns<a class="headerlink" href="#columns" title="Permanent link">&para;</a></h2>
@@ -16595,7 +16595,7 @@
 <p>Two visual cues help track unfinished wiring:</p>
 <ul>
 <li><strong>Unassigned device channels</strong> are shown with a <strong>darker (near-black) background</strong>, signaling that the row's logical slot is not currently driven by any physical channel.</li>
-<li><strong>Unused logical names</strong> are marked with a leading <strong><code>*</code></strong>, signaling that the logical name exists but no physical channel is currently mapped to it.</li>
+<li><strong>Unused device channels</strong> are marked with a trailing <strong><code>*</code></strong> in the Device Channel dropdown (e.g. <code>C1 *</code>), signaling that the physical channel is not currently mapped to any row.</li>
 </ul>
 <h3 id="logical-name">Logical Name<a class="headerlink" href="#logical-name" title="Permanent link">&para;</a></h3>
 <p>The name users will see during testing (in the Viewer). Click any cell to rename a stream to something more meaningful (e.g. <code>bearing_accel_x</code> instead of <code>C1</code>).</p>
@@ -16641,12 +16641,12 @@
 <li><a href="../processors/spectral.html">Spectral</a></li>
 <li><a href="../processors/statistics.html">Statistics</a></li>
 </ul>
-<h3 id="store-transmit">Store, Transmit<a class="headerlink" href="#store-transmit" title="Permanent link">&para;</a></h3>
-<p>These columns show whether each stream is recorded by the <a href="../outputs/dxdb.html">Store</a> output and published by the <a href="../outputs/transmit.html">Transmit</a> output.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The checkbox in a processor or output column header turns that column on or off for the streams in the table.</p>
+<p>The checkbox in the Filtering, Conversion, Statistics, or Spectral column header turns that processor on or off for the streams in the table.</p>
 </div>
+<h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
+<p>Recording and publishing are not set in the table. Choose which streams are recorded or published on the <a href="../outputs/dxdb.html">Store</a> and <a href="../outputs/transmit.html">Transmit</a> tabs of the <a href="../outputs/index.html">Outputs</a> pane.</p>
 
 
 
